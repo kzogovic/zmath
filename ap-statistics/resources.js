@@ -113,6 +113,34 @@ const RESOURCES = {
     ]
   }
 };
+
+// New style FRQs (Start here): Mrs. Zogovic's practice FRQs in the 2026–27 exam format
+RESOURCES.newfrq = {
+  callout: `<b>New exam format:</b> each FRQ has lettered parts with sub-parts (i), (ii), (iii) and 10 one-point scoring criteria, like the sample questions in College Board's revised course framework. Every FRQ includes scoring guidelines that show what earns each point and what does not. <a href="frqs-up-to-unit-4/">Open all 12 FRQs up to Unit 4 →</a>`,
+  groups: [
+    {title:"FRQs 1–6", items:[
+      {t:"AP Statistics Practice FRQs (Set 1): FRQs 1–6", by:"Mrs. Zogovic · Sampling, design, and data analysis", u:"https://claude.ai/artifact/Hrxwtuq27VuUja7xnipTHP", p:"set 1", d:"Six practice FRQs on sampling, study design, and data analysis, with full solutions."}
+    ]},
+    {title:"FRQs 7–12", items:[
+      {t:"AP Statistics Practice FRQs (Set 2): FRQs 7–12", by:"Mrs. Zogovic", u:"https://claude.ai/artifact/8iWeyMwqLFvnWK7ptmxSsc", p:"set 2", d:"Six more practice FRQs, starting with Units 1 and 2 and adding later units, with full solutions."}
+    ]},
+    {title:"FRQs up to Unit 4", items:[
+      {t:"FRQ 1: Cafeteria survey and pizza taste test", by:"Easy · Unit 1 (collecting data)", u:"frqs-up-to-unit-4/#frq-1", p:"easy", d:"Practices 1 and 2. Sampling methods, Convenience, wording, and nonresponse bias, Completely randomized design, Control group, Blinding, Scope of inference."},
+      {t:"FRQ 2: Study hours and test scores", by:"Easy · Unit 5 (regression) with Unit 1", u:"frqs-up-to-unit-4/#frq-2", p:"easy", d:"Practices 3 and 4. Describing association, Slope and intercept, Residual, r², s, Residual plot."},
+      {t:"FRQ 3: Recycling claim (one-proportion z test)", by:"Easy · Unit 3 (inference for proportions)", u:"frqs-up-to-unit-4/#frq-3", p:"easy", d:"Inference. Investigative question, Statistic vs. parameter notation, Choosing the procedure, Hypotheses, Conditions, Test statistic and p-value."},
+      {t:"FRQ 4: Sports survey and the carnival wheel", by:"Easy · Unit 2 (probability) with Unit 3", u:"frqs-up-to-unit-4/#frq-4", p:"easy", d:"Practices 2, 3, and 4. Two-way table, Addition rule, Conditional probability, Independence, Expected value, SD of a random variable."},
+      {t:"FRQ 5: Sleep app experiment", by:"Medium · Unit 1 (collecting data) with Unit 4", u:"frqs-up-to-unit-4/#frq-5", p:"medium", d:"Practices 1 and 2. Experimental units, treatments, response, Randomized block design, Matched pairs design, Blinding, Extraneous vs. confounding variables, Distribution of differences."},
+      {t:"FRQ 6: Smartwatches and daily steps", by:"Medium · Unit 1 with Unit 2 (normal model)", u:"frqs-up-to-unit-4/#frq-6", p:"medium", d:"Practices 3 and 4. Comparing boxplots, 1.5 × IQR outliers, Choice of center, Observational study and confounding, z-scores, Normal model forward and backward."},
+      {t:"FRQ 7: Typing methods (two-sample t test)", by:"Medium · Unit 4 (inference for means)", u:"frqs-up-to-unit-4/#frq-7", p:"medium", d:"Inference. Variables and investigative question, Choosing the procedure, Hypotheses with notation, Conditions from boxplots, Test statistic, df, p-value, Interpreting the p-value."},
+      {t:"FRQ 8: Factory quality control", by:"Medium · Unit 2 (probability) with Unit 4", u:"frqs-up-to-unit-4/#frq-8", p:"medium", d:"Practices 2, 3, and 4. Tree diagram, Reverse conditional probability, Binomial, Backwards 'at least one', Expected value, Normal model."},
+      {t:"FRQ 9: Mindfulness program for teachers", by:"Hard · Unit 1 (collecting data) with Unit 4", u:"frqs-up-to-unit-4/#frq-9", p:"hard", d:"Practices 1 and 2. Self-selection and confounding, Leading questions, Stratified vs. cluster sampling, Randomized block design, Limits of blinding, Active control (placebo)."},
+      {t:"FRQ 10: Changing units, reading graphs, and regression reasoning", by:"Hard · Units 1 and 5, with Unit 2 (normal)", u:"frqs-up-to-unit-4/#frq-10", p:"hard", d:"Practices 3 and 4. Linear transformations, Why z-scores don't change, Comparing z-scores, Finding μ and σ from two percentiles, Outlier rules that disagree, Histogram vs. boxplot."},
+      {t:"FRQ 11: Flu shot reminders (two-proportion z test and power)", by:"Hard · Unit 3 (inference for proportions)", u:"frqs-up-to-unit-4/#frq-11", p:"hard", d:"Inference. Investigative question, Procedure, Hypotheses with notation, Conditions with pooled proportion, Test statistic and p-value, Interpreting the p-value."},
+      {t:"FRQ 12: Medical screening and a card game", by:"Hard · Unit 2 (probability) with Unit 3", u:"frqs-up-to-unit-4/#frq-12", p:"hard", d:"Practices 2, 3, and 4. Reverse conditional (Bayes), Repeated independent tests, Independent vs. mutually exclusive, Drawing without replacement, Fair price, SD of a random variable."}
+    ]}
+  ]
+};
+
 const resCount = id => RESOURCES[id].groups.reduce((n,g)=>n+g.items.length,0);
 function resSection(id, term){
   const R = RESOURCES[id];

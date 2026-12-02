@@ -202,6 +202,7 @@ img{max-width:100%}
 <script>
 const UNITS = [
   {id:"finder", chapter:"Start here", short:"Which Test? Which Formula?", name:"Method Finder: Which Test? Which Formula? Which Design?", sub:"Flowcharts that show which inference procedure, which formula and which study design to use, and why. Conditions and formulas at a glance, plus practice that is new every time."},
+  {id:"newfrq", chapter:"Start here", short:"New style FRQs", name:"New Style FRQs (10-point format, 2026–27 exam)", sub:"Practice free-response questions written in the format of the revised AP exam: lettered parts, 10 one-point scoring criteria, investigative questions, scoring guidelines and teaching notes."},
   {id:"unit-1", chapter:"Chapter I", short:"Unit 1", name:"Unit 1: Exploring One-Variable Data", sub:"Displays, summary statistics, the normal distribution"},
   {id:"unit-2", chapter:"Chapter II", short:"Unit 2", name:"Unit 2: Exploring Two-Variable Data", sub:"Two-way tables, scatterplots, correlation, least-squares regression"},
   {id:"unit-3", chapter:"Chapter III", short:"Unit 3", name:"Unit 3: Collecting Data", sub:"Sampling methods, bias, experiments, causation"},
@@ -394,7 +395,7 @@ window.addEventListener("scroll", hideTip, {passive:true});
 function renderTabs(){
   tabs.innerHTML = "";
   const GROUPS = [
-    ["Start here", ["finder"]],
+    ["Start here", ["finder","newfrq"]],
     ["Units", ["all","unit-1","unit-2","unit-3","unit-4","unit-5","unit-6","unit-7","unit-8","unit-9"]],
     ["Inference", ["inference","inf-folder"]],
     ["Practice & resources", ["practice","frq","books","apps","calc"]],
@@ -425,7 +426,7 @@ function renderTabs(){
   }
 }
 
-const COLORS = {"finder":"#0f7c7a","unit-1":"#1f5fa8","unit-2":"#2a7a46","unit-3":"#b8650f","unit-4":"#b03a2e","unit-5":"#6b3fa0","unit-6":"#0f7c7a","unit-7":"#a8326e","unit-8":"#3d4fb5","unit-9":"#7a5a12","inference":"#1d2b44","beyond":"#5f6670","frq":"#8a1c1c","practice":"#1d2b44","books":"#7a3b12","apps":"#0b5d6b","calc":"#4a4a8a"};
+const COLORS = {"finder":"#0f7c7a","newfrq":"#8a1c1c","unit-1":"#1f5fa8","unit-2":"#2a7a46","unit-3":"#b8650f","unit-4":"#b03a2e","unit-5":"#6b3fa0","unit-6":"#0f7c7a","unit-7":"#a8326e","unit-8":"#3d4fb5","unit-9":"#7a5a12","inference":"#1d2b44","beyond":"#5f6670","frq":"#8a1c1c","practice":"#1d2b44","books":"#7a3b12","apps":"#0b5d6b","calc":"#4a4a8a"};
 const TINTS = Object.fromEntries(Object.entries(COLORS).map(([k,v])=>[k, v+"14"]));
 const cv = id => COLORS[id] ? `--c:${COLORS[id]};--t:${TINTS[id]}` : "";
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
