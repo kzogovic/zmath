@@ -2,11 +2,17 @@
 (function(){
 "use strict";
 const A=window.DORAL_P1, S=window.DORAL_STUDY, ZP=window.ZP, E=ZP.E;
+/* typeset all of our own math once: stacked fractions, radicals (math.js) */
+const MM=window.DMATH||(x=>x);
+A.forEach(a=>{ (a.problems||[]).forEach(p=>{ p.text=MM(p.text); p.parts.forEach(pt=>pt.steps=pt.steps.map(MM)); }); (a.mc||[]).forEach(q=>{ q.q=MM(q.q); q.ch=q.ch.map(MM); q.steps=q.steps.map(MM); if(q.why) q.why=q.why.map(MM); }); });
+for(const k in S.STUDY) S.STUDY[k]=MM(S.STUDY[k]);
+for(const k in S.DECK) S.DECK[k]=S.DECK[k].map(c=>c.map(MM));
+for(const k in S.MCX) S.MCX[k]=S.MCX[k].map(q=>({...q,q:MM(q.q),ch:q.ch.map(MM),steps:q.steps.map(MM),why:(q.why||[]).map(MM)}));
 document.documentElement.style.setProperty("--c","#c2571a");
 const st=document.createElement("style"); st.textContent=`
 .dvar{border-collapse:collapse;margin:6px 0;font-size:15.5px;background:#fff}.dvar td{border:1px solid #e3e0d8;padding:4px 10px;text-align:left}.dvar td:first-child{font-weight:700;white-space:nowrap}
-.deq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:18px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:6px 12px;margin:6px 0;display:inline-block}
-.dbox{display:inline-block;border:2px solid #111;border-radius:6px;padding:2px 10px;font-weight:700;background:#fff;margin:2px 0}
+.deq{font-size:17px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:6px 12px;margin:6px 0;display:inline-block}
+.zf{font-size:.9em}.dpart li,.zex li{line-height:1.9}.dbox{display:inline-block;border:2px solid #111;border-radius:6px;padding:2px 10px;font-weight:700;background:#fff;margin:2px 0}
 .dmeta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.dmeta span{font:600 13px system-ui;border-radius:999px;padding:3px 10px;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
 .dpaper{background:#fff;border:1px solid #d6d1c4;border-radius:6px;padding:22px 26px;margin:10px 0;box-shadow:0 2px 10px #0000000d}
 .dpaper h3{font:800 24px/1.2 "EB Garamond",Georgia,serif;margin:0 0 4px}.dpaper .dins{border:1.5px solid #111;padding:8px 12px;margin:10px 0 14px;font-size:15.5px}
@@ -106,12 +112,12 @@ function num(s){ s=String(s).trim().replace(/−/g,"-").replace(/,/g,"").replace
 function prac(a,B){
  const gens=S.G[a.cluster]; let n=0;
  const make=()=>{ for(let k=0;k<50;k++){ const q=gens[n%gens.length](); if(q) return q; } };
- const show=()=>{ const q=make(); n++;
+ const show=()=>{ const q=make(); n++; q.q=MM(q.q); q.steps=q.steps.map(MM);
   B.innerHTML=`<p class="zhint">New numbers every time. Type your answers (use − for negative, angles in degrees from +x; 1% is allowed for rounding). Check, then compare with the solution.</p>
   <div class="zq"><div class="zqh"><span>Practice problem ${n}</span><span class="ztag">${E(a.title.split(":")[0])}</span></div><div>${q.q}</div>
   <div class="dtype">${q.ans.map((x,i)=>`<label>${x.label}: <input inputmode="decimal" data-i="${i}" aria-label="${E(x.label)}"> ${x.unit} <span class="dres" data-r="${i}"></span></label>`).join("")}</div>
   <button type="button" class="zbtn dark" id="dchk">Check</button> <button type="button" class="zbtn" id="dshow">Show solution</button> <button type="button" class="zbtn" id="dnew">↻ New problem</button><div id="dout"></div></div>`;
-  const out=B.querySelector("#dout"), solHTML=`<div class="zex"><b>Solution</b><ol>${q.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div>Answers: ${q.ans.map(x=>`${x.label} = <b>${ZP.fmt(x.v,4)} ${x.unit}</b>`).join(" · ")}</div></div>`;
+  const out=B.querySelector("#dout"), solHTML=`<div class="zex"><b>Solution</b><ol>${q.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div>Answers: ${q.ans.map(x=>`${x.label} = <b>${ZP.fmt(x.v,4)}${x.unit==="°"?"°":" "+x.unit}</b>`).join(" · ")}</div></div>`;
   B.querySelector("#dchk").onclick=()=>{ let ok=0; q.ans.forEach((x,i)=>{ const v=num(B.querySelector(`input[data-i="${i}"]`).value), r=B.querySelector(`[data-r="${i}"]`), good=close(v,x.v,x); if(good) ok++; r.className="dres "+(good?"ok":"no"); r.textContent=good?"✓":"✕"; });
    if(ok===q.ans.length) out.innerHTML=`<p class="zv ok">✓ All correct.</p>`+solHTML; else out.innerHTML=`<p class="zv no">${ok} of ${q.ans.length} correct. Fix the ✕ ones or open the solution.</p>`; };
   B.querySelector("#dshow").onclick=()=>{ out.innerHTML=solHTML; };
