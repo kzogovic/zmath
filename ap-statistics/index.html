@@ -472,10 +472,11 @@ function frqTable(id, open){
 }
 
 function route(){
-  const h = location.hash.slice(1);
+  const parts = decodeURIComponent(location.hash.slice(1)).split("/"), h = parts[0], img = parts[1];
   current = unitById[h] ? h : "all";
   renderTabs(); render();
   window.scrollTo({top:0});
+  if(img){ const b=[...document.querySelectorAll("button.posterbtn")].find(x=>x.dataset.img===img); if(b) b.click(); }
 }
 
 function render(){
