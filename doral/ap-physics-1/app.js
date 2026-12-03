@@ -1,14 +1,17 @@
 /* Doral · AP Physics 1 page. Uses the Z-Physics engine (../../physics/core.js) for its look and for the Unit 1 question bank. */
 (function(){
 "use strict";
-const A=window.DORAL_P1, S=window.DORAL_STUDY, ZP=window.ZP, E=ZP.E;
+const C=Object.assign({name:"AP Physics 1",book:"../../ap-physics-1/",bookName:"Z-Physics 1",deep:true,bank:"p1",color:"#c2571a",
+ units:{1:"Kinematics",2:"Force and Translational Dynamics",3:"Work, Energy, and Power",4:"Linear Momentum",5:"Torque and Rotational Dynamics",6:"Energy and Momentum of Rotating Systems",7:"Oscillations",8:"Fluids"}},window.DORAL_CFG||{});
+const A=window.DORAL_DATA||window.DORAL_P1, S=window.DORAL_STUDY, ZP=window.ZP, E=ZP.E;
+const UN=Object.keys(C.units).map(Number);
 /* typeset all of our own math once: stacked fractions, radicals (math.js) */
 const MM=window.DMATH||(x=>x);
 A.forEach(a=>{ (a.problems||[]).forEach(p=>{ p.text=MM(p.text); p.parts.forEach(pt=>pt.steps=pt.steps.map(MM)); }); (a.mc||[]).forEach(q=>{ q.q=MM(q.q); q.ch=q.ch.map(MM); q.steps=q.steps.map(MM); if(q.why) q.why=q.why.map(MM); }); });
 for(const k in S.STUDY) S.STUDY[k]=MM(S.STUDY[k]);
 for(const k in S.DECK) S.DECK[k]=S.DECK[k].map(c=>c.map(MM));
 for(const k in S.MCX) S.MCX[k]=S.MCX[k].map(q=>({...q,q:MM(q.q),ch:q.ch.map(MM),steps:q.steps.map(MM),why:(q.why||[]).map(MM)}));
-document.documentElement.style.setProperty("--c","#c2571a");
+document.documentElement.style.setProperty("--c",C.color);
 const st=document.createElement("style"); st.textContent=`
 .dvar{border-collapse:collapse;margin:6px 0;font-size:15.5px;background:#fff}.dvar td{border:1px solid #e3e0d8;padding:4px 10px;text-align:left}.dvar td:first-child{font-weight:700;white-space:nowrap}
 .deq{font-size:17px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:6px 12px;margin:6px 0;display:inline-block}
@@ -73,34 +76,36 @@ const FIG={
  proj_up:`<svg viewBox="0 0 320 170" width="300"><rect x="10" y="60" width="50" height="100" fill="#f1efe9" stroke="#111"/><line x1="10" y1="160" x2="310" y2="160" stroke="#111" stroke-width="2"/><path d="M60 60 Q150 -40 270 160" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="148" cy="12" r="3" fill="#c2571a"/><text x="155" y="16" font-size="11">apex</text><text x="66" y="56" font-size="11">v<tspan font-size="8">i</tspan>, θ</text></svg>`,
  ramp:`<svg viewBox="0 0 320 160" width="300"><path d="M10 150 L80 150 L80 128 Z" fill="#fbd5b5" stroke="#111"/><line x1="10" y1="150" x2="310" y2="150" stroke="#111" stroke-width="2"/><path d="M80 128 Q170 -20 280 150" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-dasharray="6 4"/><text x="88" y="124" font-size="11">launch</text><circle cx="175" cy="54" r="3" fill="#c2571a"/><text x="182" y="52" font-size="11">max height</text></svg>`,
 };
+Object.assign(FIG,window.DORAL_FIG||{});
 const fig=k=>FIG[k]?`<div class="zfig">${FIG[k]}<div class="cap">Sketch (not to scale)</div></div>`:"";
 
 /* ---------- layout ---------- */
 const app=document.getElementById("app");
-app.innerHTML=`<div class="zt"><a href="../../">← Z-Math: all courses</a><a href="../">Doral: all courses</a><a href="../../ap-physics-1/" target="_blank" rel="noopener">Open Z-Physics 1 ↗</a></div>
-<header class="zh"><div class="w"><p class="k">Doral · Tests &amp; Quizzes</p><h1>AP Physics 1</h1><p>Practice versions of the Doral class assessments, solved step by step, with a study guide, practice problems, multiple choice and a study deck for each one.</p></div></header>
-<nav class="zn"><div class="w"><a href="#home" data-k="home">All units</a>${[1,2,3,4,5,6,7,8].map(n=>`<a href="#u/${n}" data-k="u${n}">Unit ${n}</a>`).join("")}</div></nav><main class="zm" id="zm"></main>`;
+app.innerHTML=`<div class="zt"><a href="../../">← Z-Math: all courses</a><a href="../">Doral: all courses</a>${C.book?`<a href="${C.book}" target="_blank" rel="noopener">Open ${C.bookName} ↗</a>`:""}</div>
+<header class="zh"><div class="w"><p class="k">Doral · Tests &amp; Quizzes</p><h1>${C.name}</h1><p>Practice versions of the Doral class assessments, solved step by step, with a study guide, practice problems, multiple choice and a study deck for each one.</p></div></header>
+<nav class="zn"><div class="w"><a href="#home" data-k="home">All units</a>${UN.map(n=>`<a href="#u/${n}" data-k="u${n}">Unit ${n}</a>`).join("")}</div></nav><main class="zm" id="zm"></main>`;
 const M=document.getElementById("zm");
-const UNAMES={1:"Kinematics",2:"Force and Translational Dynamics",3:"Work, Energy, and Power",4:"Linear Momentum",5:"Torque and Rotational Dynamics",6:"Energy and Momentum of Rotating Systems",7:"Oscillations",8:"Fluids"};
+const UNAMES=C.units, CLASSU=UN.filter(n=>A.some(a=>a.unitn===n&&!a.ahead));
 const route=()=>{ const h=(location.hash||"#home").slice(1).split("/"); const a=h[0]==="a"?A.find(x=>x.id===h[1]):null; const un=a?a.unitn:(h[0]==="u"?+h[1]:0);
  document.querySelectorAll(".zn a").forEach(x=>x.classList.toggle("on",x.dataset.k===(un?"u"+un:"home"))); const on=document.querySelector(".zn a.on"); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
  a?page(a,h[2]||"paper"):un?unitList(un):home(); scrollTo(0,0); };
 addEventListener("hashchange",route);
 
 const card=a=>`<a class="zu" href="#a/${a.id}"><b>${E(a.title)}</b><span>${E(a.kind)} · ${E(a.format)}${a.ahead?" · prepared ahead":""}</span></a>`;
-function unitBlock(n){ const L=A.filter(a=>a.unitn===n); if(!L.length) return "";
+function unitBlock(n){ const L=A.filter(a=>a.unitn===n).sort((a,b)=>(a.ahead?1:0)-(b.ahead?1:0)); if(!L.length) return "";
  if(L[0].ahead) return `<div class="zgrid">${L.map(card).join("")}</div>`;
  const grp={}; L.forEach(a=>{ (grp[a.when]=grp[a.when]||[]).push(a); });
  return Object.entries(grp).map(([w,G])=>`<h4 style="margin:12px 0 6px;color:#9a3412">${E(w)}</h4><div class="zgrid">${G.map(card).join("")}</div>`).join(""); }
 function home(){
- M.innerHTML=`<h2 class="zt2">Doral AP Physics 1</h2>
- <p class="zsub"><b>Unit 1</b> holds new versions of the real Doral tests and quizzes, in the order they were given. <b>Units 2–8</b> are <b>prepared ahead</b> in the same style, so students can study before the class gets there; they will be updated to match the Doral papers as those come in.</p>
- <div class="zcard"><b>How to use each assessment</b><ol class="zlist"><li><b>Assessment</b>: print it or work it on paper, timed, with no notes.</li><li><b>Solutions</b>: check every part step by step. Open one step at a time if you are stuck.</li><li><b>Study guide</b>: the ideas, equations and common mistakes behind the problems, with links into Z-Physics 1.</li><li><b>Practice</b>: new problems of the same type; type your answers and get them checked.</li><li><b>Multiple choice</b> and <b>Study deck</b>: quick review before the real test.</li></ol></div>
- ${[1,2,3,4,5,6,7,8].map(n=>`<h3 class="dh">Unit ${n}: ${UNAMES[n]}${n>1?` <span style="font:600 12px system-ui;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:2px 8px;vertical-align:middle">prepared ahead</span>`:` <span style="font:600 12px system-ui;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:2px 8px;vertical-align:middle">from class</span>`}</h3>${unitBlock(n)}`).join("")}
+ const intro=CLASSU.length?`Units tagged <b>from class</b> (${CLASSU.length>1?"Units ":"Unit "}${CLASSU.join(", ")}) hold new versions of the real Doral tests and quizzes, in the order they were given. Everything else is <b>prepared ahead</b> in the same style, so students can study before the class gets there; it will be updated to match the Doral papers as those come in.`:`Every unit is <b>prepared ahead</b> in the Doral style (same kind of problems, VAR lists and step-by-step solutions), so students can study before the class gets there. Each unit will be updated to match the real Doral papers as they come in.`;
+ M.innerHTML=`<h2 class="zt2">Doral ${C.name}</h2>
+ <p class="zsub">${intro}</p>
+ <div class="zcard"><b>How to use each assessment</b><ol class="zlist"><li><b>Assessment</b>: print it or work it on paper, timed, with no notes.</li><li><b>Solutions</b>: check every part step by step. Open one step at a time if you are stuck.</li><li><b>Study guide</b>: the ideas, equations and common mistakes behind the problems${C.book?`, with links into ${C.bookName}`:""}.</li><li><b>Practice</b>: new problems of the same type; type your answers and get them checked.</li><li><b>Multiple choice</b> and <b>Study deck</b>: quick review before the real test.</li></ol></div>
+ ${UN.map(n=>`<h3 class="dh">Unit ${n}: ${UNAMES[n]}${A.some(a=>a.unitn===n&&a.ahead)&&CLASSU.includes(n)?` <span style="font:600 12px system-ui;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:2px 8px;vertical-align:middle">from class + prepared ahead</span>`:!CLASSU.includes(n)?` <span style="font:600 12px system-ui;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:2px 8px;vertical-align:middle">prepared ahead</span>`:` <span style="font:600 12px system-ui;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:2px 8px;vertical-align:middle">from class</span>`}</h3>${unitBlock(n)}`).join("")}
  <p class="zhint" style="margin-top:18px">Names in the problems are made up. All numbers and stories are new; the answers were computed, not copied.</p>`; }
 function unitList(n){ const L=A.filter(a=>a.unitn===n);
- M.innerHTML=`<h2 class="zt2">Unit ${n}: ${UNAMES[n]}</h2><p class="zsub">${n===1?"New versions of the Doral class tests and quizzes for this unit, in the order they were given.":"Prepared ahead in the Doral style. It will be updated to match the class papers when they arrive."}</p>${unitBlock(n)}
- <div class="zcard">Go deeper in Z-Physics 1: <a href="../../ap-physics-1/#u${n}/topics" target="_blank" rel="noopener">Unit ${n} topics, practice, quiz and free response ↗</a></div>`; }
+ M.innerHTML=`<h2 class="zt2">Unit ${n}: ${UNAMES[n]}</h2><p class="zsub">${CLASSU.includes(n)?(A.some(a=>a.unitn===n&&a.ahead)?"New versions of the Doral class tests for this unit come first; the prepared-ahead set follows.":"New versions of the Doral class tests and quizzes for this unit, in the order they were given."):"Prepared ahead in the Doral style. It will be updated to match the class papers when they arrive."}</p>${unitBlock(n)}
+ ${C.book?`<div class="zcard">Go deeper in ${C.bookName}: <a href="${C.book}${C.deep?`#u${n}/topics`:""}" target="_blank" rel="noopener">${C.deep?`Unit ${n} topics, practice, quiz and free response`:"open the book"} ↗</a></div>`:""}`; }
 
 function meta(a){ return `<div class="dmeta"><span>${E(a.kind)}</span><span>${E(a.unit)}</span>${a.ahead?`<span style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe">Prepared ahead (no class paper yet)</span>`:`<span>Given: ${E(a.when)}</span>`}<span>${E(a.format)}</span></div>`; }
 
@@ -118,7 +123,7 @@ function page(a,tab){
 }
 
 function paper(a,B){
- const ins=`<div class="dins"><b>Instructions.</b> ${a.instructions.map(E).join(" ")}<br><b>Scoring.</b> ${E(a.scoring)}</div>`;
+ const ins=`<div class="dins"><b>Instructions.</b> ${a.instructions.join(" ")}<br><b>Scoring.</b> ${E(a.scoring)}</div>`;
  if(a.mc){ const qs=a.mc.map(q=>({...q,why:q.why||q.ch.map(()=>"")}));
   B.innerHTML=`<div class="dpaper"><h3>${E(a.title)}</h3><div>Name: ____________________ &nbsp; Period: ____ &nbsp; Date: __________</div>${ins}</div>
   <p class="zhint dnop">Answer every question, then submit to see your score and every explanation. Or print it and use the Solutions tab as the answer key.</p>${qs.map(qHTML).join("")}
@@ -138,7 +143,7 @@ function sol(a,B){
  B.querySelector("#dall").onclick=()=>B.querySelectorAll("details").forEach(d=>d.open=true); }
 
 /* type-in practice */
-function close(u,v,o){ if(!isFinite(u)) return false; if(o.angle){ let d=((u-v)%360+540)%360-180; return Math.abs(d)<=0.6; } if(o.tol===0) return Math.round(u)===Math.round(v); return Math.abs(u-v)<=Math.max(0.011*Math.abs(v),0.02); }
+function close(u,v,o){ if(!isFinite(u)) return false; if(o.angle){ let d=((u-v)%360+540)%360-180; return Math.abs(d)<=0.6; } if(o.tol===0) return Math.round(u)===Math.round(v); return Math.abs(u-v)<=Math.max(0.011*Math.abs(v),Math.min(0.02,0.05*Math.abs(v))); }
 function num(s){ s=String(s).trim().replace(/−/g,"-").replace(/,/g,"").replace(/\s*[x×*]\s*10\s*\^\s*/i,"e"); return s===""?NaN:Number(s); }
 function prac(a,B){
  const gens=S.G[a.cluster]; let n=0;
@@ -158,11 +163,11 @@ function prac(a,B){
 /* multiple choice: the cluster's set plus the Z-Physics 1 Unit 1 bank */
 function mcx(a,B){
  const mine=(S.MCX[a.cluster]||[]).map(q=>({...q,why:q.why||q.ch.map(()=>"")}));
- const bank=a.cluster!=="measure";
+ const bank=!!C.bank&&a.cluster!=="measure";
  B.innerHTML=`<p class="zhint">Choose an answer to see the full explanation right away.</p><div id="dm1">${mine.map(qHTML).join("")}</div>
- ${bank?`<h3 class="dh">More from Z-Physics 1, Unit ${a.unitn}</h3><p class="zhint">Ten new questions every tap, drawn from the Z-Physics 1 Unit ${a.unitn} bank.</p><button type="button" class="zbtn dark" id="dmore">Give me 10 questions</button><div id="dm2"></div>`:""}`;
+ ${bank?`<h3 class="dh">More from ${C.bookName}, Unit ${a.unitn}</h3><p class="zhint">Ten new questions every tap, drawn from the ${C.bookName} Unit ${a.unitn} bank.</p><button type="button" class="zbtn dark" id="dmore">Give me 10 questions</button><div id="dm2"></div>`:""}`;
  wire(B.querySelector("#dm1"),mine,"practice");
- if(bank) B.querySelector("#dmore").onclick=()=>{ const qs=ZP.pick("p1",[a.unitn],null,10).sort((x,y)=>x.lvl-y.lvl), box=B.querySelector("#dm2"); box.innerHTML=qs.map(qHTML).join(""); wire(box,qs,"practice"); B.querySelector("#dmore").textContent="↻ 10 new questions"; }; }
+ if(bank) B.querySelector("#dmore").onclick=()=>{ const qs=ZP.pick(C.bank,[a.unitn],null,10).sort((x,y)=>x.lvl-y.lvl), box=B.querySelector("#dm2"); box.innerHTML=qs.map(qHTML).join(""); wire(box,qs,"practice"); B.querySelector("#dmore").textContent="↻ 10 new questions"; }; }
 
 function deck(B,cards){ let d=[...cards], i=0, back=false;
  B.innerHTML=`<div class="zdeck"><p class="zhint">${cards.length} cards. Tap the card to flip it. “Again” brings a card back soon; “Got it” removes it.</p><div class="zcardf"></div><div class="ztabs"><button type="button" data-a="p">← Back</button><button type="button" data-a="a">Again</button><button type="button" data-a="g">Got it ✓</button><button type="button" data-a="s">Shuffle</button></div><p class="zhint" id="dds"></p></div>`;

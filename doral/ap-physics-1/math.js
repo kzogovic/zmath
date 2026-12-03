@@ -5,10 +5,10 @@
 "use strict";
 const FR=(n,d)=>`<span class="zf"><span>${n}</span><span>${d}</span></span>`;
 const RT=x=>`<span class="drt">√<span>${x}</span></span>`;
-const UNITS=new Set(["m","s","h","km","mi","kg","yd","μh","ft","in","cm","mm","nm","Gm","g","min","N","J","W","rad"]);
+const UNITS=new Set(["m","s","h","km","mi","kg","yd","μh","ft","in","cm","mm","nm","Gm","g","min","N","J","W","rad","C","V","A","Ω","T","Wb","F","μF","Pa","K","mol","Hz","eV","L","μC","nC","mA","kΩ","kPa","atm"]);
 const strip=s=>s.replace(/<[^>]+>/g,"");
 const isUnit=s=>UNITS.has(strip(s).replace(/[.,;:?!]+$/,"").replace(/[²³\d]+$/,""));
-const TOK=/[A-Za-z0-9.ΔπθρωμΣ²³⁰¹⁴⁵⁶⁷⁸⁹⁻′]/;      // characters that belong to an operand
+const TOK=/[A-Za-z0-9.ΔπθρωμΣ²³⁰¹⁴⁵⁶⁷⁸⁹⁻′εℰΩΦλκτσαβγφℓ₀₁₂₃]/;      // characters that belong to an operand
 
 // index of the matching ")" for "(" at i (or -1)
 function closeAt(s,i){ let d=0; for(let k=i;k<s.length;k++){ if(s[k]==="<"){ k=s.indexOf(">",k); if(k<0) return -1; continue; } if(s[k]==="(") d++; else if(s[k]===")"){ d--; if(!d) return k; } } return -1; }
@@ -26,13 +26,15 @@ function rightOperand(s,i){ let k=i; while(s[k]===" ") k++; const st=k; let last
   if(k===st&&s[k]==="−"){ k++; continue; }
   if(k<s.length&&TOK.test(s[k])){ k++; continue; } break; }
  while(k>st&&/[.,]/.test(s[k-1])&&(k>=s.length||/[\s<)]/.test(s[k]))) k--;
+ { const mm=/^\s*×\s*10<sup>[^<]*<\/sup>/.exec(s.slice(k)); if(mm&&/^−?\d[\d.,]*$/.test(s.slice(st,k))) k+=mm[0].length; }   // "a/3.6 × 10⁴"
  return [st,k]; }
 function leftOperand(s,j){ let k=j; while(s[k]===" ") k--; const en=k;
  for(;;){ if(k<0) break; if(s[k]===")"){ const o=openAt(s,k); if(o<0) break; k=o-1; continue; }
   if(s[k]===">"){ const o=scriptStartBefore(s,k); if(o<0) break; k=o-1; continue; }
   if(TOK.test(s[k])){ k--; continue; } break; }
  if(k>=0&&s[k]==="−"&&(k===0||/[\s(=]/.test(s[k-1]))) k--;
- return [k+1,en+1]; }
+ let st=k+1; if(/^10<sup>/.test(s.slice(st))){ const mm=/(−?\d[\d.,]*)\s*×\s*$/.exec(s.slice(0,st)); if(mm) st-=mm[0].length; }   // keep "3.6 × 10⁴" whole
+ return [st,en+1]; }
 const unwrap=x=>{ x=x.trim(); if(x[0]==="("&&closeAt(x,0)===x.length-1) return x.slice(1,-1); return x; };
 
 function slashes(s){
