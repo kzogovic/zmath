@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Guides · Z-AP Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--muted:#5a5a5a;--rule:#d9d4c7;--acc:#1f4e8a}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfaf6;color:var(--ink);font:19px/1.55 'EB Garamond',Georgia,serif}
+.wrap{max-width:900px;margin:0 auto;padding:18px 18px 60px}
+.top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.top a{border:1.5px solid #111;border-radius:999px;padding:3px 12px;color:#111;text-decoration:none;font-size:16px}.top a:hover{background:#111;color:#fff}
+h1{font-size:36px;line-height:1.15;margin:12px 0 6px}h2{font-size:26px;margin:28px 0 8px;border-bottom:2px solid var(--rule);padding-bottom:4px}h3{margin:0 0 6px;color:var(--c)}
+.lead,.why{font-size:20px}.why{background:#fff;border-left:5px solid var(--acc);padding:10px 14px}
+.crumb{margin:6px 0 0;font-size:16px;color:var(--muted)}.crumb a{color:var(--acc)}
+#q{width:100%;font:18px system-ui,sans-serif;padding:10px 14px;border:1.5px solid #b9c1cc;border-radius:10px;margin:8px 0}
+.uh{font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.tcard{display:block;background:#fff;border:1.5px solid var(--rule);border-left:5px solid var(--acc);border-radius:10px;padding:10px 12px;color:#111;text-decoration:none}.tcard:hover{border-color:var(--acc)}.tcard b{display:block;font-size:19px}.tcard span{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;background:#fbfaf6;padding:8px 0;z-index:5;border-bottom:1px solid var(--rule)}.jump a{font:600 14px system-ui,sans-serif;border:1.5px solid var(--acc);color:var(--acc);border-radius:999px;padding:3px 10px;text-decoration:none}.jump a:hover{background:var(--acc);color:#fff}
+.terms{display:grid;gap:8px;margin:0}.terms div{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:8px 12px}.terms dt{font-weight:700;color:var(--acc)}.terms dd{margin:2px 0 0}
+.method li{margin:6px 0}.sent{background:#f1f8f3;border-left:5px solid #2a7a46;padding:8px 14px;margin-top:10px}.sent li{margin:6px 0}
+.ex{background:#fff;border:1.5px solid var(--rule);border-radius:10px;padding:12px 16px;margin:10px 0}
+.pq{margin:0 0 6px}.lvtag{color:#fff;font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:2px 7px;vertical-align:2px}
+.sol{border-left:4px solid #2a7a46;background:#f6faf7;padding:6px 14px;margin-top:8px}.sol li{margin:5px 0}.ans{margin:6px 0 4px}
+.mist li{margin:6px 0}.mist li::marker{color:#b03a2e}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.pst{display:block;background:#fff;border:1.5px solid var(--rule);border-radius:10px;overflow:hidden;color:#111;text-decoration:none;font-size:15px}.pst img{width:100%;height:150px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--rule)}.pst span{display:block;padding:6px 8px}.pst.nofig{display:flex;align-items:center;min-height:80px;border-left:5px solid var(--acc)}.pst:hover{border-color:var(--acc)}
+.levels{display:grid;gap:14px}.lvl{background:#fff;border:1.5px solid var(--rule);border-top:5px solid var(--c);border-radius:10px;padding:12px 16px}
+textarea{display:block;width:100%;min-height:80px;margin:8px 0;padding:8px 10px;font:16px/1.45 system-ui,sans-serif;border:1.5px solid #b9c1cc;border-radius:8px;resize:vertical}
+.b{border:1.5px solid #111;background:#fff;padding:6px 14px;border-radius:999px;font:600 16px 'EB Garamond',Georgia,serif;cursor:pointer;min-height:38px;margin:4px 6px 0 0}.b:hover{background:#111;color:#fff}.lvl .b.new{border-color:var(--c);color:var(--c)}.lvl .b.new:hover{background:var(--c);color:#fff}
+.hint{color:var(--muted);font-size:17px}
+.fc{max-width:600px;margin:0 auto;text-align:center}.face{min-height:180px;border:2px solid var(--acc);border-radius:12px;box-shadow:4px 4px 0 var(--acc);background:#fff;display:flex;align-items:center;justify-content:center;padding:22px;cursor:pointer;user-select:none}.face.flip{background:#f3f6fb}.cf{font-size:24px;font-weight:700;color:var(--acc)}.cb{font-size:20px}.chint{font-size:14px;color:var(--muted);font-style:italic}.fbtn{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}.pn a{color:var(--acc);font-weight:600}
+.viz{margin:8px 0;max-width:560px}.viz svg{width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:8px}
+.tw{overflow-x:auto}.st{border-collapse:collapse;margin:8px 0;font-size:17px;background:#fff}.st th,.st td{border:1px solid #bbb;padding:4px 12px;text-align:center}.st th{background:#eef2f7}
+.pf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.92em;line-height:1.15}.pf>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}.ov2{border-top:1px solid currentColor;padding:0 2px}
+@media (max-width:640px){body{font-size:18px}h1{font-size:30px}}
+@media print{.top,.jump,.b,textarea,.pn{display:none}.sol[hidden]{display:block}}
+</style></head>
+<body><div class="wrap">
+<div class="top"><a href="../frqs-up-to-unit-4/">← FRQs up to Unit 4</a><a href="#">All study guides</a><a href="../">Z-AP Statistics</a></div>
+<main id="main"></main>
+<p style="color:var(--muted);font-size:15px;margin-top:40px">Made by Mrs. Zogovic for Z-AP Statistics. Practice problems are generated with invented data.</p>
+</div>
+<script src="../practice.js"></script>
+<script src="lib.js"></script><script src="topics1.js"></script><script src="topics2.js"></script><script src="topics3.js"></script><script src="study.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0c59c8ac-f594-41fb-ac04-392482ab3e25"></script>
+</body></html>

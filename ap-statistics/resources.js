@@ -118,6 +118,9 @@ const RESOURCES = {
 RESOURCES.newfrq = {
   callout: `<b>New exam format:</b> each FRQ has lettered parts with sub-parts (i), (ii), (iii) and 10 one-point scoring criteria, like the sample questions in College Board's revised course framework. Every FRQ includes scoring guidelines that show what earns each point and what does not. <a href="frqs-up-to-unit-4/">Open all 12 FRQs up to Unit 4 →</a>`,
   groups: [
+    {title:"Study guides", items:[
+      {t:"Study Guides for Every FRQ Topic", by:"Mrs. Zogovic · 22 topics", u:"study/", p:"study", d:"Definitions, step-by-step methods, solved examples with graphs, posters, study cards, and Easy · Medium · Advanced practice with new problems every time."}
+    ]},
     {title:"FRQs 1–6", items:[
       {t:"AP Statistics Practice FRQs (Set 1): FRQs 1–6", by:"Mrs. Zogovic · Sampling, design, and data analysis", u:"https://claude.ai/artifact/Hrxwtuq27VuUja7xnipTHP", p:"set 1", d:"Six practice FRQs on sampling, study design, and data analysis, with full solutions."}
     ]},
