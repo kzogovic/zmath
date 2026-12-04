@@ -127,15 +127,19 @@ RESOURCES.newfrq = {
     {title:"FRQs 7–12", items:[
       {t:"AP Statistics Practice FRQs (Set 2): FRQs 7–12", by:"Mrs. Zogovic", u:"https://claude.ai/artifact/8iWeyMwqLFvnWK7ptmxSsc", p:"set 2", d:"Six more practice FRQs, starting with Units 1 and 2 and adding later units, with full solutions."}
     ]},
-    {title:"FRQs up to Unit 4", fold:"closed", items:[
+    {title:"Up to Unit 4 · Easy 1–4", fold:"closed", items:[
       {t:"FRQ 1: Cafeteria survey and pizza taste test", by:"Easy · Unit 3 (collecting data)", u:"frqs-up-to-unit-4/#frq-1", p:"easy", d:"Practices 1 and 2. Sampling methods, Convenience, wording, and nonresponse bias, Completely randomized design, Control group, Blinding, Scope of inference."},
       {t:"FRQ 2: Study hours and test scores", by:"Easy · Unit 2 (two-variable data) with Unit 1", u:"frqs-up-to-unit-4/#frq-2", p:"easy", d:"Practices 3 and 4. Describing association, Slope and intercept, Residual, r², s, Residual plot."},
       {t:"FRQ 3: Phones in bed and sleep (two-way table)", by:"Easy · Unit 2 (two-way tables) with Units 3 and 4", u:"frqs-up-to-unit-4/#frq-3", p:"easy", d:"Two-way table, conditional proportions, association, statistic vs. parameter, probability rules, independence, confounding, generalization, investigative question."},
-      {t:"FRQ 4: Sports survey and the carnival wheel", by:"Easy · Unit 4 (probability and random variables) with Unit 2", u:"frqs-up-to-unit-4/#frq-4", p:"easy", d:"Practices 2, 3, and 4. Two-way table, Addition rule, Conditional probability, Independence, Expected value, SD of a random variable."},
+      {t:"FRQ 4: Sports survey and the carnival wheel", by:"Easy · Unit 4 (probability and random variables) with Unit 2", u:"frqs-up-to-unit-4/#frq-4", p:"easy", d:"Practices 2, 3, and 4. Two-way table, Addition rule, Conditional probability, Independence, Expected value, SD of a random variable."}
+    ]},
+    {title:"Up to Unit 4 · Medium 5–8", fold:"closed", items:[
       {t:"FRQ 5: Sleep app experiment", by:"Medium · Unit 3 (collecting data) with Unit 1", u:"frqs-up-to-unit-4/#frq-5", p:"medium", d:"Practices 1 and 2. Experimental units, treatments, response, Randomized block design, Matched pairs design, Blinding, Extraneous vs. confounding variables, Distribution of differences."},
       {t:"FRQ 6: Smartwatches and daily steps", by:"Medium · Unit 1 (one-variable data and the normal model) with Unit 3", u:"frqs-up-to-unit-4/#frq-6", p:"medium", d:"Practices 3 and 4. Comparing boxplots, 1.5 × IQR outliers, Choice of center, Observational study and confounding, z-scores, Normal model forward and backward."},
       {t:"FRQ 7: Typing methods experiment", by:"Medium · Unit 3 (experiments) with Unit 1", u:"frqs-up-to-unit-4/#frq-7", p:"medium", d:"Random assignment, comparing boxplots, statistic vs. parameter, normal calculation, z-scores, extraneous vs. confounding, blocking, scope, investigative question."},
-      {t:"FRQ 8: Factory quality control", by:"Medium · Unit 4 (probability) with Unit 1 (normal model)", u:"frqs-up-to-unit-4/#frq-8", p:"medium", d:"Practices 2, 3, and 4. Tree diagram, Reverse conditional probability, Binomial, Backwards 'at least one', Expected value, Normal model."},
+      {t:"FRQ 8: Factory quality control", by:"Medium · Unit 4 (probability) with Unit 1 (normal model)", u:"frqs-up-to-unit-4/#frq-8", p:"medium", d:"Practices 2, 3, and 4. Tree diagram, Reverse conditional probability, Binomial, Backwards 'at least one', Expected value, Normal model."}
+    ]},
+    {title:"Up to Unit 4 · Advanced 9–12", fold:"closed", items:[
       {t:"FRQ 9: Mindfulness program for teachers", by:"Hard · Unit 3 (collecting data)", u:"frqs-up-to-unit-4/#frq-9", p:"hard", d:"Practices 1 and 2. Self-selection and confounding, Leading questions, Stratified vs. cluster sampling, Randomized block design, Limits of blinding, Active control (placebo)."},
       {t:"FRQ 10: Changing units, reading graphs, and regression reasoning", by:"Hard · Units 1 and 2", u:"frqs-up-to-unit-4/#frq-10", p:"hard", d:"Practices 3 and 4. Linear transformations, Why z-scores don't change, Comparing z-scores, Finding μ and σ from two percentiles, Outlier rules that disagree, Histogram vs. boxplot."},
       {t:"FRQ 11: Flu shot reminders: design, two-way tables, and probability", by:"Hard · Unit 3 (experiments) with Units 2 and 4", u:"frqs-up-to-unit-4/#frq-11", p:"hard", d:"Experimental units and treatments, conditional proportions with notation, conditional probability, independence, binomial, extraneous vs. confounding, scope, block design, investigative question."},
@@ -144,7 +148,8 @@ RESOURCES.newfrq = {
     {title:"Quiz 2 FRQs for test up to unit 4", fold:"open", items:[
       {t:"FRQ 1: Collect the Cards", by:"Mrs. Zogovic · Unit 4 (simulation and probability)", u:"quiz2-frqs/#frq-1", p:"quiz 2", d:"Investigative question, designing a simulation with random numbers, estimating and interpreting a probability, exact probability with the multiplication rule, law of large numbers. Full solutions included."},
       {t:"FRQ 3: Airline Overbooking", by:"Mrs. Zogovic · Units 1–4", u:"quiz2-frqs/#frq-3", p:"quiz 2", d:"Investigative question, stratified random sample, z-score, binomial mean and SD, independence condition, binomial probabilities, backwards binomial problem, slope and causation. Full solutions included."},
-      {t:"Cereal Cards Simulation", by:"Interactive · for FRQ 1", u:"quiz2-frqs/cards-simulation/", p:"quiz 2", d:"Open cereal boxes, collect the 5 cards, watch the random-number tape, then run 1,000 trials and see the estimate of P(10 or fewer boxes) settle near 0.52."},
+      {t:"Airline Overbooking Simulation", by:"Interactive · for FRQ 3", u:"quiz2-frqs/airline-simulation/", p:"quiz 2", d:"Fly flights with 160 tickets for 150 seats, see the binomial distribution, the stratified sample, the z-score, groups breaking independence, and how many tickets meet the 5% policy."},
+      {t:"Cereal Cards Simulation", by:"Interactive · for FRQ 1", u:"quiz2-frqs/cards-simulation/", p:"quiz 2", d:"Open cereal boxes, collect the 5 cards, watch the random-number tape, run 1,000 trials, and see every part of FRQ 1 drawn out with its answer."},
       {t:"Printable FRQs 1 and 3: full solutions (PDF)", by:"Question page, then perfect answers, steps, reasons and common mistakes", u:"quiz2-frqs/FRQ-1-and-3-Full-Solutions.pdf", p:"pdf", d:"13 pages. Print the question pages for students and keep the solutions as the key."},
       {t:"Printable FRQs 1 and 3: short solutions (PDF)", by:"Question on the front, solution on the back", u:"quiz2-frqs/FRQ-1-and-3-Short-Solutions.pdf", p:"pdf", d:"4 pages: print double-sided for 2 sheets."}
     ]}
@@ -158,7 +163,7 @@ function resSection(id, term){
   const groups = R.groups.map(g=>({...g, items:g.items.filter(hit)})).filter(g=>g.items.length);
   if(!groups.length) return "";
   const plain = it=>`<li><a href="${it.u}" target="_blank" rel="noopener">${esc(it.t)}</a><span class="price ${it.p}">${it.p}</span><br><span class="by">${esc(it.by)}</span><p>${esc(it.d)}</p></li>`;
-  const folded = it=>`<li class="fi"><details><summary><span class="chev" aria-hidden="true"></span><a href="${it.u}" target="_blank" rel="noopener">${esc(it.t)}</a><span class="price ${it.p}">${it.p}</span></summary><span class="by">${esc(it.by)}</span><p>${esc(it.d)}</p></details></li>`;
+  const folded = it=>`<li class="fi"><details><summary><span class="chev" aria-hidden="true"></span><span class="ft"><a href="${it.u}" target="_blank" rel="noopener">${esc(it.t)}</a><span class="price ${it.p}">${it.p}</span></span></summary><span class="by">${esc(it.by)}</span><p>${esc(it.d)}</p></details></li>`;
   const cards = groups.map(g=>{
     if(!g.fold) return `<div class="rescard"><h3>${esc(g.title)}</h3><ul>${g.items.map(plain).join("")}</ul></div>`;
     const open = (g.fold==="open"||term) ? " open" : "";

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyLine Overbooking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lively classroom demo, clear enough to project
+   IDEA: an airline gate board and the seat map of a 150-seat jet
+   PICTURE: the cabin filling seat by seat, with bumped passengers waiting at the gate
+   COLOUR and TYPE: sky blue band, white fuselage, signal red for overbooked, green for fits; Baloo 2 + Nunito
+   LAYOUT: plane and gate up top, flight results chart, then Parts A–E of FRQ 3, each with its own picture */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fc,#0f1724);--ink:light-dark(#14233a,#e8eef8);--soft:light-dark(#5a6b84,#a5b3c8);--card:light-dark(#ffffff,#18253a);--line:light-dark(#d6e1ee,#2b3b55);--sky:#2b7de9;--red:#e2453a;--grn:light-dark(#1f8a4c,#4fd08a);--yel:#ffc93c;--am:#f4a62a;--pm:#e8692f;--ev:#3b3f9e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button.main{background:var(--sky);border-color:var(--sky);color:#fff}
+button.on{background:var(--ink);color:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 3px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}.frac>span:last-child{padding:0 4px}
+.sq{white-space:nowrap}.sq>span{border-top:2px solid currentColor;padding:0 2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sky);color:#fff;padding:20px 0 24px}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero p{margin:6px 0 0;max-width:66ch}
+.hero a{color:#fff;font-weight:800}
+</style>
+<header class="hero"><div class="wrap">
+<a href="../" style="color:#fff;font-weight:800;font-size:15px">← Quiz 2 FRQs</a>
+<h1>SkyLine overbooking: will everyone get a seat?</h1>
+<p>The jet has <b>150 seats</b>. SkyLine sells <b>160 tickets</b>, and each ticketed passenger shows up with probability <b>0.90</b>. If more than 150 show up, the flight is overbooked and the extra passengers get a $400 voucher. <a href="#parts">See each part of FRQ 3 ↓</a></p>
+</div></header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;padding:22px 0 6px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.plane{background:var(--card);border:2px solid var(--line);border-radius:60px 60px 22px 22px;padding:26px 16px 16px;position:relative}
+.cabin{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px}
+.seat{aspect-ratio:1;border-radius:4px 4px 2px 2px;background:light-dark(#e3ebf5,#26354d)}
+.seat.f{background:var(--sky)}
+.seat.aisle{margin-bottom:10px}
+.gate{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
+.gate b{font-family:"Baloo 2",sans-serif}
+.bump{display:flex;flex-wrap:wrap;gap:4px;min-height:22px;margin-top:6px}
+.bump i{width:16px;height:16px;border-radius:50%;background:var(--red);display:block}
+.board{background:#0d1626;color:#e8eef8;border-radius:16px;padding:14px 16px;font-family:"Baloo 2",sans-serif}
+.board .row{display:flex;justify-content:space-between;border-bottom:1px solid #26354d;padding:6px 0;font-size:19px}
+.board .row b{font-size:26px}
+.board .st{margin-top:10px;font-size:24px;text-align:center;padding:6px;border-radius:10px}
+.st.ok{background:#1f8a4c}.st.bad{background:var(--red)}.st.idle{background:#26354d}
+.tk{margin:12px 0 0;font-size:16px}
+.tk input{width:100%;accent-color:var(--sky);height:30px}
+</style>
+<main class="wrap">
+<section class="stage">
+  <div>
+    <div class="plane" aria-label="Seat map of a 150-seat jet">
+      <div class="cabin" id="cabin"></div>
+      <div class="gate"><b>At the gate, no seat:</b> <span id="nb">0</span> passengers
+        <div class="bump" id="bump"></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="board">
+      <div class="row"><span>Tickets sold</span><b id="tSold">160</b></div>
+      <div class="row"><span>Passengers who showed up</span><b id="tShow">–</b></div>
+      <div class="row"><span>Seats</span><b>150</b></div>
+      <div class="st idle" id="status">Press Fly one flight</div>
+    </div>
+    <div class="btns"><button class="main" id="fly1">Fly one flight</button><button id="fly100">Fly 100 flights</button><button id="fly1000">Fly 1,000 flights</button><button id="flyClr">Clear</button></div>
+    <div class="tk"><label for="tix"><b>Tickets sold: <span id="tixv">160</span></b> (try 165 for Part D)</label><input type="range" id="tix" min="150" max="170" value="160"></div>
+  </div>
+</section>
+
+<style>
+h2.sec{font-size:clamp(26px,3.6vw,34px);margin:24px 0 6px}
+.res{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:300px;background:var(--card);border:2px solid var(--line);border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.stt .l{font-size:14px;color:var(--soft);font-weight:700}
+.stt .v{font:800 clamp(26px,4vw,36px) "Baloo 2",sans-serif;line-height:1.1}
+.stt .t{font-size:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+</style>
+<h2 class="sec">Results of all flights</h2>
+<div class="res">
+  <div><div class="fig"><svg id="hist" role="img" aria-label="Distribution of passengers who show up"></svg></div>
+  <p class="note">Bars: simulated flights. Dots: the binomial model (n = tickets sold, p = 0.90). Red: overbooked (151 or more showed up).</p></div>
+  <div>
+    <div class="stt"><div class="l">Flights flown</div><div class="v" id="sN">0</div></div>
+    <div class="stt"><div class="l">Simulated P(overbooked)</div><div class="v" id="sP" style="color:var(--red)">–</div><div class="t" id="sPt"></div></div>
+    <div class="stt"><div class="l">Exact binomial P(X ≥ 151)</div><div class="v" id="sX">0.0359</div><div class="t">With more flights, the simulated value gets closer to this.</div></div>
+  </div>
+</div>
+
+<style>
+.parts>h2{font-size:clamp(28px,4vw,38px);margin:30px 0 4px}
+.pp{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0 18px}
+.pp h3{font-size:24px;margin:0 0 4px}
+.pp h3 span{display:inline-block;background:var(--sky);color:#fff;border-radius:8px;padding:0 9px;margin-right:8px;font-size:18px;vertical-align:3px}
+.pp .q{color:var(--soft);font-size:15px;margin:0 0 10px}
+.ansb{background:light-dark(#eaf7ef,#183326);border:2px solid var(--grn);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+.ansb b.k{color:var(--grn)}
+.warn{background:light-dark(#fff1ef,#3a1d18);border:2px solid var(--red);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.ck{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}
+.ck li{padding:6px 10px;border-radius:10px;border:2px solid var(--line);font-size:15px}
+.ck li.y{border-color:var(--grn)}.ck li.n{border-color:var(--red)}
+.ck li b{font-family:"Baloo 2",sans-serif;font-size:17px;margin-right:6px}
+.ck li.y b{color:var(--grn)}.ck li.n b{color:var(--red)}
+.fl{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:2px;margin:8px 0}
+.fl i{aspect-ratio:1;border-radius:2px;display:block;opacity:.35}
+.fl i.s{opacity:1;outline:2px solid var(--ink);outline-offset:-1px}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:15px;font-weight:700}
+.leg span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px;background:var(--c)}
+table{border-collapse:collapse;font-size:15px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:center}
+th{background:light-dark(#eaf1fb,#22324b)}
+td.hi{font-weight:800}
+.fig2{position:relative;height:250px;background:var(--bg);border:2px solid var(--line);border-radius:12px;margin:8px 0}
+.fig2>svg{position:absolute;inset:0;width:100%;height:100%}
+.sum{font:800 20px "Baloo 2",sans-serif;margin:6px 0}
+.bars{display:grid;gap:8px;margin:8px 0}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:15px}
+.bar .tr{background:light-dark(#e6edf6,#26354d);border-radius:8px;height:26px;position:relative;overflow:hidden}
+.bar .f{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.bar .v{font:800 18px "Baloo 2",sans-serif;text-align:right;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;font-weight:800}
+.flow span{border:2px solid var(--ink);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.flow span.cf{border-color:var(--red);color:var(--red)}
+</style>
+<section class="parts" id="parts">
+<h2>Part by part: see each answer</h2>
+
+<div class="pp">
+<h3><span>A (i)</span>Investigative question</h3>
+<p class="q">Name the variable and the population.</p>
+<ul class="ck">
+<li class="y"><b>✓</b>"For all SkyLine flights of this regional jet with 160 tickets sold, what is the mean number of ticketed passengers who show up?"</li>
+<li class="n"><b>✗</b>"How many passengers showed up on flight 212?" One flight, not a population.</li>
+<li class="n"><b>✗</b>"How many seats does the jet have?" One fixed answer (150); nothing varies.</li>
+</ul>
+<div class="ansb"><b class="k">Variable:</b> the number of ticketed passengers who show up on a flight. <b class="k">Population:</b> all SkyLine flights of this jet with 160 tickets sold.</div>
+</div>
+
+<div class="pp">
+<h3><span>A (ii)</span>Stratified random sample of 30 flights</h3>
+<p class="q">Each square is one of the 600 flights, colored by time of day. Compare a stratified sample with a simple random sample (SRS).</p>
+<div class="leg"><span style="--c:var(--am)">Morning (240)</span><span style="--c:var(--pm)">Afternoon (210)</span><span style="--c:var(--ev)">Evening (150)</span></div>
+<div class="fl" id="fl"></div>
+<div class="btns"><button class="main" id="strat">Stratified sample: 12 + 10 + 8</button><button id="srs">Simple random sample of 30</button></div>
+<table><thead><tr><th>Sample</th><th>Morning</th><th>Afternoon</th><th>Evening</th></tr></thead><tbody id="stab"></tbody></table>
+<p class="note">Press the SRS button a few times: the number of evening flights jumps around. The stratified sample always has 12, 10 and 8.</p>
+<div class="ansb"><b class="k">Answer:</b> Number the flights within each time of day and randomly select 240/600 × 30 = 12 morning, 210/600 × 30 ≈ 10 afternoon and 150/600 × 30 ≈ 8 evening flights, with no repeats. Flights at the same time of day are similar (morning business travelers reliably show up), but times of day differ, so stratifying guarantees each time is represented and gives a less variable estimate than an SRS.</div>
+</div>
+
+<div class="pp">
+<h3><span>B (i)</span>z-score for the flight with 153 passengers</h3>
+<p class="q">The 30 sampled flights: mean 143.6, standard deviation 3.9.</p>
+<div class="fig2" style="height:230px"><svg id="zplot" role="img" aria-label="Dotplot of 30 flights with standard deviation marks"></svg></div>
+<div class="sum">z = <span class="frac"><span>153 − 143.6</span><span>3.9</span></span> = <span class="frac"><span>9.4</span><span>3.9</span></span> ≈ <span style="color:var(--red)">2.41</span></div>
+<div class="ansb"><b class="k">Answer:</b> The flight with 153 passengers had about 2.41 standard deviations more passengers show up than the mean of the 30 sampled flights. On the picture: 153 sits between the +2 SD and +3 SD marks.</div>
+<div class="warn"><b>Not "2.41 passengers"!</b> A z-score counts standard deviations, not passengers. 153 is 9.4 passengers above the mean, which is 2.41 SDs.</div>
+</div>
+
+<div class="pp">
+<h3><span>B (ii)</span>Is the sample consistent with the binomial model?</h3>
+<div class="two">
+<div>
+<p style="margin:0 0 4px"><b>Model</b> (n = 160, p = 0.90):</p>
+<div class="sum">μ = np = 160(0.90) = 144</div>
+<div class="sum">σ = <span class="sq">√<span>np(1 − p)</span></span> = <span class="sq">√<span>14.4</span></span> ≈ 3.79</div>
+</div>
+<div class="bars" id="cmp"></div>
+</div>
+<div class="ansb"><b class="k">Answer:</b> The model gives μ = 144 and σ ≈ 3.79. The sample gave x̄ = 143.6 and s = 3.9. Both pairs are very close, so the sample results are consistent with the binomial model.</div>
+</div>
+
+<div class="pp">
+<h3><span>C (i)</span>Groups break independence</h3>
+<p class="q">What if passengers travel in groups of 4 who all show up or all miss the flight together? Same 160 tickets, same 90%.</p>
+<div class="btns"><button class="main" id="grpRun">Fly 2,000 flights each way</button></div>
+<div class="fig2"><svg id="gplot" role="img" aria-label="Independent passengers versus groups of 4"></svg></div>
+<div class="bars" id="gbars"></div>
+<div class="ansb"><b class="k">Answer:</b> Groups violate the <b>independence</b> condition: one person's show-up decides the others'. The count of passengers who show up becomes <b>more spread out</b> (the orange shape is wider), so more flights go above 150. The binomial model would <b>underestimate</b> the probability of overbooking.</div>
+</div>
+
+<div class="pp">
+<h3><span>C (ii)</span>P(overbooked) with 160 tickets</h3>
+<p class="q">X ~ binomial(n = 160, p = 0.90). Overbooked means X ≥ 151 (151 or more cannot all sit in 150 seats).</p>
+<div class="fig2"><svg id="bplot" role="img" aria-label="Binomial distribution with overbooked tail in red"></svg></div>
+<div class="sum">P(X ≥ 151) = 1 − P(X ≤ 150) ≈ <span style="color:var(--red)">0.0359</span></div>
+<div class="warn"><b>Not P(X ≥ 150).</b> If exactly 150 show up, everyone gets a seat. Overbooked starts at 151.</div>
+</div>
+
+<div class="pp">
+<h3><span>D</span>How many tickets can SkyLine sell?</h3>
+<p class="q">Policy: P(overbooked) must be less than 5%. Each bar is P(X ≥ 151) for that many tickets.</p>
+<div class="fig2" style="height:280px"><svg id="dplot" role="img" aria-label="Probability of overbooking for each number of tickets"></svg></div>
+<table><thead><tr><th>Tickets sold</th><th>Mean who show up</th><th>P(X ≥ 151)</th><th>Meets 5% policy?</th></tr></thead><tbody id="dtab"></tbody></table>
+<div class="ansb"><b class="k">Answer D (i):</b> With 165 tickets, P(X ≥ 151) ≈ 0.311 &gt; 0.05, so selling 165 tickets does not meet the policy. <b class="k">D (ii):</b> 160 tickets gives 0.0359 &lt; 0.05 but 161 gives 0.0639 &gt; 0.05, so the greatest number is <b>160</b>.</div>
+</div>
+
+<div class="pp">
+<h3><span>E</span>Ticket price and show-up percentage</h3>
+<p class="q">12 routes. ŷ = 82.4 + 0.032x, r = 0.71.</p>
+<div class="fig2" style="height:300px"><svg id="eplot" role="img" aria-label="Scatterplot of show-up percentage versus price with regression line"></svg></div>
+<div class="ansb"><b class="k">Answer E (i):</b> For each $1 increase in a route's average ticket price, the <b>predicted</b> show-up percentage increases by 0.032 percentage points. On the picture: $100 more → 3.2 points higher on the line.</div>
+<div class="flow"><span class="cf">Business travelers on a route</span>→<span>Higher ticket price</span><span class="cf" style="border:0;padding:0">and</span><span class="cf">Business travelers</span>→<span>Higher show-up rate</span></div>
+<div class="ansb"><b class="k">Answer E (ii):</b> Not justified. Prices were not randomly assigned to routes, so this is an observational study: association, not causation. A confounding variable such as the share of business travelers can raise both the price and the show-up rate.</div>
+</div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ink=()=>getComputedStyle(document.body).color;
+/* binomial */
+const LF=[0];for(let i=1;i<=400;i++)LF[i]=LF[i-1]+Math.log(i);
+const pmf=(n,k,p)=>k<0||k>n?0:Math.exp(LF[n]-LF[k]-LF[n-k]+k*Math.log(p)+(n-k)*Math.log(1-p));
+const tail=(n,a,p)=>{let s=0;for(let k=a;k<=n;k++)s+=pmf(n,k,p);return s};
+const fix=(v,d=4)=>v.toFixed(d);
+
+/* cabin */
+const cab=$('cabin');cab.innerHTML=Array.from({length:150},(_,i)=>`<div class="seat${Math.floor(i/15)===4?' aisle':''}"></div>`).join('');
+const seats=[...cab.children];
+let N=160,flights=[],busy=false;
+function flyOnce(){let x=0;for(let i=0;i<N;i++)if(Math.random()<0.9)x++;return x}
+function showFlight(x,animate){
+  $('tShow').textContent=x;
+  const nb=Math.max(0,x-150);
+  const st=$('status');st.className='st '+(nb?'bad':'ok');st.textContent=nb?`OVERBOOKED: ${nb} bumped`:`Everyone has a seat (${150-x} empty)`;
+  $('nb').textContent=nb;$('bump').innerHTML='<i></i>'.repeat(nb);
+  const fillTo=Math.min(150,x);
+  if(!animate||matchMedia('(prefers-reduced-motion:reduce)').matches){seats.forEach((s,i)=>s.classList.toggle('f',i<fillTo));return Promise.resolve()}
+  seats.forEach(s=>s.classList.remove('f'));
+  return new Promise(res=>{let i=0;const t=setInterval(()=>{for(let k=0;k<6&&i<fillTo;k++)seats[i++].classList.add('f');if(i>=fillTo){clearInterval(t);res()}},16)});
+}
+$('fly1').onclick=async()=>{if(busy)return;busy=true;$('status').className='st idle';$('status').textContent='Boarding…';$('bump').innerHTML='';const x=flyOnce();await showFlight(x,true);flights.push(x);refresh();busy=false};
+const many=k=>{let x;for(let i=0;i<k;i++){x=flyOnce();flights.push(x)}showFlight(x,false);refresh()};
+$('fly100').onclick=()=>many(100);$('fly1000').onclick=()=>many(1000);
+$('flyClr').onclick=()=>{flights=[];refresh()};
+$('tix').oninput=e=>{N=+e.target.value;$('tixv').textContent=N;$('tSold').textContent=N;flights=[];$('sX').textContent=fix(tail(N,151,0.9));refresh();dDraw()};
+
+/* histogram */
+const hs=$('hist');
+function hDraw(){
+  const W=hs.clientWidth,H=hs.clientHeight;if(!W)return;
+  const p={l:14,r:14,t:16,b:40},lo=125,hi=165;
+  const xs=v=>p.l+(v-lo+0.5)*(W-p.l-p.r)/(hi-lo+1),bw=(W-p.l-p.r)/(hi-lo+1);
+  const cnt={};flights.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+  const F=flights.length;
+  const ex=k=>pmf(N,k,0.9);
+  let mx=0;for(let k=lo;k<=hi;k++)mx=Math.max(mx,ex(k),F?(cnt[k]||0)/F:0);
+  const ys=v=>H-p.b-v/mx*(H-p.t-p.b-14);
+  const c=ink();let g='';
+  g+=`<rect x="${xs(150.5)-bw/2}" y="${p.t}" width="${W-p.r-xs(150.5)+bw/2}" height="${H-p.t-p.b}" style="fill:var(--red)" opacity=".08"/>`;
+  g+=`<text x="${xs(151)}" y="${p.t+14}" font-size="13" font-weight="800" style="fill:var(--red)">overbooked (151+)</text>`;
+  for(let k=lo;k<=hi;k++){
+    const f=F?(cnt[k]||0)/F:0;
+    if(f)g+=`<rect x="${xs(k)-bw*0.42}" y="${ys(f)}" width="${bw*0.84}" height="${H-p.b-ys(f)}" style="fill:${k>=151?'var(--red)':'var(--sky)'}"/>`;
+    g+=`<circle cx="${xs(k)}" cy="${ys(ex(k))}" r="3" fill="${c}"/>`;
+    if(k%5===0)g+=`<text x="${xs(k)}" y="${H-p.b+18}" text-anchor="middle" font-size="12" fill="${c}">${k}</text>`;
+  }
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${H-p.b}" y2="${H-p.b}" stroke="${c}" stroke-width="2"/>`;
+  g+=`<text x="${W/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">Number of ticketed passengers who show up (${N} tickets)</text>`;
+  hs.innerHTML=g;
+}
+function refresh(){
+  const F=flights.length;$('sN').textContent=F.toLocaleString();
+  if(F){const k=flights.filter(x=>x>=151).length;$('sP').textContent=fix(k/F);$('sPt').textContent=`${k.toLocaleString()} of ${F.toLocaleString()} flights overbooked`}
+  else{$('sP').textContent='–';$('sPt').textContent=''}
+  hDraw();
+}
+
+/* A(ii) flights grid */
+const T=[...Array(240).fill(0),...Array(210).fill(1),...Array(150).fill(2)],TC=['var(--am)','var(--pm)','var(--ev)'];
+$('fl').innerHTML=T.map(t=>`<i style="background:${TC[t]}"></i>`).join('');
+const cells=[...$('fl').children];
+const pick=(arr,k)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,k)};
+const idx=t=>T.map((v,i)=>v===t?i:-1).filter(i=>i>=0);
+let srsN=0;
+function mark(sel,label){
+  cells.forEach(c=>c.classList.remove('s'));sel.forEach(i=>cells[i].classList.add('s'));
+  const c=[0,0,0];sel.forEach(i=>c[T[i]]++);
+  $('stab').insertAdjacentHTML('afterbegin',`<tr><td>${label}</td><td class="hi">${c[0]}</td><td class="hi">${c[1]}</td><td class="hi">${c[2]}</td></tr>`);
+  while($('stab').rows.length>6)$('stab').deleteRow(6);
+}
+$('strat').onclick=()=>mark([...pick(idx(0),12),...pick(idx(1),10),...pick(idx(2),8)],'Stratified');
+$('srs').onclick=()=>mark(pick(T.map((_,i)=>i),30),'SRS #'+(++srsN));
+
+/* B(i) z plot */
+const S30=[136,137,137,139,139,139,140,141,142,142,143,144,144,144,144,144,145,145,145,145,145,145,146,146,146,147,148,148,150,153];
+const zs=$('zplot');
+function zDraw(){
+  const W=zs.clientWidth,H=zs.clientHeight;if(!W)return;
+  const p={l:18,r:18,t:30,b:58},lo=131,hi=158,m=143.6,s=3.9,c=ink();
+  const xs=v=>p.l+(v-lo)*(W-p.l-p.r)/(hi-lo);
+  const r=Math.min(7,(W-p.l-p.r)/(hi-lo)/2.3);
+  let g='';const st={};
+  for(let k=-3;k<=3;k++){const x=xs(m+k*s);g+=`<line x1="${x}" x2="${x}" y1="${p.t-8}" y2="${H-p.b}" stroke="${c}" opacity="${k?.25:.7}" stroke-dasharray="${k?'3 3':''}"/><text x="${x}" y="${p.t-12}" text-anchor="middle" font-size="12" font-weight="700" fill="${c}">${k?(k>0?'+':'')+k+' SD':'mean'}</text>`}
+  S30.forEach(v=>{st[v]=(st[v]||0)+1;g+=`<circle cx="${xs(v)}" cy="${H-p.b-r-(st[v]-1)*2*r}" r="${r*0.9}" style="fill:${v===153?'var(--red)':'var(--sky)'}"/>`});
+  for(let v=lo;v<=hi;v++){g+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${H-p.b}" y2="${H-p.b+(v%5?3:6)}" stroke="${c}"/>`;if(v%5===0)g+=`<text x="${xs(v)}" y="${H-p.b+19}" text-anchor="middle" font-size="12" fill="${c}">${v}</text>`}
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${H-p.b}" y2="${H-p.b}" stroke="${c}" stroke-width="2"/>`;
+  const y=H-p.b+34;g+=`<line x1="${xs(m)}" x2="${xs(153)}" y1="${y}" y2="${y}" style="stroke:var(--red)" stroke-width="3"/><text x="${(xs(m)+xs(153))/2}" y="${y+16}" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--red)">9.4 passengers = 2.41 SDs</text>`;
+  zs.innerHTML=g;
+}
+
+/* B(ii) comparison bars */
+$('cmp').innerHTML=[['Model mean μ',144,150,'var(--sky)'],['Sample mean x̄',143.6,150,'var(--am)'],['Model SD σ',3.79,5,'var(--sky)'],['Sample SD s',3.9,5,'var(--am)']].map(([l,v,mx,col])=>`<div class="bar"><span>${l}</span><div class="tr"><div class="f" style="width:${v/mx*100}%;background:${col}"></div></div><span class="v">${v}</span></div>`).join('');
+
+/* C(i) groups */
+const gs=$('gplot');let gInd=[],gGrp=[];
+function gDraw(){
+  const W=gs.clientWidth,H=gs.clientHeight;if(!W)return;
+  const p={l:14,r:14,t:16,b:40},lo=124,hi=162,c=ink();
+  const xs=v=>p.l+(v-lo)*(W-p.l-p.r)/(hi-lo);
+  let g='';
+  g+=`<rect x="${xs(150.5)}" y="${p.t}" width="${W-p.r-xs(150.5)}" height="${H-p.t-p.b}" style="fill:var(--red)" opacity=".08"/>`;
+  const dens=a=>{const c2={};a.forEach(x=>c2[x]=(c2[x]||0)+1);return c2};
+  const A=dens(gInd),B=dens(gGrp);
+  const mA=Math.max(1,...Object.values(A))/Math.max(1,gInd.length),mB=Math.max(1,...Object.values(B))/Math.max(1,gGrp.length);
+  const mx=Math.max(mA,mB/4,0.001);
+  const ys=v=>H-p.b-v/mx*(H-p.t-p.b-10);
+  const bw=(W-p.l-p.r)/(hi-lo);
+  if(gInd.length){for(const [k,v] of Object.entries(A))if(k>=lo&&k<=hi)g+=`<rect x="${xs(+k)-bw*0.4}" y="${ys(v/gInd.length)}" width="${bw*0.8}" height="${H-p.b-ys(v/gInd.length)}" style="fill:var(--sky)" opacity=".75"/>`;
+    for(const [k,v] of Object.entries(B)){const x=+k;if(x<lo||x>hi)continue;const h=v/gGrp.length/4;g+=`<rect x="${xs(x)-bw*1.8}" y="${ys(h)}" width="${bw*3.6}" height="${H-p.b-ys(h)}" fill="none" style="stroke:var(--pm)" stroke-width="2.5"/>`}}
+  else g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="15" fill="${c}" opacity=".6">Press the button to fly the flights.</text>`;
+  for(let v=125;v<=160;v+=5)g+=`<text x="${xs(v)}" y="${H-p.b+18}" text-anchor="middle" font-size="12" fill="${c}">${v}</text>`;
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${H-p.b}" y2="${H-p.b}" stroke="${c}" stroke-width="2"/>`;
+  g+=`<text x="${W/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">Passengers who show up · blue: independent · orange outline: groups of 4</text>`;
+  gs.innerHTML=g;
+}
+$('grpRun').onclick=()=>{
+  gInd=[];gGrp=[];
+  for(let f=0;f<2000;f++){let a=0,b=0;for(let i=0;i<160;i++)if(Math.random()<0.9)a++;for(let i=0;i<40;i++)if(Math.random()<0.9)b+=4;gInd.push(a);gGrp.push(b)}
+  const sd=a=>{const m=a.reduce((s,x)=>s+x,0)/a.length;return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+  const pr=a=>a.filter(x=>x>=151).length/a.length;
+  $('gbars').innerHTML=[['Independent: SD',sd(gInd),10,'var(--sky)',2],['Groups of 4: SD',sd(gGrp),10,'var(--pm)',2],['Independent: P(overbooked)',pr(gInd),0.4,'var(--sky)',3],['Groups of 4: P(overbooked)',pr(gGrp),0.4,'var(--pm)',3]]
+    .map(([l,v,mx,col,d])=>`<div class="bar"><span>${l}</span><div class="tr"><div class="f" style="width:${Math.min(100,v/mx*100)}%;background:${col}"></div></div><span class="v">${v.toFixed(d)}</span></div>`).join('');
+  gDraw();
+};
+
+/* C(ii) binomial with tail */
+const bs=$('bplot');
+function bDraw(){
+  const W=bs.clientWidth,H=bs.clientHeight;if(!W)return;
+  const p={l:14,r:14,t:18,b:40},lo=128,hi=160,c=ink();
+  const xs=v=>p.l+(v-lo+0.5)*(W-p.l-p.r)/(hi-lo+1),bw=(W-p.l-p.r)/(hi-lo+1);
+  let mx=0;for(let k=lo;k<=hi;k++)mx=Math.max(mx,pmf(160,k,0.9));
+  const ys=v=>H-p.b-v/mx*(H-p.t-p.b-14);
+  let g='';
+  for(let k=lo;k<=hi;k++){g+=`<rect x="${xs(k)-bw*0.42}" y="${ys(pmf(160,k,0.9))}" width="${bw*0.84}" height="${H-p.b-ys(pmf(160,k,0.9))}" style="fill:${k>=151?'var(--red)':'var(--sky)'}"/>`;if(k%5===0||k===151)g+=`<text x="${xs(k)}" y="${H-p.b+18}" text-anchor="middle" font-size="12" font-weight="${k===151?800:400}" fill="${c}">${k}</text>`}
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${H-p.b}" y2="${H-p.b}" stroke="${c}" stroke-width="2"/>`;
+  g+=`<text x="${xs(152)}" y="${ys(pmf(160,151,0.9))-26}" font-size="13" font-weight="800" style="fill:var(--red)">red total ≈ 0.0359</text>`;
+  g+=`<text x="${xs(144)}" y="${p.t+4}" text-anchor="middle" font-size="12" fill="${c}">mean 144</text>`;
+  g+=`<text x="${W/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">X = passengers who show up (160 tickets)</text>`;
+  bs.innerHTML=g;
+}
+
+/* D tickets chart */
+const ds=$('dplot');
+function dDraw(){
+  const W=ds.clientWidth,H=ds.clientHeight;if(!W)return;
+  const p={l:46,r:14,t:16,b:42},lo=152,hi=168,c=ink(),top=0.5;
+  const bw=(W-p.l-p.r)/(hi-lo+1),xs=n=>p.l+(n-lo+0.5)*bw,ys=v=>H-p.b-v/top*(H-p.t-p.b);
+  let g='';
+  [0,0.1,0.2,0.3,0.4,0.5].forEach(v=>g+=`<text x="${p.l-6}" y="${ys(v)+4}" text-anchor="end" font-size="12" fill="${c}">${v}</text><line x1="${p.l}" x2="${W-p.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${c}" opacity=".1"/>`);
+  for(let n=lo;n<=hi;n++){const v=tail(n,151,0.9),ok=v<0.05;g+=`<rect x="${xs(n)-bw*0.4}" y="${ys(Math.min(v,top))}" width="${bw*0.8}" height="${H-p.b-ys(Math.min(v,top))}" style="fill:${ok?'var(--grn)':'var(--red)'}" opacity="${n===N?1:.7}" ${n===N?`stroke="${c}" stroke-width="2"`:''}/>`;
+    if(W>520||n%2===0)g+=`<text x="${xs(n)}" y="${H-p.b+17}" text-anchor="middle" font-size="12" font-weight="${n===160||n===161?800:400}" fill="${c}">${n}</text>`}
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${ys(0.05)}" y2="${ys(0.05)}" stroke="${c}" stroke-width="2" stroke-dasharray="6 4"/><text x="${p.l+6}" y="${ys(0.05)-6}" font-size="13" font-weight="800" fill="${c}">5% policy line</text>`;
+  g+=`<text x="${(p.l+W-p.r)/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">Tickets sold (green = meets the policy)</text>`;
+  ds.innerHTML=g;
+  $('dtab').innerHTML=[159,160,161,165].map(n=>{const v=tail(n,151,0.9);return `<tr><td class="${n===160||n===161?'hi':''}">${n}</td><td>${(n*0.9).toFixed(1)}</td><td class="hi" style="color:${v<0.05?'var(--grn)':'var(--red)'}">${fix(v)}</td><td>${v<0.05?'Yes':'No'}</td></tr>`}).join('');
+}
+
+/* E scatter */
+const es=$('eplot');
+const RX=[135,160,185,210,230,255,275,300,330,355,385,420],RY=[85.3,84.3,88.3,91.0,93.8,91.2,89.6,89.5,95.1,98.5,94.9,91.0];
+function eDraw(){
+  const W=es.clientWidth,H=es.clientHeight;if(!W)return;
+  const p={l:50,r:16,t:16,b:44},c=ink();
+  const xs=v=>p.l+(v-100)/(450-100)*(W-p.l-p.r),ys=v=>H-p.b-(v-80)/(100-80)*(H-p.t-p.b);
+  const f=x=>82.4+0.032*x;
+  let g='';
+  [80,85,90,95,100].forEach(v=>g+=`<text x="${p.l-6}" y="${ys(v)+4}" text-anchor="end" font-size="12" fill="${c}">${v}%</text><line x1="${p.l}" x2="${W-p.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${c}" opacity=".1"/>`);
+  [100,200,300,400].forEach(v=>g+=`<text x="${xs(v)}" y="${H-p.b+18}" text-anchor="middle" font-size="12" fill="${c}">$${v}</text>`);
+  g+=`<line x1="${xs(110)}" x2="${xs(440)}" y1="${ys(f(110))}" y2="${ys(f(440))}" style="stroke:var(--sky)" stroke-width="3"/>`;
+  RX.forEach((x,i)=>g+=`<circle cx="${xs(x)}" cy="${ys(RY[i])}" r="5" fill="${c}"/>`);
+  const x1=200,x2=300;
+  g+=`<line x1="${xs(x1)}" x2="${xs(x2)}" y1="${ys(f(x1))}" y2="${ys(f(x1))}" style="stroke:var(--red)" stroke-width="2.5"/><line x1="${xs(x2)}" x2="${xs(x2)}" y1="${ys(f(x1))}" y2="${ys(f(x2))}" style="stroke:var(--red)" stroke-width="2.5"/>`;
+  g+=`<text x="${(xs(x1)+xs(x2))/2}" y="${ys(f(x1))+18}" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--red)">+$100</text>`;
+  g+=`<text x="${xs(x2)+6}" y="${(ys(f(x1))+ys(f(x2)))/2+4}" font-size="13" font-weight="800" style="fill:var(--red)">+3.2 points</text>`;
+  g+=`<text x="${(p.l+W-p.r)/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">Average ticket price</text>`;
+  g+=`<text transform="translate(13 ${(p.t+H-p.b)/2}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">Show-up %</text>`;
+  es.innerHTML=g;
+}
+
+const all=()=>{hDraw();zDraw();gDraw();bDraw();dDraw();eDraw()};
+const ro=new ResizeObserver(all);[hs,zs,gs,bs,ds,es].forEach(s=>ro.observe(s));
+refresh();$('strat').click();
+}
+</script>
+</body>
+</html>

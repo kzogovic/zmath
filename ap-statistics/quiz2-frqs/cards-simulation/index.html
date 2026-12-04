@@ -35,7 +35,7 @@ button:disabled{opacity:.45;cursor:default}
 <header class="hero"><div class="wrap">
 <a href="../" style="color:#2a2018;font-weight:800;font-size:15px">← Quiz 2 FRQs</a>
 <h1>Collect the Cards: how many boxes?</h1>
-<p>Each cereal box has <b>one</b> of 5 cards, all equally likely. Jordan keeps buying boxes until all 5 cards are collected. Open the boxes yourself, then let the computer run hundreds of trials.</p>
+<p>Each cereal box has <b>one</b> of 5 cards, all equally likely. Jordan keeps buying boxes until all 5 cards are collected. Open the boxes yourself, then let the computer run hundreds of trials. <a href="#parts" style="color:#2a2018;font-weight:800">See each part of FRQ 1 ↓</a></p>
 </div></header>
 
 <style>
@@ -104,7 +104,7 @@ button:disabled{opacity:.45;cursor:default}
 .key span{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700}
 .key i{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:#fff;font:800 15px "Baloo 2",sans-serif;font-style:normal}
 </style>
-<section class="tape">
+<section class="tape" id="seq-anchor">
   <h2>The random-number tape (one number = one box)</h2>
   <div class="seq" id="seq"><em>No boxes opened yet.</em></div>
   <p class="legend">Bright = a new card. Faded = a repeat (a card Jordan already has). The trial stops at the number that completes the set.</p>
@@ -160,6 +160,126 @@ td.tp{font-family:"Baloo 2",sans-serif;letter-spacing:1px;overflow-wrap:anywhere
   <div class="log"><table><thead><tr><th class="r">Trial</th><th>Random numbers (boxes)</th><th class="r">Boxes needed</th></tr></thead><tbody id="logb"></tbody></table></div>
   <p class="note">The log shows the most recent 200 trials.</p>
 </section>
+
+<style>
+.parts{padding-bottom:30px}
+.parts>h2{font-size:clamp(28px,4vw,38px);margin:26px 0 4px}
+.parts>p.lead{margin:0 0 14px;color:var(--soft)}
+.pp{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 18px}
+.pp h3{font-size:24px;margin:0 0 4px}
+.pp h3 span{display:inline-block;background:var(--red);color:#fff;border-radius:8px;padding:0 9px;margin-right:8px;font-size:18px;vertical-align:3px}
+.pp .q{color:var(--soft);font-size:15px;margin:0 0 10px}
+.ansb{background:light-dark(#eaf7ef,#183326);border:2px solid var(--grn);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+.ansb b.k{color:var(--grn)}
+.warn{background:light-dark(#fff1ef,#3a1d18);border:2px solid var(--red);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.col3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0}
+.who{border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.who .bx{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin:6px 0}
+.who .bx i{width:12px;height:15px;background:var(--red);border-radius:2px;display:block}
+.who b{font:800 24px "Baloo 2",sans-serif;color:var(--red)}
+.ck{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}
+.ck li{padding:6px 10px;border-radius:10px;border:2px solid var(--line);font-size:15px}
+.ck li.y{border-color:var(--grn)}.ck li.n{border-color:var(--red)}
+.ck li b{font-family:"Baloo 2",sans-serif;font-size:17px;margin-right:6px}
+.ck li.y b{color:var(--grn)}.ck li.n b{color:var(--red)}
+.ctab{border-collapse:collapse;margin:8px 0;font-size:15px}
+.ctab th,.ctab td{border:1px solid var(--line);padding:4px 8px;text-align:center}
+.ctab th{background:light-dark(#fff6da,#2f291c);text-align:left;white-space:nowrap}
+.ctab td.in{background:light-dark(#d9f2e3,#1d4030);font-weight:800}
+.ctab .top td.in{color:var(--soft);font-weight:700}
+.sum{font:800 20px "Baloo 2",sans-serif;margin:4px 0}
+.sum .g{color:var(--grn)}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 3px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+.boxrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:8px 0}
+.bstep{text-align:center;width:104px}
+.bstep .bb{height:70px;border-radius:8px;background:var(--red);border:3px solid #2a2018;position:relative;display:grid;place-items:center;color:#fff;font:800 15px "Baloo 2",sans-serif}
+.bstep .bb::before{content:"";position:absolute;top:-10px;left:-5px;right:-5px;height:10px;background:var(--yel);border:3px solid #2a2018;border-radius:4px}
+.bstep .pr{font:800 22px "Baloo 2",sans-serif;margin-top:6px}
+.bstep .why{font-size:13px;color:var(--soft);line-height:1.25}
+.bstep .dots{display:flex;gap:3px;justify-content:center;margin-top:4px}
+.bstep .dots i{width:12px;height:12px;border-radius:50%;display:block}
+.times{font:800 26px "Baloo 2",sans-serif;align-self:center;margin-bottom:40px}
+.bars{display:grid;gap:8px;margin:8px 0}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:15px}
+.bar .tr{background:light-dark(#f1ebdd,#3a3328);border-radius:8px;height:26px;position:relative;overflow:hidden}
+.bar .fl{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.bar .v{font:800 18px "Baloo 2",sans-serif;text-align:right;white-space:nowrap}
+.fig2{position:relative;height:300px;background:var(--bg);border:2px solid var(--line);border-radius:12px;margin:8px 0}
+.fig2>svg{position:absolute;inset:0;width:100%;height:100%}
+.btns.l{justify-content:flex-start;margin:6px 0}
+</style>
+<section class="parts" id="parts">
+<h2>Part by part: see each answer</h2>
+<p class="lead">Each part of FRQ 1 drawn out, with the answer in the green box.</p>
+
+<div class="pp">
+<h3><span>A</span>Variable and population</h3>
+<p class="q">Write a statistical investigative question that names the variable and the population.</p>
+<div class="two">
+<div>
+<b>The variable changes from collector to collector:</b>
+<div class="col3">
+<div class="who">Collector 1<div class="bx" id="wA"></div><b>8</b> boxes</div>
+<div class="who">Collector 2<div class="bx" id="wB"></div><b>14</b> boxes</div>
+<div class="who">Collector 3<div class="bx" id="wC"></div><b>6</b> boxes</div>
+</div>
+<p style="margin:4px 0;font-size:15px">Everyone ends with 5 cards, so the number of <i>cards</i> doesn't vary. The number of <b>boxes</b> does: that's the variable. The <b>population</b> is <b>all</b> customers who collect these cards.</p>
+</div>
+<div>
+<b>Which questions earn the points?</b>
+<ul class="ck">
+<li class="y"><b>✓</b>"For all customers who collect these cards, what is the mean number of boxes needed to get all 5 cards?"</li>
+<li class="y"><b>✓</b>"For all customers who collect these cards, what is the probability of needing 10 or fewer boxes?"</li>
+<li class="n"><b>✗</b>"How many different cards are there?" The answer is always 5; nothing varies.</li>
+<li class="n"><b>✗</b>"How many boxes did Jordan need?" One person, not a population.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="pp">
+<h3><span>B</span>Designing the simulation</h3>
+<p class="q">Assign numbers, generate and record, say when the trial stops and what to record.</p>
+<p style="margin:0">Use the box at the top of this page. Each box you open is <b>one random integer from 1 to 5</b> on the <a href="#seq-anchor">random-number tape</a>, and the album shows when all five have appeared. The four steps are written out under <b>How to simulate this with random numbers</b>.</p>
+<div class="ansb"><b class="k">Answer:</b> Assign 1 = Fox, 2 = Owl, 3 = Bear, 4 = Otter, 5 = Hawk. Generate random integers from 1 to 5, one per box, repeats allowed, and write each down. Stop as soon as all five integers have appeared, and record how many integers were generated: that is the number of boxes.</div>
+</div>
+
+<div class="pp" id="partC">
+<h3><span>C</span>Estimate and interpret P(10 or fewer boxes)</h3>
+<p class="q">Use the class's 50 trials. Count <b>trials</b>, not boxes.</p>
+<div style="overflow-x:auto"><table class="ctab" id="ctab"></table></div>
+<div class="sum">Trials with 10 or fewer boxes: <span class="g">1 + 3 + 2 + 9 + 4 + 5 = 24</span></div>
+<div class="sum">All trials: whole bottom row = <span>50</span></div>
+<div class="sum">P̂(10 or fewer) = <span class="frac"><span>24</span><span>50</span></span> = <span class="g">0.48</span></div>
+<div class="warn"><b>Why not 5 + 6 + 7 + 8 + 9 + 10 = 45?</b> Those numbers are from the <b>top row</b>: how many boxes a trial needed. A probability counts <b>how many trials</b> had the event, which is the <b>bottom row</b>. For example, "8 boxes" happened in <b>9</b> trials, so it adds 9, not 8.</div>
+<div class="btns l"><button id="showClass">Show the 50 trials on the dotplot</button></div>
+<div class="ansb"><b class="k">Answer:</b> P̂ = 24/50 = 0.48. In about 48% of the simulated trials, all 5 cards were collected in 10 or fewer boxes, so the estimated probability that a collector needs 10 or fewer boxes is about 0.48.</div>
+</div>
+
+<div class="pp">
+<h3><span>D</span>Exact probability: all 5 different in the first 5 boxes</h3>
+<p class="q">Every box must give a card you don't have yet.</p>
+<div class="boxrow" id="drow"></div>
+<div class="sum">P = 1 × <span class="frac"><span>4</span><span>5</span></span> × <span class="frac"><span>3</span><span>5</span></span> × <span class="frac"><span>2</span><span>5</span></span> × <span class="frac"><span>1</span><span>5</span></span> = <span class="frac"><span>120</span><span>3125</span></span> = <span class="g">0.0384</span></div>
+<p style="margin:8px 0 2px"><b>Try it:</b> open exactly 5 boxes many times and count how often all 5 cards are different.</p>
+<div class="btns l"><button id="d100">Try 100 times</button><button id="d10k">Try 10,000 times</button><button id="dClr">Clear</button></div>
+<div class="bars" id="dbars"></div>
+<div class="ansb"><b class="k">Answer (D ii):</b> The class simulation had 1 trial out of 50 with exactly 5 boxes, so it estimates 1/50 = 0.02. That is a little lower than the exact 0.0384 but close; the difference is chance variation from only 50 trials. With 10,000 tries the estimate lands very near 0.0384.</div>
+</div>
+
+<div class="pp">
+<h3><span>E</span>What if the class ran 5,000 trials?</h3>
+<p class="q">Watch the estimate of P(10 or fewer boxes) after each trial. Each colored line is a different class running 5,000 trials.</p>
+<div class="btns l"><button class="main" id="eRun">Run 5 classes × 5,000 trials</button></div>
+<div class="fig2"><svg id="eplot" role="img" aria-label="Running estimate of the probability as trials increase"></svg></div>
+<div class="ansb"><b class="k">Answer:</b> With 5,000 trials, the estimate would vary less and be closer to the true probability (about 0.52). At 50 trials the lines are far apart; by 5,000 they have all settled near 0.52. This is the law of large numbers.</div>
+</div>
+</section>
+
 </main>
 
 <script>
@@ -275,6 +395,58 @@ function draw(){
   svg.innerHTML=g;
 }
 const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* ---------- part by part ---------- */
+[['wA',8],['wB',14],['wC',6]].forEach(([id,n])=>{$(id).innerHTML='<i></i>'.repeat(n)});
+{
+  const top=CLASS.map(c=>c[0]), bot=CLASS.map(c=>c[1]);
+  $('ctab').innerHTML=`<tr class="top"><th>Boxes needed (top row)</th>${top.map(b=>`<td class="${b<=10?'in':''}">${b}</td>`).join('')}</tr>
+  <tr><th>Number of trials (bottom row)</th>${bot.map((k,i)=>`<td class="${top[i]<=10?'in':''}">${k}</td>`).join('')}</tr>`;
+}
+$('showClass').onclick=()=>{$('rClass').click();document.querySelector('.res').scrollIntoView({behavior:'smooth'})};
+
+/* D: box steps */
+{
+  const steps=[[5,'any card'],[4,'1 of 4 new'],[3,'1 of 3 new'],[2,'1 of 2 new'],[1,'the last one']];
+  $('drow').innerHTML=steps.map(([k,w],i)=>{
+    const dots=CARDS.map((c,j)=>`<i style="background:${j<5-k?'#bbb':c.c};opacity:${j<5-k?.35:1}"></i>`).join('');
+    return (i?'<div class="times">×</div>':'')+`<div class="bstep"><div class="bb">Box ${i+1}</div><div class="pr"><span class="frac"><span>${k}</span><span>5</span></span></div><div class="dots">${dots}</div><div class="why">${w}</div></div>`;
+  }).join('');
+}
+let dT=0,dS=0;
+function dDraw(){
+  const rows=[['Class simulation (1 of 50)',1/50,'var(--soft)'],['Exact probability',0.0384,'var(--grn)']];
+  if(dT)rows.push([`Your tries (${dS.toLocaleString()} of ${dT.toLocaleString()})`,dS/dT,'var(--red)']);
+  const mx=0.08;
+  $('dbars').innerHTML=rows.map(([l,v,c])=>`<div class="bar"><span>${l}</span><div class="tr"><div class="fl" style="width:${Math.min(100,v/mx*100)}%;background:${c}"></div></div><span class="v">${v.toFixed(4)}</span></div>`).join('');
+}
+function dTry(k){for(let i=0;i<k;i++){const s=new Set();for(let j=0;j<5;j++)s.add(rnd());dT++;if(s.size===5)dS++}dDraw()}
+$('d100').onclick=()=>dTry(100);$('d10k').onclick=()=>dTry(10000);$('dClr').onclick=()=>{dT=0;dS=0;dDraw()};
+dDraw();
+
+/* E: running estimates */
+const eSvg=$('eplot');let eRuns=[];
+const ECOL=['#e8692f','#7b4fc9','#1f8fa0','#2f8a4a','#c43a6a'];
+function eDraw(){
+  const W=eSvg.clientWidth,H=eSvg.clientHeight;if(!W)return;
+  const p={l:46,r:14,t:14,b:42},N=5000;
+  const xs=n=>p.l+Math.log10(n)/Math.log10(N)*(W-p.l-p.r);
+  const ys=v=>p.t+(1-v)*(H-p.t-p.b);
+  const ink=getComputedStyle(document.body).color;
+  let g='';
+  [0,0.25,0.5,0.75,1].forEach(v=>{g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${ink}" opacity=".12"/><text x="${p.l-6}" y="${ys(v)+4}" text-anchor="end" font-size="12" fill="${ink}">${v}</text>`});
+  [1,10,50,100,1000,5000].forEach(n=>{g+=`<line x1="${xs(n)}" x2="${xs(n)}" y1="${H-p.b}" y2="${H-p.b+5}" stroke="${ink}"/><text x="${xs(n)}" y="${H-p.b+19}" text-anchor="middle" font-size="12" fill="${ink}">${n.toLocaleString()}</text>`});
+  g+=`<rect x="${xs(50)-1}" y="${p.t}" width="2" height="${H-p.t-p.b}" style="fill:var(--red)" opacity=".5"/><text x="${xs(50)+5}" y="${p.t+12}" font-size="12" font-weight="800" style="fill:var(--red)">50 trials</text>`;
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${ys(0.5225)}" y2="${ys(0.5225)}" style="stroke:var(--grn)" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-p.r-4}" y="${ys(0.5225)-6}" text-anchor="end" font-size="13" font-weight="800" style="fill:var(--grn)">true value ≈ 0.52</text>`;
+  g+=`<text x="${(p.l+W-p.r)/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${ink}">Number of trials (log scale)</text>`;
+  g+=`<text transform="translate(13 ${(p.t+H-p.b)/2}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="${ink}">Estimate of P(10 or fewer)</text>`;
+  eRuns.forEach((r,i)=>{let d='';for(let n=1;n<=r.length;n=n<100?n+1:Math.ceil(n*1.03)){d+=(d?'L':'M')+xs(n).toFixed(1)+' '+ys(r[n-1]).toFixed(1)}d+='L'+xs(r.length)+' '+ys(r[r.length-1]);g+=`<path d="${d}" fill="none" stroke="${ECOL[i]}" stroke-width="2"/>`});
+  if(!eRuns.length)g+=`<text x="${(p.l+W)/2}" y="${H/2}" text-anchor="middle" font-size="15" fill="${ink}" opacity=".6">Press the button to run the classes.</text>`;
+  eSvg.innerHTML=g;
+}
+$('eRun').onclick=()=>{eRuns=ECOL.map(()=>{const a=[];let k=0;for(let n=1;n<=5000;n++){if(sim().length<=10)k++;a.push(k/n)}return a});eDraw()};
+const ero=new ResizeObserver(eDraw);ero.observe(eSvg);
+
 newTrial();refresh();step('h1');
 }
 </script>
