@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRQ 6 simulations · Smartwatches and daily steps · Z-AP Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--acc:#b26b00;--ok:light-dark(#1f8a4c,#4fd08a);--bad:#d9473a;--amb:#f0a020;--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:var(--acc);color:#fff;padding:16px 0 20px}
+.hero .back{color:#fff;font-weight:800;font-size:15px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 4px}
+.hero p{margin:0;max-width:75ch}
+.lvl{display:inline-block;background:#fff;color:var(--acc);font:800 13px Nunito,sans-serif;border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:3px}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:7px 0}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nav a{font:800 14px Nunito,sans-serif;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card)}
+.nav a:hover{border-color:var(--acc)}
+.nav .sz{margin-left:auto;display:flex;gap:4px}
+.nav .sz button{font:800 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:38px;min-height:34px;cursor:pointer}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0;scroll-margin-top:60px}
+.box>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.stem table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto;max-width:100%}
+.stem td,.stem th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+img{max-width:100%;height:auto}.stem img,.q img{background:#fff;border-radius:8px}
+.lab{border:2px solid var(--acc);border-radius:16px;padding:12px 14px;margin:14px 0;scroll-margin-top:60px}
+.lab>h3{font-size:22px;color:var(--acc)}
+.lab>.ln{margin:2px 0 8px;font-size:15.5px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:6px 0}
+.ctl label{display:flex;flex-direction:column;font-size:15px;min-width:160px;flex:1}
+.ctl input[type=range]{accent-color:var(--acc);height:28px}
+.ctl select{font:700 15px Nunito,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.ctl button,.steps button{font:800 15px Nunito,sans-serif;min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.ctl button.ghost,.steps .clr{background:transparent;color:inherit;border-color:var(--line)}
+.ctl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%}.stl{font-weight:800}.steps button{min-width:62px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.fig{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:12px;margin:6px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flab{font:800 14px Nunito,sans-serif;color:var(--soft);margin-top:8px}
+.out{font-size:15.5px;margin:4px 0 2px}
+.out.note{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin-top:8px}
+.part{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:16px 0;scroll-margin-top:60px}
+.part>summary{list-style:none;cursor:pointer;padding:12px 16px;font:800 22px "Baloo 2",Nunito,sans-serif;display:flex;gap:10px;align-items:center}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary::before{content:"▸";color:var(--acc)}
+.part[open]>summary::before{content:"▾"}
+.part>summary .pts{font:700 14px Nunito,sans-serif;color:var(--soft)}
+.pin{padding:0 16px 14px}
+.it{border-top:1.5px dashed var(--line);padding-top:10px;margin-top:6px}
+.it:first-child{border-top:0;margin-top:0;padding-top:0}
+.q{margin:0 0 8px}.q p{margin:0 0 6px}
+.q table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}.q td,.q th{border:1.5px solid var(--line);padding:3px 9px;text-align:center}
+.ans{background:light-dark(#eaf7ef,#183326);border:2px solid var(--ok);border-radius:12px;padding:8px 12px;margin:8px 0}
+.ans .pa{display:inline-block;background:var(--ok);color:#fff;padding:0 8px;border-radius:5px;margin-right:6px;font:800 14px Nunito,sans-serif}
+.ans .pt{font:800 13px Nunito,sans-serif;color:var(--soft);display:block;margin-bottom:2px}
+.viz{margin:8px 0}
+.live{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.live::before{content:"From your simulation: ";font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbl{border-collapse:collapse;margin:6px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.tbl td,.tbl th{border:1.5px solid var(--line);padding:3px 10px;text-align:center}
+.tbl .hl{background:light-dark(#ffe3dc,#4a1f18);font-weight:800}
+.big{font:800 26px "Baloo 2",sans-serif}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.card{width:54px;height:76px;border-radius:9px;border:2.5px solid var(--ink);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;background:var(--card)}
+.card.r{color:#d33;border-color:#d33}.card.b{color:light-dark(#111,#eee)}
+.card.dim{opacity:.25}
+.toTop{position:fixed;right:14px;bottom:14px;z-index:30;font:800 15px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.toTop,.ctl,.steps{display:none}.part{break-inside:avoid}}
+</style></head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#frq-6">← Back to FRQ 6</a> · <a class="back" href="../">All 12 simulation pages</a> · <a class="back" href="../../../">AP Statistics</a>
+<h1>FRQ 6: Smartwatches and daily steps: see it</h1><p><span class="lvl">Medium</span>Drag the outlier and watch the fences, the mean and the median; find z-scores and the badge cutoff on the normal curve; and compare an observational study with an experiment.</p></div></header>
+<nav class="nav"><div class="wrap"><a href="#problem">The problem</a><a href="#labs">Simulations</a><a href="#A">Part A</a><a href="#B">Part B</a><a href="#C">Part C</a><a href="#D">Part D</a><a href="#E">Part E</a><a href="#F">Part F</a><a href="#G">Part G</a><span class="sz" aria-label="Text size"><button data-z="-1" aria-label="Smaller text">A−</button><button data-z="1" aria-label="Bigger text">A+</button></span></div></nav>
+<main class="wrap">
+<section class="box" id="problem"><h2>The problem</h2><div class="stem"><div class="stem"><p>A health researcher wants to compare the daily activity of adults who own smartwatches with adults who do not. She selects a random sample of 40 adults from her city: 20 who own a smartwatch and 20 who do not. For each adult, she records the average number of steps walked per day over one month.</p>
+<img src="../../img/m5_boxplots.png" alt="Boxplots of daily steps for smartwatch and no smartwatch groups">
+<p>No-smartwatch group: minimum 2,900, Q1 5,200, median 6,600, Q3 8,000, maximum 15,100 steps. Smartwatch group: minimum 4,100, Q1 7,600, median 9,300, Q3 10,800, maximum 14,200 steps.</p></div>
+  </div></section>
+<section class="box" id="labs"><h2>Simulations</h2><p style="margin:0">The boxplots use 20 values per group that match the five-number summaries in the problem.</p><section class="lab" id="lab-box"><h3>1 · Boxplots, fences, mean and median: Parts B and C</h3><p class="ln">Drag the largest no-smartwatch value. The fence and the median stay put; the mean follows the outlier.</p><div data-lab="box"></div></section><section class="lab" id="lab-norm"><h3>2 · The normal model: Parts D and E</h3><p class="ln">Move the step count to see its z-score, and the badge percent to see the cutoff.</p><div data-lab="norm"></div></section><section class="lab" id="lab-exp"><h3>3 · Why an experiment is needed: Parts A and F</h3><p class="ln">In this simulation a smartwatch has no effect at all. Compare what each kind of study shows.</p><div data-lab="exp"></div></section></section>
+<h2 style="font-size:clamp(24px,3.4vw,32px);margin:26px 0 4px">Answers to every part, with a picture</h2>
+<p style="margin:0 0 6px;color:var(--soft)">Each part shows the question, the full-credit answer, and a picture. Yellow boxes change as you run the simulations above.</p>
+<details class="part" id="A" open><summary>Part A <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Explain why the researcher cannot conclude from these data that owning a smartwatch causes adults to walk more. Identify a possible confounding variable and explain how it is related to both variables.</p></div><div class="ans"><span class="pt">Point 1: Confounding</span><span class="pa">Answer</span>States it is an observational study (adults chose whether to own a smartwatch), AND names a confounding variable linked to both, for example interest in fitness: fitness-minded adults are more likely to buy a smartwatch and also more likely to walk a lot.</div><div class="live" data-live="obs" hidden></div></div></div></details><details class="part" id="B" open><summary>Part B <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q"><p class="subq"><span class="rn">(i)</span> Compare the centers and the variabilities of the two distributions in context.</p></div><div class="ans"><span class="pt">Point 2: Center and variability</span><span class="pa">Answer</span>Center: the smartwatch median (9,300) is greater than the no-smartwatch median (6,600). Variability: the smartwatch IQR (3,200) is slightly larger than the no-smartwatch IQR (2,800), or the ranges are compared. Uses comparative words and context.</div><div class="viz" data-viz="cmp"></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> Compare the shapes of the two distributions, and describe any unusual features.</p></div><div class="ans"><span class="pt">Point 3: Shape and unusual features</span><span class="pa">Answer</span>Both distributions are roughly symmetric (the median is near the middle of each box and the whiskers are similar), AND the no-smartwatch group has a high outlier at about 15,100 steps.</div></div></div></details><details class="part" id="C" open><summary>Part C <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q"><p class="subq"><span class="rn">(i)</span> Using the 1.5 × IQR rule, calculate the fences that show the no-smartwatch group has an outlier.</p></div><div class="ans"><span class="pt">Point 4: Outlier</span><span class="pa">Answer</span>IQR = 8,000 − 5,200 = 2,800; upper fence = 8,000 + 1.5(2,800) = 12,200; 15,100 > 12,200, so it is an outlier.</div><div class="live" data-live="fence" hidden></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> Which is the better measure of center for the no-smartwatch group, the mean or the median? Justify your answer.</p></div><div class="ans"><span class="pt">Point 5: Choice of center</span><span class="pa">Answer</span>Median, because the high outlier (15,100) pulls the mean up, while the median is resistant to outliers.</div><div class="live" data-live="mean" hidden></div></div></div></details><details class="part" id="D" open><summary>Part D <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q"><p>Daily steps for all smartwatch owners in the city are approximately normal with mean 9,200 and standard deviation 2,100.</p><p class="subq"><span class="rn">(i)</span> Are 9,200 and 2,100 statistics or parameters? Identify them with correct notation (μ or x̄; σ or s). Then calculate and interpret the z-score for a smartwatch owner who walks 12,000 steps per day.</p></div><div class="ans"><span class="pt">Point 6: z-score</span><span class="pa">Answer</span>Parameters, because they describe all smartwatch owners in the city: μ = 9,200 and σ = 2,100, AND z = (12,000 − 9,200)/2,100 ≈ 1.33, AND: this owner walks about 1.33 standard deviations more than the mean for all smartwatch owners in the city.</div><div class="viz" data-viz="z"></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> A fitness app gives a badge to owners whose daily steps are in the top 15%. Determine the minimum number of daily steps needed to earn the badge.</p></div><div class="ans"><span class="pt">Point 7: Backwards normal</span><span class="pa">Answer</span>Uses the 85th percentile: z ≈ 1.04, so 9,200 + 1.04(2,100) ≈ 11,380 steps (accept 11,370 to 11,380), with labeled work.</div><div class="live" data-live="badge" hidden></div></div></div></details><details class="part" id="E" open><summary>Part E <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Daily steps for all adults in the city without smartwatches are approximately normal with mean 6,800 and standard deviation 1,500. Ana owns a smartwatch and walks 12,000 steps per day. Ben does not own one and walks 9,500 steps per day. Who has the more unusual step count relative to their own group? Justify your answer.</p></div><div class="ans"><span class="pt">Point 8: Comparing z-scores</span><span class="pa">Answer</span>Ana: z ≈ 1.33. Ben: z = (9,500 − 6,800)/1,500 = 1.80. Ben's step count is more unusual for his group, because his z-score is larger.</div><div class="viz" data-viz="ab"></div></div></div></details><details class="part" id="F" open><summary>Part F <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Describe an experiment using 60 volunteers that could test whether wearing a smartwatch causes adults to walk more.</p></div><div class="ans"><span class="pt">Point 9: Experiment</span><span class="pa">Answer</span>Randomly assigns the 60 volunteers to two groups of 30 (wear a smartwatch, or do not) with a specific random method, AND measures average daily steps for every volunteer over the same period, then compares the two groups.</div><div class="live" data-live="exp" hidden></div></div></div></details><details class="part" id="G" open><summary>Part G <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Determine a statistical investigative question comparing the two groups. Your question must include the variables and the population.</p></div><div class="ans"><span class="pt">Point 10: Investigative question</span><span class="pa">Answer</span>Names both variables (smartwatch ownership and daily steps) AND the population with "all": all adults in the city. Example: "For all adults in this city, do smartwatch owners walk more steps per day, on average, than adults who do not own a smartwatch?"</div><div class="viz" data-viz="iq"></div></div></div></details>
+</main>
+<button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+<footer>Created and maintained by Zogovic. Run each simulation a few times: chance changes the details, never the big picture.</footer>
+<script src="../frqlab.js?v=1796410212"></script>
+<script src="f6.js?v=1796410212"></script>
+<script>(function(){
+ document.querySelectorAll('[data-lab]').forEach(el=>{const f=ZL.labs[el.dataset.lab];if(f)f(el)});
+ document.querySelectorAll('[data-viz]').forEach(el=>{const f=ZL.viz[el.dataset.viz];if(f)f(el)});
+ if(ZL.init)ZL.init();
+ let s=17;try{s=+localStorage.getItem('zfs')||17}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
+ document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
+})();</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body></html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRQ 12 simulations · Medical screening and a card game · Z-AP Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--acc:#a8326e;--ok:light-dark(#1f8a4c,#4fd08a);--bad:#d9473a;--amb:#f0a020;--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:var(--acc);color:#fff;padding:16px 0 20px}
+.hero .back{color:#fff;font-weight:800;font-size:15px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 4px}
+.hero p{margin:0;max-width:75ch}
+.lvl{display:inline-block;background:#fff;color:var(--acc);font:800 13px Nunito,sans-serif;border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:3px}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:7px 0}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nav a{font:800 14px Nunito,sans-serif;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card)}
+.nav a:hover{border-color:var(--acc)}
+.nav .sz{margin-left:auto;display:flex;gap:4px}
+.nav .sz button{font:800 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:38px;min-height:34px;cursor:pointer}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0;scroll-margin-top:60px}
+.box>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.stem table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto;max-width:100%}
+.stem td,.stem th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+img{max-width:100%;height:auto}.stem img,.q img{background:#fff;border-radius:8px}
+.lab{border:2px solid var(--acc);border-radius:16px;padding:12px 14px;margin:14px 0;scroll-margin-top:60px}
+.lab>h3{font-size:22px;color:var(--acc)}
+.lab>.ln{margin:2px 0 8px;font-size:15.5px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:6px 0}
+.ctl label{display:flex;flex-direction:column;font-size:15px;min-width:160px;flex:1}
+.ctl input[type=range]{accent-color:var(--acc);height:28px}
+.ctl select{font:700 15px Nunito,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.ctl button,.steps button{font:800 15px Nunito,sans-serif;min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.ctl button.ghost,.steps .clr{background:transparent;color:inherit;border-color:var(--line)}
+.ctl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%}.stl{font-weight:800}.steps button{min-width:62px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.fig{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:12px;margin:6px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flab{font:800 14px Nunito,sans-serif;color:var(--soft);margin-top:8px}
+.out{font-size:15.5px;margin:4px 0 2px}
+.out.note{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin-top:8px}
+.part{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:16px 0;scroll-margin-top:60px}
+.part>summary{list-style:none;cursor:pointer;padding:12px 16px;font:800 22px "Baloo 2",Nunito,sans-serif;display:flex;gap:10px;align-items:center}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary::before{content:"▸";color:var(--acc)}
+.part[open]>summary::before{content:"▾"}
+.part>summary .pts{font:700 14px Nunito,sans-serif;color:var(--soft)}
+.pin{padding:0 16px 14px}
+.it{border-top:1.5px dashed var(--line);padding-top:10px;margin-top:6px}
+.it:first-child{border-top:0;margin-top:0;padding-top:0}
+.q{margin:0 0 8px}.q p{margin:0 0 6px}
+.q table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}.q td,.q th{border:1.5px solid var(--line);padding:3px 9px;text-align:center}
+.ans{background:light-dark(#eaf7ef,#183326);border:2px solid var(--ok);border-radius:12px;padding:8px 12px;margin:8px 0}
+.ans .pa{display:inline-block;background:var(--ok);color:#fff;padding:0 8px;border-radius:5px;margin-right:6px;font:800 14px Nunito,sans-serif}
+.ans .pt{font:800 13px Nunito,sans-serif;color:var(--soft);display:block;margin-bottom:2px}
+.viz{margin:8px 0}
+.live{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.live::before{content:"From your simulation: ";font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbl{border-collapse:collapse;margin:6px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.tbl td,.tbl th{border:1.5px solid var(--line);padding:3px 10px;text-align:center}
+.tbl .hl{background:light-dark(#ffe3dc,#4a1f18);font-weight:800}
+.big{font:800 26px "Baloo 2",sans-serif}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.card{width:54px;height:76px;border-radius:9px;border:2.5px solid var(--ink);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;background:var(--card)}
+.card.r{color:#d33;border-color:#d33}.card.b{color:light-dark(#111,#eee)}
+.card.dim{opacity:.25}
+.toTop{position:fixed;right:14px;bottom:14px;z-index:30;font:800 15px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.toTop,.ctl,.steps{display:none}.part{break-inside:avoid}}
+</style></head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#frq-12">← Back to FRQ 12</a> · <a class="back" href="../">All 12 simulation pages</a> · <a class="back" href="../../../">AP Statistics</a>
+<h1>FRQ 12: Medical screening and a card game: see it</h1><p><span class="lvl">Hard</span>Screen 1,000 people to see why most positives are false, play the card game with a random number generator, test the "I'm due for a win" idea, and screen 500 people at a time.</p></div></header>
+<nav class="nav"><div class="wrap"><a href="#problem">The problem</a><a href="#labs">Simulations</a><a href="#A">Part A</a><a href="#B">Part B</a><a href="#C">Part C</a><a href="#D">Part D</a><a href="#E">Part E</a><a href="#F">Part F</a><a href="#G">Part G</a><a href="#H">Part H</a><span class="sz" aria-label="Text size"><button data-z="-1" aria-label="Smaller text">A−</button><button data-z="1" aria-label="Bigger text">A+</button></span></div></nav>
+<main class="wrap">
+<section class="box" id="problem"><h2>The problem</h2><div class="stem"><div class="stem"><p>A disease affects 2% of the people in a large population. A screening test gives a positive result for 95% of people who have the disease and also for 10% of people who do not have the disease.</p>
+<p>At a fundraiser, a game uses a bag that contains 5 red cards and 3 black cards. A player draws 2 cards at random, one after the other, without putting the first card back. The player wins $10 if both cards are black, wins $2 if exactly one card is black, and wins nothing if neither card is black.</p></div>
+  </div></section>
+<section class="box" id="labs"><h2>Simulations</h2><p style="margin:0">All simulations use the numbers in the problem: 2% have the disease, the test is 95% / 10%, and the bag has 5 red and 3 black cards.</p><section class="lab" id="lab-screen"><h3>1 · Screen 1,000 people: Parts A and B</h3><p class="ln">Each square is one person. Count how many positives actually have the disease.</p><div data-lab="screen"></div></section><section class="lab" id="lab-cards"><h3>2 · The card game: Parts D and E</h3><p class="ln">Random integers 1–8 pick the cards; a repeat is skipped because the first card is not replaced.</p><div data-lab="cards"></div></section><section class="lab" id="lab-streak"><h3>3 · "I'm due for a win": Part F</h3><p class="ln">Play many games and look at what happens right after 5 losses in a row.</p><div data-lab="streak"></div></section><section class="lab" id="lab-pos"><h3>4 · Positives in 500 people: Part G</h3><p class="ln">Screen random groups of 500. Is 61 positives unusual?</p><div data-lab="pos"></div></section></section>
+<h2 style="font-size:clamp(24px,3.4vw,32px);margin:26px 0 4px">Answers to every part, with a picture</h2>
+<p style="margin:0 0 6px;color:var(--soft)">Each part shows the question, the full-credit answer, and a picture. Yellow boxes change as you run the simulations above.</p>
+<details class="part" id="A" open><summary>Part A <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q"><p class="subq"><span class="rn">(i)</span> A randomly selected person tests positive. What is the probability that the person actually has the disease?</p></div><div class="ans"><span class="pt">Point 1: Reverse conditional</span><span class="pa">Answer</span>P(positive) = 0.02(0.95) + 0.98(0.10) = 0.019 + 0.098 = 0.117; P(disease given positive) = 0.019/0.117 ≈ 0.162.</div><div class="live" data-live="bayes" hidden></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> Why is this probability so low even though the test detects 95% of people who have the disease? Describe the reason using your tree or table.</p></div><div class="ans"><span class="pt">Point 2: Base rate</span><span class="pa">Answer</span>Because the disease is rare, the false positives from the large healthy group (0.098) far outnumber the true positives from the small diseased group (0.019).</div><div class="viz" data-viz="tree"></div></div></div></details><details class="part" id="B" open><summary>Part B <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>A person tests positive twice. Assume the two test results are independent, given whether the person has the disease. Determine the probability that the person has the disease, and explain why it is much higher than your answer to A (i).</p></div><div class="ans"><span class="pt">Point 3: Two positives</span><span class="pa">Answer</span>0.02(0.95²)/(0.02(0.95²) + 0.98(0.10²)) = 0.01805/0.02785 ≈ 0.648, AND explains that two false positives are much less likely (0.10² = 0.01) than two true positives (0.95² ≈ 0.90), so most people with two positives have the disease.</div><div class="live" data-live="two" hidden></div></div></div></details><details class="part" id="C" open><summary>Part C <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Events A and B have P(A) = 0.4, P(B) = 0.5, and P(A or B) = 0.7. Are A and B independent? Are they mutually exclusive? Justify both answers.</p></div><div class="ans"><span class="pt">Point 4: Independent vs. mutually exclusive</span><span class="pa">Answer</span>P(A and B) = 0.4 + 0.5 − 0.7 = 0.2, which equals P(A)·P(B) = 0.2, so A and B are independent; they are not mutually exclusive because P(A and B) = 0.2 ≠ 0.</div><div class="viz" data-viz="venn"></div></div></div></details><details class="part" id="D" open><summary>Part D <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q"><p>Let W be the amount a player wins in one game.</p><p class="subq"><span class="rn">(i)</span> Construct the probability distribution of W.</p></div><div class="ans"><span class="pt">Point 5: Distribution without replacement</span><span class="pa">Answer</span>P(W = 10) = (3/8)(2/7) = 6/56 ≈ 0.107; P(W = 2) = 2(3/8)(5/7) = 30/56 ≈ 0.536; P(W = 0) = (5/8)(4/7) = 20/56 ≈ 0.357.</div><div class="live" data-live="w" hidden></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> Calculate the expected value and standard deviation of W. What is the fair price to play the game?</p></div><div class="ans"><span class="pt">Point 6: Mean, SD, fair price</span><span class="pa">Answer</span>E(W) = 10(6/56) + 2(30/56) ≈ $2.14 and SD ≈ $2.87; the fair price is about $2.14, because then the player's expected net gain is $0.</div><div class="live" data-live="ew" hidden></div></div></div></details><details class="part" id="E" open><summary>Part E <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Describe how to use a random number generator to carry out one trial of a simulation of one game. Your design must account for drawing without replacement.</p></div><div class="ans"><span class="pt">Point 7: Simulation without replacement</span><span class="pa">Answer</span>Labels cards 1–8 (1–5 red, 6–8 black); generates random integers from 1 to 8, ignoring a repeated number within a trial, until 2 different cards are drawn; records the number of black cards (or the amount won).</div><div class="live" data-live="rng" hidden></div></div></div></details><details class="part" id="F" open><summary>Part F <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>A player says, "I lost five games in a row, so I'm due for a win." Explain the error in this reasoning, using the law of large numbers.</p></div><div class="ans"><span class="pt">Point 8: Law of large numbers</span><span class="pa">Answer</span>Games are independent, so past losses do not change the probability of winning the next game; the law of large numbers describes the long-run proportion over many games, not short-run corrections.</div><div class="live" data-live="streak" hidden></div></div></div></details><details class="part" id="G" open><summary>Part G <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Health workers screened a random sample of 500 people from the population, and 61 tested positive. Is 61/500 a statistic or a parameter? Identify it with correct notation. Based on Part A, 11.7% of all people test positive, so the number of positives X in 500 people is binomial with n = 500 and p = 0.117. Calculate the mean and standard deviation of X. Is 61 positives consistent with the model? Justify your answer.</p></div><div class="ans"><span class="pt">Point 9: Statistic and binomial reasoning</span><span class="pa">Answer</span>Statistic: p̂ = 61/500 = 0.122; μ = 500(0.117) = 58.5 and σ = √(500 · 0.117 · 0.883) ≈ 7.19; 61 is only about (61 − 58.5)/7.19 ≈ 0.35 SD above the mean, so 61 positives is consistent with the model.</div><div class="live" data-live="g500" hidden></div></div></div></details><details class="part" id="H" open><summary>Part H <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Determine a statistical investigative question about the screening test. Your question must include the variable and the population.</p></div><div class="ans"><span class="pt">Point 10: Investigative question</span><span class="pa">Answer</span>Names the variable (whether a person who tests positive has the disease, or test result) AND the population with "all". Example: "What proportion of all people in this population who test positive actually have the disease?"</div><div class="viz" data-viz="iq"></div></div></div></details>
+</main>
+<button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+<footer>Created and maintained by Zogovic. Run each simulation a few times: chance changes the details, never the big picture.</footer>
+<script src="../frqlab.js?v=1796410212"></script>
+<script src="f12.js?v=1796410212"></script>
+<script>(function(){
+ document.querySelectorAll('[data-lab]').forEach(el=>{const f=ZL.labs[el.dataset.lab];if(f)f(el)});
+ document.querySelectorAll('[data-viz]').forEach(el=>{const f=ZL.viz[el.dataset.viz];if(f)f(el)});
+ if(ZL.init)ZL.init();
+ let s=17;try{s=+localStorage.getItem('zfs')||17}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
+ document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
+})();</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body></html>

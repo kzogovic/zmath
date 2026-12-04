@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRQ 9 simulations · Mindfulness program for teachers · Z-AP Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--acc:#a8326e;--ok:light-dark(#1f8a4c,#4fd08a);--bad:#d9473a;--amb:#f0a020;--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:var(--acc);color:#fff;padding:16px 0 20px}
+.hero .back{color:#fff;font-weight:800;font-size:15px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 4px}
+.hero p{margin:0;max-width:75ch}
+.lvl{display:inline-block;background:#fff;color:var(--acc);font:800 13px Nunito,sans-serif;border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:3px}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:7px 0}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nav a{font:800 14px Nunito,sans-serif;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card)}
+.nav a:hover{border-color:var(--acc)}
+.nav .sz{margin-left:auto;display:flex;gap:4px}
+.nav .sz button{font:800 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:38px;min-height:34px;cursor:pointer}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0;scroll-margin-top:60px}
+.box>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.stem table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto;max-width:100%}
+.stem td,.stem th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+img{max-width:100%;height:auto}.stem img,.q img{background:#fff;border-radius:8px}
+.lab{border:2px solid var(--acc);border-radius:16px;padding:12px 14px;margin:14px 0;scroll-margin-top:60px}
+.lab>h3{font-size:22px;color:var(--acc)}
+.lab>.ln{margin:2px 0 8px;font-size:15.5px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:6px 0}
+.ctl label{display:flex;flex-direction:column;font-size:15px;min-width:160px;flex:1}
+.ctl input[type=range]{accent-color:var(--acc);height:28px}
+.ctl select{font:700 15px Nunito,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.ctl button,.steps button{font:800 15px Nunito,sans-serif;min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.ctl button.ghost,.steps .clr{background:transparent;color:inherit;border-color:var(--line)}
+.ctl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%}.stl{font-weight:800}.steps button{min-width:62px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.fig{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:12px;margin:6px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flab{font:800 14px Nunito,sans-serif;color:var(--soft);margin-top:8px}
+.out{font-size:15.5px;margin:4px 0 2px}
+.out.note{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin-top:8px}
+.part{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:16px 0;scroll-margin-top:60px}
+.part>summary{list-style:none;cursor:pointer;padding:12px 16px;font:800 22px "Baloo 2",Nunito,sans-serif;display:flex;gap:10px;align-items:center}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary::before{content:"▸";color:var(--acc)}
+.part[open]>summary::before{content:"▾"}
+.part>summary .pts{font:700 14px Nunito,sans-serif;color:var(--soft)}
+.pin{padding:0 16px 14px}
+.it{border-top:1.5px dashed var(--line);padding-top:10px;margin-top:6px}
+.it:first-child{border-top:0;margin-top:0;padding-top:0}
+.q{margin:0 0 8px}.q p{margin:0 0 6px}
+.q table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}.q td,.q th{border:1.5px solid var(--line);padding:3px 9px;text-align:center}
+.ans{background:light-dark(#eaf7ef,#183326);border:2px solid var(--ok);border-radius:12px;padding:8px 12px;margin:8px 0}
+.ans .pa{display:inline-block;background:var(--ok);color:#fff;padding:0 8px;border-radius:5px;margin-right:6px;font:800 14px Nunito,sans-serif}
+.ans .pt{font:800 13px Nunito,sans-serif;color:var(--soft);display:block;margin-bottom:2px}
+.viz{margin:8px 0}
+.live{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.live::before{content:"From your simulation: ";font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbl{border-collapse:collapse;margin:6px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.tbl td,.tbl th{border:1.5px solid var(--line);padding:3px 10px;text-align:center}
+.tbl .hl{background:light-dark(#ffe3dc,#4a1f18);font-weight:800}
+.big{font:800 26px "Baloo 2",sans-serif}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.card{width:54px;height:76px;border-radius:9px;border:2.5px solid var(--ink);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;background:var(--card)}
+.card.r{color:#d33;border-color:#d33}.card.b{color:light-dark(#111,#eee)}
+.card.dim{opacity:.25}
+.toTop{position:fixed;right:14px;bottom:14px;z-index:30;font:800 15px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.toTop,.ctl,.steps{display:none}.part{break-inside:avoid}}
+</style></head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#frq-9">← Back to FRQ 9</a> · <a class="back" href="../">All 12 simulation pages</a> · <a class="back" href="../../../">AP Statistics</a>
+<h1>FRQ 9: Mindfulness program for teachers: see it</h1><p><span class="lvl">Hard</span>See why sign-up groups mislead, compare stratified and cluster samples of the district, assign treatments within blocks, and test a do-nothing control against an active control.</p></div></header>
+<nav class="nav"><div class="wrap"><a href="#problem">The problem</a><a href="#labs">Simulations</a><a href="#A">Part A</a><a href="#B">Part B</a><a href="#C">Part C</a><a href="#D">Part D</a><a href="#E">Part E</a><a href="#F">Part F</a><a href="#G">Part G</a><a href="#H">Part H</a><a href="#I">Part I</a><span class="sz" aria-label="Text size"><button data-z="-1" aria-label="Smaller text">A−</button><button data-z="1" aria-label="Bigger text">A+</button></span></div></nav>
+<main class="wrap">
+<section class="box" id="problem"><h2>The problem</h2><div class="stem"><div class="stem"><p>A school district wants to know whether an 8-week mindfulness program reduces stress among its teachers. The district employs 2,000 teachers: 900 in elementary schools, 500 in middle schools, and 600 in high schools. Stress is measured with a standard 40-point questionnaire, where higher scores mean more stress. Teachers at different school levels are known to report different typical stress scores.</p></div>
+  </div></section>
+<section class="box" id="labs"><h2>Simulations</h2><p style="margin:0">Simulated district: 2,000 teachers in 40 schools of 50; each school has only one level. Elementary teachers are the least stressed, high school teachers the most.</p><section class="lab" id="lab-self"><h3>1 · Sign-up groups vs. random assignment: Part A</h3><p class="ln">In this simulation the program does nothing. See what each design concludes.</p><div data-lab="self"></div></section><section class="lab" id="lab-samp"><h3>2 · Stratified vs. cluster sample: Part C</h3><p class="ln">Draw each plan, then repeat both many times. Boxes are schools; colors are levels.</p><div data-lab="samp"></div></section><section class="lab" id="lab-block"><h3>3 · Randomized block design: Part D</h3><p class="ln">Blocks are school levels; half of each block gets the program.</p><div data-lab="block"></div></section><section class="lab" id="lab-placebo"><h3>4 · Active control vs. no treatment: Part F</h3><p class="ln">Compare the estimated effect of mindfulness with each kind of control group.</p><div data-lab="placebo"></div></section></section>
+<h2 style="font-size:clamp(24px,3.4vw,32px);margin:26px 0 4px">Answers to every part, with a picture</h2>
+<p style="margin:0 0 6px;color:var(--soft)">Each part shows the question, the full-credit answer, and a picture. Yellow boxes change as you run the simulations above.</p>
+<details class="part" id="A" open><summary>Part A <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>A principal suggests: "Let teachers sign up for the program if they want to, then compare their stress scores with the scores of teachers who did not sign up." Explain why this plan cannot show that the program reduces stress.</p></div><div class="ans"><span class="pt">Point 1: Self-selection and confounding</span><span class="pa">Answer</span>Explains that teachers choose whether to join, so the two groups may differ in other ways (for example, teachers who sign up may be more motivated to reduce stress, or more stressed to begin with), and those differences, not the program, could explain a difference in stress.</div><div class="live" data-live="self" hidden></div></div></div></details><details class="part" id="B" open><summary>Part B <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>A district survey asks: "Given how overworked teachers are this year, wouldn't a stress-reduction program be helpful?" Identify the problem with this question. What is its likely effect on the results?</p></div><div class="ans"><span class="pt">Point 2: Response bias</span><span class="pa">Answer</span>Identifies leading (loaded) wording that emphasizes teachers being overworked, which pushes respondents to agree, so support for the program would likely be overestimated.</div><div class="viz" data-viz="lead"></div></div></div></details><details class="part" id="C" open><summary>Part C <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>The district will select 120 teachers to participate. Justify why a stratified random sample by school level would be better than a cluster random sample of whole schools for this purpose. Then describe how to select the stratified sample.</p></div><div class="ans"><span class="pt">Point 3: Stratified vs. cluster</span><span class="pa">Answer</span>Explains that stress differs by school level, so stratifying guarantees each level is represented and gives a more precise estimate; whole schools contain only one level, so a cluster random sample could leave out a level. Selection: randomly select teachers within each level, for example 54 elementary, 30 middle, and 36 high school teachers (proportional), using a random number generator within each list.</div><div class="live" data-live="strat" hidden></div></div></div></details><details class="part" id="D" open><summary>Part D <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q"><p>The 120 selected teachers are used in an experiment.</p><p class="subq"><span class="rn">(i)</span> Describe how you would randomly assign treatments using a randomized block design with school level as the blocks.</p></div><div class="ans"><span class="pt">Point 4: Block design</span><span class="pa">Answer</span>Forms three blocks by school level; within each block, randomly assigns half of the teachers to the program and half to the control with a specific method; compares the treatments within blocks.</div><div class="live" data-live="blk" hidden></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> Explain why blocking by school level could help the district detect an effect of the program.</p></div><div class="ans"><span class="pt">Point 5: Why block</span><span class="pa">Answer</span>School level is related to stress, so blocking removes that source of variability, making a real effect of the program easier to detect.</div><div class="viz" data-viz="bv"></div></div></div></details><details class="part" id="E" open><summary>Part E <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Why can't this experiment be double-blind? Who can still be blinded, and how does that reduce bias?</p></div><div class="ans"><span class="pt">Point 6: Blinding</span><span class="pa">Answer</span>Teachers know whether they are in the program, so they cannot be blinded; the person who scores the stress questionnaires (or analyzes the data) can be blinded to group membership, so their expectations cannot affect the measurements (single-blind).</div><div class="viz" data-viz="blind"></div></div></div></details><details class="part" id="F" open><summary>Part F <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Instead of receiving nothing, teachers in the control group watch a 15-minute relaxation video each week. Compare this choice with giving the control group no treatment: which is better, and why?</p></div><div class="ans"><span class="pt">Point 7: Active control</span><span class="pa">Answer</span>An active control gives both groups weekly time and attention, so a difference in stress can be attributed to the mindfulness program itself rather than to simply receiving any program (the placebo effect).</div><div class="live" data-live="plac" hidden></div></div></div></details><details class="part" id="G" open><summary>Part G <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Determine to which teachers the results can be generalized and whether cause and effect can be concluded. Justify both answers.</p></div><div class="ans"><span class="pt">Point 8: Scope of inference</span><span class="pa">Answer</span>Because the 120 teachers were randomly selected from the district, results generalize to all 2,000 district teachers; because treatments were randomly assigned, cause and effect can be concluded.</div><div class="viz" data-viz="scope"></div></div></div></details><details class="part" id="H" open><summary>Part H <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>After 8 weeks, the mean stress score was 18.2 for the program group and 22.6 for the control group. Is the difference 4.4 a statistic or a parameter? Identify both 4.4 and the parameter of interest using correct notation.</p></div><div class="ans"><span class="pt">Point 9: Statistic vs. parameter</span><span class="pa">Answer</span>4.4 is a statistic: x̄_control − x̄_program = 22.6 − 18.2 = 4.4. The parameter is μ_control − μ_program, the true difference in mean stress for all district teachers.</div><div class="viz" data-viz="stat"></div></div></div></details><details class="part" id="I" open><summary>Part I <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Determine a statistical investigative question for this experiment. Your question must include the variables, the parameter, and the population.</p></div><div class="ans"><span class="pt">Point 10: Investigative question</span><span class="pa">Answer</span>Names the variables (treatment and stress score), the parameter (mean stress score for each treatment), AND the population with "all": all teachers in the district. Example: "For all teachers in this district, is the mean stress score lower after the mindfulness program than after the relaxation videos?"</div><div class="viz" data-viz="iq"></div></div></div></details>
+</main>
+<button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+<footer>Created and maintained by Zogovic. Run each simulation a few times: chance changes the details, never the big picture.</footer>
+<script src="../frqlab.js?v=1796410212"></script>
+<script src="f9.js?v=1796410212"></script>
+<script>(function(){
+ document.querySelectorAll('[data-lab]').forEach(el=>{const f=ZL.labs[el.dataset.lab];if(f)f(el)});
+ document.querySelectorAll('[data-viz]').forEach(el=>{const f=ZL.viz[el.dataset.viz];if(f)f(el)});
+ if(ZL.init)ZL.init();
+ let s=17;try{s=+localStorage.getItem('zfs')||17}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
+ document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
+})();</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body></html>

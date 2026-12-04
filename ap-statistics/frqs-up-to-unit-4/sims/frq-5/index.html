@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRQ 5 simulations · Sleep app experiment · Z-AP Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--acc:#b26b00;--ok:light-dark(#1f8a4c,#4fd08a);--bad:#d9473a;--amb:#f0a020;--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:var(--acc);color:#fff;padding:16px 0 20px}
+.hero .back{color:#fff;font-weight:800;font-size:15px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 4px}
+.hero p{margin:0;max-width:75ch}
+.lvl{display:inline-block;background:#fff;color:var(--acc);font:800 13px Nunito,sans-serif;border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:3px}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:7px 0}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nav a{font:800 14px Nunito,sans-serif;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card)}
+.nav a:hover{border-color:var(--acc)}
+.nav .sz{margin-left:auto;display:flex;gap:4px}
+.nav .sz button{font:800 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:38px;min-height:34px;cursor:pointer}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0;scroll-margin-top:60px}
+.box>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.stem table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto;max-width:100%}
+.stem td,.stem th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+img{max-width:100%;height:auto}.stem img,.q img{background:#fff;border-radius:8px}
+.lab{border:2px solid var(--acc);border-radius:16px;padding:12px 14px;margin:14px 0;scroll-margin-top:60px}
+.lab>h3{font-size:22px;color:var(--acc)}
+.lab>.ln{margin:2px 0 8px;font-size:15.5px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:6px 0}
+.ctl label{display:flex;flex-direction:column;font-size:15px;min-width:160px;flex:1}
+.ctl input[type=range]{accent-color:var(--acc);height:28px}
+.ctl select{font:700 15px Nunito,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.ctl button,.steps button{font:800 15px Nunito,sans-serif;min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.ctl button.ghost,.steps .clr{background:transparent;color:inherit;border-color:var(--line)}
+.ctl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%}.stl{font-weight:800}.steps button{min-width:62px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.fig{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:12px;margin:6px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flab{font:800 14px Nunito,sans-serif;color:var(--soft);margin-top:8px}
+.out{font-size:15.5px;margin:4px 0 2px}
+.out.note{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin-top:8px}
+.part{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:16px 0;scroll-margin-top:60px}
+.part>summary{list-style:none;cursor:pointer;padding:12px 16px;font:800 22px "Baloo 2",Nunito,sans-serif;display:flex;gap:10px;align-items:center}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary::before{content:"▸";color:var(--acc)}
+.part[open]>summary::before{content:"▾"}
+.part>summary .pts{font:700 14px Nunito,sans-serif;color:var(--soft)}
+.pin{padding:0 16px 14px}
+.it{border-top:1.5px dashed var(--line);padding-top:10px;margin-top:6px}
+.it:first-child{border-top:0;margin-top:0;padding-top:0}
+.q{margin:0 0 8px}.q p{margin:0 0 6px}
+.q table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}.q td,.q th{border:1.5px solid var(--line);padding:3px 9px;text-align:center}
+.ans{background:light-dark(#eaf7ef,#183326);border:2px solid var(--ok);border-radius:12px;padding:8px 12px;margin:8px 0}
+.ans .pa{display:inline-block;background:var(--ok);color:#fff;padding:0 8px;border-radius:5px;margin-right:6px;font:800 14px Nunito,sans-serif}
+.ans .pt{font:800 13px Nunito,sans-serif;color:var(--soft);display:block;margin-bottom:2px}
+.viz{margin:8px 0}
+.live{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.live::before{content:"From your simulation: ";font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbl{border-collapse:collapse;margin:6px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.tbl td,.tbl th{border:1.5px solid var(--line);padding:3px 10px;text-align:center}
+.tbl .hl{background:light-dark(#ffe3dc,#4a1f18);font-weight:800}
+.big{font:800 26px "Baloo 2",sans-serif}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.card{width:54px;height:76px;border-radius:9px;border:2.5px solid var(--ink);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;background:var(--card)}
+.card.r{color:#d33;border-color:#d33}.card.b{color:light-dark(#111,#eee)}
+.card.dim{opacity:.25}
+.toTop{position:fixed;right:14px;bottom:14px;z-index:30;font:800 15px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.toTop,.ctl,.steps{display:none}.part{break-inside:avoid}}
+</style></head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#frq-5">← Back to FRQ 5</a> · <a class="back" href="../">All 12 simulation pages</a> · <a class="back" href="../../../">AP Statistics</a>
+<h1>FRQ 5: Sleep app experiment: see it</h1><p><span class="lvl">Medium</span>Assign volunteers with and without blocking, flip coins for the matched pairs order, and watch caffeine change from extraneous to confounding.</p></div></header>
+<nav class="nav"><div class="wrap"><a href="#problem">The problem</a><a href="#labs">Simulations</a><a href="#A">Part A</a><a href="#B">Part B</a><a href="#C">Part C</a><a href="#D">Part D</a><a href="#E">Part E</a><a href="#F">Part F</a><a href="#G">Part G</a><a href="#H">Part H</a><span class="sz" aria-label="Text size"><button data-z="-1" aria-label="Smaller text">A−</button><button data-z="1" aria-label="Bigger text">A+</button></span></div></nav>
+<main class="wrap">
+<section class="box" id="problem"><h2>The problem</h2><div class="stem"><div class="stem"><p>A company claims that its relaxation app helps people sleep longer. The app plays guided breathing exercises for 15 minutes before bed. Forty volunteers agree to take part in a study: 16 are teenagers and 24 are adults. Teenagers and adults are known to sleep different amounts on average. Each participant wears a sleep tracker that records the number of minutes slept each night, and the response for each person is the average number of minutes slept per night over one week.</p></div>
+  </div></section>
+<section class="box" id="labs"><h2>Simulations</h2><p style="margin:0">Simulated volunteers: teens sleep about 110 minutes more than adults, and the app truly adds 20 minutes.</p><section class="lab" id="lab-block"><h3>1 · Randomized block design: Part B</h3><p class="ln">Assign once to see the groups, then repeat both designs many times to compare how precise they are.</p><div data-lab="block"></div></section><section class="lab" id="lab-pairs"><h3>2 · Matched pairs: random order: Part C</h3><p class="ln">Each volunteer is measured with and without the app. A coin flip decides which week comes first.</p><div data-lab="pairs"></div></section><section class="lab" id="lab-caff"><h3>3 · Caffeine: extraneous or confounding? Part E</h3><p class="ln">Switch between random assignment and a setting where app users also drink less coffee.</p><div data-lab="caff"></div></section></section>
+<h2 style="font-size:clamp(24px,3.4vw,32px);margin:26px 0 4px">Answers to every part, with a picture</h2>
+<p style="margin:0 0 6px;color:var(--soft)">Each part shows the question, the full-credit answer, and a picture. Yellow boxes change as you run the simulations above.</p>
+<details class="part" id="A" open><summary>Part A <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Identify the experimental units, the treatments, and the response variable in this study.</p></div><div class="ans"><span class="pt">Point 1: Units, treatments, response</span><span class="pa">Answer</span>Experimental units: the 40 volunteers. Treatments: using the app and not using the app. Response: average minutes of sleep per night over a week.</div><div class="viz" data-viz="units"></div></div></div></details><details class="part" id="B" open><summary>Part B <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q"><p class="subq"><span class="rn">(i)</span> Describe how the company could carry out a randomized block design using age group (teen or adult) as blocks.</p></div><div class="ans"><span class="pt">Point 2: Randomized block design</span><span class="pa">Answer</span>Separates the volunteers into a block of 16 teens and a block of 24 adults; within each block, randomly assigns half to use the app (8 teens, 12 adults) with a specific method; compares app vs. no app within each block.</div><div class="live" data-live="block" hidden></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> Explain why blocking by age group is useful in this study.</p></div><div class="ans"><span class="pt">Point 3: Why block</span><span class="pa">Answer</span>Explains that age group is related to sleep, so blocking removes that source of variability, making it easier to detect an effect of the app.</div><div class="live" data-live="blockvar" hidden></div></div></div></details><details class="part" id="C" open><summary>Part C <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Instead, the company could use a matched pairs design in which each volunteer uses the app for one week and does not use it for another week. How should the order of the two weeks be decided for each volunteer? Justify your method. What is the main advantage of this design over the block design?</p></div><div class="ans"><span class="pt">Point 4: Matched pairs</span><span class="pa">Answer</span>Randomly decides for each volunteer which week comes first (for example, a coin flip), AND explains that each person serves as their own control, removing person-to-person differences in sleep and making the app's effect easier to detect.</div><div class="live" data-live="order" hidden></div></div></div></details><details class="part" id="D" open><summary>Part D <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Participants know whether they are using the app, so the study cannot be double-blind. Who could still be blinded, and how does this help?</p></div><div class="ans"><span class="pt">Point 5: Blinding</span><span class="pa">Answer</span>The person who analyzes the sleep-tracker data (or records the results) should not know which nights were app nights, so their expectations cannot affect how the data are measured or recorded.</div><div class="viz" data-viz="blind"></div></div></div></details><details class="part" id="E" open><summary>Part E <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Caffeine intake also affects how long people sleep. Compare caffeine intake acting as an extraneous variable with caffeine intake acting as a confounding variable in this study. Then explain how random assignment helps.</p></div><div class="ans"><span class="pt">Point 6: Extraneous vs. confounding</span><span class="pa">Answer</span>Extraneous: caffeine affects sleep but is not linked to which treatment a person receives. It would be confounding if caffeine intake differed systematically between the treatments (for example, app users also cut back on coffee), so its effect could not be separated from the app's. Random assignment tends to balance caffeine intake across the treatments.</div><div class="live" data-live="caff" hidden></div></div></div></details><details class="part" id="F" open><summary>Part F <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q"><p>The company used the matched pairs design with 20 volunteers. The dotplot shows each volunteer's difference in average nightly sleep (app week minus no-app week), in minutes. For the 20 differences, mean = 21.25, standard deviation = 24.43, and median = 20.</p><img src="../../img/m7_differences.png" alt="Dotplot of 20 differences in sleep, app minus no app"><p class="subq"><span class="rn">(i)</span> Describe the distribution of the differences in context.</p></div><div class="ans"><span class="pt">Point 7: Distribution of differences</span><span class="pa">Answer</span>Describes shape (roughly symmetric or slightly skewed right, with a possible high outlier at 85 minutes), center (median about 20 minutes, mean 21.25), and variability (from −25 to 85 minutes, SD about 24.4), in context; notes most volunteers slept more with the app.</div><div class="viz" data-viz="diffs"></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> The company advertises "a 21.25-minute average increase in sleep." Is 21.25 a statistic or a parameter? Identify both 21.25 and the corresponding parameter using correct notation.</p></div><div class="ans"><span class="pt">Point 8: Statistic vs. parameter</span><span class="pa">Answer</span>21.25 is a statistic: x̄_diff = 21.25 minutes. The parameter is μ_diff, the true mean difference in sleep (app − no app).</div></div></div></details><details class="part" id="G" open><summary>Part G <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Determine to whom the results of the matched pairs study can be generalized, and whether the company can conclude that the app caused the increase in sleep. Justify both answers.</p></div><div class="ans"><span class="pt">Point 9: Scope of inference</span><span class="pa">Answer</span>Cause and effect can be concluded because the order of treatments was randomly assigned, but the results apply only to people like these volunteers, because they were not randomly selected.</div><div class="viz" data-viz="scope"></div></div></div></details><details class="part" id="H" open><summary>Part H <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Determine a statistical investigative question that the matched pairs study could answer. Your question must include the variables, the parameter, and the population.</p></div><div class="ans"><span class="pt">Point 10: Investigative question</span><span class="pa">Answer</span>Names the variables (app use and minutes of sleep), the parameter (mean difference in sleep), AND the population with "all": all people like these volunteers. Example: "For all people like these volunteers, is the mean nightly sleep greater with the app than without it?"</div><div class="viz" data-viz="iq"></div></div></div></details>
+</main>
+<button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+<footer>Created and maintained by Zogovic. Run each simulation a few times: chance changes the details, never the big picture.</footer>
+<script src="../frqlab.js?v=1796410212"></script>
+<script src="f5.js?v=1796410212"></script>
+<script>(function(){
+ document.querySelectorAll('[data-lab]').forEach(el=>{const f=ZL.labs[el.dataset.lab];if(f)f(el)});
+ document.querySelectorAll('[data-viz]').forEach(el=>{const f=ZL.viz[el.dataset.viz];if(f)f(el)});
+ if(ZL.init)ZL.init();
+ let s=17;try{s=+localStorage.getItem('zfs')||17}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
+ document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
+})();</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body></html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRQ 8 simulations · Factory quality control · Z-AP Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--acc:#b26b00;--ok:light-dark(#1f8a4c,#4fd08a);--bad:#d9473a;--amb:#f0a020;--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:var(--acc);color:#fff;padding:16px 0 20px}
+.hero .back{color:#fff;font-weight:800;font-size:15px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 4px}
+.hero p{margin:0;max-width:75ch}
+.lvl{display:inline-block;background:#fff;color:var(--acc);font:800 13px Nunito,sans-serif;border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:3px}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:7px 0}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nav a{font:800 14px Nunito,sans-serif;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card)}
+.nav a:hover{border-color:var(--acc)}
+.nav .sz{margin-left:auto;display:flex;gap:4px}
+.nav .sz button{font:800 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:38px;min-height:34px;cursor:pointer}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0;scroll-margin-top:60px}
+.box>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.stem table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto;max-width:100%}
+.stem td,.stem th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+img{max-width:100%;height:auto}.stem img,.q img{background:#fff;border-radius:8px}
+.lab{border:2px solid var(--acc);border-radius:16px;padding:12px 14px;margin:14px 0;scroll-margin-top:60px}
+.lab>h3{font-size:22px;color:var(--acc)}
+.lab>.ln{margin:2px 0 8px;font-size:15.5px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:6px 0}
+.ctl label{display:flex;flex-direction:column;font-size:15px;min-width:160px;flex:1}
+.ctl input[type=range]{accent-color:var(--acc);height:28px}
+.ctl select{font:700 15px Nunito,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.ctl button,.steps button{font:800 15px Nunito,sans-serif;min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.ctl button.ghost,.steps .clr{background:transparent;color:inherit;border-color:var(--line)}
+.ctl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%}.stl{font-weight:800}.steps button{min-width:62px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.fig{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:12px;margin:6px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flab{font:800 14px Nunito,sans-serif;color:var(--soft);margin-top:8px}
+.out{font-size:15.5px;margin:4px 0 2px}
+.out.note{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin-top:8px}
+.part{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:16px 0;scroll-margin-top:60px}
+.part>summary{list-style:none;cursor:pointer;padding:12px 16px;font:800 22px "Baloo 2",Nunito,sans-serif;display:flex;gap:10px;align-items:center}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary::before{content:"▸";color:var(--acc)}
+.part[open]>summary::before{content:"▾"}
+.part>summary .pts{font:700 14px Nunito,sans-serif;color:var(--soft)}
+.pin{padding:0 16px 14px}
+.it{border-top:1.5px dashed var(--line);padding-top:10px;margin-top:6px}
+.it:first-child{border-top:0;margin-top:0;padding-top:0}
+.q{margin:0 0 8px}.q p{margin:0 0 6px}
+.q table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}.q td,.q th{border:1.5px solid var(--line);padding:3px 9px;text-align:center}
+.ans{background:light-dark(#eaf7ef,#183326);border:2px solid var(--ok);border-radius:12px;padding:8px 12px;margin:8px 0}
+.ans .pa{display:inline-block;background:var(--ok);color:#fff;padding:0 8px;border-radius:5px;margin-right:6px;font:800 14px Nunito,sans-serif}
+.ans .pt{font:800 13px Nunito,sans-serif;color:var(--soft);display:block;margin-bottom:2px}
+.viz{margin:8px 0}
+.live{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.live::before{content:"From your simulation: ";font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbl{border-collapse:collapse;margin:6px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.tbl td,.tbl th{border:1.5px solid var(--line);padding:3px 10px;text-align:center}
+.tbl .hl{background:light-dark(#ffe3dc,#4a1f18);font-weight:800}
+.big{font:800 26px "Baloo 2",sans-serif}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.card{width:54px;height:76px;border-radius:9px;border:2.5px solid var(--ink);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;background:var(--card)}
+.card.r{color:#d33;border-color:#d33}.card.b{color:light-dark(#111,#eee)}
+.card.dim{opacity:.25}
+.toTop{position:fixed;right:14px;bottom:14px;z-index:30;font:800 15px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.toTop,.ctl,.steps{display:none}.part{break-inside:avoid}}
+</style></head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#frq-8">← Back to FRQ 8</a> · <a class="back" href="../">All 12 simulation pages</a> · <a class="back" href="../../../">AP Statistics</a>
+<h1>FRQ 8: Factory quality control: see it</h1><p><span class="lvl">Medium</span>Make 1,000 chargers, fill boxes, inspect until a defect shows up, sell chargers until the average profit settles, and move the cable mean to meet the 1% target.</p></div></header>
+<nav class="nav"><div class="wrap"><a href="#problem">The problem</a><a href="#labs">Simulations</a><a href="#A">Part A</a><a href="#B">Part B</a><a href="#C">Part C</a><a href="#D">Part D</a><a href="#E">Part E</a><a href="#F">Part F</a><a href="#G">Part G</a><a href="#H">Part H</a><span class="sz" aria-label="Text size"><button data-z="-1" aria-label="Smaller text">A−</button><button data-z="1" aria-label="Bigger text">A+</button></span></div></nav>
+<main class="wrap">
+<section class="box" id="problem"><h2>The problem</h2><div class="stem"><div class="stem"><p>A factory makes phone chargers on two machines. Machine A makes 60% of all chargers, and 3% of the chargers it makes are defective. Machine B makes the other 40%, and 8% of its chargers are defective. Whether one charger is defective does not affect whether any other charger is defective.</p>
+<p>Each charger comes with a cable. The weight of each cable is supposed to be 500 grams.</p></div>
+  </div></section>
+<section class="box" id="labs"><h2>Simulations</h2><p style="margin:0">The chargers follow the problem: Machine A makes 60% (3% defective), Machine B makes 40% (8% defective).</p><section class="lab" id="lab-make"><h3>1 · Make 1,000 chargers: Part A</h3><p class="ln">Each square is one charger. Count the defective ones and see where they came from.</p><div data-lab="make"></div></section><section class="lab" id="lab-box"><h3>2 · Boxes of 20: Part B</h3><p class="ln">Each box is binomial with n = 20 and p = 0.05.</p><div data-lab="box"></div></section><section class="lab" id="lab-insp"><h3>3 · How many to inspect? Part C</h3><p class="ln">Move n until the probability of finding at least one defective charger goes above 0.90.</p><div data-lab="insp"></div></section><section class="lab" id="lab-profit"><h3>4 · Expected profit: Part D</h3><p class="ln">The running average profit per charger settles near $3.30.</p><div data-lab="profit"></div></section><section class="lab" id="lab-cable"><h3>5 · Cable weights: Parts E and F</h3><p class="ln">Move μ to see the areas, then take samples of 25 cables to see statistics change while parameters stay fixed.</p><div data-lab="cable"></div></section></section>
+<h2 style="font-size:clamp(24px,3.4vw,32px);margin:26px 0 4px">Answers to every part, with a picture</h2>
+<p style="margin:0 0 6px;color:var(--soft)">Each part shows the question, the full-credit answer, and a picture. Yellow boxes change as you run the simulations above.</p>
+<details class="part" id="A" open><summary>Part A <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q"><p>Calculate each of the following.</p><p class="subq"><span class="rn">(i)</span> The probability that a randomly selected charger is defective.</p></div><div class="ans"><span class="pt">Point 1: Total probability</span><span class="pa">Answer</span>P(defective) = (0.60)(0.03) + (0.40)(0.08) = 0.018 + 0.032 = 0.05, using a tree, a table, or the formula.</div><div class="viz" data-viz="tree"></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> The probability that a randomly selected charger was made by Machine B, given that it is defective.</p></div><div class="ans"><span class="pt">Point 2: Reverse conditional</span><span class="pa">Answer</span>P(B given defective) = 0.032/0.05 = 0.64.</div><div class="live" data-live="bayes" hidden></div></div></div></details><details class="part" id="B" open><summary>Part B <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Overall, 5% of chargers are defective. A shipping box holds 20 chargers. Using a binomial model, calculate the probability that the box contains at most 1 defective charger and the mean number of defective chargers per box. Explain what the mean tells you in context.</p></div><div class="ans"><span class="pt">Point 3: Binomial probability and mean</span><span class="pa">Answer</span>Binomial with n = 20 and p = 0.05: P(X ≤ 1) ≈ 0.736, labeled, AND mean = 20(0.05) = 1, interpreted as a long-run average: over many boxes of 20 chargers, the average number of defective chargers per box is 1.</div><div class="live" data-live="box20" hidden></div></div></div></details><details class="part" id="C" open><summary>Part C <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>An inspector selects chargers at random. What is the smallest number of chargers she must select so that the probability of finding at least one defective charger is greater than 0.90? Justify your answer.</p></div><div class="ans"><span class="pt">Point 4: Backwards 'at least one'</span><span class="pa">Answer</span>Solves 1 − 0.95ⁿ > 0.90: n = 45, because 1 − 0.95⁴⁴ ≈ 0.895 < 0.90 and 1 − 0.95⁴⁵ ≈ 0.901 > 0.90.</div><div class="live" data-live="insp" hidden></div></div></div></details><details class="part" id="D" open><summary>Part D <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>The factory earns $4 on each good charger and loses $10 on each defective charger (P(defective) = 0.05). What is the expected profit per charger? Interpret this value in context.</p></div><div class="ans"><span class="pt">Point 5: Expected profit</span><span class="pa">Answer</span>E = 4(0.95) + (−10)(0.05) = $3.30; over many chargers, the factory earns about $3.30 per charger on average.</div><div class="live" data-live="profit" hidden></div></div></div></details><details class="part" id="E" open><summary>Part E <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q"><p>Cable weights are approximately normal with mean 500 g and standard deviation 4 g.</p><p class="subq"><span class="rn">(i)</span> What proportion of cables weigh less than 492 g or more than 508 g? Identify the distribution and its parameters in your work.</p></div><div class="ans"><span class="pt">Point 6: Normal, two tails</span><span class="pa">Answer</span>z = ±2, so P(outside 492 to 508) = 2(0.0228) ≈ 0.0455.</div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> The factory can change the mean weight but not the standard deviation. Determine the mean weight needed so that only 1% of cables weigh less than 492 g. Your work must show the percentile and z-score you use.</p></div><div class="ans"><span class="pt">Point 7: Finding μ</span><span class="pa">Answer</span>The 1st percentile has z ≈ −2.326, so 492 = μ − 2.326(4), giving μ ≈ 501.3 g.</div><div class="live" data-live="mu" hidden></div></div></div></details><details class="part" id="F" open><summary>Part F <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>A quality manager selects a random sample of 25 cables from today's production. Their mean weight is 501.8 g, and their standard deviation is 3.6 g. Is each of 501.8, 3.6, 500, and 4 a statistic or a parameter? Identify each one using correct notation, and explain why s is not exactly equal to σ.</p></div><div class="ans"><span class="pt">Point 8: Statistic vs. parameter</span><span class="pa">Answer</span>501.8 and 3.6 are statistics from today's sample: x̄ = 501.8 g and s = 3.6 g. 500 and 4 are parameters of the model for all cables: μ = 500 g and σ = 4 g. s differs from σ because of sampling variability: a sample statistic changes from sample to sample.</div><div class="live" data-live="samp" hidden></div></div></div></details><details class="part" id="G" open><summary>Part G <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>One cable in today's sample weighs 510 g. Using the model in Part E, what is the z-score of this cable, and what does it mean in context? Is a cable this heavy unusual? Justify your answer.</p></div><div class="ans"><span class="pt">Point 9: z-score and unusual</span><span class="pa">Answer</span>z = (510 − 500)/4 = 2.5: this cable weighs 2.5 standard deviations more than the mean weight of all cables. It is unusual, because a z-score beyond 2 is rare for a normal model (P(X ≥ 510) ≈ 0.006).</div><div class="viz" data-viz="z"></div></div></div></details><details class="part" id="H" open><summary>Part H <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Determine a statistical investigative question that the factory could answer by inspecting chargers. Your question must include the variable and the population.</p></div><div class="ans"><span class="pt">Point 10: Investigative question</span><span class="pa">Answer</span>Names the variable (whether a charger is defective, or cable weight) AND the population with "all": all chargers (or cables) made by this factory. Example: "What proportion of all chargers made by this factory are defective?"</div><div class="viz" data-viz="iq"></div></div></div></details>
+</main>
+<button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+<footer>Created and maintained by Zogovic. Run each simulation a few times: chance changes the details, never the big picture.</footer>
+<script src="../frqlab.js?v=1796410212"></script>
+<script src="f8.js?v=1796410212"></script>
+<script>(function(){
+ document.querySelectorAll('[data-lab]').forEach(el=>{const f=ZL.labs[el.dataset.lab];if(f)f(el)});
+ document.querySelectorAll('[data-viz]').forEach(el=>{const f=ZL.viz[el.dataset.viz];if(f)f(el)});
+ if(ZL.init)ZL.init();
+ let s=17;try{s=+localStorage.getItem('zfs')||17}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
+ document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
+})();</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body></html>

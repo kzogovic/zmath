@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRQ 4 simulations · Sports survey and the carnival wheel · Z-AP Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--acc:#2a7a46;--ok:light-dark(#1f8a4c,#4fd08a);--bad:#d9473a;--amb:#f0a020;--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:var(--acc);color:#fff;padding:16px 0 20px}
+.hero .back{color:#fff;font-weight:800;font-size:15px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 4px}
+.hero p{margin:0;max-width:75ch}
+.lvl{display:inline-block;background:#fff;color:var(--acc);font:800 13px Nunito,sans-serif;border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:3px}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:7px 0}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nav a{font:800 14px Nunito,sans-serif;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card)}
+.nav a:hover{border-color:var(--acc)}
+.nav .sz{margin-left:auto;display:flex;gap:4px}
+.nav .sz button{font:800 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:38px;min-height:34px;cursor:pointer}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0;scroll-margin-top:60px}
+.box>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.stem table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto;max-width:100%}
+.stem td,.stem th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+img{max-width:100%;height:auto}.stem img,.q img{background:#fff;border-radius:8px}
+.lab{border:2px solid var(--acc);border-radius:16px;padding:12px 14px;margin:14px 0;scroll-margin-top:60px}
+.lab>h3{font-size:22px;color:var(--acc)}
+.lab>.ln{margin:2px 0 8px;font-size:15.5px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:6px 0}
+.ctl label{display:flex;flex-direction:column;font-size:15px;min-width:160px;flex:1}
+.ctl input[type=range]{accent-color:var(--acc);height:28px}
+.ctl select{font:700 15px Nunito,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.ctl button,.steps button{font:800 15px Nunito,sans-serif;min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.ctl button.ghost,.steps .clr{background:transparent;color:inherit;border-color:var(--line)}
+.ctl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%}.stl{font-weight:800}.steps button{min-width:62px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.fig{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:12px;margin:6px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flab{font:800 14px Nunito,sans-serif;color:var(--soft);margin-top:8px}
+.out{font-size:15.5px;margin:4px 0 2px}
+.out.note{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin-top:8px}
+.part{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:16px 0;scroll-margin-top:60px}
+.part>summary{list-style:none;cursor:pointer;padding:12px 16px;font:800 22px "Baloo 2",Nunito,sans-serif;display:flex;gap:10px;align-items:center}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary::before{content:"▸";color:var(--acc)}
+.part[open]>summary::before{content:"▾"}
+.part>summary .pts{font:700 14px Nunito,sans-serif;color:var(--soft)}
+.pin{padding:0 16px 14px}
+.it{border-top:1.5px dashed var(--line);padding-top:10px;margin-top:6px}
+.it:first-child{border-top:0;margin-top:0;padding-top:0}
+.q{margin:0 0 8px}.q p{margin:0 0 6px}
+.q table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}.q td,.q th{border:1.5px solid var(--line);padding:3px 9px;text-align:center}
+.ans{background:light-dark(#eaf7ef,#183326);border:2px solid var(--ok);border-radius:12px;padding:8px 12px;margin:8px 0}
+.ans .pa{display:inline-block;background:var(--ok);color:#fff;padding:0 8px;border-radius:5px;margin-right:6px;font:800 14px Nunito,sans-serif}
+.ans .pt{font:800 13px Nunito,sans-serif;color:var(--soft);display:block;margin-bottom:2px}
+.viz{margin:8px 0}
+.live{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.live::before{content:"From your simulation: ";font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbl{border-collapse:collapse;margin:6px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.tbl td,.tbl th{border:1.5px solid var(--line);padding:3px 10px;text-align:center}
+.tbl .hl{background:light-dark(#ffe3dc,#4a1f18);font-weight:800}
+.big{font:800 26px "Baloo 2",sans-serif}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.card{width:54px;height:76px;border-radius:9px;border:2.5px solid var(--ink);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;background:var(--card)}
+.card.r{color:#d33;border-color:#d33}.card.b{color:light-dark(#111,#eee)}
+.card.dim{opacity:.25}
+.toTop{position:fixed;right:14px;bottom:14px;z-index:30;font:800 15px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.toTop,.ctl,.steps{display:none}.part{break-inside:avoid}}
+</style></head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#frq-4">← Back to FRQ 4</a> · <a class="back" href="../">All 12 simulation pages</a> · <a class="back" href="../../../">AP Statistics</a>
+<h1>FRQ 4: Sports survey and the carnival wheel: see it</h1><p><span class="lvl">Easy</span>Spin the carnival wheel until the average payout settles down, play sets of 10 and 100 spins to see the binomial distribution, and read the probabilities straight from the two-way table.</p></div></header>
+<nav class="nav"><div class="wrap"><a href="#problem">The problem</a><a href="#labs">Simulations</a><a href="#A">Part A</a><a href="#B">Part B</a><a href="#C">Part C</a><a href="#D">Part D</a><a href="#E">Part E</a><a href="#F">Part F</a><span class="sz" aria-label="Text size"><button data-z="-1" aria-label="Smaller text">A−</button><button data-z="1" aria-label="Bigger text">A+</button></span></div></nav>
+<main class="wrap">
+<section class="box" id="problem"><h2>The problem</h2><div class="stem"><div class="stem"><p>A school surveyed all 200 of its juniors and seniors about whether they play on a school sports team. The results are shown in the table.</p>
+<table class="dt"><tr><th></th><th>Plays a sport</th><th>No sport</th><th>Total</th></tr>
+<tr><th>Junior</th><td>60</td><td>50</td><td>110</td></tr><tr><th>Senior</th><td>30</td><td>60</td><td>90</td></tr>
+<tr><th>Total</th><td>90</td><td>110</td><td>200</td></tr></table>
+<p>At the school carnival, a game costs $2 to play. The player spins a wheel once. According to the game's designer, the wheel pays $5 with probability 0.2, pays $1 with probability 0.3, and pays nothing with probability 0.5. Spins are independent of each other.</p></div>
+  </div></section>
+<section class="box" id="labs"><h2>Simulations</h2><p style="margin:0">The wheel uses the designer's probabilities: $5 with 0.2, $1 with 0.3, $0 with 0.5.</p><section class="lab" id="lab-spin"><h3>1 · Spin the wheel: Part B</h3><p class="ln">The running average payout wanders at first, then settles near E(X) = $1.30.</p><div data-lab="spin"></div></section><section class="lab" id="lab-binom"><h3>2 · Count the $5 payouts: Parts C, D and E</h3><p class="ln">Each set is n spins. The bars are your results; the black dots are the exact binomial probabilities.</p><div data-lab="binom"></div></section></section>
+<h2 style="font-size:clamp(24px,3.4vw,32px);margin:26px 0 4px">Answers to every part, with a picture</h2>
+<p style="margin:0 0 6px;color:var(--soft)">Each part shows the question, the full-credit answer, and a picture. Yellow boxes change as you run the simulations above.</p>
+<details class="part" id="A" open><summary>Part A <span class="pts">3 points</span></summary><div class="pin"><div class="it"><div class="q"><p>One of the 200 students is selected at random.</p><p class="subq"><span class="rn">(i)</span> Calculate the probability that the student is a senior or plays a sport.</p></div><div class="ans"><span class="pt">Point 1: Addition rule</span><span class="pa">Answer</span>P(senior or sport) = 90/200 + 90/200 − 30/200 = 150/200 = 0.75.</div><div class="viz" data-viz="or"></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> What is the probability that the student plays a sport, given that the student is a senior?</p></div><div class="ans"><span class="pt">Point 2: Conditional probability</span><span class="pa">Answer</span>P(sport given senior) = 30/90 ≈ 0.333.</div><div class="viz" data-viz="cond"></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(iii)</span> Are the events "is a senior" and "plays a sport" independent? Justify your answer.</p></div><div class="ans"><span class="pt">Point 3: Independence</span><span class="pa">Answer</span>Not independent, because P(sport given senior) ≈ 0.333 is not equal to P(sport) = 90/200 = 0.45.</div><div class="viz" data-viz="ind"></div></div></div></details><details class="part" id="B" open><summary>Part B <span class="pts">3 points</span></summary><div class="pin"><div class="it"><div class="q"><p>Let X be the amount the wheel pays on one spin (not counting the $2 cost). Determine each of the following.</p><p class="subq"><span class="rn">(i)</span> The expected value of X.</p></div><div class="ans"><span class="pt">Point 4: Expected value</span><span class="pa">Answer</span>E(X) = 5(0.2) + 1(0.3) + 0(0.5) = $1.30.</div><div class="viz" data-viz="dist"></div><div class="live" data-live="ev" hidden></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> The standard deviation of X.</p></div><div class="ans"><span class="pt">Point 5: SD of a random variable</span><span class="pa">Answer</span>SD = √((5 − 1.3)²(0.2) + (1 − 1.3)²(0.3) + (0 − 1.3)²(0.5)) = √3.61 = $1.90.</div><div class="live" data-live="sd" hidden></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(iii)</span> The player's expected net gain per game. Then interpret it, and explain who the game favors in the long run.</p></div><div class="ans"><span class="pt">Point 6: Net gain and long run</span><span class="pa">Answer</span>Expected net gain = $1.30 − $2 = −$0.70. Over many games, players lose about $0.70 per game on average, so the game favors the carnival.</div><div class="live" data-live="net" hidden></div></div></div></details><details class="part" id="C" open><summary>Part C <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>A player plays 10 games. What is the probability that the wheel pays $5 at least 3 times? Identify the distribution and its parameters in your work.</p></div><div class="ans"><span class="pt">Point 7: Binomial</span><span class="pa">Answer</span>Binomial with n = 10 and p = 0.2: P(Y ≥ 3) = 1 − P(Y ≤ 2) ≈ 0.322, with the distribution, parameters, and event labeled.</div><div class="live" data-live="b10" hidden></div></div></div></details><details class="part" id="D" open><summary>Part D <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Assuming the designer's probabilities are correct, let Y be the number of $5 payouts in 100 spins. Calculate the mean and standard deviation of Y, and interpret the mean in context.</p></div><div class="ans"><span class="pt">Point 8: Binomial mean and SD</span><span class="pa">Answer</span>Y ~ B(100, 0.2): mean = 100(0.2) = 20 and SD = √(100 · 0.2 · 0.8) = 4, AND interprets the mean: over many sets of 100 spins, the wheel pays $5 an average of 20 times per 100 spins.</div><div class="live" data-live="m100" hidden></div></div></div></details><details class="part" id="E" open><summary>Part E <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>A student records 100 spins and finds that 29 of them paid $5. Is 0.29 a statistic or a parameter? Identify it with correct notation. Assuming the designer is right, what is the probability of getting 29 or more $5 payouts in 100 spins? Explain whether this result gives reason to doubt the designer's probability of 0.2.</p></div><div class="ans"><span class="pt">Point 9: Statistic and probability reasoning</span><span class="pa">Answer</span>Identifies 0.29 as a statistic, p̂ = 0.29 (not p); P(Y ≥ 29) = 1 − P(Y ≤ 28) ≈ 0.020 with Y ~ B(100, 0.2); because getting 29 or more $5 payouts would be unlikely (about 2%) if p = 0.2, the result gives reason to doubt the designer (the true probability may be higher).</div><div class="live" data-live="b29" hidden></div></div></div></details><details class="part" id="F" open><summary>Part F <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Determine a statistical investigative question that the student's 100 spins could help answer. Your question must include the variable and the population or process.</p></div><div class="ans"><span class="pt">Point 10: Investigative question</span><span class="pa">Answer</span>Names the variable (whether a spin pays $5) AND the process with "all": all spins of this wheel. Example: "What proportion of all spins of this carnival wheel pay $5?"</div><div class="viz" data-viz="iq"></div></div></div></details>
+</main>
+<button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+<footer>Created and maintained by Zogovic. Run each simulation a few times: chance changes the details, never the big picture.</footer>
+<script src="../frqlab.js?v=1796410212"></script>
+<script src="f4.js?v=1796410212"></script>
+<script>(function(){
+ document.querySelectorAll('[data-lab]').forEach(el=>{const f=ZL.labs[el.dataset.lab];if(f)f(el)});
+ document.querySelectorAll('[data-viz]').forEach(el=>{const f=ZL.viz[el.dataset.viz];if(f)f(el)});
+ if(ZL.init)ZL.init();
+ let s=17;try{s=+localStorage.getItem('zfs')||17}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
+ document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
+})();</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body></html>

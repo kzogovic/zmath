@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRQ 10 simulations · Changing units, reading graphs, and regression reasoning · Z-AP Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--acc:#a8326e;--ok:light-dark(#1f8a4c,#4fd08a);--bad:#d9473a;--amb:#f0a020;--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:var(--acc);color:#fff;padding:16px 0 20px}
+.hero .back{color:#fff;font-weight:800;font-size:15px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 4px}
+.hero p{margin:0;max-width:75ch}
+.lvl{display:inline-block;background:#fff;color:var(--acc);font:800 13px Nunito,sans-serif;border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:3px}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:7px 0}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nav a{font:800 14px Nunito,sans-serif;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card)}
+.nav a:hover{border-color:var(--acc)}
+.nav .sz{margin-left:auto;display:flex;gap:4px}
+.nav .sz button{font:800 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:38px;min-height:34px;cursor:pointer}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0;scroll-margin-top:60px}
+.box>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.stem table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto;max-width:100%}
+.stem td,.stem th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+img{max-width:100%;height:auto}.stem img,.q img{background:#fff;border-radius:8px}
+.lab{border:2px solid var(--acc);border-radius:16px;padding:12px 14px;margin:14px 0;scroll-margin-top:60px}
+.lab>h3{font-size:22px;color:var(--acc)}
+.lab>.ln{margin:2px 0 8px;font-size:15.5px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:6px 0}
+.ctl label{display:flex;flex-direction:column;font-size:15px;min-width:160px;flex:1}
+.ctl input[type=range]{accent-color:var(--acc);height:28px}
+.ctl select{font:700 15px Nunito,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.ctl button,.steps button{font:800 15px Nunito,sans-serif;min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.ctl button.ghost,.steps .clr{background:transparent;color:inherit;border-color:var(--line)}
+.ctl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%}.stl{font-weight:800}.steps button{min-width:62px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.fig{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:12px;margin:6px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flab{font:800 14px Nunito,sans-serif;color:var(--soft);margin-top:8px}
+.out{font-size:15.5px;margin:4px 0 2px}
+.out.note{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin-top:8px}
+.part{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:16px 0;scroll-margin-top:60px}
+.part>summary{list-style:none;cursor:pointer;padding:12px 16px;font:800 22px "Baloo 2",Nunito,sans-serif;display:flex;gap:10px;align-items:center}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary::before{content:"▸";color:var(--acc)}
+.part[open]>summary::before{content:"▾"}
+.part>summary .pts{font:700 14px Nunito,sans-serif;color:var(--soft)}
+.pin{padding:0 16px 14px}
+.it{border-top:1.5px dashed var(--line);padding-top:10px;margin-top:6px}
+.it:first-child{border-top:0;margin-top:0;padding-top:0}
+.q{margin:0 0 8px}.q p{margin:0 0 6px}
+.q table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}.q td,.q th{border:1.5px solid var(--line);padding:3px 9px;text-align:center}
+.ans{background:light-dark(#eaf7ef,#183326);border:2px solid var(--ok);border-radius:12px;padding:8px 12px;margin:8px 0}
+.ans .pa{display:inline-block;background:var(--ok);color:#fff;padding:0 8px;border-radius:5px;margin-right:6px;font:800 14px Nunito,sans-serif}
+.ans .pt{font:800 13px Nunito,sans-serif;color:var(--soft);display:block;margin-bottom:2px}
+.viz{margin:8px 0}
+.live{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.live::before{content:"From your simulation: ";font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbl{border-collapse:collapse;margin:6px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.tbl td,.tbl th{border:1.5px solid var(--line);padding:3px 10px;text-align:center}
+.tbl .hl{background:light-dark(#ffe3dc,#4a1f18);font-weight:800}
+.big{font:800 26px "Baloo 2",sans-serif}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.card{width:54px;height:76px;border-radius:9px;border:2.5px solid var(--ink);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;background:var(--card)}
+.card.r{color:#d33;border-color:#d33}.card.b{color:light-dark(#111,#eee)}
+.card.dim{opacity:.25}
+.toTop{position:fixed;right:14px;bottom:14px;z-index:30;font:800 15px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.toTop,.ctl,.steps{display:none}.part{break-inside:avoid}}
+</style></head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#frq-10">← Back to FRQ 10</a> · <a class="back" href="../">All 12 simulation pages</a> · <a class="back" href="../../../">AP Statistics</a>
+<h1>FRQ 10: Changing units, reading graphs, and regression reasoning: see it</h1><p><span class="lvl">Hard</span>Convert units and watch z stay the same, slide μ and σ to solve the battery problem, read the cumulative graph, see regression to the mean, and flip Simpson's paradox.</p></div></header>
+<nav class="nav"><div class="wrap"><a href="#problem">The problem</a><a href="#labs">Simulations</a><a href="#A">Part A</a><a href="#B">Part B</a><a href="#C">Part C</a><a href="#D">Part D</a><a href="#E">Part E</a><a href="#F">Part F</a><a href="#G">Part G</a><a href="#H">Part H</a><a href="#I">Part I</a><a href="#J">Part J</a><span class="sz" aria-label="Text size"><button data-z="-1" aria-label="Smaller text">A−</button><button data-z="1" aria-label="Bigger text">A+</button></span></div></nav>
+<main class="wrap">
+<section class="box" id="problem"><h2>The problem</h2><div class="stem"><div class="stem"><p>This question uses several short data situations from a school's statistics project. Read each part carefully; each has its own data.</p></div>
+  </div></section>
+<section class="box" id="labs"><h2>Simulations</h2><p style="margin:0">Each simulation matches one part of this multi-part question.</p><section class="lab" id="lab-units"><h3>1 · °F to °C: Part A</h3><p class="ln">Move a day's temperature. Its position in standard deviations is the same on both scales.</p><div data-lab="units"></div></section><section class="lab" id="lab-back"><h3>2 · Find μ and σ from two percentiles: Part C</h3><p class="ln">Slide μ and σ until 10% is below 300 hours and 5% is above 520 hours.</p><div data-lab="back"></div></section><section class="lab" id="lab-ogive"><h3>3 · Reading the cumulative relative frequency graph: Part F</h3><p class="ln">Move the distance and read the graph.</p><div data-lab="ogive"></div></section><section class="lab" id="lab-rtm"><h3>4 · Regression to the mean: Part G</h3><p class="ln">Change r and x. The prediction moves fewer SDs than x does.</p><div data-lab="rtm"></div></section><section class="lab" id="lab-simp"><h3>5 · Simpson's paradox: Part I</h3><p class="ln">Switch between overall and within each type of case.</p><div data-lab="simp"></div></section></section>
+<h2 style="font-size:clamp(24px,3.4vw,32px);margin:26px 0 4px">Answers to every part, with a picture</h2>
+<p style="margin:0 0 6px;color:var(--soft)">Each part shows the question, the full-credit answer, and a picture. Yellow boxes change as you run the simulations above.</p>
+<details class="part" id="A" open><summary>Part A <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Daily high temperatures for 30 days had mean 68°F, standard deviation 8.5°F, median 70°F, and IQR 12°F. The temperatures are converted to degrees Celsius with C = (F − 32)·5/9. Calculate the mean, standard deviation, median, and IQR in °C, Then explain why any day's z-score is the same in °F and in °C.</p></div><div class="ans"><span class="pt">Point 1: Transformation and z-scores</span><span class="pa">Answer</span>Mean = (68 − 32)(5/9) = 20°C; SD = 8.5(5/9) ≈ 4.72°C; median = (70 − 32)(5/9) ≈ 21.1°C; IQR = 12(5/9) ≈ 6.67°C; AND explains that each value, the mean, and the SD are all shifted and rescaled the same way, so a value's distance from the mean measured in SDs does not change.</div><div class="live" data-live="conv" hidden></div></div></div></details><details class="part" id="B" open><summary>Part B <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Maya scored 1,350 on the SAT (mean 1,050, standard deviation 200). Leo scored 29 on the ACT (mean 20.8, standard deviation 5.8). Who performed better relative to other test takers? Justify your answer.</p></div><div class="ans"><span class="pt">Point 2: Comparing z-scores</span><span class="pa">Answer</span>Maya: z = (1,350 − 1,050)/200 = 1.50. Leo: z = (29 − 20.8)/5.8 ≈ 1.41. Maya performed better relative to other test takers because her z-score is larger.</div><div class="viz" data-viz="sat"></div></div></div></details><details class="part" id="C" open><summary>Part C <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Battery lifetimes are approximately normal. Ten percent of batteries last less than 300 hours, and 5% last more than 520 hours. Determine the mean and standard deviation of the battery lifetimes.</p></div><div class="ans"><span class="pt">Point 3: Finding μ and σ</span><span class="pa">Answer</span>Sets up μ − 1.2816σ = 300 and μ + 1.6449σ = 520, and solves: σ ≈ 75.2 hours and μ ≈ 396.3 hours.</div><div class="live" data-live="back" hidden></div></div></div></details><details class="part" id="D" open><summary>Part D <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Household incomes (in thousands of dollars) for 25 families: minimum 22, Q1 38, median 45, Q3 52, maximum 72, mean 46.5, standard deviation 12. Classify the maximum as an outlier or not, using the 1.5 × IQR rule and using the rule that an outlier is more than 2 standard deviations from the mean. Explain why the two rules can disagree.</p></div><div class="ans"><span class="pt">Point 4: Outlier rules</span><span class="pa">Answer</span>IQR rule: upper fence 52 + 1.5(14) = 73, so 72 is not an outlier. 2-SD rule: 46.5 + 2(12) = 70.5, so 72 is an outlier. The rules disagree because the IQR rule uses quartiles, which are resistant, while the mean and SD are pulled by skewness and extreme values; the 2-SD rule assumes a roughly normal shape.</div><div class="viz" data-viz="inc"></div></div></div></details><details class="part" id="E" open><summary>Part E <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>The histogram and boxplot show the final exam scores of 40 students. Identify a feature that the histogram shows but the boxplot hides, and describe why the median of 79.5 is a poor summary of a typical score.</p><img src="../../img/h9_hist_box.png" alt="Histogram and boxplot of 40 exam scores"></div><div class="ans"><span class="pt">Point 5: Histogram vs. boxplot</span><span class="pa">Answer</span>The histogram shows a bimodal distribution, with clusters near 55–65 and 80–90 and a gap around 70–75; the boxplot hides the clusters and the gap. The median (79.5) falls at the edge of the upper cluster, so it does not describe the typical score of either group.</div><div class="viz" data-viz="bim"></div></div></div></details><details class="part" id="F" open><summary>Part F <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>The cumulative relative frequency graph shows the distance from home to school for 200 students. Estimate the median distance, and estimate the percentage of students who live more than 8 miles from school.</p><img src="../../img/h9_ogive.png" alt="Cumulative relative frequency graph of distance to school"></div><div class="ans"><span class="pt">Point 6: Cumulative graph</span><span class="pa">Answer</span>Median ≈ 5.6 miles (where the cumulative relative frequency reaches 0.50, between 4 and 6 miles; accept 5 to 6) AND about 27% live more than 8 miles away (1 − 0.73).</div><div class="live" data-live="ogive" hidden></div></div></div></details><details class="part" id="G" open><summary>Part G <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>For a random sample of students, x = weekly study hours (x̄ = 12, sₓ = 3) and y = final exam score (ȳ = 80, s_y = 10), with r = 0.6. Calculate the slope and y-intercept of the least-squares regression line. Then, for a student who studies 18 hours, how many standard deviations above the mean is the predicted exam score, and why is it less than 2?</p></div><div class="ans"><span class="pt">Point 7: Slope from summary statistics</span><span class="pa">Answer</span>b = r(s_y/sₓ) = 0.6(10/3) = 2 and a = 80 − 2(12) = 56, so ŷ = 56 + 2x. A student at 18 hours is 2 SDs above the mean in x, and the predicted score (92) is 0.6 × 2 = 1.2 SDs above the mean in y, AND explains that because |r| < 1, predictions are pulled toward the mean (regression to the mean).</div><div class="live" data-live="rtm" hidden></div></div></div></details><details class="part" id="H" open><summary>Part H <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>For data on an app's weekly downloads, r = 0.968. Using the scatterplot and residual plot, justify whether a linear model is appropriate, even though r is so large.</p><img src="../../img/h10_curve.png" alt="Scatterplot and curved residual plot of app downloads"></div><div class="ans"><span class="pt">Point 8: Curved residual plot</span><span class="pa">Answer</span>The residual plot shows a clear curved (U-shaped) pattern, so a linear model is not appropriate; r only measures the strength of a linear relationship and can be high for curved data.</div><div class="viz" data-viz="curve"></div></div></div></details><details class="part" id="I" open><summary>Part I <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Hospital A: 570 of 600 mild-case patients and 120 of 200 severe-case patients survived. Hospital B: 196 of 200 mild-case patients and 420 of 600 severe-case patients survived. What is each hospital's overall survival rate? Compare the hospitals within each type of case, and describe why the overall comparison is misleading.</p></div><div class="ans"><span class="pt">Point 9: Simpson's paradox</span><span class="pa">Answer</span>Overall: A = 690/800 ≈ 86.3%, B = 616/800 = 77%. Within each type, B is better (mild: 98% vs. 95%; severe: 70% vs. 60%). The overall comparison is misleading because A treats mostly mild cases (600 of 800) and B mostly severe cases, so severity is a lurking variable.</div><div class="live" data-live="simp" hidden></div></div></div></details><details class="part" id="J" open><summary>Part J <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Determine a statistical investigative question using the distance data from Part F. Your question must include the variable and the population.</p></div><div class="ans"><span class="pt">Point 10: Investigative question</span><span class="pa">Answer</span>Names the variable (distance from home to school) AND the population with "all": all students at this school. Example: "What is the median distance from home to school for all students at this school?"</div><div class="viz" data-viz="iq"></div></div></div></details>
+</main>
+<button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+<footer>Created and maintained by Zogovic. Run each simulation a few times: chance changes the details, never the big picture.</footer>
+<script src="../frqlab.js?v=1796410212"></script>
+<script src="f10.js?v=1796410212"></script>
+<script>(function(){
+ document.querySelectorAll('[data-lab]').forEach(el=>{const f=ZL.labs[el.dataset.lab];if(f)f(el)});
+ document.querySelectorAll('[data-viz]').forEach(el=>{const f=ZL.viz[el.dataset.viz];if(f)f(el)});
+ if(ZL.init)ZL.init();
+ let s=17;try{s=+localStorage.getItem('zfs')||17}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
+ document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
+})();</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body></html>

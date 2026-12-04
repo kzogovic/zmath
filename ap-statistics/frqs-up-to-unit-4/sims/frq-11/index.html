@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRQ 11 simulations · Flu shot reminders: design, two-way tables, and probability · Z-AP Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--acc:#a8326e;--ok:light-dark(#1f8a4c,#4fd08a);--bad:#d9473a;--amb:#f0a020;--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:var(--acc);color:#fff;padding:16px 0 20px}
+.hero .back{color:#fff;font-weight:800;font-size:15px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 4px}
+.hero p{margin:0;max-width:75ch}
+.lvl{display:inline-block;background:#fff;color:var(--acc);font:800 13px Nunito,sans-serif;border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:3px}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:7px 0}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nav a{font:800 14px Nunito,sans-serif;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card)}
+.nav a:hover{border-color:var(--acc)}
+.nav .sz{margin-left:auto;display:flex;gap:4px}
+.nav .sz button{font:800 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:38px;min-height:34px;cursor:pointer}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0;scroll-margin-top:60px}
+.box>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.stem table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto;max-width:100%}
+.stem td,.stem th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+img{max-width:100%;height:auto}.stem img,.q img{background:#fff;border-radius:8px}
+.lab{border:2px solid var(--acc);border-radius:16px;padding:12px 14px;margin:14px 0;scroll-margin-top:60px}
+.lab>h3{font-size:22px;color:var(--acc)}
+.lab>.ln{margin:2px 0 8px;font-size:15.5px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:6px 0}
+.ctl label{display:flex;flex-direction:column;font-size:15px;min-width:160px;flex:1}
+.ctl input[type=range]{accent-color:var(--acc);height:28px}
+.ctl select{font:700 15px Nunito,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.ctl button,.steps button{font:800 15px Nunito,sans-serif;min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.ctl button.ghost,.steps .clr{background:transparent;color:inherit;border-color:var(--line)}
+.ctl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%}.stl{font-weight:800}.steps button{min-width:62px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.fig{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:12px;margin:6px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flab{font:800 14px Nunito,sans-serif;color:var(--soft);margin-top:8px}
+.out{font-size:15.5px;margin:4px 0 2px}
+.out.note{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin-top:8px}
+.part{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:16px 0;scroll-margin-top:60px}
+.part>summary{list-style:none;cursor:pointer;padding:12px 16px;font:800 22px "Baloo 2",Nunito,sans-serif;display:flex;gap:10px;align-items:center}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary::before{content:"▸";color:var(--acc)}
+.part[open]>summary::before{content:"▾"}
+.part>summary .pts{font:700 14px Nunito,sans-serif;color:var(--soft)}
+.pin{padding:0 16px 14px}
+.it{border-top:1.5px dashed var(--line);padding-top:10px;margin-top:6px}
+.it:first-child{border-top:0;margin-top:0;padding-top:0}
+.q{margin:0 0 8px}.q p{margin:0 0 6px}
+.q table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}.q td,.q th{border:1.5px solid var(--line);padding:3px 9px;text-align:center}
+.ans{background:light-dark(#eaf7ef,#183326);border:2px solid var(--ok);border-radius:12px;padding:8px 12px;margin:8px 0}
+.ans .pa{display:inline-block;background:var(--ok);color:#fff;padding:0 8px;border-radius:5px;margin-right:6px;font:800 14px Nunito,sans-serif}
+.ans .pt{font:800 13px Nunito,sans-serif;color:var(--soft);display:block;margin-bottom:2px}
+.viz{margin:8px 0}
+.live{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.live::before{content:"From your simulation: ";font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbl{border-collapse:collapse;margin:6px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.tbl td,.tbl th{border:1.5px solid var(--line);padding:3px 10px;text-align:center}
+.tbl .hl{background:light-dark(#ffe3dc,#4a1f18);font-weight:800}
+.big{font:800 26px "Baloo 2",sans-serif}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.card{width:54px;height:76px;border-radius:9px;border:2.5px solid var(--ink);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;background:var(--card)}
+.card.r{color:#d33;border-color:#d33}.card.b{color:light-dark(#111,#eee)}
+.card.dim{opacity:.25}
+.toTop{position:fixed;right:14px;bottom:14px;z-index:30;font:800 15px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.toTop,.ctl,.steps{display:none}.part{break-inside:avoid}}
+</style></head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#frq-11">← Back to FRQ 11</a> · <a class="back" href="../">All 12 simulation pages</a> · <a class="back" href="../../../">AP Statistics</a>
+<h1>FRQ 11: Flu shot reminders: design, two-way tables, and probability: see it</h1><p><span class="lvl">Hard</span>Explore the two-way table by picking random patients, simulate the binomial count, see age turn from extraneous to confounding, and assign reminders within age blocks.</p></div></header>
+<nav class="nav"><div class="wrap"><a href="#problem">The problem</a><a href="#labs">Simulations</a><a href="#A">Part A</a><a href="#B">Part B</a><a href="#C">Part C</a><a href="#D">Part D</a><a href="#E">Part E</a><a href="#F">Part F</a><a href="#G">Part G</a><a href="#H">Part H</a><span class="sz" aria-label="Text size"><button data-z="-1" aria-label="Smaller text">A−</button><button data-z="1" aria-label="Bigger text">A+</button></span></div></nav>
+<main class="wrap">
+<section class="box" id="problem"><h2>The problem</h2><div class="stem"><div class="stem"><p>A health clinic has 20,000 adult patients. To learn whether text-message reminders increase flu shots, the clinic selects a random sample of 1,000 patients and randomly assigns 500 of them to receive a text reminder and 500 to receive no reminder. By the end of the flu season, the clinic records whether each patient got a flu shot.</p>
+<table class="dt"><tr><th></th><th>Got a flu shot</th><th>No flu shot</th><th>Total</th></tr>
+<tr><th>Text reminder</th><td>312</td><td>188</td><td>500</td></tr>
+<tr><th>No reminder</th><td>285</td><td>215</td><td>500</td></tr>
+<tr><th>Total</th><td>597</td><td>403</td><td>1,000</td></tr></table></div>
+  </div></section>
+<section class="box" id="labs"><h2>Simulations</h2><p style="margin:0">The 1,000 patients and their results match the clinic's table.</p><section class="lab" id="lab-table"><h3>1 · The two-way table: Parts C and D</h3><p class="ln">Compare the groups, then pick random patients to estimate the conditional probabilities.</p><div data-lab="table"></div></section><section class="lab" id="lab-binom"><h3>2 · Twelve reminded patients: Part E</h3><p class="ln">Each sample is 12 patients who got a reminder; each gets a shot with probability 0.624.</p><div data-lab="binom"></div></section><section class="lab" id="lab-age"><h3>3 · Age: extraneous or confounding? Part F</h3><p class="ln">Compare random assignment with texting mostly older patients.</p><div data-lab="age"></div></section><section class="lab" id="lab-block"><h3>4 · A randomized block design: Part H</h3><p class="ln">Split the patients into age blocks, then randomly assign reminders within each block.</p><div data-lab="block"></div></section></section>
+<h2 style="font-size:clamp(24px,3.4vw,32px);margin:26px 0 4px">Answers to every part, with a picture</h2>
+<p style="margin:0 0 6px;color:var(--soft)">Each part shows the question, the full-credit answer, and a picture. Yellow boxes change as you run the simulations above.</p>
+<details class="part" id="A" open><summary>Part A <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Determine a statistical investigative question that this study is designed to answer. Your question must include the variables, the parameters being compared, and the population.</p></div><div class="ans"><span class="pt">Point 1: Investigative question</span><span class="pa">Answer</span>Names the variables (reminder or not; flu shot or not), the parameters (the proportions who get a flu shot with and without reminders), AND the population with "all": all adult patients of this clinic. Example: "For all adult patients of this clinic, is the proportion who get a flu shot higher with text reminders than without?"</div><div class="viz" data-viz="iq"></div></div></div></details><details class="part" id="B" open><summary>Part B <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Identify the experimental units, the treatments, and the response variable.</p></div><div class="ans"><span class="pt">Point 2: Units, treatments, response</span><span class="pa">Answer</span>Units: the 1,000 patients. Treatments: text reminder vs. no reminder. Response: whether the patient got a flu shot.</div><div class="viz" data-viz="units"></div></div></div></details><details class="part" id="C" open><summary>Part C <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Calculate the proportion of patients in each group who got a flu shot, using correct notation for each value. Then compare the two groups in context.</p></div><div class="ans"><span class="pt">Point 3: Conditional proportions</span><span class="pa">Answer</span>p̂_R = 312/500 = 0.624 and p̂_N = 285/500 = 0.570 (statistics, with hats), AND a comparison in context: a greater proportion of patients who received a reminder got a flu shot.</div><div class="viz" data-viz="prop"></div></div></div></details><details class="part" id="D" open><summary>Part D <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q"><p>One of the 1,000 patients is selected at random.</p><p class="subq"><span class="rn">(i)</span> What is the probability that the patient received a reminder, given that the patient got a flu shot?</p></div><div class="ans"><span class="pt">Point 4: Conditional probability</span><span class="pa">Answer</span>P(reminder | shot) = 312/597 ≈ 0.523.</div><div class="live" data-live="cond" hidden></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> Are the events "received a reminder" and "got a flu shot" independent? Justify your answer.</p></div><div class="ans"><span class="pt">Point 5: Independence</span><span class="pa">Answer</span>Not independent: P(shot | reminder) = 0.624 is not equal to P(shot) = 597/1,000 = 0.597 (or another correct comparison).</div><div class="live" data-live="ind" hidden></div></div></div></details><details class="part" id="E" open><summary>Part E <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q"><p>Suppose that 62.4% of all patients who receive a reminder get a flu shot. A nurse randomly selects 12 patients who received a reminder. Let X be the number of these 12 patients who got a flu shot.</p><p class="subq"><span class="rn">(i)</span> Determine the probability that at least 9 of the 12 patients got a flu shot. Identify the distribution of X and its parameters in your work.</p></div><div class="ans"><span class="pt">Point 6: Binomial probability</span><span class="pa">Answer</span>X ~ B(12, 0.624) (binary, independent, n = 12 fixed, same p); P(X ≥ 9) = 1 − P(X ≤ 8) ≈ 0.280.</div><div class="live" data-live="b9" hidden></div></div><div class="it"><div class="q"><p class="subq"><span class="rn">(ii)</span> Calculate the mean and standard deviation of X, and interpret the mean in context.</p></div><div class="ans"><span class="pt">Point 7: Mean and SD</span><span class="pa">Answer</span>μ = 12(0.624) ≈ 7.49 and σ = √(12 · 0.624 · 0.376) ≈ 1.68, AND interprets the mean: over many random samples of 12 reminded patients, the average number who get a flu shot is about 7.49.</div><div class="live" data-live="bm" hidden></div></div></div></details><details class="part" id="F" open><summary>Part F <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Older patients are more likely to get flu shots. Explain why age is an extraneous variable rather than a confounding variable in this study, and describe what would have to happen for age to become confounding.</p></div><div class="ans"><span class="pt">Point 8: Extraneous vs. confounding</span><span class="pa">Answer</span>Age affects whether a patient gets a shot, but random assignment balances ages between the reminder and no-reminder groups, so age is not linked to the treatment: extraneous. It would be confounding if one group had systematically older patients (for example, if older patients had been put in the reminder group), so the effects of age and reminders could not be separated.</div><div class="live" data-live="age" hidden></div></div></div></details><details class="part" id="G" open><summary>Part G <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>To which patients can the results be generalized, and can the reminders be said to cause the difference? Justify both answers.</p></div><div class="ans"><span class="pt">Point 9: Scope of inference</span><span class="pa">Answer</span>Random sample from the clinic's patient list → generalize to all 20,000 adult patients of this clinic. Random assignment of reminders → the reminders can be said to cause the difference.</div><div class="viz" data-viz="scope"></div></div></div></details><details class="part" id="H" open><summary>Part H <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q"><p>Next year the clinic wants to use a randomized block design with age group (under 50 or 50 and older) as blocks. Describe how the clinic should assign the treatments.</p></div><div class="ans"><span class="pt">Point 10: Block design</span><span class="pa">Answer</span>Separate the 1,000 patients into the two age blocks; within EACH block, randomly assign half (or about half) to reminders and the rest to no reminder (for example, by numbering and using a random number generator); compare the groups within each block.</div><div class="live" data-live="blk" hidden></div></div></div></details>
+</main>
+<button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+<footer>Created and maintained by Zogovic. Run each simulation a few times: chance changes the details, never the big picture.</footer>
+<script src="../frqlab.js?v=1796410212"></script>
+<script src="f11.js?v=1796410212"></script>
+<script>(function(){
+ document.querySelectorAll('[data-lab]').forEach(el=>{const f=ZL.labs[el.dataset.lab];if(f)f(el)});
+ document.querySelectorAll('[data-viz]').forEach(el=>{const f=ZL.viz[el.dataset.viz];if(f)f(el)});
+ if(ZL.init)ZL.init();
+ let s=17;try{s=+localStorage.getItem('zfs')||17}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
+ document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
+})();</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body></html>
