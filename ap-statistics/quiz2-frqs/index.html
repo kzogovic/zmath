@@ -76,7 +76,30 @@ img{display:block}
 }
 @media screen and (max-width:700px){.page,.deep{padding:20px 16px}.row{flex-wrap:wrap}}
 @media print{.navband{display:none}}
-</style></head><body>
+/* QUIZ2-UI */
+@media screen{
+ .page,.deep{zoom:var(--z,1.15)}
+ .deep .pt{padding:0;border-left-width:4px}
+ .deep details.ptd>summary{list-style:none;cursor:pointer;padding:8px 10px 8px 34px;position:relative;border-radius:4px}
+ .deep details.ptd>summary::-webkit-details-marker{display:none}
+ .deep details.ptd>summary::before{content:"▸";position:absolute;left:10px;top:7px;font-size:15pt;color:#0b3d6e}
+ .deep details.ptd[open]>summary::before{content:"▾"}
+ .deep details.ptd>summary:hover{background:#eef3fa}
+ .deep details.ptd>summary .lab{margin:0;display:inline}
+ .deep details.ptd>summary .hint{font:400 9pt "DejaVu Sans",Arial,sans-serif;color:#667;margin-left:8px}
+ .deep details.ptd[open]>summary .hint{display:none}
+ .deep details.ptd>.ptbody{padding:0 10px 8px 12px}
+ .solbar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+ .solbar button,.tools button{font:700 14px "DejaVu Sans",Arial,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:2px solid #0b3d6e;background:#fff;color:#0b3d6e;cursor:pointer}
+ .solbar button:focus-visible,.tools button:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+ .tools{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:78px;z-index:50;display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+ .tools .lbl{font:700 11px "DejaVu Sans",Arial,sans-serif;color:#555;text-align:center}
+ .tools .row{display:flex;gap:6px}
+ .tools button{min-width:46px;padding:0 8px}
+}
+@media screen and (max-width:700px){.page,.deep{zoom:1}.tools{bottom:74px}.page table.d{display:block;overflow-x:auto;max-width:100%}.page img{max-width:100%;height:auto}.page .row{flex-wrap:wrap}.top{flex-wrap:wrap;gap:4px}}
+@media print{.tools,.solbar{display:none}.deep details.ptd>summary::before{content:none}}
+/* /QUIZ2-UI */</style></head><body>
 <div class="navband">
 <a class="back" href="../">← AP Statistics</a>
 <h1>Quiz 2 FRQs for test up to Unit 4</h1>
@@ -229,7 +252,7 @@ img{display:block}
 <h1>FRQ 3 Solutions: Airline Overbooking</h1>
 <div class="cols"><div class="pt"><div class="lab">Point 1 · Part A (i): Investigative question</div>
 <div class="model"><span class="mlab">Perfect answer</span> "For all SkyLine flights of this regional jet with 160 tickets sold, what is the mean number of ticketed passengers who show up?" Variable: number of ticketed passengers who show up on a flight.</div>
-<div class="blk"><span class="h">Step by step</span><ol><li><b>Variable</b>: the number (or proportion) of ticketed passengers who show up on a flight.</li><li><b>Population</b> with "all": all SkyLine flights of this jet with 160 tickets sold.</li><li><b>Goal</b>: a mean, typical value, or proportion.</li></ol></div>
+<div class="blk"><span class="h">Step by step</span><ol><li><b>Variable</b>: the number of ticketed passengers who show up on a flight.</li><li><b>Population</b> with "all": all SkyLine flights of this jet with 160 tickets sold.</li><li><b>Goal</b>: the <b>mean</b> number of ticketed passengers who show up.</li></ol></div>
 <div class="blk"><span class="h">Why it works</span> The new CED requires the question to name what is measured and the whole population, so the reader knows exactly what data to collect and who the answer applies to.</div>
 <div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>About one flight</li><li>No "all"</li><li>A yes/no question with one fixed answer</li></ul></div>
 </div><div class="pt"><div class="lab">Point 2 · Part A (ii): Stratified random sample</div>
@@ -254,9 +277,9 @@ img{display:block}
 <div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>Naming "same probability" or "fixed n"</li><li>Correct condition but no effect on the probability</li><li>"The model overestimates"</li></ul></div>
 </div><div class="pt"><div class="lab">Point 6 · Part C (ii): P(overbooked)</div>
 <div class="model"><span class="mlab">Perfect answer</span> X = number of ticketed passengers who show up; X is binomial with n = 160 and p = 0.90. P(overbooked) = P(X ≥ 151) = 1 − P(X ≤ 150) ≈ 0.0359.</div>
-<div class="blk"><span class="h">Step by step</span><ol><li>Define X and name the model: X ~ binomial(n = 160, p = 0.90).</li><li>"Overbooked" = more than 150 show up = <b>X ≥ 151</b>.</li><li>Use the complement: P(X ≥ 151) = 1 − P(X ≤ 150) ≈ <span class="ans">0.0359</span>.</li></ol></div>
-<div class="blk"><span class="h">Why it works</span> Calculator syntax alone is not communication. Write the distribution, the parameters and the event in words or symbols, then the answer. (TI: 1 − binomcdf(160, 0.9, 150).)</div>
-<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>P(X ≥ 150) ≈ 0.0569 (150 passengers still fit)</li><li>Unlabeled "binomcdf(160, .9, 150)"</li><li>Using a normal model without justification</li></ul></div>
+<div class="blk"><span class="h">Step by step</span><ol><li><b>Define X and name the model</b>: X = the number of ticketed passengers who show up. X ~ binomial(<b>n = 160</b>, <b>p = 0.90</b>). n is 160 because 160 tickets were sold: each ticket holder is one trial (shows up or not). p is 0.90, the chance each one shows up.</li><li><b>Find the event</b>: the jet has 150 seats. If 150 or fewer show up, everyone sits. If <b>151 or more</b> show up, someone has no seat. So "overbooked" = <b>X ≥ 151</b>.</li><li><b>Use the complement</b>: P(X ≥ 151) = 1 − P(X ≤ 150).</li><li><b>Calculator</b>: binomcdf(n = 160, p = 0.9, x = 150) gives P(X ≤ 150), the chance that everyone fits. 1 − binomcdf(160, 0.9, 150) ≈ <span class="ans">0.0359</span>.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> binomcdf always adds up "x <b>or fewer</b>": P(X ≤ x). We want "151 or more," so we take the opposite of "150 or fewer." That is why <b>x = 150</b> in the calculator: it is the <b>last number that is NOT overbooked</b> (the number of seats). <b>n stays 160</b>, the number of tickets sold; it is never 150. Calculator syntax alone is not communication: write the distribution, n, p and the event, then the answer.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>P(X ≥ 150) ≈ 0.0670: this includes flights where exactly 150 show up, but then all 150 passengers fit in the 150 seats, so those flights are not overbooked.</li><li>Using n = 150 (the seats) instead of n = 160 (the tickets): n is how many people could show up.</li><li>1 − binomcdf(160, 0.9, 151) ≈ 0.0174: that is P(X ≥ 152), one too many.</li><li>Unlabeled "binomcdf(160, .9, 150)" with no distribution, n, p or event written.</li></ul></div>
 </div><div class="pt"><div class="lab">Point 7 · Part D (i): 165 tickets</div>
 <div class="model"><span class="mlab">Perfect answer</span> With n = 165 and p = 0.90, P(X ≥ 151) ≈ 0.311. Because 0.311 > 0.05, selling 165 tickets does not meet the airline's policy.</div>
 <div class="blk"><span class="h">Step by step</span><ol><li>New model: X ~ binomial(n = 165, p = 0.90); mean 148.5, close to 150.</li><li>P(X ≥ 151) ≈ <b>0.311</b>.</li><li>Compare to the policy: 0.311 &gt; 0.05 → <span class="ans">does not meet the policy</span>.</li></ol></div>
@@ -288,4 +311,51 @@ img{display:block}
 @media print{#toTop{display:none}}
 </style>
 <script>{const b=document.getElementById('toTop');const f=()=>b.classList.toggle('show',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}</script>
-</body></html>
+<div class="tools" role="group" aria-label="Text size">
+<div class="lbl">Text size</div>
+<div class="row"><button type="button" id="zDown" aria-label="Smaller text">A−</button><button type="button" id="zUp" aria-label="Larger text">A+</button></div>
+<button type="button" id="zReset">Reset</button>
+</div>
+<script>
+{
+/* text size */
+const steps=[1,1.15,1.3,1.45,1.6,1.8,2];let z=window.innerWidth>700?1.15:1;
+try{const v=parseFloat(localStorage.getItem('quiz2-zoom'));if(v>=1&&v<=2)z=v}catch(e){}
+const apply=()=>{document.documentElement.style.setProperty('--z',z);try{localStorage.setItem('quiz2-zoom',z)}catch(e){}};
+const near=()=>steps.reduce((a,b)=>Math.abs(b-z)<Math.abs(a-z)?b:a);
+document.getElementById('zUp').onclick=()=>{const i=steps.indexOf(near());z=steps[Math.min(steps.length-1,i+1)];apply()};
+document.getElementById('zDown').onclick=()=>{const i=steps.indexOf(near());z=steps[Math.max(0,i-1)];apply()};
+document.getElementById('zReset').onclick=()=>{z=1.15;apply()};
+apply();
+/* each scoring point becomes a dropdown */
+document.querySelectorAll('.deep').forEach(sol=>{
+  const pts=[...sol.querySelectorAll(':scope > .pt, :scope .cols > .pt')];
+  pts.forEach(pt=>{
+    const lab=pt.querySelector('.lab');if(!lab)return;
+    const d=document.createElement('details');d.className='ptd';
+    const s=document.createElement('summary');s.appendChild(lab);
+    const h=document.createElement('span');h.className='hint';h.textContent='click to open';s.appendChild(h);
+    const body=document.createElement('div');body.className='ptbody';
+    while(pt.firstChild)body.appendChild(pt.firstChild);
+    d.appendChild(s);d.appendChild(body);pt.appendChild(d);
+  });
+  const bar=document.createElement('div');bar.className='solbar';
+  bar.innerHTML='<button type="button" data-a="open">Open all parts</button><button type="button" data-a="close">Close all parts</button>';
+  bar.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;sol.querySelectorAll('details.ptd').forEach(x=>x.open=a==='open')};
+  const h1=sol.querySelector('h1');h1.after(bar);
+});
+/* opening a jump link to a solution keeps parts closed; printing opens everything */
+addEventListener('beforeprint',()=>document.querySelectorAll('details.ptd').forEach(x=>x.open=true));
+}
+</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ once("zmVisit","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body>
+</html>
