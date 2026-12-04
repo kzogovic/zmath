@@ -40,7 +40,7 @@ button.on{background:var(--ink);color:var(--bg)}
 <header class="hero"><div class="wrap">
 <a href="../" style="color:#fff;font-weight:800;font-size:15px">← Quiz 2 FRQs</a>
 <h1>SkyLine overbooking: will everyone get a seat?</h1>
-<p>The jet has <b>150 seats</b>. SkyLine sells <b>160 tickets</b>, and each ticketed passenger shows up with probability <b>0.90</b>. If more than 150 show up, the flight is overbooked and the extra passengers get a $400 voucher. <a href="#parts">See each part of FRQ 3 ↓</a></p>
+<p>The jet has <b>150 seats</b>. SkyLine sells <b>160 tickets</b>, and each ticketed passenger shows up with probability <b>0.90</b>. If more than 150 show up, the flight is overbooked and the extra passengers get a $400 voucher. <a href="#live">Answers to FRQ 3 ↓</a> · <a href="#parts">See each part ↓</a></p>
 </div></header>
 
 <style>
@@ -144,6 +144,25 @@ td.hi{font-weight:800}
 .flow span{border:2px solid var(--ink);border-radius:10px;padding:6px 10px;background:var(--bg)}
 .flow span.cf{border-color:var(--red);color:var(--red)}
 </style>
+
+<style>
+.live{background:var(--card);border:3px solid var(--grn);border-radius:18px;padding:16px 18px;margin:26px 0 8px}
+.live h2{font-size:clamp(26px,3.6vw,34px);margin:0 0 4px}
+.live .sub{color:var(--soft);font-size:15px;margin:0 0 8px}
+.la{border-top:2px solid var(--line);padding:10px 0}
+.la h3{font-size:20px;margin:0 0 4px}
+.la h3 span{display:inline-block;background:var(--grn);color:#fff;border-radius:7px;padding:0 8px;margin-right:6px;font-size:16px}
+.la p{margin:3px 0}
+.la .ys{background:light-dark(#eef4fc,#1d2c44);border-left:4px solid var(--sky);border-radius:6px;padding:5px 10px;margin-top:6px;font-size:15.5px}
+.la .ys b.t{color:var(--sky)}
+.la .n{background:light-dark(#fff2a8,#4a3f12);padding:0 4px;border-radius:4px;font-weight:800}
+</style>
+<section class="live" id="live">
+<h2>Answers to FRQ 3</h2>
+<p class="sub">The answer for every part, as it goes on the answer key. Under each one, <b>From your simulation</b> shows the same idea with the flights and samples on this page, and changes as you run more.</p>
+<div class="btns"><button id="lvReset">Set up the FRQ: 160 tickets, fly 1,000 flights</button><button id="lvMore">Fly 1,000 more</button></div>
+<div id="liveA"></div>
+</section>
 <section class="parts" id="parts">
 <h2>Part by part: see each answer</h2>
 
@@ -287,6 +306,7 @@ function refresh(){
   if(F){const k=flights.filter(x=>x>=151).length;$('sP').textContent=fix(k/F);$('sPt').textContent=`${k.toLocaleString()} of ${F.toLocaleString()} flights overbooked`}
   else{$('sP').textContent='–';$('sPt').textContent=''}
   hDraw();
+  if(typeof liveDraw==='function')liveDraw();
 }
 
 /* A(ii) flights grid */
@@ -301,6 +321,7 @@ function mark(sel,label){
   const c=[0,0,0];sel.forEach(i=>c[T[i]]++);
   $('stab').insertAdjacentHTML('afterbegin',`<tr><td>${label}</td><td class="hi">${c[0]}</td><td class="hi">${c[1]}</td><td class="hi">${c[2]}</td></tr>`);
   while($('stab').rows.length>6)$('stab').deleteRow(6);
+  lastSample={label,c};liveDraw();
 }
 $('strat').onclick=()=>mark([...pick(idx(0),12),...pick(idx(1),10),...pick(idx(2),8)],'Stratified');
 $('srs').onclick=()=>mark(pick(T.map((_,i)=>i),30),'SRS #'+(++srsN));
@@ -354,7 +375,7 @@ $('grpRun').onclick=()=>{
   const pr=a=>a.filter(x=>x>=151).length/a.length;
   $('gbars').innerHTML=[['Independent: SD',sd(gInd),10,'var(--sky)',2],['Groups of 4: SD',sd(gGrp),10,'var(--pm)',2],['Independent: P(overbooked)',pr(gInd),0.4,'var(--sky)',3],['Groups of 4: P(overbooked)',pr(gGrp),0.4,'var(--pm)',3]]
     .map(([l,v,mx,col,d])=>`<div class="bar"><span>${l}</span><div class="tr"><div class="f" style="width:${Math.min(100,v/mx*100)}%;background:${col}"></div></div><span class="v">${v.toFixed(d)}</span></div>`).join('');
-  gDraw();
+  gDraw();liveDraw();
 };
 
 /* C(ii) binomial with tail */
@@ -411,6 +432,39 @@ function eDraw(){
   g+=`<text transform="translate(13 ${(p.t+H-p.b)/2}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">Show-up %</text>`;
   es.innerHTML=g;
 }
+
+
+/* ---------- answers + live notes ---------- */
+let lastSample=null;
+function liveDraw(){
+  const H=x=>`<span class="n">${x}</span>`, F=flights.length, k=flights.filter(x=>x>=151).length;
+  const ys=t=>`<div class="ys"><b class="t">From your simulation:</b> ${t}</div>`;
+  const ex=tail(N,151,0.9);
+  let a2=lastSample?`your last ${lastSample.label==='Stratified'?'stratified sample':'simple random sample'} had ${H(lastSample.c[0])} morning, ${H(lastSample.c[1])} afternoon and ${H(lastSample.c[2])} evening flights. ${lastSample.label==='Stratified'?'A stratified sample always has 12, 10 and 8.':'Press the SRS button again: these counts change every time, which is why an SRS gives a more variable estimate.'}`:'press the sample buttons in Part A (ii) below.';
+  let c1;
+  if(gInd.length){const sd=a=>{const m=a.reduce((s,x)=>s+x,0)/a.length;return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))},pr=a=>a.filter(x=>x>=151).length/a.length;
+    c1=`with independent passengers the SD was ${H(sd(gInd).toFixed(2))} and P(overbooked) was ${H(pr(gInd).toFixed(3))}; with groups of 4 the SD was ${H(sd(gGrp).toFixed(2))} and P(overbooked) was ${H(pr(gGrp).toFixed(3))}. More spread, more overbooked flights.`}
+  else c1='press "Fly 2,000 flights each way" in Part C (i) below to compare independent passengers with groups of 4.';
+  let c2;
+  if(!F)c2='fly some flights at the top of the page.';
+  else if(N!==160)c2=`the slider is at ${H(N)} tickets. Set it to 160 (or press "Set up the FRQ" above) to check this part.`;
+  else c2=`${H(k.toLocaleString())} of ${H(F.toLocaleString())} flights were overbooked, so the simulation estimates P(overbooked) ≈ ${H((k/F).toFixed(4))}, close to the exact 0.0359${F<500?' (fly more flights to get closer)':''}.`;
+  const d1=N===165&&F?`${H(k.toLocaleString())} of ${H(F.toLocaleString())} flights with 165 tickets were overbooked: ${H((k/F).toFixed(3))}, close to the exact 0.311.`:`move the slider to 165 and fly 1,000 flights: about 3 in 10 flights end up overbooked.`;
+  const d2=`the slider is at ${H(N)} tickets: P(X ≥ 151) = ${H(ex.toFixed(4))}, which ${ex<0.05?'<b>meets</b>':'<b>does not meet</b>'} the 5% policy${F?`; ${H(k.toLocaleString())} of your ${F.toLocaleString()} flights at this setting were overbooked (${(k/F).toFixed(4)})`:''}.`;
+  $('liveA').innerHTML=`
+  <div class="la"><h3><span>A (i)</span>Investigative question</h3><p>"For all SkyLine flights of this regional jet with 160 tickets sold, what is the mean number of ticketed passengers who show up?" Variable: the number of ticketed passengers who show up on a flight. Population: all SkyLine flights of this jet with 160 tickets sold.</p></div>
+  <div class="la"><h3><span>A (ii)</span>Stratified random sample</h3><p>Separate the 600 flights into three strata by time of day. Number the morning flights 1–240, afternoon 1–210 and evening 1–150, and use a random number generator to select 12 different morning, 10 different afternoon and 8 different evening flights (ignoring repeats). Show-up counts are likely similar within a time of day but different between times (business vs. vacation travelers), so stratifying reduces the variability of the estimate of the mean compared with an SRS of 30.</p>${ys(a2)}</div>
+  <div class="la"><h3><span>B (i)</span>z-score</h3><p>z = (153 − 143.6)/3.9 ≈ <b>2.41</b>. The flight with 153 passengers had a number of passengers who showed up about 2.41 standard deviations above the mean of the 30 sampled flights.</p>${ys('in the Part B (i) picture below, the red dot (153) sits between the +2 SD and +3 SD lines: 9.4 passengers above the mean.')}</div>
+  <div class="la"><h3><span>B (ii)</span>Consistent with the model?</h3><p>Under the model, μ = np = 160(0.90) = 144 passengers and σ = √(160(0.90)(0.10)) ≈ 3.79 passengers. The sample mean (143.6) and standard deviation (3.9) are very close to 144 and 3.79, so the sample results are consistent with the binomial model.</p>${ys(F&&N===160?(()=>{const m=flights.reduce((a,x)=>a+x,0)/F,sd=Math.sqrt(flights.reduce((a,x)=>a+(x-m)**2,0)/Math.max(1,F-1));return `your ${F.toLocaleString()} simulated flights had mean ${H(m.toFixed(1))} and SD ${H(sd.toFixed(2))}, also close to 144 and 3.79.`})():'fly flights with 160 tickets to see their mean and SD next to 144 and 3.79.')}</div>
+  <div class="la"><h3><span>C (i)</span>Which condition is violated?</h3><p>This could violate the <b>independence</b> condition: whether one passenger shows up is related to whether others in the same group show up. Outcomes in groups make the number who show up more variable than the binomial model predicts, so the airline would likely <b>underestimate</b> the probability that a flight is overbooked.</p>${ys(c1)}</div>
+  <div class="la"><h3><span>C (ii)</span>P(overbooked)</h3><p>X = number of ticketed passengers who show up; X is binomial with n = 160 and p = 0.90. P(overbooked) = P(X ≥ 151) = 1 − P(X ≤ 150) ≈ <b>0.0359</b>.</p>${ys(c2)}</div>
+  <div class="la"><h3><span>D (i)</span>165 tickets</h3><p>With n = 165 and p = 0.90, P(X ≥ 151) ≈ <b>0.311</b>. Because 0.311 &gt; 0.05, selling 165 tickets does not meet the airline's policy.</p>${ys(d1)}</div>
+  <div class="la"><h3><span>D (ii)</span>Greatest number of tickets</h3><p>For n = 160, P(X ≥ 151) ≈ 0.0359 &lt; 0.05, which meets the policy. For n = 161, P(X ≥ 151) ≈ 0.0639 &gt; 0.05, which does not. So the greatest number of tickets SkyLine can sell is <b>160</b>.</p>${ys(d2)}</div>
+  <div class="la"><h3><span>E (i)</span>Slope</h3><p>For each increase of $1 in a route's average ticket price, the <b>predicted</b> percentage of ticketed passengers who show up increases by 0.032 percentage points.</p>${ys('in the Part E picture below, $100 more on the line means 3.2 percentage points higher (100 × 0.032).')}</div>
+  <div class="la"><h3><span>E (ii)</span>Causation?</h3><p>The conclusion is <b>not justified</b>. The data come from an observational study; prices were not randomly assigned to routes, so the association does not show cause and effect. For example, higher-priced routes may carry more business travelers, who are more likely to show up regardless of price.</p></div>`;
+}
+$('lvReset').onclick=()=>{const t=$('tix');t.value=160;t.dispatchEvent(new Event('input'));many(1000);document.getElementById('live').scrollIntoView({behavior:'smooth'})};
+$('lvMore').onclick=()=>many(1000);
 
 const all=()=>{hDraw();zDraw();gDraw();bDraw();dDraw();eDraw()};
 const ro=new ResizeObserver(all);[hs,zs,gs,bs,ds,es].forEach(s=>ro.observe(s));

@@ -148,10 +148,12 @@ RESOURCES.newfrq = {
     {title:"Quiz 2 FRQs for test up to unit 4", fold:"open", items:[
       {t:"FRQ 1: Collect the Cards", by:"Mrs. Zogovic · Unit 4 (simulation and probability)", u:"quiz2-frqs/#frq-1", p:"quiz 2", d:"Investigative question, designing a simulation with random numbers, estimating and interpreting a probability, exact probability with the multiplication rule, law of large numbers. Full solutions included."},
       {t:"FRQ 3: Airline Overbooking", by:"Mrs. Zogovic · Units 1–4", u:"quiz2-frqs/#frq-3", p:"quiz 2", d:"Investigative question, stratified random sample, z-score, binomial mean and SD, independence condition, binomial probabilities, backwards binomial problem, slope and causation. Full solutions included."},
-      {t:"Airline Overbooking Simulation", by:"Interactive · for FRQ 3", u:"quiz2-frqs/airline-simulation/", p:"quiz 2", d:"Fly flights with 160 tickets for 150 seats, see the binomial distribution, the stratified sample, the z-score, groups breaking independence, and how many tickets meet the 5% policy."},
-      {t:"Cereal Cards Simulation", by:"Interactive · for FRQ 1", u:"quiz2-frqs/cards-simulation/", p:"quiz 2", d:"Open cereal boxes, collect the 5 cards, watch the random-number tape, run 1,000 trials, and see every part of FRQ 1 drawn out with its answer."},
       {t:"Printable FRQs 1 and 3: full solutions (PDF)", by:"Question page, then perfect answers, steps, reasons and common mistakes", u:"quiz2-frqs/FRQ-1-and-3-Full-Solutions.pdf", p:"pdf", d:"13 pages. Print the question pages for students and keep the solutions as the key."},
       {t:"Printable FRQs 1 and 3: short solutions (PDF)", by:"Question on the front, solution on the back", u:"quiz2-frqs/FRQ-1-and-3-Short-Solutions.pdf", p:"pdf", d:"4 pages: print double-sided for 2 sheets."}
+    ]},
+    {title:"Quiz 2 extras: simulations", fold:"open", items:[
+      {t:"Cereal Cards Simulation", by:"Interactive · for FRQ 1", u:"quiz2-frqs/cards-simulation/", p:"extra", d:"Open cereal boxes, collect the 5 cards, watch the random-number tape, run 1,000 trials, and see every part of FRQ 1 drawn out with its answer."},
+      {t:"Airline Overbooking Simulation", by:"Interactive · for FRQ 3", u:"quiz2-frqs/airline-simulation/", p:"extra", d:"Fly flights with 160 tickets for 150 seats, see the binomial distribution, the stratified sample, the z-score, groups breaking independence, and how many tickets meet the 5% policy."}
     ]}
   ]
 };
@@ -167,7 +169,7 @@ function resSection(id, term){
   const cards = groups.map(g=>{
     if(!g.fold) return `<div class="rescard"><h3>${esc(g.title)}</h3><ul>${g.items.map(plain).join("")}</ul></div>`;
     const open = (g.fold==="open"||term) ? " open" : "";
-    return `<div class="rescard"><details class="resfold"${open}><summary><h3>${esc(g.title)}</h3><span class="cnt">${g.items.length} FRQs and resources · click to show or hide</span></summary><ul>${g.items.map(folded).join("")}</ul></details></div>`;
+    return `<div class="rescard"><details class="resfold"${open}><summary><h3>${esc(g.title)}</h3><span class="cnt">${g.items.length} items · click to show or hide</span></summary><ul>${g.items.map(folded).join("")}</ul></details></div>`;
   }).join("");
   return (term?"":`<div class="callout">${R.callout}</div>`) + `<div class="resgrid">${cards}</div>`;
 }
