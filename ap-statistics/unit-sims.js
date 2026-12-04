@@ -16,7 +16,7 @@ function binom(n,p){let k=0;for(let i=0;i<n;i++)if(Math.random()<p)k++;return k}
 const f=(x,d=3)=>(+x).toFixed(d);
 function svgFig(el,h){const d=document.createElement('div');d.className='sfig';d.style.height=(h||260)+'px';d.innerHTML='<svg></svg>';el.appendChild(d);return d.firstChild}
 function axis(W,H,p,xs,lo,hi,step,lab,c,fmt){let g=`<line x1="${p.l}" x2="${W-p.r}" y1="${H-p.b}" y2="${H-p.b}" stroke="${c}" stroke-width="2"/>`;
-  for(let v=lo;v<=hi+1e-9;v+=step)g+=`<text x="${xs(v)}" y="${H-p.b+17}" text-anchor="middle" font-size="12" fill="${c}">${fmt?fmt(v):+v.toFixed(3)}</text>`;
+  for(let v=Math.ceil(lo/step-1e-9)*step;v<=hi+1e-9;v+=step)g+=`<text x="${xs(v)}" y="${H-p.b+17}" text-anchor="middle" font-size="12" fill="${c}">${fmt?fmt(v):+v.toFixed(3)}</text>`;
   if(lab)g+=`<text x="${(p.l+W-p.r)/2}" y="${H-3}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">${lab}</text>`;return g}
 function hist(svg,vals,lo,hi,nb,curve,lab,opt){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const p={l:14,r:14,t:16,b:40},c=ink(),bw=(hi-lo)/nb,xs=v=>p.l+(v-lo)/(hi-lo)*(W-p.l-p.r);
   const cnt=new Array(nb).fill(0);vals.forEach(v=>{const i=Math.floor((v-lo)/bw);if(i>=0&&i<nb)cnt[i]++});const N=vals.length||1;
@@ -41,10 +41,10 @@ function phat(el){
   const c=controls(el,`<label>True proportion p = <b data-v="p">0.62</b><input type="range" min="0.02" max="0.98" step="0.01" value="0.62" data-i="p"></label><label>Sample size n = <b data-v="n">100</b><input type="range" min="10" max="1000" step="10" value="100" data-i="n"></label>`+STEPS());
   const svg=svgFig(el,260),o=out(el);let vals=[];
   const P=()=>+$q(c,'[data-i=p]').value,Nn=()=>+$q(c,'[data-i=n]').value;
-  function draw(){const p=P(),n=Nn(),sd=Math.sqrt(p*(1-p)/n);hist(svg,vals,0,1,Math.min(100,Math.max(25,Math.round(1/Math.max(sd,1e-3)/1.5))),vals.length?(x=>npdf((x-p)/sd)/sd):null,'p̂ = sample proportion',{step:.1,fmt:v=>v.toFixed(1)});
+  function draw(){const p=P(),n=Nn(),sd=Math.sqrt(p*(1-p)/n);const kb=Math.max(1,Math.round(sd*n/3)),bw=kb/n,lo0=-0.5/n,nb=Math.ceil((1+1/n)/bw);hist(svg,vals,lo0,lo0+nb*bw,nb,vals.length?(x=>npdf((x-p)/sd)/sd):null,'p̂ = sample proportion',{step:.1,fmt:v=>v.toFixed(1)});
     const lc1=n*p,lc2=n*(1-p),ok=lc1>=10&&lc2>=10;
     let s=`<b>Formula:</b> mean of p̂ = p = ${f(p,2)}, SD = √(p(1 − p)/n) = ${f(sd,4)}. <b>Large counts:</b> np = ${f(lc1,1)}, n(1 − p) = ${f(lc2,1)} → <b style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'both ≥ 10, so the shape is approximately normal':'not both ≥ 10, so the shape is NOT approximately normal'}</b>.`;
-    if(vals.length){const m=vals.reduce((a,b)=>a+b,0)/vals.length,s2=Math.sqrt(vals.reduce((a,b)=>a+(b-m)**2,0)/(vals.length-1));s+=`<br><b>Your ${vals.length.toLocaleString()} sample${vals.length>1?'s':''}:</b> mean of p̂ = ${f(m,4)}${vals.length>1?`, SD of p̂ = ${f(s2,4)}`:''}.${last(vals,v=>'p̂ = '+f(v,3))} The curve is the normal model: the more samples, the closer the bars get to it.`}
+    if(vals.length){const m=vals.reduce((a,b)=>a+b,0)/vals.length,s2=Math.sqrt(vals.reduce((a,b)=>a+(b-m)**2,0)/(vals.length-1));s+=`<br><b>Your ${vals.length.toLocaleString()} sample${vals.length>1?'s':''}:</b> mean of p̂ = ${f(m,4)}${vals.length>1?`, SD of p̂ = ${f(s2,4)}`:''}.${last(vals,v=>'p̂ = '+f(v,3))} ${ok?'The curve is the normal model: with more samples the bars match it more closely.':'<b>The normal curve does not fit here</b>: the bars stay skewed no matter how many samples you take. Only a bigger n fixes the shape.'}`}
     o.innerHTML=s}
   c.oninput=e=>{const i=e.target.dataset.i;if(i){$q(c,`[data-v=${i}]`).textContent=e.target.value;vals=[];draw()}};
   stepper(c,k=>{const p=P(),n=Nn();for(let i=0;i<k;i++)vals.push(binom(n,p)/n)},()=>{vals=[]},draw);
