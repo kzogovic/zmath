@@ -118,6 +118,20 @@ const RESOURCES = {
 RESOURCES.newfrq = {
   callout: `<b>New exam format:</b> each FRQ has lettered parts with sub-parts (i), (ii), (iii) and 10 one-point scoring criteria, like the sample questions in College Board's revised course framework. Every FRQ includes scoring guidelines that show what earns each point and what does not. <a href="frqs-up-to-unit-4/">Open all 12 FRQs up to Unit 4 →</a>`,
   groups: [
+    {title:"Units 5 + 6 · Sampling and inference for proportions", fold:"open", items:[
+      {t:"1 · Sampling distribution of p̂", by:"Key ideas · simulation · 3 practice examples", u:"units-5-6/#t1", p:"topic", d:"Mean and SD of p̂, the 10% and large counts conditions, and probabilities about p̂."},
+      {t:"2 · Confidence interval for p", by:"Key ideas · 100-interval simulation · 3 examples", u:"units-5-6/#t2", p:"topic", d:"One-proportion z interval, interpreting the interval and the confidence level, margin of error and sample size."},
+      {t:"3 · Significance test for p", by:"Key ideas · P-value simulation · 3 examples", u:"units-5-6/#t3", p:"topic", d:"Hypotheses, conditions with p₀, the z statistic, P-values, conclusions, Type I and II errors and power."},
+      {t:"4 · Two proportions", by:"Key ideas · simulation · 2 examples", u:"units-5-6/#t4", p:"topic", d:"Sampling distribution of p̂₁ − p̂₂, two-proportion intervals and tests with pooling, and scope of inference."},
+      {t:"Class handout: Units 5 + 6 (PDF)", by:"Key ideas and practice problems for all 4 topics, answer key at the end", u:"units-5-6/Units-5-and-6-Proportions-Handout.pdf", p:"pdf", d:"11 pages: print for class."}
+    ]},
+    {title:"Units 5 + 7 · Sampling and inference for means", fold:"open", items:[
+      {t:"1 · Sampling distribution of x̄ and the CLT", by:"Key ideas · CLT simulation · 3 examples", u:"units-5-7/#t1", p:"topic", d:"Mean and SD of x̄, the Central Limit Theorem, and when a normal model is (and is not) appropriate."},
+      {t:"2 · Confidence interval for μ (t interval)", by:"Key ideas · t vs. z and 100-interval simulations · 2 examples", u:"units-5-7/#t2", p:"topic", d:"Why t, finding t*, conditions, one-sample and paired t intervals, interpretation."},
+      {t:"3 · Significance test for μ (t test)", by:"Key ideas · P-value on a t curve · 2 examples", u:"units-5-7/#t3", p:"topic", d:"One-sample and paired t tests: hypotheses, t statistic, df, P-value and conclusion."},
+      {t:"4 · Two means (two-sample t)", by:"Key ideas · simulation · 3 examples", u:"units-5-7/#t4", p:"topic", d:"Two-sample t intervals and tests, calculator vs. conservative df, and paired vs. two-sample."},
+      {t:"Class handout: Units 5 + 7 (PDF)", by:"Key ideas and practice problems for all 4 topics, answer key at the end", u:"units-5-7/Units-5-and-7-Means-Handout.pdf", p:"pdf", d:"9 pages: print for class."}
+    ]},
     {title:"Study guides", items:[
       {t:"Study Guides for Every FRQ Topic", by:"Mrs. Zogovic · 22 topics", u:"study/", p:"study", d:"Definitions, step-by-step methods, solved examples with graphs, posters, study cards, and Easy · Medium · Advanced practice with new problems every time."}
     ]},

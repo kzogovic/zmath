@@ -251,7 +251,6 @@ td.tp{font-family:"Baloo 2",sans-serif;letter-spacing:1px;overflow-wrap:anywhere
 <b>Which questions earn the points?</b>
 <ul class="ck">
 <li class="y"><b>✓</b>"For all customers who collect these cards, what is the mean number of boxes needed to get all 5 cards?"</li>
-<li class="y"><b>✓</b>"For all customers who collect these cards, what is the probability of needing 10 or fewer boxes?"</li>
 <li class="n"><b>✗</b>"How many different cards are there?" The answer is always 5; nothing varies.</li>
 <li class="n"><b>✗</b>"How many boxes did Jordan need?" One person, not a population.</li>
 </ul>
@@ -534,7 +533,7 @@ function liveDraw(){
   }
   const b3=last?`<p class="ex">Example from your last trial: ${last.seq.join(', ')} → all five numbers appeared at number ${last.n}, so record <b>${last.n} boxes</b>.</p>`:'';
   el.innerHTML=`
-  <div class="la"><h3><span>A</span>Investigative question</h3><p>"For all customers who collect the cards from this cereal, what is the probability that a customer needs 10 or fewer boxes to get all 5 cards?" Variable: the <b>number of boxes</b> needed to collect all 5 cards. Population: <b>all customers</b> who collect these cards.</p><p class="ex">A mean question also earns the points: "…what is the mean number of boxes needed to get all 5 cards?"</p></div>
+  <div class="la"><h3><span>A</span>Investigative question</h3><p>"For all customers who collect the cards from this cereal, what is the mean number of boxes a customer needs to buy to get all 5 cards?" Variable: the <b>number of boxes</b> needed to collect all 5 cards. Population: <b>all customers</b> who collect these cards.</p></div>
   <div class="la"><h3><span>B (i)</span>Assign numbers</h3><p>Assign the integers 1 to 5 to the five cards, one per card: 1 = Fox, 2 = Owl, 3 = Bear, 4 = Otter, 5 = Hawk. Each integer is equally likely, just like each card.</p></div>
   <div class="la"><h3><span>B (ii)</span>Generate and record</h3><p>Use a random number generator to produce integers from 1 to 5, one at a time, <b>allowing repeats</b>. Each integer is one box. Write down each integer in order.</p></div>
   <div class="la"><h3><span>B (iii)</span>When the trial ends</h3><p>Stop as soon as all five integers 1–5 have appeared at least once. Record <b>how many integers were generated</b>: that is the number of boxes for the trial.</p>${b3}</div>
