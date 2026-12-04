@@ -127,7 +127,7 @@ RESOURCES.newfrq = {
     {title:"FRQs 7–12", items:[
       {t:"AP Statistics Practice FRQs (Set 2): FRQs 7–12", by:"Mrs. Zogovic", u:"https://claude.ai/artifact/8iWeyMwqLFvnWK7ptmxSsc", p:"set 2", d:"Six more practice FRQs, starting with Units 1 and 2 and adding later units, with full solutions."}
     ]},
-    {title:"FRQs up to Unit 4", items:[
+    {title:"FRQs up to Unit 4", fold:"closed", items:[
       {t:"FRQ 1: Cafeteria survey and pizza taste test", by:"Easy · Unit 3 (collecting data)", u:"frqs-up-to-unit-4/#frq-1", p:"easy", d:"Practices 1 and 2. Sampling methods, Convenience, wording, and nonresponse bias, Completely randomized design, Control group, Blinding, Scope of inference."},
       {t:"FRQ 2: Study hours and test scores", by:"Easy · Unit 2 (two-variable data) with Unit 1", u:"frqs-up-to-unit-4/#frq-2", p:"easy", d:"Practices 3 and 4. Describing association, Slope and intercept, Residual, r², s, Residual plot."},
       {t:"FRQ 3: Phones in bed and sleep (two-way table)", by:"Easy · Unit 2 (two-way tables) with Units 3 and 4", u:"frqs-up-to-unit-4/#frq-3", p:"easy", d:"Two-way table, conditional proportions, association, statistic vs. parameter, probability rules, independence, confounding, generalization, investigative question."},
@@ -141,7 +141,7 @@ RESOURCES.newfrq = {
       {t:"FRQ 11: Flu shot reminders: design, two-way tables, and probability", by:"Hard · Unit 3 (experiments) with Units 2 and 4", u:"frqs-up-to-unit-4/#frq-11", p:"hard", d:"Experimental units and treatments, conditional proportions with notation, conditional probability, independence, binomial, extraneous vs. confounding, scope, block design, investigative question."},
       {t:"FRQ 12: Medical screening and a card game", by:"Hard · Unit 4 (probability and simulation)", u:"frqs-up-to-unit-4/#frq-12", p:"hard", d:"Practices 2, 3, and 4. Reverse conditional (Bayes), Repeated independent tests, Independent vs. mutually exclusive, Drawing without replacement, Fair price, SD of a random variable."}
     ]},
-    {title:"Quiz 2 FRQs for test up to unit 4", items:[
+    {title:"Quiz 2 FRQs for test up to unit 4", fold:"open", items:[
       {t:"FRQ 1: Collect the Cards", by:"Mrs. Zogovic · Unit 4 (simulation and probability)", u:"quiz2-frqs/#frq-1", p:"quiz 2", d:"Investigative question, designing a simulation with random numbers, estimating and interpreting a probability, exact probability with the multiplication rule, law of large numbers. Full solutions included."},
       {t:"FRQ 3: Airline Overbooking", by:"Mrs. Zogovic · Units 1–4", u:"quiz2-frqs/#frq-3", p:"quiz 2", d:"Investigative question, stratified random sample, z-score, binomial mean and SD, independence condition, binomial probabilities, backwards binomial problem, slope and causation. Full solutions included."},
       {t:"Cereal Cards Simulation", by:"Interactive · for FRQ 1", u:"quiz2-frqs/cards-simulation/", p:"quiz 2", d:"Open cereal boxes, collect the 5 cards, watch the random-number tape, then run 1,000 trials and see the estimate of P(10 or fewer boxes) settle near 0.52."},
@@ -157,7 +157,13 @@ function resSection(id, term){
   const hit = it => !term || (it.t+" "+it.by+" "+it.d).toLowerCase().includes(term);
   const groups = R.groups.map(g=>({...g, items:g.items.filter(hit)})).filter(g=>g.items.length);
   if(!groups.length) return "";
-  const cards = groups.map(g=>`<div class="rescard"><h3>${esc(g.title)}</h3><ul>${g.items.map(it=>`<li><a href="${it.u}" target="_blank" rel="noopener">${esc(it.t)}</a><span class="price ${it.p}">${it.p}</span><br><span class="by">${esc(it.by)}</span><p>${esc(it.d)}</p></li>`).join("")}</ul></div>`).join("");
+  const plain = it=>`<li><a href="${it.u}" target="_blank" rel="noopener">${esc(it.t)}</a><span class="price ${it.p}">${it.p}</span><br><span class="by">${esc(it.by)}</span><p>${esc(it.d)}</p></li>`;
+  const folded = it=>`<li class="fi"><details><summary><span class="chev" aria-hidden="true"></span><a href="${it.u}" target="_blank" rel="noopener">${esc(it.t)}</a><span class="price ${it.p}">${it.p}</span></summary><span class="by">${esc(it.by)}</span><p>${esc(it.d)}</p></details></li>`;
+  const cards = groups.map(g=>{
+    if(!g.fold) return `<div class="rescard"><h3>${esc(g.title)}</h3><ul>${g.items.map(plain).join("")}</ul></div>`;
+    const open = (g.fold==="open"||term) ? " open" : "";
+    return `<div class="rescard"><details class="resfold"${open}><summary><h3>${esc(g.title)}</h3><span class="cnt">${g.items.length} FRQs and resources · click to show or hide</span></summary><ul>${g.items.map(folded).join("")}</ul></details></div>`;
+  }).join("");
   return (term?"":`<div class="callout">${R.callout}</div>`) + `<div class="resgrid">${cards}</div>`;
 }
 
