@@ -331,7 +331,7 @@ window.A2PRO={has,boxHTML,bind,sheet:u=>SHEET[u]||"",count:u=>(G[u]?((G[u].sat||
 (function(){
 const STR=[["Start & Tools","#111",["formulas","cheats","practice","sat","resources","toolkit"]],
   ["Linear Algebra","#c2571a",["unit-1","systems","unit-13"]],
-  ["Polynomials","#1d4e89",["unit-2","factor","div","unit-3","unit-4","poly"]],
+  ["Polynomials","#1d4e89",["unit-2","factor","div","unit-3","unit-4","poly","solve"]],
   ["Functions","#6a3d9a",["unit-5","unit-6","unit-7","unit-9","unit-11"]],
   ["Discrete & Data","#0f7a6c",["unit-8","unit-14","unit-10","unit-12"]]];
 let last=null;

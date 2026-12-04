@@ -197,10 +197,11 @@ details.fold>.grid,details.fold>.cs,details.fold>.quiz,details.fold>.sat,details
 <script src="frac.js?v=1794835224"></script>
 <script src="factor.js?v=1795445000"></script>
 <script src="division.js?v=1794835224"></script>
-<script src="pro.js?v=1794835224"></script>
+<script src="pro.js?v=1796500000"></script>
+<script src="solve.js?v=1796500000"></script>
 <script src="syslab.js?v=1795449000"></script>
 <script src="methods.js?v=1795449000"></script>
-<script src="mcard.js?v=1795451500"></script>
+<script src="mcard.js?v=1796500000"></script>
 <script src="sys3.js?v=1795445000"></script>
 <script src="mathfix.js?v=1794835224"></script>
 <script>
@@ -218,6 +219,7 @@ const UNITS = [
   {id:"unit-13", chapter:"Chapter XIII", short:"Matrices", name:"Unit 13: Matrices", sub:"Dimensions, operations, multiplication, determinants, inverses, transformations, and solving systems with AX = B"},
   {id:"unit-4", chapter:"Chapter IV", short:"Polynomial Functions", name:"Unit 4: Polynomial Functions", sub:"End behavior, multiplicity, finding all real and complex zeros"},
   {id:"poly", chapter:"Polynomials", short:"Polynomials", name:"Polynomial Functions: Complete Guide", sub:"Properties, end behavior, zeros and multiplicity, the Remainder and Factor Theorems, rational, irrational and imaginary zeros, approximating zeros. Detailed explanations, graphs and new examples on demand."},
+  {id:"solve", chapter:"Solving", short:"Solving Equations", name:"Solving Polynomial Equations: Every Method", sub:"Quadratic and polynomial equations: square roots, factoring, completing the square, the quadratic formula and discriminant, grouping, sums and differences of cubes, quadratic form, the Rational Zero Theorem with synthetic division, approximating zeros, and complex zeros. Method flowchart, solved examples, type-in practice and new problems every time."},
   {id:"unit-5", chapter:"Chapter V", short:"Rational Functions", name:"Unit 5: Rational Expressions & Functions", sub:"Operations, graphs and asymptotes, rational equations"},
   {id:"unit-6", chapter:"Chapter VI", short:"Radicals & Inverses", name:"Unit 6: Radicals, Rational Exponents & Inverses", sub:"Simplifying radicals, radical equations, composition and inverse functions"},
   {id:"unit-7", chapter:"Chapter VII", short:"Exponentials & Logs", name:"Unit 7: Exponential & Logarithmic Functions", sub:"Growth and decay, interest, log properties, solving equations"},
@@ -375,7 +377,7 @@ window.addEventListener("scroll", hideTip, {passive:true});
 
 function renderTabs(){
   tabs.innerHTML = "";
-  const all = [{id:"all", short:"All topics", count:POSTERS.length}, ...UNITS.map(u=>({id:u.id, short:u.short, count:u.id==="poly"?A2POLY.count():u.id==="factor"?A2FACT.count():u.id==="div"?(window.A2DIV?A2DIV.count():0):u.id==="formulas"?A2FORM.count():u.id==="cheats"?Object.keys(A2CHEAT.all).reduce((n,k)=>n+A2CHEAT.count(k),0):u.id==="practice"?A2PRACTICE.count("practice"):u.id==="resources"?Object.keys(A2RES.all).reduce((n,k)=>n+A2RES.count(k),0):u.id==="sat"?postersFor("sat").length+A2SAT.count("sat"):(postersFor(u.id).length||(window.A2PRO?A2PRO.count(u.id):0))}))];
+  const all = [{id:"all", short:"All topics", count:POSTERS.length}, ...UNITS.map(u=>({id:u.id, short:u.short, count:u.id==="poly"?A2POLY.count():u.id==="factor"?A2FACT.count():u.id==="div"?(window.A2DIV?A2DIV.count():0):u.id==="solve"?(window.A2SOLVE?A2SOLVE.count():0):u.id==="formulas"?A2FORM.count():u.id==="cheats"?Object.keys(A2CHEAT.all).reduce((n,k)=>n+A2CHEAT.count(k),0):u.id==="practice"?A2PRACTICE.count("practice"):u.id==="resources"?Object.keys(A2RES.all).reduce((n,k)=>n+A2RES.count(k),0):u.id==="sat"?postersFor("sat").length+A2SAT.count("sat"):(postersFor(u.id).length||(window.A2PRO?A2PRO.count(u.id):0))}))];
   if(window.A2NAV){ A2NAV.render(tabs, all, current, unitById); return; }
   for(const t of all){
     const b = document.createElement("button");
@@ -383,7 +385,7 @@ function renderTabs(){
     b.setAttribute("aria-current", t.id===current); if(t.id==="formulas") b.className="fbtn"; if(t.id==="poly") b.className="pbtn"; if(t.id==="factor") b.className="xbtn"; if(t.id==="div") b.className="dbtn";
     b.onclick = ()=>{ location.hash = t.id==="all" ? "" : t.id; if(t.id==="all") route(); };
     const u = unitById[t.id];
-    const tipHtml = u ? `<b>${esc(u.name)}</b><span>${esc(u.sub)}</span><small>${t.id==="factor"?A2FACT.tip():t.id==="div"?A2DIV.tip():t.id==="poly"?t.count+" examples · 15 worksheets":t.id==="formulas"?t.count+" formulas · quiz · flashcards · typing":t.id==="cheats"?t.count+" topics":t.id==="resources"?t.count+" links":t.id==="sat"?t.count+" pages & questions":t.id==="practice"?t.count+" problems":t.count+" poster"+(t.count===1?"":"s")+(A2PRACTICE.has(t.id)?" · "+A2PRACTICE.count(t.id)+" practice problems":"")}</small>`
+    const tipHtml = u ? `<b>${esc(u.name)}</b><span>${esc(u.sub)}</span><small>${t.id==="factor"?A2FACT.tip():t.id==="div"?A2DIV.tip():t.id==="solve"?(window.A2SOLVE?A2SOLVE.tip():""):t.id==="poly"?t.count+" examples · 15 worksheets":t.id==="formulas"?t.count+" formulas · quiz · flashcards · typing":t.id==="cheats"?t.count+" topics":t.id==="resources"?t.count+" links":t.id==="sat"?t.count+" pages & questions":t.id==="practice"?t.count+" problems":t.count+" poster"+(t.count===1?"":"s")+(A2PRACTICE.has(t.id)?" · "+A2PRACTICE.count(t.id)+" practice problems":"")}</small>`
                       : `<b>All units</b><span>Show every poster in the book</span><small>${t.count} posters</small>`;
     b.setAttribute("aria-label", u ? u.name : "All units");
     b.addEventListener("mouseenter", ()=>showTip(b, tipHtml));
@@ -491,12 +493,12 @@ function render(){
       } else html += A2PRACTICE.overview(UNITS);
       html += `</section>`; continue;
     }
-    if(id==="formulas"||id==="poly"||id==="factor"||id==="div"){
-      const MOD=id==="poly"?A2POLY:id==="factor"?A2FACT:id==="div"?A2DIV:A2FORM;
+    if(id==="formulas"||id==="poly"||id==="factor"||id==="div"||(id==="solve"&&window.A2SOLVE)){
+      const MOD=id==="poly"?A2POLY:id==="factor"?A2FACT:id==="div"?A2DIV:id==="solve"?A2SOLVE:A2FORM;
       if(term) continue;
       html += head;
       if(current===id){
-        const subs=MOD.subs().concat(window.A2PRO?[["satgen","sat","SAT Generator: MCQ · Deck · Type","new every time","SAT Generator"],["chal","chal","★ Challenge Lab: MCQ · Deck · Type","advanced","Challenge Lab"]].filter(x=>A2PRO.has(id,x[1])).map(x=>[x[0],x[2],x[3],A2PRO.boxHTML(id,x[1]),x[4]]):[]);
+        const subs=MOD.subs().concat(window.A2PRO?[["satgen","sat","SAT Generator: MCQ · Deck · Type","new every time","SAT Generator"],["chal","chal","★ Challenge Lab: MCQ · Deck · Type","advanced","Challenge Lab"]].filter(x=>A2PRO.has(id,x[1])&&id!=="solve").map(x=>[x[0],x[2],x[3],A2PRO.boxHTML(id,x[1]),x[4]]):[]);
         html += `<div class="secnav sticky" role="navigation" aria-label="Sections"><span>Jump to:</span><div class="jb">${subs.map(([k,t,c,b,sh],i)=>`<button type="button" data-jump="sub-${id}-${k}"><b>${i+1}</b> ${sh||t}</button>`).join("")}</div></div>`;
         if(id==="formulas") html += `<button type="button" class="p140-go" data-jump="sub-formulas-p140">★ Go to the 140 factoring problems ↓</button>`;
         subs.forEach(([k,t,c,body],i)=>{ html += `<div class="subsec" id="sub-${id}-${k}"><h3 class="subh"><span class="num">${i+1}</span>${t}<small>${c}</small></h3>${body}</div>`; });

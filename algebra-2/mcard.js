@@ -21,7 +21,7 @@ function levelsAlg1(uid,m){ const U=window.ZC&&ZC.units.find(u=>u.id===uid); if(
   return [["Easy",U.gen||[]],["Medium",[...(U.med||[]),...(U.chal||[])]],["Advanced",U.adv||[]]].map(([n,L])=>[n,m.all?L:matchGens(L,m.name,m.hint,m.key)]).filter(x=>x[1].length); }
 function levelsAlg2(sec,m){ const out=[];
   if(window.A2UP&&A2UP.has(sec)){ const ents=A2UP._test.entries(sec).map(([name,fn])=>{ const f=()=>{ const r=fn(); if(!r) return null; const c=A2UP._test.conv(Object.assign({topic:name},r)); return {t:name,q:c.q,a:c.a,s:c.s,g:c.g,fmt:true}; }; f._t=name; return f; }); const L=m.all?ents:matchGens(ents,m.name,m.hint,m.key); if(L.length) out.push(["Practice",L]); }
-  const G=window.A2PRO&&A2PRO._test.G[sec]; if(G){ const s=m.all?(G.sat||[]):matchGens(G.sat||[],m.name,m.hint,m.key), c=m.all?(G.chal||[]):matchGens(G.chal||[],m.name,m.hint,m.key); if(s.length) out.push(["SAT",s]); if(c.length) out.push(["Challenge",c]); }
+  const G=window.A2PRO&&A2PRO._test.G[sec]; if(G){ const s=m.all?(G.sat||[]):matchGens(G.sat||[],m.name,m.hint,m.key), c=m.all?(G.chal||[]):matchGens(G.chal||[],m.name,m.hint,m.key); if(s.length) out.push([sec==="solve"?"Practice":"SAT",s]); if(c.length) out.push(["Challenge",c]); }
   return out; }
 /* ---------- panel ---------- */
 const PANELS=new WeakMap();
@@ -65,7 +65,7 @@ function addCard(d){ const mf=d.previousElementSibling; if(!mf||!mf.classList.co
   let levels=[], lab="";
   const zu=mf.closest(".zu"), uidOf=()=>flow.startsWith("f-")?flow.slice(2):((zu&&zu.id||"").replace(/^sec-/,"")||flow);
   if(window.ZC){ const uid=uidOf(); levels=levelsAlg1(uid,m); if(uid==="sys"&&LAB1[k]&&window.ZSYS) lab=ZSYS.html({methods:[LAB1[k]],lead:`Solve a new system with ${name}, one step at a time. Each box turns <span class="zs-ok">green</span> when it's right and <span class="zs-no">red</span> when it's not.`}); else if(uid==="sys"&&S31[k]&&window.A2S3) lab=A2S3.html(); }
-  else { const sec=(mf.closest("section.unit")||{}).id||""; levels=levelsAlg2(sec.replace(/^sec-/,""),m); }
+  else { const sec=(mf.closest("section.unit")||{}).id||""; levels=levelsAlg2(sec.replace(/^sec-/,""),m); if(flow==="solve"&&window.A2SOLVE) lab=A2SOLVE.lab(k); }
   let whole=false; if(!levels.length){ m.all=true; whole=true; levels=window.ZC?levelsAlg1(uidOf(),m):levelsAlg2(((mf.closest("section.unit")||{}).id||"").replace(/^sec-/,""),m); }
   if(!levels.length&&!lab) return;
   const w=document.createElement("div"); w.className="mc-wrap"; w.innerHTML=`<h5>📚 Practice: ${whole?"this whole unit (mixed)":name}</h5>${build(levels,lab)}`;
