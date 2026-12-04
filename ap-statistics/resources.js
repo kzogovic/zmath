@@ -130,7 +130,7 @@ RESOURCES.newfrq = {
       {t:"2 · Confidence interval for μ (t interval)", by:"Key ideas · t vs. z and 100-interval simulations · 2 examples", u:"units-5-7/#t2", p:"topic", d:"Why t, finding t*, conditions, one-sample and paired t intervals, interpretation."},
       {t:"3 · Significance test for μ (t test)", by:"Key ideas · P-value on a t curve · 2 examples", u:"units-5-7/#t3", p:"topic", d:"One-sample and paired t tests: hypotheses, t statistic, df, P-value and conclusion."},
       {t:"4 · Two means (two-sample t)", by:"Key ideas · simulation · 3 examples", u:"units-5-7/#t4", p:"topic", d:"Two-sample t intervals and tests, calculator vs. conservative df, and paired vs. two-sample."},
-      {t:"Class handout: Units 5 + 7 (PDF)", by:"Key ideas and practice problems for all 4 topics, answer key at the end", u:"units-5-7/Units-5-and-7-Means-Handout.pdf", p:"pdf", d:"9 pages: print for class."}
+      {t:"Class handout: Units 5 + 7 (PDF)", by:"Key ideas and practice problems for all 4 topics, answer key at the end", u:"units-5-7/Units-5-and-7-Means-Handout.pdf", p:"pdf", d:"10 pages: print for class."}
     ]},
     {title:"Study guides", items:[
       {t:"Study Guides for Every FRQ Topic", by:"Mrs. Zogovic · 22 topics", u:"study/", p:"study", d:"Definitions, step-by-step methods, solved examples with graphs, posters, study cards, and Easy · Medium · Advanced practice with new problems every time."}

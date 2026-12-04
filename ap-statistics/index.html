@@ -208,9 +208,22 @@ img{max-width:100%}
 
 <script src="practice.js?v=1796428800"></script>
 <script>
-(function(){const c=document.getElementById("content");if(!c)return;new MutationObserver(()=>{const s=document.getElementById("sec-inf-folder");if(s&&!s.querySelector(".dlbar")){const d=document.createElement("div");d.className="dlbar";d.style.cssText="margin:4px 0 18px;padding:10px 14px;border:1.5px dashed #1d2b44;display:flex;gap:12px;align-items:center;flex-wrap:wrap";d.innerHTML='<button type="button" class="dlbtn" style="font:inherit;cursor:pointer;border:0;padding:6px 14px;background:#1d2b44;color:#fff;font-weight:600">⬇ Download the Units 5–7 poster pack (PDF, 11 pages)</button><span class="dlmsg" style="font-style:italic;color:#444">The 11 original solved-example posters for Units 5–7, one per letter-size page, ready to print.</span>';const b=d.querySelector(".dlbtn"),m=d.querySelector(".dlmsg");b.onclick=async()=>{try{const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;if(!dl){m.textContent="Downloading isn't available in this view. Open the page in claude.ai to download.";return;}b.disabled=true;m.textContent="Preparing the PDF…";const blob=await (await fetch("dl/AP_Stats_Units_5-7_Posters.pdf")).blob();await dl.save({filename:"AP_Stats_Units_5-7_Posters.pdf",data:blob});m.textContent="Saved.";}catch(e){m.textContent=(e&&e.code==="declined")?"Download cancelled.":"The download didn't start. Please try again.";}finally{b.disabled=false;}};const sub=s.querySelector(".sub");(sub||s.firstChild).after(d);}}).observe(c,{childList:true,subtree:true});})();
+(function(){const c=document.getElementById("content");if(!c)return;
+const L=(u,t,s)=>`<li><a href="${u}">${t}</a>${s?`<small>${s}</small>`:""}</li>`;
+const P6=[L("units-5-6/#t1","1 · Sampling distribution of p̂","key ideas · simulation · examples"),L("units-5-6/#t2","2 · Confidence interval for p"),L("units-5-6/#t3","3 · Significance test for p"),L("units-5-6/#t4","4 · Two proportions"),L("units-5-6/Units-5-and-6-Proportions-Handout.pdf","📄 Class handout (PDF, 11 pages)","answer key with perfect answers")].join("");
+const P7=[L("units-5-7/#t1","1 · Sampling distribution of x̄ and the CLT","key ideas · simulation · examples"),L("units-5-7/#t2","2 · Confidence interval for μ (t)"),L("units-5-7/#t3","3 · Significance test for μ (t)"),L("units-5-7/#t4","4 · Two means (two-sample t)"),L("units-5-7/Units-5-and-7-Means-Handout.pdf","📄 Class handout (PDF, 10 pages)","answer key with perfect answers")].join("");
+const SG=[L("study/#sampdist","Sampling distributions of p̂ and x̄"),L("study/#ciprop","Confidence intervals for a proportion"),L("study/#testprop","Significance tests for proportions"),L("study/#errors","Type I & II errors and power"),L("study/#tproc","t intervals & t tests"),L("study/#choose","Choosing the right procedure")].join("");
+const Q4=[L("quiz2-frqs/","FRQs 1–4 with perfect answers","step by step, why it works, common mistakes"),L("quiz2-frqs/FRQs-1-4-Full-Solutions.pdf","📄 Full solutions (PDF)"),L("quiz2-frqs/FRQs-1-4-Short-Solutions.pdf","📄 Short solutions (PDF)"),`<li>Simulations: <a href="quiz2-frqs/cards-simulation/">cards</a> · <a href="quiz2-frqs/airline-simulation/">airline</a> · <a href="quiz2-frqs/jobs-simulation/">jobs</a> · <a href="quiz2-frqs/warranty-simulation/">warranty</a></li>`].join("");
+const col=(h,b,cl)=>`<div class="kcol" style="--k:${cl}"><h4>${h}</h4><ul>${b}</ul></div>`;
+const DL=`<a class="kdl" href="dl/AP_Stats_Units_5-7_Posters.pdf" download>⬇ Download the Units 5–7 poster pack (PDF, 11 pages)</a>`;
+const BOX={"inf-folder":[col("Units 5 + 6 · Proportions",P6,"#0f7c7a"),col("Units 5 + 7 · Means",P7,"#a8326e"),col("Study guide",SG,"#1d2b44"),col("Up to Unit 4 · FRQs & answers",Q4,"#8a1c1c")],
+ "unit-5":[col("Units 5 + 6 · Proportions",P6,"#0f7c7a"),col("Units 5 + 7 · Means",P7,"#a8326e")],
+ "unit-6":[col("Units 5 + 6 · Proportions",P6,"#0f7c7a"),col("Study guide",SG,"#1d2b44")],
+ "unit-7":[col("Units 5 + 7 · Means",P7,"#a8326e"),col("Study guide",SG,"#1d2b44")]};
+const st=document.createElement("style");st.textContent=`.kit{margin:6px 0 20px;border:2px solid #1d2b44;background:#fffdf5;padding:12px 14px}.kit>h3{margin:0 0 4px;font-size:1.25em}.kit>p{margin:0 0 10px;font-style:italic;color:#444}.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.kcol{border-top:5px solid var(--k);background:#fff;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd;padding:8px 10px}.kcol h4{margin:0 0 6px;color:var(--k);font-size:1.05em}.kcol ul{margin:0;padding-left:18px}.kcol li{margin:3px 0}.kcol a{color:#111;font-weight:600}.kcol small{display:block;font-style:italic;color:#555;font-size:.85em}.kdl{display:inline-block;margin-top:12px;background:#1d2b44;color:#fff!important;padding:7px 14px;font-weight:600;text-decoration:none}`;document.head.appendChild(st);
+new MutationObserver(()=>{for(const id in BOX){const s=document.getElementById("sec-"+id);if(s&&!s.querySelector(".kit")){const d=document.createElement("div");d.className="kit";d.innerHTML=`<h3>Start here: study guide, class materials and answers</h3><p>Each topic opens with the key formulas and conditions, then a simulation, then practice examples with perfect answers.</p><div class="kgrid">${BOX[id].join("")}</div>${id==="inf-folder"?DL:""}`;const sub=s.querySelector(".sub");(sub||s.firstChild).after(d);}}}).observe(c,{childList:true,subtree:true});})();
 </script>
-<script src="resources.js?v=1796382285"></script>
+<script src="resources.js?v=1796389000"></script>
 <script src="unit4sets.js?v=1796428800"></script>
 <script src="unitsets.js?v=1796428800"></script>
 <script src="finder.js?v=1796428800"></script>
@@ -413,7 +426,7 @@ function renderTabs(){
   const GROUPS = [
     ["Start here", ["finder","newfrq"]],
     ["Units", ["all","unit-1","unit-2","unit-3","unit-4","unit-5","unit-6","unit-7","unit-8","unit-9"]],
-    ["Inference", ["inference","inf-folder"]],
+    ["Inference", ["inf-folder"]],
     ["Practice & resources", ["practice","frq","books","apps","calc"]],
     ["Beyond AP", ["beyond"]]
   ];
@@ -488,6 +501,7 @@ function frqTable(id, open){
 }
 
 function route(){
+  if(location.hash==="#inference"){location.replace("#inf-folder");return;}
   const parts = decodeURIComponent(location.hash.slice(1)).split("/"), h = parts[0], img = parts[1];
   current = unitById[h] ? h : "all";
   renderTabs(); render();
@@ -498,7 +512,7 @@ function route(){
 function render(){
   const term = q.value.trim().toLowerCase();
   const match = p => !term || (p.title+" "+(p.note||"")+" "+p.units.map(u=>unitById[u].name).join(" ")).toLowerCase().includes(term);
-  const ids = current==="all" ? UNITS.map(u=>u.id) : [current];
+  const ids = current==="all" ? UNITS.map(u=>u.id).filter(x=>x!=="inference") : [current];
   let html = (current==="all" && !term && window.APNAV) ? APNAV.home() : "";
   for(const id of ids){
     const u = unitById[id];
