@@ -41,6 +41,7 @@ a.course:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 40%,trans
 .tool span{font-size:15.5px;color:#444}
 footer{max-width:860px;margin:0 auto;padding:16px 16px 44px;color:#333;font-size:16px;text-align:center;border-top:3px double #111;font-style:italic}
 @media (max-width:640px){header{padding:34px 14px 16px}.ct b{font-size:19px}}
+.dsub{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:center;margin:8px 0 0 18px;padding:9px 12px;border:2px dashed var(--c,#9a3412);border-radius:10px;text-decoration:none;color:inherit;font-size:15px}.dsub small{grid-column:2;opacity:.75}.dsub .go{grid-row:1/3;grid-column:3}.dsub:hover{background:color-mix(in srgb,var(--c,#9a3412) 8%,transparent)}
 </style>
 <script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="hub";
  function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
@@ -124,7 +125,7 @@ footer{max-width:860px;margin:0 auto;padding:16px 16px 44px;color:#333;font-size
   </div>
 
   <h2 style="margin-top:34px" id="science">Science</h2>
-  <p class="sub">AP Chemistry and all four AP Physics courses, with the College Board's current unit numbering, plus solved Doral class tests and quizzes.</p>
+  <p class="sub">AP Chemistry and all four AP Physics courses, with the College Board's current unit numbering. Under each physics book is its Doral folder with solved class tests and quizzes.</p>
   <div class="map">
     <section class="strand" style="--c:#b03a2e" aria-label="Chemistry path">
       <div class="sh">Chemistry</div><p class="sd">AP</p><i class="v" aria-hidden="true"></i>
@@ -132,17 +133,13 @@ footer{max-width:860px;margin:0 auto;padding:16px 16px 44px;color:#333;font-size
     </section>
     <section class="strand" style="--c:#c2571a" aria-label="Algebra-based physics path">
       <div class="sh">Physics (algebra-based)</div><p class="sd">AP Physics 1 → 2</p><i class="v" aria-hidden="true"></i>
-      <a class="course" href="ap-physics-1/"><div class="ct"><b>Z-Physics 1</b><span class="st live">Open</span></div><p class="cd">AP Physics 1: kinematics, forces, energy, momentum, rotation, oscillations, fluids. Units 1–8.</p><span class="go">Open the book →</span></a><i class="v" aria-hidden="true"></i>
-      <a class="course soon" href="https://claude.ai/artifact/TMZm7Vv4UHHktSdA4fETSA"><div class="ct"><b>Z-Physics 2</b><span class="st soon">In progress</span></div><p class="cd">AP Physics 2: thermodynamics, electricity, magnetism, optics, waves, modern physics. Units 9–15.</p><span class="go">Open the book →</span></a>
+      <a class="course" href="ap-physics-1/"><div class="ct"><b>Z-Physics 1</b><span class="st live">Open</span></div><p class="cd">AP Physics 1: kinematics, forces, energy, momentum, rotation, oscillations, fluids. Units 1–8.</p><span class="go">Open the book →</span></a><a class="dsub" href="doral/ap-physics-1/"><span aria-hidden="true">📁</span> <b>Doral · AP Physics 1</b><small>Class tests &amp; quizzes, solved: review and test/quiz prep</small><span class="go">Open →</span></a><i class="v" aria-hidden="true"></i>
+      <a class="course soon" href="https://claude.ai/artifact/TMZm7Vv4UHHktSdA4fETSA"><div class="ct"><b>Z-Physics 2</b><span class="st soon">In progress</span></div><p class="cd">AP Physics 2: thermodynamics, electricity, magnetism, optics, waves, modern physics. Units 9–15.</p><span class="go">Open the book →</span></a><a class="dsub" href="doral/ap-physics-2/"><span aria-hidden="true">📁</span> <b>Doral · AP Physics 2</b><small>Class tests &amp; quizzes, solved: review and test/quiz prep</small><span class="go">Open →</span></a>
     </section>
     <section class="strand" style="--c:#3d4fb5" aria-label="Calculus-based physics path">
       <div class="sh">Physics C (calculus-based)</div><p class="sd">Mechanics → E&amp;M</p><i class="v" aria-hidden="true"></i>
-      <a class="course" href="ap-physics-c-mechanics/"><div class="ct"><b>Z-Physics C: Mechanics</b><span class="st live">Open</span></div><p class="cd">AP Physics C: Mechanics with calculus. Units 1–7.</p><span class="go">Open the book →</span></a><i class="v" aria-hidden="true"></i>
-      <a class="course soon" href="https://claude.ai/artifact/Xpqoc1v6V52XY25VjzJj94"><div class="ct"><b>Z-Physics C: E&amp;M</b><span class="st soon">In progress</span></div><p class="cd">AP Physics C: Electricity and Magnetism: Gauss's law, potential, circuits, magnetism, induction. Units 8–13.</p><span class="go">Open the book →</span></a>
-    </section>
-    <section class="strand" style="--c:#9a3412" aria-label="Doral class tests and quizzes">
-      <div class="sh">Doral</div><p class="sd">Class tests &amp; quizzes, solved</p><i class="v" aria-hidden="true"></i>
-      <a class="course" href="doral/"><div class="ct"><b>Doral: AP Physics</b><span class="st live">Open</span></div><p class="cd">Review and test/quiz prep for Doral AP Physics, with step-by-step solutions, study guides, practice problems, multiple choice and study decks. All four AP Physics courses: Physics 1, Physics 2, C: Mechanics and C: E&amp;M.</p><span class="go">Open →</span></a>
+      <a class="course" href="ap-physics-c-mechanics/"><div class="ct"><b>Z-Physics C: Mechanics</b><span class="st live">Open</span></div><p class="cd">AP Physics C: Mechanics with calculus. Units 1–7.</p><span class="go">Open the book →</span></a><a class="dsub" href="doral/ap-physics-c-mechanics/"><span aria-hidden="true">📁</span> <b>Doral · AP Physics C: Mechanics</b><small>Class tests &amp; quizzes, solved: review and test/quiz prep</small><span class="go">Open →</span></a><i class="v" aria-hidden="true"></i>
+      <a class="course soon" href="https://claude.ai/artifact/Xpqoc1v6V52XY25VjzJj94"><div class="ct"><b>Z-Physics C: E&amp;M</b><span class="st soon">In progress</span></div><p class="cd">AP Physics C: Electricity and Magnetism: Gauss's law, potential, circuits, magnetism, induction. Units 8–13.</p><span class="go">Open the book →</span></a><a class="dsub" href="doral/ap-physics-c-em/"><span aria-hidden="true">📁</span> <b>Doral · AP Physics C: E&amp;M</b><small>Class tests &amp; quizzes, solved: review and test/quiz prep</small><span class="go">Open →</span></a>
     </section>
   </div>
   <h2 style="margin-top:34px">Computer Science</h2>
