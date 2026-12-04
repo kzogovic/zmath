@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="zbuild" content="1796392671">
+<meta charset="utf-8"><meta name="zbuild" content="1796398404">
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Z-AP Statistics</title>
@@ -221,9 +221,9 @@ const BOX={"inf-folder":[col("Units 5 + 6 · Proportions",P6,"#0f7c7a"),col("Uni
  "unit-6":[col("Units 5 + 6 · Proportions",P6,"#0f7c7a"),col("Study guide",SG,"#1d2b44")],
  "unit-7":[col("Units 5 + 7 · Means",P7,"#a8326e"),col("Study guide",SG,"#1d2b44")]};
 const st=document.createElement("style");st.textContent=`.kit{margin:6px 0 20px;border:2px solid #1d2b44;background:#fffdf5;padding:12px 14px}.kit>h3{margin:0 0 4px;font-size:1.25em}.kit>p{margin:0 0 10px;font-style:italic;color:#444}.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.kcol{border-top:5px solid var(--k);background:#fff;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd;padding:8px 10px}.kcol h4{margin:0 0 6px;color:var(--k);font-size:1.05em}.kcol ul{margin:0;padding-left:18px}.kcol li{margin:3px 0}.kcol a{color:#111;font-weight:600}.kcol small{display:block;font-style:italic;color:#555;font-size:.85em}.kdl{display:inline-block;margin-top:12px;background:#1d2b44;color:#fff!important;padding:7px 14px;font-weight:600;text-decoration:none}`;document.head.appendChild(st);
-window.ZKIT=id=>{const K={"inf-folder":["_u56","_u57","_sg"],"unit-5":["_u56","_u57"],"unit-6":["_u56","_sg"],"unit-7":["_u57","_sg"]}[id];if(!K||!window.kitHTML)return "";return kitHTML(K)+(id==="inf-folder"?DL:"");};})();
+window.ZKIT=id=>{const K={"inf-folder":["_u56","_u57","_u8"],"unit-5":["_u56","_u57"],"unit-6":["_u56"],"unit-7":["_u57"],"unit-8":["_u8"]}[id];if(!K||!window.kitHTML)return "";return kitHTML(K)+(id==="inf-folder"?DL:"");};})();
 </script>
-<script src="resources.js?v=1796392671"></script>
+<script src="resources.js?v=1796398404"></script>
 <script src="unit4sets.js?v=1796428800"></script>
 <script src="unitsets.js?v=1796428800"></script>
 <script src="finder.js?v=1796428800"></script>
@@ -242,7 +242,7 @@ const UNITS = [
   {id:"unit-8", chapter:"Chapter VIII", short:"Unit 8", name:"Unit 8: Inference for Categorical Data: Chi-Square", sub:"Goodness of fit, homogeneity, independence"},
   {id:"unit-9", chapter:"Chapter IX", short:"Unit 9", name:"Unit 9: Inference for Quantitative Data: Slopes", sub:"Confidence intervals and tests for the slope of a regression model"},
   {id:"inference", chapter:"Appendix A", short:"Inference Toolkit", name:"Inference Toolkit (Units 6–9)", sub:"Overview posters for hypothesis testing, p-values, and choosing the right procedure"},
-  {id:"inf-folder", chapter:"Folder", short:"Inference Folder (Units 5–7)", name:"Inference Folder: Units 5, 6 & 7 in One Place", sub:"Every poster for sampling distributions, inference for proportions, and inference for means, plus the Inference Toolkit"},
+  {id:"inf-folder", chapter:"Folder", short:"Inference Folder (Units 5–8)", name:"Inference Folder: Units 5–8 in One Place", sub:"Three folders: proportions (Units 5 + 6), means (Units 5 + 7) and chi-square (Unit 8), plus every poster and solved example for inference"},
   {id:"beyond", chapter:"Appendix B", short:"Beyond AP", name:"Beyond AP (Enrichment)", sub:"Bayes, Poisson and continuous distributions, counting, covariance, resampling, multiple and logistic regression, Bayesian inference, ANOVA and non-parametric tests. Not on the AP exam, but useful if you go on to college stats"},
   {id:"practice", chapter:"Appendix D", short:"Practice", name:"Practice: Task Words, Multiple Choice, Tasks & Study Cards", sub:"Fresh questions every time — press “New set” or “New numbers” to redo with new values"},
   {id:"books", chapter:"Appendix E", short:"Books", name:"Books & Reading", sub:"Textbooks, exam-prep books, free open textbooks, and statistics books worth reading for fun"},
@@ -408,7 +408,7 @@ const tabs = document.getElementById("tabs"), content = document.getElementById(
 const q = document.getElementById("q");
 let current = "all", lbList = [], lbIdx = 0;
 
-function postersFor(id){ if(id==="inf-folder") return POSTERS.filter(p=>p.units.some(u=>["unit-5","unit-6","unit-7","inference"].includes(u))); if(id==="frq"||id==="practice"||RESOURCES[id]) return []; return POSTERS.filter(p=>p.units.includes(id)); }
+function postersFor(id){ if(id==="inf-folder") return POSTERS.filter(p=>p.units.some(u=>["unit-5","unit-6","unit-7","unit-8","inference"].includes(u))); if(id==="frq"||id==="practice"||RESOURCES[id]) return []; return POSTERS.filter(p=>p.units.includes(id)); }
 
 const tip = document.getElementById("tip");
 function showTip(el, html){
@@ -615,6 +615,6 @@ q.oninput=render;
 window.addEventListener("hashchange",route);
 route();
 </script>
-<script>(function(){var B="1796392671";try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="zbuild" content="(\d+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("zb")!==m[1]){sessionStorage.setItem("zb",m[1]);location.reload();}}).catch(function(){});}catch(e){}})();</script>
+<script>(function(){var B="1796398404";try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="zbuild" content="(\d+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("zb")!==m[1]){sessionStorage.setItem("zb",m[1]);location.reload();}}).catch(function(){});}catch(e){}})();</script>
 </body>
 </html>

@@ -178,27 +178,35 @@ function resSection(id, term){
 
 
 // Units 5–7 class materials, shown in the Unit 5, 6, 7 tabs and the Inference Folder
-RESOURCES._u56 = {callout:`Each topic opens with the <b>key formulas and conditions</b>, then a <b>simulation</b>, then <b>practice examples with perfect answers</b>. Print the class handout for class work.`, groups:[{title:"Units 5 + 6 · Sampling and inference for proportions", fold:"open", items:[
+RESOURCES._u56 = {callout:`Each topic opens with the <b>key formulas and conditions</b>, then a <b>simulation</b>, then <b>practice examples with perfect answers</b>. Each folder ends with its class handout and the study guide pages for that topic.`, groups:[{title:"Folder 1 · Units 5 + 6 · Proportions", fold:"open", items:[
       {t:"1 · Sampling distribution of p̂", by:"Key ideas · simulation · 3 practice examples", u:"units-5-6/#t1", p:"topic", d:"Mean and SD of p̂, the 10% and large counts conditions, and probabilities about p̂."},
       {t:"2 · Confidence interval for p", by:"Key ideas · 100-interval simulation · 3 examples", u:"units-5-6/#t2", p:"topic", d:"One-proportion z interval, interpreting the interval and the confidence level, margin of error and sample size."},
       {t:"3 · Significance test for p", by:"Key ideas · P-value simulation · 3 examples", u:"units-5-6/#t3", p:"topic", d:"Hypotheses, conditions with p₀, the z statistic, P-values, conclusions, Type I and II errors and power."},
       {t:"4 · Two proportions", by:"Key ideas · simulation · 2 examples", u:"units-5-6/#t4", p:"topic", d:"Sampling distribution of p̂₁ − p̂₂, two-proportion intervals and tests with pooling, and scope of inference."},
       {t:"Class handout: Units 5 + 6 (PDF)", by:"Key ideas and practice problems for all 4 topics, answer key at the end", u:"units-5-6/Units-5-and-6-Proportions-Handout.pdf", p:"pdf", d:"11 pages: print for class."}
+    ,
+      {t:"Study guide: Sampling distributions of p̂ and x̄", by:"Definitions, step-by-step method, solved examples, study cards", u:"study/#sampdist", p:"study", d:"Center, spread and shape, the 10% condition and large counts."},
+      {t:"Study guide: Confidence intervals for a proportion", by:"Definitions, step-by-step method, solved examples, study cards", u:"study/#ciprop", p:"study", d:"Construct, interpret and use a one-proportion z interval."},
+      {t:"Study guide: Significance tests for proportions", by:"Definitions, step-by-step method, solved examples, study cards", u:"study/#testprop", p:"study", d:"One- and two-sample z tests from hypotheses to conclusion."},
+      {t:"Study guide: Type I & II errors and power", by:"Definitions, step-by-step method, solved examples, study cards", u:"study/#errors", p:"study", d:"Errors in context, α, and what increases power."}
     ]}]};
-RESOURCES._u57 = {callout:`Each topic opens with the <b>key formulas and conditions</b>, then a <b>simulation</b>, then <b>practice examples with perfect answers</b>. Print the class handout for class work.`, groups:[{title:"Units 5 + 7 · Sampling and inference for means", fold:"open", items:[
+RESOURCES._u57 = {callout:`Each topic opens with the <b>key formulas and conditions</b>, then a <b>simulation</b>, then <b>practice examples with perfect answers</b>. Each folder ends with its class handout and the study guide pages for that topic.`, groups:[{title:"Folder 2 · Units 5 + 7 · Means", fold:"open", items:[
       {t:"1 · Sampling distribution of x̄ and the CLT", by:"Key ideas · CLT simulation · 3 examples", u:"units-5-7/#t1", p:"topic", d:"Mean and SD of x̄, the Central Limit Theorem, and when a normal model is (and is not) appropriate."},
       {t:"2 · Confidence interval for μ (t interval)", by:"Key ideas · t vs. z and 100-interval simulations · 2 examples", u:"units-5-7/#t2", p:"topic", d:"Why t, finding t*, conditions, one-sample and paired t intervals, interpretation."},
       {t:"3 · Significance test for μ (t test)", by:"Key ideas · P-value on a t curve · 2 examples", u:"units-5-7/#t3", p:"topic", d:"One-sample and paired t tests: hypotheses, t statistic, df, P-value and conclusion."},
       {t:"4 · Two means (two-sample t)", by:"Key ideas · simulation · 3 examples", u:"units-5-7/#t4", p:"topic", d:"Two-sample t intervals and tests, calculator vs. conservative df, and paired vs. two-sample."},
       {t:"Class handout: Units 5 + 7 (PDF)", by:"Key ideas and practice problems for all 4 topics, answer key at the end", u:"units-5-7/Units-5-and-7-Means-Handout.pdf", p:"pdf", d:"10 pages: print for class."}
+    ,
+      {t:"Study guide: Sampling distributions of p̂ and x̄", by:"Definitions, step-by-step method, solved examples, study cards", u:"study/#sampdist", p:"study", d:"The Central Limit Theorem and when x̄ is approximately normal."},
+      {t:"Study guide: t intervals & t tests", by:"Definitions, step-by-step method, solved examples, study cards", u:"study/#tproc", p:"study", d:"One-sample, paired and two-sample t procedures."},
+      {t:"Study guide: Choosing the right procedure", by:"Definitions, step-by-step method, solved examples, study cards", u:"study/#choose", p:"study", d:"Interval or test, proportion or mean, one sample, two samples or paired."}
     ]}]};
-RESOURCES._sg = {callout:"", groups:[{title:"Study guide pages", fold:"open", items:[
-      {t:"Sampling distributions of p̂ and x̄", by:"Study guide · definitions, method, solved examples", u:"study/#sampdist", p:"study", d:"Center, spread and shape of p̂ and x̄, the 10% condition, large counts and the CLT."},
-      {t:"Confidence intervals for a proportion", by:"Study guide", u:"study/#ciprop", p:"study", d:"Construct, interpret and use a one-proportion z interval."},
-      {t:"Significance tests for proportions", by:"Study guide", u:"study/#testprop", p:"study", d:"One- and two-sample z tests: hypotheses, conditions, P-value, conclusion."},
-      {t:"Type I & II errors and power", by:"Study guide", u:"study/#errors", p:"study", d:"Errors in context, α, and what increases power."},
-      {t:"t intervals & t tests", by:"Study guide", u:"study/#tproc", p:"study", d:"One-sample, paired and two-sample t procedures."},
-      {t:"Choosing the right procedure", by:"Study guide", u:"study/#choose", p:"study", d:"Interval or test, proportion or mean, one sample, two samples or paired."}
+RESOURCES._u8 = {callout:RESOURCES._u56.callout, groups:[{title:"Folder 3 · Unit 8 · Chi-square tests", fold:"open", items:[
+      {t:"1 · Goodness of fit (GOF) test", by:"Key ideas · fair-die simulation · χ² curve · 3 examples", u:"unit-8/#t1", p:"topic", d:"One sample, one categorical variable: expected counts, df = categories − 1, right-tail P-value and the follow-up."},
+      {t:"2 · Test for homogeneity", by:"Key ideas · P-value on the χ² curve · 2 examples", u:"unit-8/#t2", p:"topic", d:"Several samples or treatments, one variable: expected = (row total)(column total)/table total, df = (r − 1)(c − 1)."},
+      {t:"3 · Test for independence", by:"Key ideas · P-value on the χ² curve · 2 examples", u:"unit-8/#t3", p:"topic", d:"One sample, two variables: association, not cause and effect; independence vs. homogeneity."},
+      {t:"4 · Which chi-square test?", by:"Key ideas · 2 examples", u:"unit-8/#t4", p:"topic", d:"Choosing GOF, homogeneity or independence from how the data were collected, and finding df."},
+      {t:"Class handout: Unit 8 (PDF)", by:"Key ideas and practice problems for all 4 topics, answer key with perfect answers", u:"unit-8/Unit-8-Chi-Square-Handout.pdf", p:"pdf", d:"11 pages: print for class."}
     ]}]};
 function kitHTML(keys){ const R={callout:RESOURCES._u56.callout, groups:keys.flatMap(k=>RESOURCES[k].groups)}; RESOURCES._kit=R; return resSection("_kit",""); }
 

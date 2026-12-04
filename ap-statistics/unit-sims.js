@@ -1,4 +1,4 @@
-/* Shared simulations for the Units 5+6 and 5+7 pages. Each sim fills an element with data-sim="name". */
+/* Shared simulations for the Units 5+6, 5+7 and Unit 8 pages. Each sim fills an element with data-sim="name". */
 (function(){
 const $q=(el,s)=>el.querySelector(s);
 const ink=()=>getComputedStyle(document.body).color;
@@ -32,32 +32,36 @@ function watch(svg,fn){svg._draw=fn;ro.observe(svg)}
 function controls(el,html){const d=document.createElement('div');d.className='sctl';d.innerHTML=html;el.appendChild(d);return d}
 function out(el){const d=document.createElement('div');d.className='sout';el.appendChild(d);return d}
 
+const STEPS=(w)=>`<div class="steps"><span class="stl">Take ${w||'samples'}:</span><button class="main" data-k="1">+1</button><button class="main" data-k="10">+10</button><button class="main" data-k="100">+100</button><button class="main" data-k="1000">+1,000</button><button data-k="0" class="clr">Clear</button></div>`;
+function stepper(c,add,clear,redraw){c.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k===undefined)return;if(+k===0)clear();else add(+k);redraw()})}
+const last=(v,fmt)=>v.length?` The last sample gave <b>${fmt(v[v.length-1])}</b>.`:'';
+
 /* 1. sampling distribution of p-hat */
 function phat(el){
-  const c=controls(el,`<label>True proportion p = <b data-v="p">0.62</b><input type="range" min="0.02" max="0.98" step="0.01" value="0.62" data-i="p"></label><label>Sample size n = <b data-v="n">100</b><input type="range" min="10" max="1000" step="10" value="100" data-i="n"></label><button class="main" data-b="go">Take 1,000 samples</button>`);
+  const c=controls(el,`<label>True proportion p = <b data-v="p">0.62</b><input type="range" min="0.02" max="0.98" step="0.01" value="0.62" data-i="p"></label><label>Sample size n = <b data-v="n">100</b><input type="range" min="10" max="1000" step="10" value="100" data-i="n"></label>`+STEPS());
   const svg=svgFig(el,260),o=out(el);let vals=[];
   const P=()=>+$q(c,'[data-i=p]').value,Nn=()=>+$q(c,'[data-i=n]').value;
   function draw(){const p=P(),n=Nn(),sd=Math.sqrt(p*(1-p)/n);hist(svg,vals,0,1,Math.min(100,Math.max(25,Math.round(1/Math.max(sd,1e-3)/1.5))),vals.length?(x=>npdf((x-p)/sd)/sd):null,'p̂ = sample proportion',{step:.1,fmt:v=>v.toFixed(1)});
     const lc1=n*p,lc2=n*(1-p),ok=lc1>=10&&lc2>=10;
     let s=`<b>Formula:</b> mean of p̂ = p = ${f(p,2)}, SD = √(p(1 − p)/n) = ${f(sd,4)}. <b>Large counts:</b> np = ${f(lc1,1)}, n(1 − p) = ${f(lc2,1)} → <b style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'both ≥ 10, so the shape is approximately normal':'not both ≥ 10, so the shape is NOT approximately normal'}</b>.`;
-    if(vals.length){const m=vals.reduce((a,b)=>a+b,0)/vals.length,s2=Math.sqrt(vals.reduce((a,b)=>a+(b-m)**2,0)/(vals.length-1));s+=`<br><b>Your 1,000 samples:</b> mean of p̂ = ${f(m,4)}, SD of p̂ = ${f(s2,4)}. The curve is the normal model.`}
+    if(vals.length){const m=vals.reduce((a,b)=>a+b,0)/vals.length,s2=Math.sqrt(vals.reduce((a,b)=>a+(b-m)**2,0)/(vals.length-1));s+=`<br><b>Your ${vals.length.toLocaleString()} sample${vals.length>1?'s':''}:</b> mean of p̂ = ${f(m,4)}${vals.length>1?`, SD of p̂ = ${f(s2,4)}`:''}.${last(vals,v=>'p̂ = '+f(v,3))} The curve is the normal model: the more samples, the closer the bars get to it.`}
     o.innerHTML=s}
   c.oninput=e=>{const i=e.target.dataset.i;if(i){$q(c,`[data-v=${i}]`).textContent=e.target.value;vals=[];draw()}};
-  $q(c,'[data-b=go]').onclick=()=>{const p=P(),n=Nn();vals=Array.from({length:1000},()=>binom(n,p)/n);draw()};
+  stepper(c,k=>{const p=P(),n=Nn();for(let i=0;i<k;i++)vals.push(binom(n,p)/n)},()=>{vals=[]},draw);
   watch(svg,draw);
 }
 
 /* 2. difference of two proportions */
 function diff(el){
-  const c=controls(el,`<label>p₁ = <b data-v="a">0.40</b><input type="range" min="0.05" max="0.95" step="0.01" value="0.40" data-i="a"></label><label>p₂ = <b data-v="b">0.30</b><input type="range" min="0.05" max="0.95" step="0.01" value="0.30" data-i="b"></label><label>n₁ = n₂ = <b data-v="n">300</b><input type="range" min="20" max="1000" step="10" value="300" data-i="n"></label><button class="main" data-b="go">Take 1,000 pairs of samples</button>`);
+  const c=controls(el,`<label>p₁ = <b data-v="a">0.40</b><input type="range" min="0.05" max="0.95" step="0.01" value="0.40" data-i="a"></label><label>p₂ = <b data-v="b">0.30</b><input type="range" min="0.05" max="0.95" step="0.01" value="0.30" data-i="b"></label><label>n₁ = n₂ = <b data-v="n">300</b><input type="range" min="20" max="1000" step="10" value="300" data-i="n"></label>`+STEPS('pairs of samples'));
   const svg=svgFig(el,250),o=out(el);let vals=[];
   const g=k=>+$q(c,`[data-i=${k}]`).value;
   function draw(){const a=g('a'),b=g('b'),n=g('n'),sd=Math.sqrt(a*(1-a)/n+b*(1-b)/n),m=a-b,lo=Math.max(-1,m-5*sd),hi=Math.min(1,m+5*sd);
     hist(svg,vals,lo,hi,40,vals.length?(x=>npdf((x-m)/sd)/sd):null,'p̂₁ − p̂₂',{step:(hi-lo)/4,fmt:v=>v.toFixed(2),shade:(xs,ys,H,p)=>lo<0&&hi>0?`<line x1="${xs(0)}" x2="${xs(0)}" y1="${p.t}" y2="${H-p.b}" stroke="var(--bad)" stroke-dasharray="4 3"/><text x="${xs(0)+4}" y="${p.t+12}" font-size="12" fill="var(--bad)" font-weight="800">0 = no difference</text>`:''});
     let s=`<b>Formula:</b> mean = p₁ − p₂ = ${f(m,2)}, SD = √(p₁(1 − p₁)/n₁ + p₂(1 − p₂)/n₂) = ${f(sd,4)}.`;
-    if(vals.length){const mm=vals.reduce((x,y)=>x+y,0)/vals.length,ss=Math.sqrt(vals.reduce((x,y)=>x+(y-mm)**2,0)/(vals.length-1));s+=` <b>Your samples:</b> mean ${f(mm,4)}, SD ${f(ss,4)}.`}o.innerHTML=s}
+    if(vals.length){const mm=vals.reduce((x,y)=>x+y,0)/vals.length,ss=Math.sqrt(vals.reduce((x,y)=>x+(y-mm)**2,0)/(vals.length-1));s+=` <b>Your ${vals.length.toLocaleString()} pair${vals.length>1?'s':''} of samples:</b> mean ${f(mm,4)}${vals.length>1?`, SD ${f(ss,4)}`:''}.${last(vals,v=>'p̂₁ − p̂₂ = '+f(v,3))}`}o.innerHTML=s}
   c.oninput=e=>{const i=e.target.dataset.i;if(i){$q(c,`[data-v=${i}]`).textContent=(+e.target.value).toFixed(i==='n'?0:2);vals=[];draw()}};
-  $q(c,'[data-b=go]').onclick=()=>{const a=g('a'),b=g('b'),n=g('n');vals=Array.from({length:1000},()=>binom(n,a)/n-binom(n,b)/n);draw()};
+  stepper(c,k=>{const a=g('a'),b=g('b'),n=g('n');for(let i=0;i<k;i++)vals.push(binom(n,a)/n-binom(n,b)/n)},()=>{vals=[]},draw);
   watch(svg,draw);
 }
 
@@ -67,7 +71,7 @@ const POPS={skew:{n:'Right-skewed (wait times)',mu:6,sd:6,gen:()=>-6*Math.log(Ma
   bim:{n:'Bimodal',mu:5,sd:Math.sqrt(1+9),gen:()=>(Math.random()<.5?2:8)+randn(),lo:-2,hi:12},
   norm:{n:'Normal',mu:5,sd:2,gen:()=>5+2*randn(),lo:-2,hi:12}};
 function clt(el){
-  const c=controls(el,`<label>Population <select data-i="pop">${Object.entries(POPS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></label><label>Sample size n = <b data-v="n">2</b><input type="range" min="1" max="50" step="1" value="2" data-i="n"></label><button class="main" data-b="go">Take 1,000 samples</button>`);
+  const c=controls(el,`<label>Population <select data-i="pop">${Object.entries(POPS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></label><label>Sample size n = <b data-v="n">2</b><input type="range" min="1" max="50" step="1" value="2" data-i="n"></label>`+STEPS());
   const lab=document.createElement('div');lab.className='slab';lab.textContent='Population: one value per individual';el.appendChild(lab);
   const sp=svgFig(el,160);const lab2=document.createElement('div');lab2.className='slab';lab2.textContent='Sampling distribution: one x̄ per sample';el.appendChild(lab2);
   const sv=svgFig(el,220),o=out(el);let vals=[],popv=[];
@@ -76,9 +80,9 @@ function clt(el){
     hist(sp,popv,P0.lo,P0.hi,40,null,'',{color:()=>'var(--soft)'});
     hist(sv,vals,P0.lo,P0.hi,60,vals.length?(x=>npdf((x-P0.mu)/se)/se):null,'x̄ = sample mean',{});
     let s=`<b>Formula:</b> mean of x̄ = μ = ${f(P0.mu,2)}, SD of x̄ = σ/√n = ${f(P0.sd,2)}/√${n} = ${f(se,3)}. ${P0.n==='Normal'?'The population is normal, so x̄ is normal for any n.':n>=30?'<b style="color:var(--ok)">n ≥ 30: by the CLT, x̄ is approximately normal.</b>':'<b style="color:var(--bad)">n &lt; 30 and the population is not normal: the shape of x̄ may still be skewed.</b> Move n up and watch it become normal.'}`;
-    if(vals.length){const m=vals.reduce((a,b)=>a+b,0)/vals.length,s2=Math.sqrt(vals.reduce((a,b)=>a+(b-m)**2,0)/(vals.length-1));s+=`<br><b>Your samples:</b> mean of x̄ = ${f(m,3)}, SD of x̄ = ${f(s2,3)}.`}o.innerHTML=s}
+    if(vals.length){const m=vals.reduce((a,b)=>a+b,0)/vals.length,s2=Math.sqrt(vals.reduce((a,b)=>a+(b-m)**2,0)/(vals.length-1));s+=`<br><b>Your ${vals.length.toLocaleString()} sample${vals.length>1?'s':''}:</b> mean of x̄ = ${f(m,3)}${vals.length>1?`, SD of x̄ = ${f(s2,3)}`:''}.${last(vals,v=>'x̄ = '+f(v,2))}`}o.innerHTML=s}
   c.oninput=e=>{const i=e.target.dataset.i;if(i==='n')$q(c,'[data-v=n]').textContent=e.target.value;if(i==='pop')popv=[];vals=[];draw()};
-  $q(c,'[data-b=go]').onclick=()=>{const P0=P(),n=Nn();vals=Array.from({length:1000},()=>{let s=0;for(let i=0;i<n;i++)s+=P0.gen();return s/n});draw()};
+  stepper(c,k=>{const P0=P(),n=Nn();for(let j=0;j<k;j++){let s=0;for(let i=0;i<n;i++)s+=P0.gen();vals.push(s/n)}},()=>{vals=[]},draw);
   watch(sp,draw);watch(sv,draw);
 }
 
@@ -144,6 +148,60 @@ function tz(el){
   watch(svg,draw);
 }
 
-const SIMS={phat,diff,clt,ci,pval,tz};
+
+/* chi-square helpers */
+function gammaP(a,x){if(x<=0)return 0;if(x<a+1){let sum=1/a,t=sum;for(let n=1;n<500;n++){t*=x/(a+n);sum+=t;if(t<sum*1e-14)break}return sum*Math.exp(-x+a*Math.log(x)-lgamma(a))}
+  let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<500;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-14)break}
+  return 1-Math.exp(-x+a*Math.log(x)-lgamma(a))*h}
+const c2cdf=(x,df)=>gammaP(df/2,x/2);
+const c2pdf=(x,df)=>x<=0?0:Math.exp((df/2-1)*Math.log(x)-x/2-(df/2)*Math.log(2)-lgamma(df/2));
+function c2inv(p,df){let lo=0,hi=200;for(let i=0;i<80;i++){const m=(lo+hi)/2;if(c2cdf(m,df)<p)lo=m;else hi=m}return (lo+hi)/2}
+
+/* 7. chi-square distribution and P-value */
+function chisq(el){
+  const c=controls(el,`<label>χ² statistic = <b data-v="s">${el.dataset.stat||'7.5'}</b><input type="range" min="0" max="30" step="0.01" value="${el.dataset.stat||'7.5'}" data-i="s"></label><label>df = <b data-v="df">${el.dataset.df||3}</b><input type="range" min="1" max="12" step="1" value="${el.dataset.df||3}" data-i="df"></label>`);
+  const svg=svgFig(el,240),o=out(el);
+  function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const p={l:14,r:14,t:16,b:36},cc=ink();
+    const s=+$q(c,'[data-i=s]').value,df=+$q(c,'[data-i=df]').value,hi=Math.max(16,Math.ceil(df+5*Math.sqrt(2*df))),lo=0;
+    let mx=0;for(let i=1;i<=300;i++)mx=Math.max(mx,c2pdf(hi*i/300,df));mx=Math.min(mx,0.6);
+    const xs=v=>p.l+(v-lo)/(hi-lo)*(W-p.l-p.r),ys=v=>H-p.b-Math.min(v,mx)/mx*(H-p.t-p.b-6);
+    let g='',d='';for(let i=1;i<=300;i++){const x=hi*i/300;d+=(i>1?'L':'M')+xs(x).toFixed(1)+' '+ys(c2pdf(x,df)).toFixed(1)}
+    for(let i=0;i<300;i++){const x=hi*(i+.5)/300;if(x>=s){const x0=xs(hi*i/300),x1=xs(hi*(i+1)/300);g+=`<rect x="${x0}" y="${ys(c2pdf(x,df))}" width="${x1-x0+0.6}" height="${H-p.b-ys(c2pdf(x,df))}" style="fill:var(--bad)" opacity=".55"/>`}}
+    const cv=c2inv(0.95,df);
+    g+=`<path d="${d}" fill="none" stroke="${cc}" stroke-width="2.5"/><line x1="${xs(s)}" x2="${xs(s)}" y1="${p.t}" y2="${H-p.b}" stroke="var(--bad)" stroke-width="2"/>`;
+    g+=`<line x1="${xs(cv)}" x2="${xs(cv)}" y1="${p.t+30}" y2="${H-p.b}" stroke="${cc}" stroke-dasharray="4 4"/><text x="${xs(cv)+4}" y="${p.t+28}" font-size="12" font-weight="700" fill="${cc}">5% cutoff ${f(cv,2)}</text>`;
+    g+=axis(W,H,p,xs,0,hi,hi>24?4:2,'',cc,v=>v.toFixed(0));svg.innerHTML=g;
+    const pv=1-c2cdf(s,df);
+    o.innerHTML=`<b>P-value = ${f(pv,4)}</b> (the red right tail). Chi-square tests are always <b>right-tailed</b>: big χ² means the observed counts are far from the expected counts. The curve is skewed right, its mean is df = ${df}, and it gets more symmetric as df grows. ${pv<0.05?'<b style="color:var(--ok)">Less than α = 0.05</b>: convincing evidence against H₀.':'<b style="color:var(--bad)">Not less than α = 0.05</b>: not convincing evidence against H₀.'} Calculator: χ²cdf(${f(s,2)}, 1000, ${df}).`}
+  c.oninput=e=>{const i=e.target.dataset.i;$q(c,`[data-v=${i}]`).textContent=e.target.value;draw()};
+  watch(svg,draw);
+}
+
+/* 8. goodness of fit: is the die fair? */
+function gof(el){
+  const c=controls(el,`<label>Rolls n = <b data-v="n">120</b><input type="range" min="30" max="600" step="30" value="120" data-i="n"></label><label>The die is <select data-i="d"><option value="fair">fair</option><option value="load">loaded (6 comes up 25%)</option></select></label><button class="main" data-b="roll">Roll n times</button>`+STEPS('more samples of n rolls'));
+  const lab1=document.createElement('div');lab1.className='slab';lab1.textContent='One sample: observed counts (bars) vs. expected counts (dashed lines)';el.appendChild(lab1);
+  const s1=svgFig(el,220),o1=out(el);
+  const lab2=document.createElement('div');lab2.className='slab';lab2.textContent='Many samples: one χ² value per sample, with the χ² curve for df = 5';el.appendChild(lab2);
+  const s2=svgFig(el,220),o2=out(el);
+  let obs=null,vals=[];
+  const n=()=>+$q(c,'[data-i=n]').value,pr=()=>$q(c,'[data-i=d]').value==='fair'?[1,1,1,1,1,1].map(x=>x/6):[.15,.15,.15,.15,.15,.25];
+  function roll(){const P=pr(),k=[0,0,0,0,0,0];for(let i=0;i<n();i++){let u=Math.random(),j=0;while(j<5&&u>P[j]){u-=P[j];j++}k[j]++}return k}
+  const stat=k=>{const E=n()/6;return k.reduce((a,o)=>a+(o-E)**2/E,0)};
+  function d1(){const W=s1.clientWidth,H=s1.clientHeight;if(!W)return;const p={l:14,r:14,t:16,b:34},cc=ink(),E=n()/6;
+    if(!obs){s1.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="15" fill="${cc}" opacity=".6">Press "Roll n times".</text>`;o1.innerHTML='H₀: the die is fair (each face has probability 1/6). Expected count for each face = n/6.';return}
+    const mx=Math.max(E,...obs)*1.15,bw=(W-p.l-p.r)/6,ys=v=>H-p.b-v/mx*(H-p.t-p.b);let g='';
+    obs.forEach((k,i)=>{const x=p.l+i*bw;g+=`<rect x="${x+bw*.18}" y="${ys(k)}" width="${bw*.64}" height="${H-p.b-ys(k)}" style="fill:var(--acc)" opacity=".8"/><text x="${x+bw/2}" y="${ys(k)-4}" text-anchor="middle" font-size="13" font-weight="800" fill="${cc}">${k}</text><line x1="${x+bw*.1}" x2="${x+bw*.9}" y1="${ys(E)}" y2="${ys(E)}" stroke="${cc}" stroke-width="2" stroke-dasharray="5 4"/><text x="${x+bw/2}" y="${H-p.b+18}" text-anchor="middle" font-size="13" fill="${cc}">face ${i+1}</text>`});
+    s1.innerHTML=g;const x2=stat(obs),pv=1-c2cdf(x2,5);
+    o1.innerHTML=`χ² = Σ <span class="fr"><span>(O − E)²</span><span>E</span></span> = <b>${f(x2,2)}</b> with df = 6 − 1 = 5, so <b>P-value = ${f(pv,4)}</b>. ${pv<0.05?'Convincing evidence the die is not fair.':'Not convincing evidence the die is unfair.'}`}
+  function d2(){hist(s2,vals,0,25,50,x=>c2pdf(x,5),'χ² values',{step:5,fmt:v=>v.toFixed(0),empty:'Press +1, +10, +100 or +1,000.',color:v=>v>=11.07?'var(--bad)':'var(--acc)'});
+    if(!vals.length){o2.innerHTML='';return}const k=vals.filter(v=>v>=11.07).length;
+    o2.innerHTML=`<b>${vals.length}</b> samples. <b>${f(k/vals.length*100,1)}%</b> of the χ² values are 11.07 or more (red). ${$q(c,'[data-i=d]').value==='fair'?'With a fair die this happens only about 5% of the time: that is what α = 0.05 means.':'With a loaded die big χ² values happen often: the test usually detects the unfair die (that is power). Try a bigger n.'}`}
+  c.addEventListener('click',e=>{if(e.target.dataset.b==='roll'){obs=roll();d1()}});stepper(c,k=>{for(let i=0;i<k;i++){const r=roll();vals.push(stat(r));obs=r}},()=>{obs=null;vals=[]},()=>{d1();d2()});
+  c.oninput=e=>{if(e.target.dataset.i==='n')$q(c,'[data-v=n]').textContent=e.target.value;obs=null;vals=[];d1();d2()};
+  watch(s1,d1);watch(s2,d2);
+}
+
+const SIMS={phat,diff,clt,ci,pval,tz,chisq,gof};
 document.querySelectorAll('[data-sim]').forEach(el=>{try{SIMS[el.dataset.sim](el)}catch(e){console.error(e)}});
 })();
