@@ -35,7 +35,7 @@ button:disabled{opacity:.45;cursor:default}
 <header class="hero"><div class="wrap">
 <a href="../" style="color:#2a2018;font-weight:800;font-size:15px">← Quiz 2 FRQs</a>
 <h1>Collect the Cards: how many boxes?</h1>
-<p>Each cereal box has <b>one</b> of 5 cards, all equally likely. Jordan keeps buying boxes until all 5 cards are collected. Open the boxes yourself, then let the computer run hundreds of trials. <a href="#parts" style="color:#2a2018;font-weight:800">See each part of FRQ 1 ↓</a></p>
+<p>Each cereal box has <b>one</b> of 5 cards, all equally likely. Jordan keeps buying boxes until all 5 cards are collected. Open the boxes yourself, then let the computer run hundreds of trials. <a href="#live" style="color:#2a2018;font-weight:800">Answers from your simulation ↓</a> · <a href="#parts" style="color:#2a2018;font-weight:800">See each part of FRQ 1 ↓</a></p>
 </div></header>
 
 <style>
@@ -212,6 +212,24 @@ td.tp{font-family:"Baloo 2",sans-serif;letter-spacing:1px;overflow-wrap:anywhere
 .fig2>svg{position:absolute;inset:0;width:100%;height:100%}
 .btns.l{justify-content:flex-start;margin:6px 0}
 </style>
+
+<style>
+.live{background:var(--card);border:3px solid var(--grn);border-radius:18px;padding:16px 18px;margin:8px 0 22px}
+.live h2{font-size:clamp(26px,3.6vw,34px);margin:0 0 4px}
+.live .sub{color:var(--soft);font-size:15px;margin:0 0 10px}
+.la{border-top:2px solid var(--line);padding:10px 0}
+.la h3{font-size:20px;margin:0 0 4px}
+.la h3 span{display:inline-block;background:var(--grn);color:#fff;border-radius:7px;padding:0 8px;margin-right:6px;font-size:16px}
+.la p{margin:3px 0}
+.la .n{background:light-dark(#fff2a8,#4a3f12);padding:0 4px;border-radius:4px;font-weight:800}
+.la .ex{color:var(--soft);font-size:15px}
+</style>
+<section class="live" id="live">
+<h2>Answers from your simulation</h2>
+<p class="sub">Every part of FRQ 1, answered with the trials on this page. Run or add trials and the highlighted numbers change. Load the class's 50 trials to get the answer-key values (0.48 and 0.02).</p>
+<div class="btns l" style="justify-content:flex-start"><button id="lvClass">Use the class's 50 trials</button><button id="lv50">Run 50 new trials</button><button id="lv1000">Add 1,000 trials</button></div>
+<div id="liveA"></div>
+</section>
 <section class="parts" id="parts">
 <h2>Part by part: see each answer</h2>
 <p class="lead">Each part of FRQ 1 drawn out, with the answer in the green box.</p>
@@ -364,6 +382,7 @@ function refresh(){
   const rows=trials.slice(-200).map((t,j)=>({i:N-Math.min(N,200)+j+1,t})).reverse();
   $('logb').innerHTML=rows.map(({i,t})=>`<tr><td class="r">${i}</td><td class="tp">${t.seq?t.seq.join(' '):'(class data)'}</td><td class="r"><b style="color:${t.n<=10?'var(--grn)':'inherit'}">${t.n}</b></td></tr>`).join('');
   draw();
+  if(typeof liveDraw==="function")liveDraw();
 }
 
 const svg=$('plot');
@@ -447,8 +466,54 @@ function eDraw(){
 $('eRun').onclick=()=>{eRuns=ECOL.map(()=>{const a=[];let k=0;for(let n=1;n<=5000;n++){if(sim().length<=10)k++;a.push(k/n)}return a});eDraw()};
 const ero=new ResizeObserver(eDraw);ero.observe(eSvg);
 
+
+/* ---------- live answers ---------- */
+function liveDraw(){
+  const N=trials.length, el=$('liveA');
+  const k=trials.filter(t=>t.n<=10).length, j=trials.filter(t=>t.n===5).length;
+  const pct=v=>(v*100).toFixed(1).replace(/\.0$/,'')+'%';
+  const cnt=b=>trials.filter(t=>t.n===b).length;
+  const parts=[5,6,7,8,9,10].map(cnt);
+  const last=[...trials].reverse().find(t=>t.seq);
+  const H=(x)=>`<span class="n">${x}</span>`;
+  let c1,c2,d2,e;
+  if(!N){c1=c2=d2=e='<p class="ex">Run some trials (or use the class\'s 50) to fill in this answer.</p>'}
+  else{
+    const ph=k/N;
+    c1=`<p>Trials with 10 or fewer boxes (add the "number of trials" for 5, 6, 7, 8, 9 and 10 boxes): ${parts.join(' + ')} = ${H(k)}. Total trials: ${H(N.toLocaleString())}.</p><p><b>P̂(10 or fewer boxes) = ${k}/${N.toLocaleString()} = ${H(ph.toFixed(3))}</b></p>`;
+    c2=`<p>In about ${H(pct(ph))} of the ${N.toLocaleString()} simulated trials, all 5 cards were collected in 10 or fewer boxes. So the estimated probability that a collector like Jordan needs 10 or fewer boxes of cereal to get all 5 cards is about ${H(ph.toFixed(2))}.</p>`;
+    const r=j/N, diff=r-0.0384;
+    const word=Math.abs(diff)<0.004?'very close to':(Math.abs(diff)<0.015?(diff<0?'a little lower than, but close to,':'a little higher than, but close to,'):(diff<0?'lower than':'higher than'));
+    d2=`<p>The simulation had ${H(j)} trial${j===1?'':'s'} out of ${N.toLocaleString()} that needed exactly 5 boxes, so it estimates ${j}/${N.toLocaleString()} = ${H(r.toFixed(4))}. That is ${H(word)} the exact probability 0.0384. ${N<500?`The difference is due to chance variation, because only ${N.toLocaleString()} trials were run.`:`With ${N.toLocaleString()} trials the estimate is close to the exact value.`}</p>`;
+    const off=Math.abs(ph-0.5225);
+    e=`<p>Right now, with ${H(N.toLocaleString())} trials, the estimate is ${H(ph.toFixed(3))}, which is ${H(off.toFixed(3))} away from the true probability (about 0.52).</p><p><b>Answer:</b> With 5,000 trials instead of 50, the estimate would <b>vary less</b> from one simulation to another and would tend to be <b>closer to the true probability</b> that a collector needs 10 or fewer boxes (law of large numbers).</p><p class="ex">Add 1,000 trials a few times and watch the distance shrink.</p>`;
+  }
+  const b3=last?`<p class="ex">Example from your last trial: ${last.seq.join(', ')} → all five numbers appeared at number ${last.n}, so record <b>${last.n} boxes</b>.</p>`:'';
+  el.innerHTML=`
+  <div class="la"><h3><span>A</span>Investigative question</h3><p>"For all customers who collect the cards from this cereal, what is the probability that a customer needs 10 or fewer boxes to get all 5 cards?" Variable: the <b>number of boxes</b> needed to collect all 5 cards. Population: <b>all customers</b> who collect these cards.</p><p class="ex">A mean question also earns the points: "…what is the mean number of boxes needed to get all 5 cards?"</p></div>
+  <div class="la"><h3><span>B (i)</span>Assign numbers</h3><p>Assign the integers 1 to 5 to the five cards, one per card: 1 = Fox, 2 = Owl, 3 = Bear, 4 = Otter, 5 = Hawk. Each integer is equally likely, just like each card.</p></div>
+  <div class="la"><h3><span>B (ii)</span>Generate and record</h3><p>Use a random number generator to produce integers from 1 to 5, one at a time, <b>allowing repeats</b>. Each integer is one box. Write down each integer in order.</p></div>
+  <div class="la"><h3><span>B (iii)</span>When the trial ends</h3><p>Stop as soon as all five integers 1–5 have appeared at least once. Record <b>how many integers were generated</b>: that is the number of boxes for the trial.</p>${b3}</div>
+  <div class="la"><h3><span>C (i)</span>Estimate</h3>${c1}</div>
+  <div class="la"><h3><span>C (ii)</span>Interpret</h3>${c2}</div>
+  <div class="la"><h3><span>D (i)</span>Exact probability</h3><p>All 5 different in the first 5 boxes: (5/5)(4/5)(3/5)(2/5)(1/5) = 120/3125 = <b>0.0384</b>. (This one doesn't change: it is exact.)</p></div>
+  <div class="la"><h3><span>D (ii)</span>Compare</h3>${d2}</div>
+  <div class="la"><h3><span>E</span>5,000 trials instead of 50</h3>${e}</div>`;
+}
+$('lvClass').onclick=()=>$('rClass').click();
+$('lv50').onclick=()=>{trials=[];runMany(50)};
+$('lv1000').onclick=()=>runMany(1000);
+
 newTrial();refresh();step('h1');
 }
 </script>
+<button id="toTop" type="button" aria-label="Back to top">↑ Top</button>
+<style>
+#toTop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:20px;z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:#14233a;color:#fff;font:800 16px Nunito,"DejaVu Sans",Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+@media print{#toTop{display:none}}
+</style>
+<script>{const b=document.getElementById('toTop');const f=()=>b.classList.toggle('show',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}</script>
 </body>
 </html>
