@@ -82,7 +82,7 @@ const fig=k=>FIG[k]?`<div class="zfig">${FIG[k]}<div class="cap">Sketch (not to 
 /* ---------- layout ---------- */
 const app=document.getElementById("app");
 app.innerHTML=`<div class="zt"><a href="../../">← Z-Math: all courses</a><a href="../">Doral: all courses</a>${C.book?`<a href="${C.book}" target="_blank" rel="noopener">Open ${C.bookName} ↗</a>`:""}</div>
-<header class="zh"><div class="w"><p class="k">Doral · Tests &amp; Quizzes</p><h1>${C.name}</h1><p>Practice versions of the Doral class assessments, solved step by step, with a study guide, practice problems, multiple choice and a study deck for each one.</p></div></header>
+<header class="zh"><div class="w"><p class="k">Doral · Tests &amp; Quizzes</p><h1>${C.name}</h1><p>Review and test/quiz prep, solved step by step, with a study guide, practice problems, multiple choice and a study deck for each one.</p></div></header>
 <nav class="zn"><div class="w"><a href="#home" data-k="home">All units</a>${UN.map(n=>`<a href="#u/${n}" data-k="u${n}">Unit ${n}</a>`).join("")}</div></nav><main class="zm" id="zm"></main>`;
 const M=document.getElementById("zm");
 const UNAMES=C.units, CLASSU=UN.filter(n=>A.some(a=>a.unitn===n&&!a.ahead));
@@ -91,23 +91,21 @@ const route=()=>{ const h=(location.hash||"#home").slice(1).split("/"); const a=
  a?page(a,h[2]||"paper"):un?unitList(un):home(); scrollTo(0,0); };
 addEventListener("hashchange",route);
 
-const card=a=>`<a class="zu" href="#a/${a.id}"><b>${E(a.title)}</b><span>${E(a.kind)} · ${E(a.format)}${a.ahead?" · prepared ahead":""}</span></a>`;
+const card=a=>`<a class="zu" href="#a/${a.id}"><b>${E(a.title)}</b><span>${E(a.kind)} · ${E(a.format)}</span></a>`;
 function unitBlock(n){ const L=A.filter(a=>a.unitn===n).sort((a,b)=>(a.ahead?1:0)-(b.ahead?1:0)); if(!L.length) return "";
- if(L[0].ahead) return `<div class="zgrid">${L.map(card).join("")}</div>`;
- const grp={}; L.forEach(a=>{ (grp[a.when]=grp[a.when]||[]).push(a); });
- return Object.entries(grp).map(([w,G])=>`<h4 style="margin:12px 0 6px;color:#9a3412">${E(w)}</h4><div class="zgrid">${G.map(card).join("")}</div>`).join(""); }
+ return `<div class="zgrid">${L.map(card).join("")}</div>`; }
 function home(){
- const intro=CLASSU.length?`Units tagged <b>from class</b> (${CLASSU.length>1?"Units ":"Unit "}${CLASSU.join(", ")}) hold new versions of the real Doral tests and quizzes, in the order they were given. Everything else is <b>prepared ahead</b> in the same style, so students can study before the class gets there; it will be updated to match the Doral papers as those come in.`:`Every unit is <b>prepared ahead</b> in the Doral style (same kind of problems, VAR lists and step-by-step solutions), so students can study before the class gets there. Each unit will be updated to match the real Doral papers as they come in.`;
+ const intro=`Review and test/quiz prep for every unit, in the Doral style: the same kind of problems, VAR lists and step-by-step solutions.`;
  M.innerHTML=`<h2 class="zt2">Doral ${C.name}</h2>
  <p class="zsub">${intro}</p>
  <div class="zcard"><b>How to use each assessment</b><ol class="zlist"><li><b>Assessment</b>: print it or work it on paper, timed, with no notes.</li><li><b>Solutions</b>: check every part step by step. Open one step at a time if you are stuck.</li><li><b>Study guide</b>: the ideas, equations and common mistakes behind the problems${C.book?`, with links into ${C.bookName}`:""}.</li><li><b>Practice</b>: new problems of the same type; type your answers and get them checked.</li><li><b>Multiple choice</b> and <b>Study deck</b>: quick review before the real test.</li></ol></div>
- ${UN.map(n=>`<h3 class="dh">Unit ${n}: ${UNAMES[n]}${A.some(a=>a.unitn===n&&a.ahead)&&CLASSU.includes(n)?` <span style="font:600 12px system-ui;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:2px 8px;vertical-align:middle">from class + prepared ahead</span>`:!CLASSU.includes(n)?` <span style="font:600 12px system-ui;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:2px 8px;vertical-align:middle">prepared ahead</span>`:` <span style="font:600 12px system-ui;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:2px 8px;vertical-align:middle">from class</span>`}</h3>${unitBlock(n)}`).join("")}
+ ${UN.map(n=>`<h3 class="dh">Unit ${n}: ${UNAMES[n]} <span style="font:600 12px system-ui;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:2px 8px;vertical-align:middle">review · test/quiz prep</span></h3>${unitBlock(n)}`).join("")}
  <p class="zhint" style="margin-top:18px">Names in the problems are made up. All numbers and stories are new; the answers were computed, not copied.</p>`; }
 function unitList(n){ const L=A.filter(a=>a.unitn===n);
- M.innerHTML=`<h2 class="zt2">Unit ${n}: ${UNAMES[n]}</h2><p class="zsub">${CLASSU.includes(n)?(A.some(a=>a.unitn===n&&a.ahead)?"New versions of the Doral class tests for this unit come first; the prepared-ahead set follows.":"New versions of the Doral class tests and quizzes for this unit, in the order they were given."):"Prepared ahead in the Doral style. It will be updated to match the class papers when they arrive."}</p>${unitBlock(n)}
+ M.innerHTML=`<h2 class="zt2">Unit ${n}: ${UNAMES[n]}</h2><p class="zsub">Review and test/quiz prep for this unit.</p>${unitBlock(n)}
  ${C.book?`<div class="zcard">Go deeper in ${C.bookName}: <a href="${C.book}${C.deep?`#u${n}/topics`:""}" target="_blank" rel="noopener">${C.deep?`Unit ${n} topics, practice, quiz and free response`:"open the book"} ↗</a></div>`:""}`; }
 
-function meta(a){ return `<div class="dmeta"><span>${E(a.kind)}</span><span>${E(a.unit)}</span>${a.ahead?`<span style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe">Prepared ahead (no class paper yet)</span>`:`<span>Given: ${E(a.when)}</span>`}<span>${E(a.format)}</span></div>`; }
+function meta(a){ return `<div class="dmeta"><span>${E(a.kind)}</span><span>${E(a.unit)}</span><span>Review · test/quiz prep</span><span>${E(a.format)}</span></div>`; }
 
 function page(a,tab){
  const T=[["paper","Assessment"],["sol","Solutions"],["guide","Study guide"],["prac","Practice"],["mc","Multiple choice"],["deck","Study deck"]];
@@ -123,7 +121,7 @@ function page(a,tab){
 }
 
 function paper(a,B){
- const ins=`<div class="dins"><b>Instructions.</b> ${a.instructions.join(" ")}<br><b>Scoring.</b> ${E(a.scoring)}</div>`;
+ const ins=`<div class="dins"><b>Instructions.</b> ${a.instructions.join(" ")}<br><b>Scoring.</b> ${E(String(a.scoring||"").replace(/^Not printed on the paper\.\s*/,"").replace(/^Prepared ahead of class, so no class scoring yet\.\s*/,""))}</div>`;
  if(a.mc){ const qs=a.mc.map(q=>({...q,why:q.why||q.ch.map(()=>"")}));
   B.innerHTML=`<div class="dpaper"><h3>${E(a.title)}</h3><div>Name: ____________________ &nbsp; Period: ____ &nbsp; Date: __________</div>${ins}</div>
   <p class="zhint dnop">Answer every question, then submit to see your score and every explanation. Or print it and use the Solutions tab as the answer key.</p>${qs.map(qHTML).join("")}
