@@ -295,6 +295,50 @@ td.tp{font-family:"Baloo 2",sans-serif;letter-spacing:1px;overflow-wrap:anywhere
 <div class="btns l"><button class="main" id="eRun">Run 5 classes × 5,000 trials</button></div>
 <div class="fig2"><svg id="eplot" role="img" aria-label="Running estimate of the probability as trials increase"></svg></div>
 <div class="ansb"><b class="k">Answer:</b> With 5,000 trials, the estimate would vary less and be closer to the true probability (about 0.52). At 50 trials the lines are far apart; by 5,000 they have all settled near 0.52. This is the law of large numbers.</div>
+<style>
+.w52{margin:12px 0 0;border:2px solid #c9a227;background:light-dark(#fffbea,#2e2814);border-radius:14px;padding:10px 14px}
+.w52>summary{font:800 20px "Baloo 2",sans-serif;cursor:pointer;color:light-dark(#7a5a00,#f2cf63)}
+.w52s{font-weight:800;margin:12px 0 2px;font-size:16px;color:var(--soft)}
+.w52 p{margin:4px 0}
+.w52e{font-style:italic;color:var(--soft)}
+.w52r{font:800 22px "Baloo 2",sans-serif;margin:8px 0!important}
+.w52t{border-collapse:collapse;margin:8px 0;font-size:14.5px;width:100%}
+.w52t th,.w52t td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.w52t th{background:light-dark(#f3ead0,#3a3220)}
+.w52l{margin:4px 0;padding-left:22px}
+.w52l li{margin:0 0 5px}
+.w52wrap{overflow-x:auto}
+</style>
+<details class="w52" id="where" open><summary>Where does "the true probability ≈ 0.52" come from?</summary>
+<p class="w52s">1 · What it means (for students)</p>
+<p>The <b>true probability</b> is the long-run proportion. Imagine every customer who ever collects these cards counts as one trial. About <b>52%</b> of them would get all 5 cards in 10 or fewer boxes. The class's 50 trials are only a small sample of that process, so their estimate (0.48) is a little off, by chance.</p>
+<div class="btns l" style="justify-content:flex-start"><button class="main" id="big200">Run 200,000 trials now</button><span id="big200r" style="align-self:center;font-weight:800"></span></div>
+<p>We can see the true value by running a huge number of trials. In <b>200,000</b> computer trials, about <b>52%</b> needed 10 or fewer boxes. In the simulation, five classes of 5,000 trials each all settle near 0.52. On the FRQ, students do <b>not</b> need to know or calculate 0.52.</p>
+<p class="w52s">2 · The exact calculation (optional, beyond AP)</p>
+<p><b>Step 1: Look at exactly 10 boxes.</b> "Needs 10 or fewer boxes" means the same as "after opening 10 boxes, all 5 cards are already there." The opposite is "after 10 boxes, <b>at least one card is still missing</b>," and then Jordan needs 11 or more boxes.</p>
+<p class="w52e">Example of a card still missing: Fox, Owl, Fox, Bear, Owl, Hawk, Fox, Bear, Owl, Hawk. No Otter appeared in the 10 boxes, so Jordan must keep buying.</p>
+<p>So P(10 or fewer) = 1 − P(at least one card missing after 10 boxes).</p>
+<p><b>Step 2: One particular card missing.</b> For Otter to be missing, every one of the 10 boxes must hold one of the other 4 cards. Each box has probability 4/5 of not being Otter, and boxes are independent: (4/5)<sup>10</sup> ≈ 0.1074. Any of the 5 cards could be the missing one: 5 × 0.1074 ≈ 0.5369.</p>
+<p><b>Step 3: Fix the double counting.</b> Some sets of 10 boxes are missing <b>two</b> cards, for example only Fox, Owl and Bear appear (no Otter and no Hawk). Step 2 counted that set twice: once as "Otter missing" and again as "Hawk missing." For two particular cards to be missing, every box must be one of the other 3: (3/5)<sup>10</sup> ≈ 0.0060. There are 10 pairs of cards, so <b>subtract</b> 10 × 0.0060 ≈ 0.0605.</p>
+<p><b>Step 4: Small corrections.</b> A set missing <b>three</b> cards was added 3 times in Step 2 and subtracted 3 times in Step 3, so it isn't counted at all; <b>add it back</b> once: 10 × (2/5)<sup>10</sup> ≈ 0.0010. Sets missing four cards are so rare (about 0.000001) that they don't change the answer.</p>
+<div class="w52wrap"><table class="w52t">
+<tr><th>Cards missing</th><th>How many choices</th><th>Probability for one choice</th><th>Why that probability</th><th>Total</th><th>Do</th></tr>
+<tr><td>1</td><td>5</td><td>(4/5)<sup>10</sup> ≈ 0.1074</td><td>each of the 10 boxes must be one of the other 4 cards</td><td>5 × 0.1074 = 0.5369</td><td>add</td></tr>
+<tr><td>2</td><td>10</td><td>(3/5)<sup>10</sup> ≈ 0.0060</td><td>each box must be one of the other 3 cards</td><td>10 × 0.0060 = 0.0605</td><td>subtract</td></tr>
+<tr><td>3</td><td>10</td><td>(2/5)<sup>10</sup> ≈ 0.0001</td><td>each box must be one of the other 2 cards</td><td>10 × 0.0001 = 0.0010</td><td>add</td></tr>
+<tr><td>4</td><td>5</td><td>(1/5)<sup>10</sup> ≈ 0.0000001</td><td>all 10 boxes are the same card</td><td>≈ 0.0000</td><td>subtract</td></tr>
+</table></div>
+<p><b>Where the numbers come from:</b></p>
+<ul class="w52l">
+<li><b>The 10 in every exponent</b> is the 10 boxes. The boxes are independent, so the same probability is multiplied 10 times.</li>
+<li><b>The fractions</b> 4/5, 3/5, 2/5 and 1/5 are the chance that one box avoids the missing card(s): with 1 card missing, 4 of the 5 cards are still allowed; with 2 missing, 3 are allowed; and so on.</li>
+<li><b>5, 10, 10, 5</b> count how many ways to choose which cards are missing. One card: 5 choices (Fox, Owl, Bear, Otter or Hawk). Two cards: 10 pairs (Fox–Owl, Fox–Bear, Fox–Otter, Fox–Hawk, Owl–Bear, Owl–Otter, Owl–Hawk, Bear–Otter, Bear–Hawk, Otter–Hawk). Three cards: 10 (choosing which 3 are missing is the same as choosing which 2 are present). Four cards: 5.</li>
+<li><b>Add, subtract, add, subtract</b> fixes the double counting: each step corrects the overcount from the step before, so every set of 10 boxes with a missing card ends up counted exactly once.</li>
+</ul>
+<p><b>Step 5: Put it together.</b> P(at least one card missing after 10 boxes) = 0.5369 − 0.0605 + 0.0010 − 0.0000 ≈ 0.4775.</p>
+<p class="w52r">P(10 or fewer boxes) = 1 − 0.4775 ≈ <b>0.5225 ≈ 0.52</b></p>
+<p class="w52e">Why not just say "each card appears with probability 1 − 0.1074 = 0.8926, so all five appear with probability 0.8926<sup>5</sup> ≈ 0.57"? Because the five cards are not independent: they share the same 10 boxes. If Fox shows up many times, fewer boxes are left for the other cards. That's why the double-counting correction is needed.</p>
+</details>
 </div>
 </section>
 
@@ -486,7 +530,7 @@ function liveDraw(){
     const word=Math.abs(diff)<0.004?'very close to':(Math.abs(diff)<0.015?(diff<0?'a little lower than, but close to,':'a little higher than, but close to,'):(diff<0?'lower than':'higher than'));
     d2=`<p>The simulation had ${H(j)} trial${j===1?'':'s'} out of ${N.toLocaleString()} that needed exactly 5 boxes, so it estimates ${j}/${N.toLocaleString()} = ${H(r.toFixed(4))}. That is ${H(word)} the exact probability 0.0384. ${N<500?`The difference is due to chance variation, because only ${N.toLocaleString()} trials were run.`:`With ${N.toLocaleString()} trials the estimate is close to the exact value.`}</p>`;
     const off=Math.abs(ph-0.5225);
-    e=`<p>Right now, with ${H(N.toLocaleString())} trials, the estimate is ${H(ph.toFixed(3))}, which is ${H(off.toFixed(3))} away from the true probability (about 0.52).</p><p><b>Answer:</b> With 5,000 trials instead of 50, the estimate would <b>vary less</b> from one simulation to another and would tend to be <b>closer to the true probability</b> that a collector needs 10 or fewer boxes (law of large numbers).</p><p class="ex">Add 1,000 trials a few times and watch the distance shrink.</p>`;
+    e=`<p>Right now, with ${H(N.toLocaleString())} trials, the estimate is ${H(ph.toFixed(3))}, which is ${H(off.toFixed(3))} away from the true probability (about 0.52).</p><p><b>Answer:</b> With 5,000 trials instead of 50, the estimate would <b>vary less</b> from one simulation to another and would tend to be <b>closer to the true probability</b> that a collector needs 10 or fewer boxes (law of large numbers).</p><p class="ex">Add 1,000 trials a few times and watch the distance shrink. <a href="#where">Where does 0.52 come from? ↓</a></p>`;
   }
   const b3=last?`<p class="ex">Example from your last trial: ${last.seq.join(', ')} → all five numbers appeared at number ${last.n}, so record <b>${last.n} boxes</b>.</p>`:'';
   el.innerHTML=`
@@ -504,6 +548,8 @@ $('lvClass').onclick=()=>$('rClass').click();
 $('lv50').onclick=()=>{trials=[];runMany(50)};
 $('lv1000').onclick=()=>runMany(1000);
 
+
+$('big200').onclick=()=>{const N2=200000;let k=0;for(let i=0;i<N2;i++)if(sim().length<=10)k++;$('big200r').textContent=`${k.toLocaleString()} of 200,000 trials needed 10 or fewer boxes: ${(k/N2).toFixed(4)} ≈ 0.52`};
 newTrial();refresh();step('h1');
 }
 </script>

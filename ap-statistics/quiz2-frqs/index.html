@@ -40,6 +40,18 @@ img{display:block}
 .deep .miss ul{color:#5a1a1a}
 .deep b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 .deep .ans{background:#fff2a8;padding:0 2px;font-weight:bold}
+.deep .pt.big{break-inside:auto}
+.w52{margin:8px 0 0;border:2px solid #c9a227;background:#fffbea;border-radius:6px;padding:8px 12px}
+.w52h{font-family:"DejaVu Sans",Arial,sans-serif;font-weight:bold;font-size:11.5pt;color:#7a5a00;margin-bottom:4px}
+.w52s{font-family:"DejaVu Sans",Arial,sans-serif;font-weight:bold;font-size:10pt;color:#333;margin:8px 0 2px}
+.w52 p{margin:3px 0}
+.w52e{font-style:italic;color:#444}
+.w52r{font-size:12pt;margin:6px 0!important}
+.w52t{border-collapse:collapse;margin:6px 0;font-size:9.6pt;width:100%}
+.w52t th,.w52t td{border:1px solid #bbb;padding:3px 6px;text-align:center}
+.w52t th{background:#f3ead0}
+.w52l{margin:2px 0;padding-left:20px}
+.w52l li{margin:0 0 3px}
 
 .frac{display:inline-flex;margin-left:3px;margin-right:3px;flex-direction:column;vertical-align:middle;text-align:center;font-size:0.9em;line-height:1.12;margin:1px 2px}
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px 1px}
@@ -47,7 +59,6 @@ img{display:block}
 .sqrt{white-space:nowrap;display:inline-flex;align-items:flex-start}
 .sqrt .rad{font-size:1.25em;line-height:1;margin-right:0;position:relative;top:-1px}
 .sqrt .under{border-top:1px solid currentColor;padding:1px 2px 0 1px;line-height:1.15}
-
 @media screen{
  html{background:#e9e5dc}
  body{max-width:8.5in;margin:0 auto;padding:0 12px 40px}
@@ -116,7 +127,7 @@ img{display:block}
 </div><div class="pt"><div class="lab">Point 3 · Part B (i): Assign numbers to cards</div>
 <div class="model"><span class="mlab">Perfect answer</span> Assign the integers 1, 2, 3, 4, 5 to the five cards, one integer per card (1 = card A, 2 = card B, 3 = card C, 4 = card D, 5 = card E). Each integer is equally likely, just like each card.</div>
 <div class="blk"><span class="h">Step by step</span><ol><li>Count the outcomes: <b>5 cards</b>, all <b>equally likely</b>.</li><li>Use <b>5 numbers</b>, one per card: 1 = A, 2 = B, 3 = C, 4 = D, 5 = E.</li><li>Say clearly which number goes with which card.</li></ol></div>
-<div class="blk"><span class="h">Why it works</span> A simulation must give each outcome the <b>same probability</b> as in real life. With 5 numbers for 5 cards, each number has probability <span class="frac"><span>1</span><span>5,</span></span> exactly like each card.</div>
+<div class="blk"><span class="h">Why it works</span> A simulation must give each outcome the <b>same probability</b> as in real life. With 5 numbers for 5 cards, each number has probability <span class="frac"><span>1</span><span>5</span></span>, exactly like each card.</div>
 <div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>Using 1–6 or 0–9 without saying what to do with the extra numbers</li><li>Giving one card two numbers (makes it twice as likely)</li><li>"Assign numbers to cards" with no actual assignment</li></ul></div>
 </div><div class="pt"><div class="lab">Point 4 · Part B (ii): Generate and record</div>
 <div class="model"><span class="mlab">Perfect answer</span> Use a random number generator to produce integers from 1 to 5, one at a time, allowing repeats. Each integer represents the card in one box. Write down each integer in order.</div>
@@ -148,11 +159,41 @@ img{display:block}
 <div class="blk"><span class="h">Step by step</span><ol><li>Find the simulation's estimate: 1 trial out of 50 had exactly 5 boxes → <span class="frac"><span>1</span><span>50</span></span> = 0.02.</li><li>Compare with 0.0384: <b>close</b>, slightly lower.</li><li>Explain the difference: <b>only 50 trials</b>, so the estimate has chance variation.</li></ol></div>
 <div class="blk"><span class="h">Why it works</span> A simulation estimate is a <b>statistic</b>; it varies from one set of trials to another. With 50 trials, one extra success changes the estimate by 0.02, so a difference of 0.018 is expected chance variation.</div>
 <div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>Saying the simulation is "wrong"</li><li>Only listing the two numbers without comparing</li><li>Saying the exact answer is wrong</li></ul></div>
-</div><div class="pt"><div class="lab">Point 10 · Part E: More trials</div>
+</div><div class="pt big"><div class="lab">Point 10 · Part E: More trials</div>
 <div class="model"><span class="mlab">Perfect answer</span> With 5,000 trials, the estimate would vary less from one simulation to the next and would likely be closer to the true probability that a collector needs 10 or fewer boxes (law of large numbers).</div>
 <div class="blk"><span class="h">Step by step</span><ol><li>More trials → the estimate <b>varies less</b>.</li><li>More trials → the estimate tends to be <b>closer to the true probability</b> (about 0.52 here).</li><li>Name the idea: the <b>law of large numbers</b>.</li></ol></div>
 <div class="blk"><span class="h">Why it works</span> The law of large numbers says that as the number of trials grows, the relative frequency of an event gets closer and closer to its true probability.</div>
 <div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>"It would be exactly correct."</li><li>"The probability would go up."</li><li>"It would not change."</li></ul></div>
+<div class="w52">
+<div class="w52h">Where does "the true probability ≈ 0.52" come from?</div>
+<p class="w52s">1 · What it means (for students)</p>
+<p>The <b>true probability</b> is the long-run proportion. Imagine every customer who ever collects these cards counts as one trial. About <b>52%</b> of them would get all 5 cards in 10 or fewer boxes. The class's 50 trials are only a small sample of that process, so their estimate (0.48) is a little off, by chance.</p>
+<p>We can see the true value by running a huge number of trials. In <b>200,000</b> computer trials, about <b>52%</b> needed 10 or fewer boxes. In the simulation, five classes of 5,000 trials each all settle near 0.52. On the FRQ, students do <b>not</b> need to know or calculate 0.52.</p>
+<p class="w52s">2 · The exact calculation (optional, beyond AP)</p>
+<p><b>Step 1: Look at exactly 10 boxes.</b> "Needs 10 or fewer boxes" means the same as "after opening 10 boxes, all 5 cards are already there." The opposite is "after 10 boxes, <b>at least one card is still missing</b>," and then Jordan needs 11 or more boxes.</p>
+<p class="w52e">Example of a card still missing: Fox, Owl, Fox, Bear, Owl, Hawk, Fox, Bear, Owl, Hawk. No Otter appeared in the 10 boxes, so Jordan must keep buying.</p>
+<p>So P(10 or fewer) = 1 − P(at least one card missing after 10 boxes).</p>
+<p><b>Step 2: One particular card missing.</b> For Otter to be missing, every one of the 10 boxes must hold one of the other 4 cards. Each box has probability <span class="frac"><span>4</span><span>5</span></span> of not being Otter, and boxes are independent: (<span class="frac"><span>4</span><span>5</span></span>)<sup>10</sup> ≈ 0.1074. Any of the 5 cards could be the missing one: 5 × 0.1074 ≈ 0.5369.</p>
+<p><b>Step 3: Fix the double counting.</b> Some sets of 10 boxes are missing <b>two</b> cards, for example only Fox, Owl and Bear appear (no Otter and no Hawk). Step 2 counted that set twice: once as "Otter missing" and again as "Hawk missing." For two particular cards to be missing, every box must be one of the other 3: (<span class="frac"><span>3</span><span>5</span></span>)<sup>10</sup> ≈ 0.0060. There are 10 pairs of cards, so <b>subtract</b> 10 × 0.0060 ≈ 0.0605.</p>
+<p><b>Step 4: Small corrections.</b> A set missing <b>three</b> cards was added 3 times in Step 2 and subtracted 3 times in Step 3, so it isn't counted at all; <b>add it back</b> once: 10 × (<span class="frac"><span>2</span><span>5</span></span>)<sup>10</sup> ≈ 0.0010. Sets missing four cards are so rare (about 0.000001) that they don't change the answer.</p>
+<table class="w52t">
+<tr><th>Cards missing</th><th>How many choices</th><th>Probability for one choice</th><th>Why that probability</th><th>Total</th><th>Do</th></tr>
+<tr><td>1</td><td>5</td><td>(<span class="frac"><span>4</span><span>5</span></span>)<sup>10</sup> ≈ 0.1074</td><td>each of the 10 boxes must be one of the other 4 cards</td><td>5 × 0.1074 = 0.5369</td><td>add</td></tr>
+<tr><td>2</td><td>10</td><td>(<span class="frac"><span>3</span><span>5</span></span>)<sup>10</sup> ≈ 0.0060</td><td>each box must be one of the other 3 cards</td><td>10 × 0.0060 = 0.0605</td><td>subtract</td></tr>
+<tr><td>3</td><td>10</td><td>(<span class="frac"><span>2</span><span>5</span></span>)<sup>10</sup> ≈ 0.0001</td><td>each box must be one of the other 2 cards</td><td>10 × 0.0001 = 0.0010</td><td>add</td></tr>
+<tr><td>4</td><td>5</td><td>(<span class="frac"><span>1</span><span>5</span></span>)<sup>10</sup> ≈ 0.0000001</td><td>all 10 boxes are the same card</td><td>≈ 0.0000</td><td>subtract</td></tr>
+</table>
+<p><b>Where the numbers come from:</b></p>
+<ul class="w52l">
+<li><b>The 10 in every exponent</b> is the 10 boxes. The boxes are independent, so the same probability is multiplied 10 times.</li>
+<li><b>The fractions</b> <span class="frac"><span>4</span><span>5</span></span>, <span class="frac"><span>3</span><span>5</span></span>, <span class="frac"><span>2</span><span>5</span></span> and <span class="frac"><span>1</span><span>5</span></span> are the chance that one box avoids the missing card(s): with 1 card missing, 4 of the 5 cards are still allowed; with 2 missing, 3 are allowed; and so on.</li>
+<li><b>5, 10, 10, 5</b> count how many ways to choose which cards are missing. One card: 5 choices (Fox, Owl, Bear, Otter or Hawk). Two cards: 10 pairs (Fox–Owl, Fox–Bear, Fox–Otter, Fox–Hawk, Owl–Bear, Owl–Otter, Owl–Hawk, Bear–Otter, Bear–Hawk, Otter–Hawk). Three cards: 10 (choosing which 3 are missing is the same as choosing which 2 are present). Four cards: 5.</li>
+<li><b>Add, subtract, add, subtract</b> fixes the double counting: each step corrects the overcount from the step before, so every set of 10 boxes with a missing card ends up counted exactly once.</li>
+</ul>
+<p><b>Step 5: Put it together.</b> P(at least one card missing after 10 boxes) = 0.5369 − 0.0605 + 0.0010 − 0.0000 ≈ 0.4775.</p>
+<p class="w52r">P(10 or fewer boxes) = 1 − 0.4775 ≈ <b>0.5225 ≈ 0.52</b></p>
+<p class="w52e">Why not just say "each card appears with probability 1 − 0.1074 = 0.8926, so all five appear with probability 0.8926<sup>5</sup> ≈ 0.57"? Because the five cards are not independent: they share the same 10 boxes. If Fox shows up many times, fewer boxes are left for the other cards. That's why the double-counting correction is needed.</p>
+</div>
 </div></div>
 </div>
 
