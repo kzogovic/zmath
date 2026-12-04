@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="zbuild" content="1796392333">
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Z-AP Statistics</title>
@@ -216,14 +216,14 @@ const SG=[L("study/#sampdist","Sampling distributions of p̂ and x̄"),L("study/
 const Q4=[L("quiz2-frqs/","FRQs 1–4 with perfect answers","step by step, why it works, common mistakes"),L("quiz2-frqs/FRQs-1-4-Full-Solutions.pdf","📄 Full solutions (PDF)"),L("quiz2-frqs/FRQs-1-4-Short-Solutions.pdf","📄 Short solutions (PDF)"),`<li>Simulations: <a href="quiz2-frqs/cards-simulation/">cards</a> · <a href="quiz2-frqs/airline-simulation/">airline</a> · <a href="quiz2-frqs/jobs-simulation/">jobs</a> · <a href="quiz2-frqs/warranty-simulation/">warranty</a></li>`].join("");
 const col=(h,b,cl)=>`<div class="kcol" style="--k:${cl}"><h4>${h}</h4><ul>${b}</ul></div>`;
 const DL=`<a class="kdl" href="dl/AP_Stats_Units_5-7_Posters.pdf" download>⬇ Download the Units 5–7 poster pack (PDF, 11 pages)</a>`;
-const BOX={"inf-folder":[col("Units 5 + 6 · Proportions",P6,"#0f7c7a"),col("Units 5 + 7 · Means",P7,"#a8326e"),col("Study guide",SG,"#1d2b44"),col("Up to Unit 4 · FRQs & answers",Q4,"#8a1c1c")],
+const BOX={"inf-folder":[col("Units 5 + 6 · Proportions",P6,"#0f7c7a"),col("Units 5 + 7 · Means",P7,"#a8326e"),col("Study guide",SG,"#1d2b44")],
  "unit-5":[col("Units 5 + 6 · Proportions",P6,"#0f7c7a"),col("Units 5 + 7 · Means",P7,"#a8326e")],
  "unit-6":[col("Units 5 + 6 · Proportions",P6,"#0f7c7a"),col("Study guide",SG,"#1d2b44")],
  "unit-7":[col("Units 5 + 7 · Means",P7,"#a8326e"),col("Study guide",SG,"#1d2b44")]};
 const st=document.createElement("style");st.textContent=`.kit{margin:6px 0 20px;border:2px solid #1d2b44;background:#fffdf5;padding:12px 14px}.kit>h3{margin:0 0 4px;font-size:1.25em}.kit>p{margin:0 0 10px;font-style:italic;color:#444}.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.kcol{border-top:5px solid var(--k);background:#fff;border-left:1px solid #ddd;border-right:1px solid #ddd;border-bottom:1px solid #ddd;padding:8px 10px}.kcol h4{margin:0 0 6px;color:var(--k);font-size:1.05em}.kcol ul{margin:0;padding-left:18px}.kcol li{margin:3px 0}.kcol a{color:#111;font-weight:600}.kcol small{display:block;font-style:italic;color:#555;font-size:.85em}.kdl{display:inline-block;margin-top:12px;background:#1d2b44;color:#fff!important;padding:7px 14px;font-weight:600;text-decoration:none}`;document.head.appendChild(st);
-new MutationObserver(()=>{for(const id in BOX){const s=document.getElementById("sec-"+id);if(s&&!s.querySelector(".kit")){const d=document.createElement("div");d.className="kit";d.innerHTML=`<h3>Start here: study guide, class materials and answers</h3><p>Each topic opens with the key formulas and conditions, then a simulation, then practice examples with perfect answers.</p><div class="kgrid">${BOX[id].join("")}</div>${id==="inf-folder"?DL:""}`;const sub=s.querySelector(".sub");(sub||s.firstChild).after(d);}}}).observe(c,{childList:true,subtree:true});})();
+window.ZKIT=id=>BOX[id]?`<div class="kit"><h3>Start here: study guide, class materials and answers</h3><p>Each topic opens with the key formulas and conditions, then a simulation, then practice examples with perfect answers.</p><div class="kgrid">${BOX[id].join("")}</div>${id==="inf-folder"?DL:""}</div>`:"";})();
 </script>
-<script src="resources.js?v=1796389000"></script>
+<script src="resources.js?v=1796392333"></script>
 <script src="unit4sets.js?v=1796428800"></script>
 <script src="unitsets.js?v=1796428800"></script>
 <script src="finder.js?v=1796428800"></script>
@@ -553,6 +553,7 @@ function render(){
     if(term && !items.length) continue;
     html += `<section class="unit" id="sec-${id}" style="${cv(id)}"><div class="chapter">${u.chapter}</div><h2>${esc(u.name)}</h2><p class="sub">${esc(u.sub)}</p>`;
     const panels = [];
+    if(window.ZKIT && ZKIT(id)) panels.push({k:"kit", label:"Study guide & handouts", n:"", open:1, body:ZKIT(id)});
     const reg = items.filter(p=>!p.original), sol = items.filter(p=>p.original && !p.gallery), gal = items.filter(p=>p.gallery).sort((x,y)=>GORDER.indexOf(x.img.split(".")[0])-GORDER.indexOf(y.img.split(".")[0]));
     if(reg.length) panels.push({k:"posters", label:"Posters", n:reg.length, body:`<p class="ptitle">Click a poster to open it full size. A ⚠ Note under a poster explains an error in it and gives the correct answer.</p>${pgrid(reg, id)}`});
     if(gal.length) panels.push({k:"gallery", label:"Distribution gallery", n:gal.length, body:`<p class="ptitle">One poster per probability distribution: what it models, formulas, a graph of its shape and a solved example. Start with the cheat sheet.</p>${pgrid(gal, id)}`});
@@ -569,8 +570,8 @@ function render(){
     }
     if(!panels.length){ html += `<p class="empty">No posters here yet.</p></section>`; continue; }
     const openAll = !!term;
-    html += `<div class="ubar">${panels.map(pn=>`<button type="button" class="ubtn" data-p="${pn.k}" aria-expanded="${openAll&&["posters","solved","gallery"].includes(pn.k)}">${pn.label}${pn.n!==""?`<span class="n">${pn.n}</span>`:""}</button>`).join("")}</div>`;
-    html += panels.map(pn=>`<div class="upanel" data-p="${pn.k}"${openAll&&["posters","solved","gallery"].includes(pn.k)?"":" hidden"}>${pn.body}</div>`).join("");
+    html += `<div class="ubar">${panels.map(pn=>`<button type="button" class="ubtn" data-p="${pn.k}" aria-expanded="${!!pn.open||(openAll&&["posters","solved","gallery"].includes(pn.k))}">${pn.label}${pn.n!==""?`<span class="n">${pn.n}</span>`:""}</button>`).join("")}</div>`;
+    html += panels.map(pn=>`<div class="upanel" data-p="${pn.k}"${pn.open||(openAll&&["posters","solved","gallery"].includes(pn.k))?"":" hidden"}>${pn.body}</div>`).join("");
     html += `</section>`;
   }
   content.innerHTML = html || `<p class="empty">No posters match "${esc(term)}".</p>`;
@@ -614,5 +615,6 @@ q.oninput=render;
 window.addEventListener("hashchange",route);
 route();
 </script>
+<script>(function(){var B="1796392333";try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="zbuild" content="(\d+)"/);if(m&&m[1]!==B&&sessionStorage.getItem("zb")!==m[1]){sessionStorage.setItem("zb",m[1]);location.reload();}}).catch(function(){});}catch(e){}})();</script>
 </body>
 </html>
