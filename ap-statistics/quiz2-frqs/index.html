@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Quiz 2 FRQs: Test up to Unit 4</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@page{size:letter;margin:0.5in 0.6in}
+body{font-family:"DejaVu Serif",Georgia,serif;font-size:10.3pt;line-height:1.33;color:#111;margin:0}
+.page{page-break-after:always;break-after:page;position:relative}
+.page:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;font-family:"DejaVu Sans",Arial,sans-serif;font-size:8.5pt;color:#444;border-bottom:1.5px solid #222;padding-bottom:3px;margin-bottom:8px}
+.name{font-family:"DejaVu Sans",Arial,sans-serif;font-size:9.5pt;margin:0 0 8px}
+h1{font-family:"DejaVu Sans",Arial,sans-serif;font-size:13.5pt;margin:0 0 6px}
+h1 span{font-weight:normal;font-size:10pt;color:#444}
+p{margin:0 0 6px}
+.part{margin:7px 0 0}
+.part b{font-family:"DejaVu Sans",Arial,sans-serif}
+.sub{margin:2px 0 3px 22px;text-indent:-20px}
+table.d{border-collapse:collapse;margin:5px 0 7px;font-size:9.3pt}
+table.d td,table.d th{border:1px solid #777;padding:2px 6px;text-align:center}
+table.d th{background:#eef2f7}
+img{display:block}
+.row{display:flex;gap:14px;align-items:flex-end;margin:4px 0}
+.sol{font-size:9.6pt;line-height:1.3}
+.sol h1{color:#0b3d6e}
+.pt{margin:0 0 5px;padding:3px 0 4px 8px;border-left:3px solid #9bb3cf}
+.pt .lab{font-family:"DejaVu Sans",Arial,sans-serif;font-weight:bold;font-size:8.8pt;color:#0b3d6e}
+.ans{font-weight:bold}
+.note{font-size:8.6pt;color:#333;font-style:italic}
+.foot{margin-top:10px;font-family:"DejaVu Sans",Arial,sans-serif;font-size:8pt;color:#666;text-align:center}
+
+.deep{font-size:10.8pt;line-height:1.42;page-break-before:always;break-before:page;page-break-after:always;break-after:page}
+.deep .cols{}
+.deep .pt{margin:0 0 14px;padding:6px 0 6px 12px;border-left:4px solid #9bb3cf;break-inside:avoid}
+.deep .lab{font-family:"DejaVu Sans",Arial,sans-serif;font-weight:bold;font-size:11.5pt;color:#0b3d6e;margin-bottom:5px}
+.deep .model{background:#eef5ec;border:1px solid #9cc39a;border-radius:4px;padding:6px 9px;margin:3px 0 7px;font-family:"DejaVu Sans",Arial,sans-serif;font-size:10.3pt;line-height:1.45}
+.deep .mlab{display:inline-block;background:#2e7d32;color:#fff;font-size:9pt;font-weight:bold;padding:0 4px;border-radius:2px;margin-right:3px}
+.deep .blk{margin:6px 0}
+.deep .h{display:block;font-family:"DejaVu Sans",Arial,sans-serif;font-weight:bold;font-size:10pt;color:#333;margin-bottom:2px}
+.deep ol,.deep ul{margin:2px 0;padding-left:24px}
+.deep li{margin:0 0 3px}
+.deep .miss .h{color:#a02020}
+.deep .miss ul{color:#5a1a1a}
+.deep b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.deep .ans{background:#fff2a8;padding:0 2px;font-weight:bold}
+
+.frac{display:inline-flex;margin-left:3px;margin-right:3px;flex-direction:column;vertical-align:middle;text-align:center;font-size:0.9em;line-height:1.12;margin:1px 2px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px 1px}
+.frac>span:last-child{padding:1px 3px 0}
+.sqrt{white-space:nowrap;display:inline-flex;align-items:flex-start}
+.sqrt .rad{font-size:1.25em;line-height:1;margin-right:0;position:relative;top:-1px}
+.sqrt .under{border-top:1px solid currentColor;padding:1px 2px 0 1px;line-height:1.15}
+
+@media screen{
+ html{background:#e9e5dc}
+ body{max-width:8.5in;margin:0 auto;padding:0 12px 40px}
+ .page,.deep{background:#fff;margin:18px 0;padding:0.5in 0.6in;box-shadow:0 2px 10px rgba(0,0,0,.12);border-radius:4px}
+ .navband{background:#8a1c1c;color:#fff;padding:16px 20px;border-radius:0 0 8px 8px;font-family:"DejaVu Sans",Arial,sans-serif}
+ .navband h1{color:#fff;font-size:22px;margin:4px 0 8px}
+ .navband a{color:#fff;font-weight:bold;display:inline-block;margin:4px 14px 4px 0;text-decoration:underline}
+ .navband .back{font-weight:normal;font-size:14px;opacity:.9}
+ .navband p{margin:6px 0 0;font-size:14px;opacity:.95}
+ .jump{font-family:"DejaVu Sans",Arial,sans-serif;font-size:14px;margin:12px 0 0}
+ .jump a{margin-right:14px}
+ .foot{display:none}
+}
+@media screen and (max-width:700px){.page,.deep{padding:20px 16px}.row{flex-wrap:wrap}}
+@media print{.navband{display:none}}
+</style></head><body>
+<div class="navband">
+<a class="back" href="../">← AP Statistics</a>
+<h1>Quiz 2 FRQs for test up to Unit 4</h1>
+<a href="cards-simulation/">Cereal cards simulation (for FRQ 1)</a>
+<a href="FRQ-1-and-3-Full-Solutions.pdf">Printable PDF: full solutions</a>
+<a href="FRQ-1-and-3-Short-Solutions.pdf">Printable PDF: short solutions (question front, answer back)</a>
+<p>FRQ 1: Collect the Cards · FRQ 3: Airline Overbooking. Each FRQ is followed by its full solutions: the perfect answer, step by step, why it works, and common mistakes.</p>
+<div class="jump"><a href="#frq-1">FRQ 1</a><a href="#sol-1">FRQ 1 solutions</a><a href="#frq-3">FRQ 3</a><a href="#sol-3">FRQ 3 solutions</a></div>
+</div>
+
+<!-- ================= FRQ 1 ================= -->
+<div class="page" id="frq-1">
+<div class="top"><span>AP Statistics · Free Response</span><span>Instructor: Zogovic</span></div>
+<div class="name">Name ______________________________ &nbsp; Date ____________ &nbsp; Period ______</div>
+<h1>FRQ 1: Collect the Cards <span>(10 points)</span></h1>
+<p>A cereal company puts one of 5 different collectible cards in each box. Each box is equally likely to contain any of the 5 cards, independently of other boxes. Jordan wants to collect all 5 cards.</p>
+<p>A class ran 50 trials of a simulation. Each trial recorded the number of boxes needed to get all 5 cards.</p>
+<table class="d"><tr><th>Boxes needed</th><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>20</td><td>21</td><td>25</td><td>39</td></tr>
+<tr><th>Number of trials</th><td>1</td><td>3</td><td>2</td><td>9</td><td>4</td><td>5</td><td>5</td><td>2</td><td>2</td><td>5</td><td>2</td><td>2</td><td>1</td><td>2</td><td>3</td><td>1</td><td>1</td></tr></table>
+<div class="part"><b>Part A.</b> Write a statistical investigative question about this situation that the simulation could help answer. Your question should identify the variable of interest and the population.</div>
+<div class="part"><b>Part B.</b> Describe how to carry out one trial of this simulation using a random number generator.</div>
+<div class="sub">(i) Explain how you would assign numbers to the cards.</div>
+<div class="sub">(ii) Explain how you would generate and record the outcomes.</div>
+<div class="sub">(iii) State when the trial ends and what value you would record.</div>
+<div class="part"><b>Part C.</b></div>
+<div class="sub">(i) Use the simulation results to estimate the probability that Jordan needs 10 or fewer boxes.</div>
+<div class="sub">(ii) Interpret your estimate from (i) in context.</div>
+<div class="part"><b>Part D.</b></div>
+<div class="sub">(i) Calculate the exact probability that Jordan gets all 5 different cards in the first 5 boxes. Show your work.</div>
+<div class="sub">(ii) Compare your answer in (i) to the estimate from the simulation.</div>
+<div class="part"><b>Part E.</b> Explain what would happen to the estimate in Part C (i) if the class ran 5,000 trials instead of 50.</div>
+<div class="foot">FRQ 1 · Solution on the back</div>
+</div>
+
+<div class="sol deep" id="sol-1">
+<div class="top"><span>AP Statistics · FRQ 1 Solutions</span><span>Each point is 1 or 0 · Total 10 · No context = 0</span></div>
+<h1>FRQ 1 Solutions: Collect the Cards</h1>
+<div class="cols"><div class="pt"><div class="lab">Point 1 · Part A: The variable</div>
+<div class="model"><span class="mlab">Perfect answer</span> Variable: the number of boxes a customer must buy to collect all 5 different cards (a quantitative variable that varies from collector to collector).</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Ask yourself: <b>what changes from one collector to the next?</b> Every collector ends with 5 cards, but the <b>number of boxes</b> they bought is different (5, 8, 14, 39…).</li><li>That changing quantity is the <b>variable</b>: the number of boxes needed to collect all 5 cards.</li><li>Put that variable into your question in words.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> A <b>statistical</b> question is one that needs data that <b>vary</b>. If the question has one fixed answer, there is nothing to measure or estimate, so it is not statistical.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>"How many different cards are there?" (always 5, nothing varies)</li><li>"Did Jordan get all 5 cards?" (yes/no about one person)</li><li>A question about the <i>cards</i> instead of the number of <i>boxes</i></li></ul></div>
+</div><div class="pt"><div class="lab">Point 2 · Part A: Population with "all"</div>
+<div class="model"><span class="mlab">Perfect answer</span> "For all customers who collect the cards from this cereal, what is the probability that a customer needs 10 or fewer boxes to get all 5 cards?"</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Decide <b>who</b> the answer is about: <b>all customers</b> collecting these cards (or all boxes of this cereal).</li><li>Decide <b>what to find</b>: a typical number of boxes, a mean, or a probability.</li><li>Combine them: "For <b>all</b> customers…, what is the probability/typical number…?"</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> In the new CED, an investigative question must name the <b>population</b> it is about. Writing <b>"all"</b> makes it clear you mean everyone in that group, not only Jordan or the class's 50 trials.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>No "all": "How many boxes do customers need?"</li><li>Only one person: "How many boxes did Jordan need?"</li><li>Only the sample: "How many boxes did the class need in 50 trials?"</li></ul></div>
+</div><div class="pt"><div class="lab">Point 3 · Part B (i): Assign numbers to cards</div>
+<div class="model"><span class="mlab">Perfect answer</span> Assign the integers 1, 2, 3, 4, 5 to the five cards, one integer per card (1 = card A, 2 = card B, 3 = card C, 4 = card D, 5 = card E). Each integer is equally likely, just like each card.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Count the outcomes: <b>5 cards</b>, all <b>equally likely</b>.</li><li>Use <b>5 numbers</b>, one per card: 1 = A, 2 = B, 3 = C, 4 = D, 5 = E.</li><li>Say clearly which number goes with which card.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> A simulation must give each outcome the <b>same probability</b> as in real life. With 5 numbers for 5 cards, each number has probability <span class="frac"><span>1</span><span>5,</span></span> exactly like each card.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>Using 1–6 or 0–9 without saying what to do with the extra numbers</li><li>Giving one card two numbers (makes it twice as likely)</li><li>"Assign numbers to cards" with no actual assignment</li></ul></div>
+</div><div class="pt"><div class="lab">Point 4 · Part B (ii): Generate and record</div>
+<div class="model"><span class="mlab">Perfect answer</span> Use a random number generator to produce integers from 1 to 5, one at a time, allowing repeats. Each integer represents the card in one box. Write down each integer in order.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Use a random number generator for <b>integers from 1 to 5</b>.</li><li><b>Each integer = one box</b> opened.</li><li><b>Allow repeats</b>: write down every integer, including ones you already have.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> Each box is independent, so a box can contain a card you already own. Repeats in the simulation model exactly that. If repeats were not allowed, every trial would end at 5 boxes, which is not what happens with real boxes.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>"Ignore repeats" or "no repeats"</li><li>Not saying what one number represents (one box)</li><li>Generating 5 numbers only</li></ul></div>
+</div><div class="pt"><div class="lab">Point 5 · Part B (iii): When the trial ends</div>
+<div class="model"><span class="mlab">Perfect answer</span> The trial ends as soon as all five integers 1, 2, 3, 4 and 5 have appeared at least once. Record the total number of integers generated, which is the number of boxes needed in that trial.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Keep generating until <b>all five integers 1, 2, 3, 4, 5</b> have appeared at least once.</li><li><b>Stop</b> at that moment.</li><li><b>Record how many integers</b> you generated. That count is the number of boxes.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> A trial must have a clear <b>stopping rule</b> and a clear <b>recorded value</b>; otherwise two students would run different simulations. Example: 3, 1, 3, 5, 2, 2, 1, 4. The last missing number (4) appears 8th, so record 8.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>Stopping after a fixed number of boxes</li><li>Recording which cards appeared instead of how many boxes</li><li>No stopping rule at all</li></ul></div>
+</div><div class="pt"><div class="lab">Point 6 · Part C (i): Estimate the probability</div>
+<div class="model"><span class="mlab">Perfect answer</span> P(10 or fewer boxes) ≈ <span class="frac"><span>1 + 3 + 2 + 9 + 4 + 5</span><span>50</span></span> = <span class="frac"><span>24</span><span>50</span></span> = 0.48.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>"10 or fewer" means 5, 6, 7, 8, 9 or 10 boxes.</li><li>Add those trial counts from the table: 1 + 3 + 2 + 9 + 4 + 5 = <b>24</b>.</li><li>Divide by the total number of trials: <span class="frac"><span>24</span><span>50</span></span> = <span class="ans">0.48</span>.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> A simulation estimates a probability as the <b>relative frequency</b>: (number of trials where the event happened) ÷ (total trials).</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>Counting only exactly 10 boxes <span class="frac"><span>5</span><span>50</span></span></li><li>Including 11 boxes <span class="frac"><span>29</span><span>50</span></span></li><li>Dividing by the wrong total</li></ul></div>
+</div><div class="pt"><div class="lab">Point 7 · Part C (ii): Interpret in context</div>
+<div class="model"><span class="mlab">Perfect answer</span> In 48% of the 50 simulated trials, all 5 cards were collected in 10 or fewer boxes. So the estimated probability that a collector needs 10 or fewer boxes of cereal to get all 5 cards is about 0.48.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Say what the number is a proportion <b>of</b>: the simulated trials.</li><li>Say what happened in those trials: all 5 cards collected in <b>10 or fewer boxes</b>.</li><li>Connect it to a real collector: the estimated probability is about 0.48.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> An interpretation without context (boxes, cards, collector) earns 0 in the new scoring. The reader must know what 0.48 means without seeing the question.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>"The probability is 0.48." (no context)</li><li>"48% of cards…" (wrong unit: it's trials or collectors)</li><li>"Jordan will need 10 boxes" (a probability is not a certainty)</li></ul></div>
+</div><div class="pt"><div class="lab">Point 8 · Part D (i): Exact probability</div>
+<div class="model"><span class="mlab">Perfect answer</span> P(all 5 different in the first 5 boxes) = <span class="frac"><span>5</span><span>5</span></span><span class="frac"><span>4</span><span>5</span></span><span class="frac"><span>3</span><span>5</span></span><span class="frac"><span>2</span><span>5</span></span><span class="frac"><span>1</span><span>5</span></span> = <span class="frac"><span>120</span><span>3125</span></span> = 0.0384.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>All 5 cards in the first 5 boxes means <b>every box gives a new card</b>.</li><li>Box 1: any card works → <span class="frac"><span>5</span><span>5</span></span> = 1.</li><li>Box 2: must be one of the 4 cards not yet seen → <span class="frac"><span>4</span><span>5</span></span>. Box 3 → <span class="frac"><span>3</span><span>5</span></span>. Box 4 → <span class="frac"><span>2</span><span>5</span></span>. Box 5 → <span class="frac"><span>1</span><span>5</span></span>.</li><li>Boxes are independent, so <b>multiply</b>: 1 × <span class="frac"><span>4</span><span>5</span></span> × <span class="frac"><span>3</span><span>5</span></span> × <span class="frac"><span>2</span><span>5</span></span> × <span class="frac"><span>1</span><span>5</span></span> = <span class="frac"><span>120</span><span>3125</span></span> = <span class="ans">0.0384</span>.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> The <b>multiplication rule</b> for independent events: P(A and B and …) = P(A) × P(B) × …. Each step's probability shrinks because fewer cards are still "new."</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>(<span class="frac"><span>1</span><span>5</span></span>)<sup>5</sup> = 0.00032 (that is the chance of one specific order of specific cards)</li><li>Adding instead of multiplying</li><li>No work shown with the answer</li></ul></div>
+</div><div class="pt"><div class="lab">Point 9 · Part D (ii): Compare simulation to exact</div>
+<div class="model"><span class="mlab">Perfect answer</span> The simulation gave <span class="frac"><span>1</span><span>50</span></span> = 0.02, which is a little lower than the exact probability of 0.0384 but reasonably close. The difference is due to sampling variability, because only 50 trials were run.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Find the simulation's estimate: 1 trial out of 50 had exactly 5 boxes → <span class="frac"><span>1</span><span>50</span></span> = 0.02.</li><li>Compare with 0.0384: <b>close</b>, slightly lower.</li><li>Explain the difference: <b>only 50 trials</b>, so the estimate has chance variation.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> A simulation estimate is a <b>statistic</b>; it varies from one set of trials to another. With 50 trials, one extra success changes the estimate by 0.02, so a difference of 0.018 is expected chance variation.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>Saying the simulation is "wrong"</li><li>Only listing the two numbers without comparing</li><li>Saying the exact answer is wrong</li></ul></div>
+</div><div class="pt"><div class="lab">Point 10 · Part E: More trials</div>
+<div class="model"><span class="mlab">Perfect answer</span> With 5,000 trials, the estimate would vary less from one simulation to the next and would likely be closer to the true probability that a collector needs 10 or fewer boxes (law of large numbers).</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>More trials → the estimate <b>varies less</b>.</li><li>More trials → the estimate tends to be <b>closer to the true probability</b> (about 0.52 here).</li><li>Name the idea: the <b>law of large numbers</b>.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> The law of large numbers says that as the number of trials grows, the relative frequency of an event gets closer and closer to its true probability.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>"It would be exactly correct."</li><li>"The probability would go up."</li><li>"It would not change."</li></ul></div>
+</div></div>
+</div>
+
+<!-- ================= FRQ 3 ================= -->
+<div class="page" id="frq-3" style="font-size:9.6pt;line-height:1.25">
+<div class="top"><span>AP Statistics · Free Response</span><span>Instructor: Zogovic</span></div>
+<div class="name">Name ______________________________ &nbsp; Date ____________ &nbsp; Period ______</div>
+<h1>FRQ 3: Airline Overbooking <span>(10 points)</span></h1>
+<p>SkyLine Airways flies a regional jet that has exactly 150 passenger seats. Some passengers who buy tickets do not show up, so the airline often sells more tickets than there are seats, a practice called overbooking. If more passengers show up than there are seats, the flight is "overbooked," and the airline must give each passenger who cannot board a $400 travel voucher.</p>
+<p>Based on several years of records, the airline estimates that 90% of ticketed passengers show up. Last quarter, SkyLine operated 600 flights of this jet with exactly 160 tickets sold: 240 morning flights, 210 afternoon flights, and 150 evening flights. Many morning flights carry business travelers, while evening flights carry more vacation travelers.</p>
+<div class="part"><b>Part A.</b> A consumer group plans to study how many ticketed passengers show up on SkyLine's flights.</div>
+<div class="sub">(i) Write a statistical investigative question that the consumer group could answer by collecting data on these flights. Your question should identify the variable and the population.</div>
+<div class="sub">(ii) The group selects a stratified random sample of 30 of the 600 flights using time of day (morning, afternoon, evening) as strata. Describe how to select this sample, and explain why stratifying by time of day would produce a better estimate than a simple random sample of 30 flights.</div>
+<div class="part"><b>Part B.</b> The table summarizes the number of passengers who showed up on each of the 30 flights in the stratified random sample.</div>
+<table class="d"><tr><th>Minimum</th><th>Q1</th><th>Median</th><th>Q3</th><th>Maximum</th><th>Mean</th><th>Standard deviation</th></tr><tr><td>136</td><td>141</td><td>144</td><td>146</td><td>153</td><td>143.6</td><td>3.9</td></tr></table>
+<div class="sub">(i) Calculate the z-score for the flight with 153 passengers, and interpret this z-score in context.</div>
+<div class="sub">(ii) The airline models the number of passengers who show up on a flight, X, as a binomial random variable with n = 160 and p = 0.90. Determine whether the sample mean and standard deviation are consistent with this model. Justify your answer by comparing appropriate values.</div>
+<div class="part"><b>Part C.</b></div>
+<div class="sub">(i) Passengers often travel in groups, such as families or business teams, who all show up or all miss the flight together. Identify the condition of the binomial model this could violate, and explain how the violation would likely affect the airline's estimate of the probability that a flight is overbooked.</div>
+<div class="sub">(ii) Assume the binomial model is appropriate. Determine the probability that a flight with 160 tickets sold is overbooked. Show your work.</div>
+<div class="part"><b>Part D.</b> Airline policy requires the probability of a flight being overbooked to be less than 5%.</div>
+<div class="sub">(i) The operations manager proposes selling 165 tickets per flight. Determine whether selling 165 tickets meets the airline's policy. Justify your answer.</div>
+<div class="sub">(ii) Determine the greatest number of tickets SkyLine can sell for a flight and still meet the policy. Justify your answer with the probabilities for that number of tickets and for one more ticket.</div>
+<div class="part"><b>Part E.</b> SkyLine also studied 12 routes. For each route, it recorded the average ticket price x, in dollars, and the percentage of ticketed passengers who showed up, y. The least-squares regression line is ŷ = 82.4 + 0.032x, with r = 0.71.</div>
+<img src="scatter.png" style="width:2.8in;margin:2px 0 2px 22px">
+<div class="sub">(i) Interpret the slope of the regression line in context.</div>
+<div class="sub">(ii) A manager concludes, "If we raise ticket prices on a route, more passengers will show up." Explain whether this conclusion is justified by the regression results.</div>
+
+</div>
+
+<div class="sol deep" id="sol-3">
+<div class="top"><span>AP Statistics · FRQ 3 Solutions</span><span>Each point is 1 or 0 · Total 10 · No context = 0</span></div>
+<h1>FRQ 3 Solutions: Airline Overbooking</h1>
+<div class="cols"><div class="pt"><div class="lab">Point 1 · Part A (i): Investigative question</div>
+<div class="model"><span class="mlab">Perfect answer</span> "For all SkyLine flights of this regional jet with 160 tickets sold, what is the mean number of ticketed passengers who show up?" Variable: number of ticketed passengers who show up on a flight.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li><b>Variable</b>: the number (or proportion) of ticketed passengers who show up on a flight.</li><li><b>Population</b> with "all": all SkyLine flights of this jet with 160 tickets sold.</li><li><b>Goal</b>: a mean, typical value, or proportion.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> The new CED requires the question to name what is measured and the whole population, so the reader knows exactly what data to collect and who the answer applies to.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>About one flight</li><li>No "all"</li><li>A yes/no question with one fixed answer</li></ul></div>
+</div><div class="pt"><div class="lab">Point 2 · Part A (ii): Stratified random sample</div>
+<div class="model"><span class="mlab">Perfect answer</span> Separate the 600 flights into three strata by time of day. Number the morning flights 1–240, afternoon 1–210 and evening 1–150. Use a random number generator to select 12 different morning, 10 different afternoon and 8 different evening flights (ignoring repeats). Show-up counts are likely similar within a time of day but different between times (business vs. vacation travelers), so stratifying reduces the variability of the estimate of the mean compared with an SRS of 30.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li><b>Form strata</b>: morning (240), afternoon (210), evening (150).</li><li><b>Allocate</b> 30 flights in proportion: <span class="frac"><span>240</span><span>600</span></span> × 30 = 12; <span class="frac"><span>210</span><span>600</span></span> × 30 = 10.5; <span class="frac"><span>150</span><span>600</span></span> × 30 = 7.5 → 12, 10, 8 (or 12, 11, 7).</li><li><b>Randomly select</b> within each stratum: number the flights and use a random number generator, ignoring repeats.</li><li><b>Explain why</b> it is better.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> Stratifying works best when individuals are <b>similar within</b> each stratum and <b>different between</b> strata. Morning flights (business travelers) behave alike; evening flights (vacation travelers) behave differently. Sampling every stratum prevents an unlucky SRS (for example, mostly evening flights) and so gives an estimate with <b>less variability</b>.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>Describing a cluster sample (pick a whole time of day)</li><li>Choosing flights "randomly" with no method</li><li>"Stratifying removes bias" without explaining similar-within/different-between</li></ul></div>
+</div><div class="pt"><div class="lab">Point 3 · Part B (i): z-score</div>
+<div class="model"><span class="mlab">Perfect answer</span> z = <span class="frac"><span>153 − 143.6</span><span>3.9</span></span> ≈ 2.41. The flight with 153 passengers had a number of passengers who showed up that is about 2.41 standard deviations above the mean of the 30 sampled flights.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Formula: z = <span class="frac"><span>value − mean</span><span>standard deviation</span></span>.</li><li>z = <span class="frac"><span>153 − 143.6</span><span>3.9</span></span> = <span class="frac"><span>9.4</span><span>3.9</span></span> ≈ <span class="ans">2.41</span>.</li><li>Interpret: <b>standard deviations above the mean</b>, in context.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> A z-score measures distance from the mean <b>in standard deviations</b>, so it lets us judge how unusual a value is. 2.41 SDs above the mean is quite high for these flights.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>"153 is 2.41 passengers above the mean" (wrong units)</li><li>A z-score with no interpretation</li><li>Using the binomial SD 3.79 instead of the sample SD 3.9</li></ul></div>
+</div><div class="pt"><div class="lab">Point 4 · Part B (ii): Compare to the binomial model</div>
+<div class="model"><span class="mlab">Perfect answer</span> Under the model, μ<sub>X</sub> = np = 160(0.90) = 144 passengers and σ<sub>X</sub> = <span class="sqrt"><span class="rad">√</span><span class="under">np(1 − p)</span></span> = <span class="sqrt"><span class="rad">√</span><span class="under">160(0.90)(0.10)</span></span> ≈ 3.79 passengers. The sample mean (143.6) and standard deviation (3.9) are very close to 144 and 3.79, so the sample results are consistent with the binomial model.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Model mean: μ<sub>X</sub> = np = 160 × 0.90 = <b>144</b>.</li><li>Model SD: σ<sub>X</sub> = <span class="sqrt"><span class="rad">√</span><span class="under">np(1 − p)</span></span> = <span class="sqrt"><span class="rad">√</span><span class="under">160 × 0.90 × 0.10</span></span> = <span class="sqrt"><span class="rad">√</span><span class="under">14.4</span></span> ≈ <b>3.79</b>.</li><li>Compare: x̄ = 143.6 vs. 144; s = 3.9 vs. 3.79 → both very close.</li><li>Conclude: <span class="ans">consistent with the model</span>.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> μ and σ (Greek letters) describe the <b>model</b>; x̄ and s describe the <b>sample</b>. If the sample statistics are close to the model's values, the data give no reason to doubt the model.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>Comparing only the means</li><li>Using the variance 14.4 as the SD</li><li>Mixing up which values are from the model and which from the sample</li></ul></div>
+</div><div class="pt"><div class="lab">Point 5 · Part C (i): Which condition is violated?</div>
+<div class="model"><span class="mlab">Perfect answer</span> This could violate the independence condition: whether one passenger shows up is related to whether others in the same group show up. Outcomes in groups make the number who show up more variable than the binomial model predicts, so the airline would likely underestimate the probability that a flight is overbooked.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Recall the binomial conditions: <b>B</b>inary, <b>I</b>ndependent, fixed <b>N</b>umber, <b>S</b>ame probability.</li><li>Groups who all show up or all miss together → outcomes are <b>not independent</b>.</li><li>Effect: the count of passengers who show up becomes <b>more variable</b>.</li><li>So the model <b>underestimates</b> the probability of overbooking.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> When outcomes move together, the total swings more: some flights have many no-shows, others almost none. More spread means more flights land above 150, which the binomial model (assuming independence) does not account for.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>Naming "same probability" or "fixed n"</li><li>Correct condition but no effect on the probability</li><li>"The model overestimates"</li></ul></div>
+</div><div class="pt"><div class="lab">Point 6 · Part C (ii): P(overbooked)</div>
+<div class="model"><span class="mlab">Perfect answer</span> X = number of ticketed passengers who show up; X is binomial with n = 160 and p = 0.90. P(overbooked) = P(X ≥ 151) = 1 − P(X ≤ 150) ≈ 0.0359.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Define X and name the model: X ~ binomial(n = 160, p = 0.90).</li><li>"Overbooked" = more than 150 show up = <b>X ≥ 151</b>.</li><li>Use the complement: P(X ≥ 151) = 1 − P(X ≤ 150) ≈ <span class="ans">0.0359</span>.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> Calculator syntax alone is not communication. Write the distribution, the parameters and the event in words or symbols, then the answer. (TI: 1 − binomcdf(160, 0.9, 150).)</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>P(X ≥ 150) ≈ 0.0569 (150 passengers still fit)</li><li>Unlabeled "binomcdf(160, .9, 150)"</li><li>Using a normal model without justification</li></ul></div>
+</div><div class="pt"><div class="lab">Point 7 · Part D (i): 165 tickets</div>
+<div class="model"><span class="mlab">Perfect answer</span> With n = 165 and p = 0.90, P(X ≥ 151) ≈ 0.311. Because 0.311 > 0.05, selling 165 tickets does not meet the airline's policy.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>New model: X ~ binomial(n = 165, p = 0.90); mean 148.5, close to 150.</li><li>P(X ≥ 151) ≈ <b>0.311</b>.</li><li>Compare to the policy: 0.311 &gt; 0.05 → <span class="ans">does not meet the policy</span>.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> Selling more tickets raises the expected number who show up, so overbooking becomes far more likely: about 31% of flights.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>Using n = 160</li><li>A probability with no comparison to 0.05</li></ul></div>
+</div><div class="pt"><div class="lab">Point 8 · Part D (ii): Backwards problem</div>
+<div class="model"><span class="mlab">Perfect answer</span> For n = 160, P(X ≥ 151) ≈ 0.0359 < 0.05, which meets the policy. For n = 161, P(X ≥ 151) ≈ 0.0639 > 0.05, which does not. So the greatest number of tickets SkyLine can sell is 160.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Try n = 160: P(X ≥ 151) ≈ 0.0359 &lt; 0.05 ✓.</li><li>Try n = 161: P(X ≥ 151) ≈ 0.0639 &gt; 0.05 ✗.</li><li>The largest n that still works: <span class="ans">160 tickets</span>.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> In a "backwards" problem you know the target probability and search for n. You must show the boundary from <b>both sides</b>: the answer works and one more does not.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>160 without checking 161</li><li><span class="frac"><span>150</span><span>0.90</span></span> ≈ 166.7 → 166 (ignores variability)</li></ul></div>
+</div><div class="pt"><div class="lab">Point 9 · Part E (i): Slope</div>
+<div class="model"><span class="mlab">Perfect answer</span> For each increase of $1 in a route's average ticket price, the predicted percentage of ticketed passengers who show up increases by 0.032 percentage points.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Slope = 0.032 (the number multiplying x).</li><li>Units: x in dollars, y in percentage points.</li><li>Template: "For each 1-unit increase in x, the <b>predicted</b> y increases by [slope]."</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> A regression line gives <b>predictions</b> (averages), not exact values for every route, so "predicted" (or "on average") is required.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>No "predicted"</li><li>"Increases by 0.032 passengers" or "0.032%" of something else</li><li>Interpreting r instead of the slope</li></ul></div>
+</div><div class="pt"><div class="lab">Point 10 · Part E (ii): Causation</div>
+<div class="model"><span class="mlab">Perfect answer</span> The conclusion is not justified. The data come from an observational study; prices were not randomly assigned to routes, so the association does not show cause and effect. For example, higher-priced routes may carry more business travelers, who are more likely to show up regardless of price.</div>
+<div class="blk"><span class="h">Step by step</span><ol><li>Ask: were prices <b>randomly assigned</b> to routes? No → <b>observational study</b>.</li><li>Observational data show <b>association, not causation</b>.</li><li>Give a <b>confounding variable</b> related to both price and show-up rate: business travel.</li></ol></div>
+<div class="blk"><span class="h">Why it works</span> A confounding variable is linked to <b>both</b> the explanatory and the response variable, so its effect cannot be separated from price. Business routes are pricier <b>and</b> business travelers show up reliably.</div>
+<div class="blk miss"><span class="h">Common mistakes (earn 0)</span><ul><li>"Correlation is not causation" with no explanation</li><li>A variable related to only one of the two</li><li>"Yes, because r = 0.71 is strong"</li></ul></div>
+</div></div>
+</div>
+
+</body></html>

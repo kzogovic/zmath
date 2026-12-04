@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collect the Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lively classroom demo, clear enough to project
+   IDEA: a cereal aisle shelf and a sticker-album page with 5 empty slots
+   PICTURE: the cereal box that opens and drops a card into the album, live
+   COLOUR and TYPE: breakfast-box yellow + tomato red + milk white; Baloo 2 + Nunito
+   LAYOUT: box + album up top, the random-number tape under it, results chart and log below */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1d1a14);--ink:light-dark(#2a2018,#f6efe2);--soft:light-dark(#6d5f50,#bfb2a0);--card:light-dark(#ffffff,#2a251d);--line:light-dark(#eadfc9,#3d362b);--yel:#ffc93c;--red:#e8492f;--grn:light-dark(#1f8a4c,#4fd08a);--blu:light-dark(#2459c7,#7aa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--yel);color:#2a2018;padding:22px 0 26px;border-bottom:4px solid #2a2018}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero p{margin:6px 0 0;max-width:62ch;font-size:17px}
+</style>
+<header class="hero"><div class="wrap">
+<a href="../" style="color:#2a2018;font-weight:800;font-size:15px">← Quiz 2 FRQs</a>
+<h1>Collect the Cards: how many boxes?</h1>
+<p>Each cereal box has <b>one</b> of 5 cards, all equally likely. Jordan keeps buying boxes until all 5 cards are collected. Open the boxes yourself, then let the computer run hundreds of trials.</p>
+</div></header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.3fr);gap:24px;align-items:start;padding:24px 0 8px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.boxzone{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:center;position:relative;overflow:hidden}
+.boxzone svg{width:min(240px,70%);height:auto;display:block;margin:6px auto 0}
+#lid{transform-origin:40px 52px;transition:transform .35s ease}
+.open #lid{transform:rotate(-38deg) translate(-6px,-10px)}
+#pop{position:absolute;left:50%;top:44%;width:92px;transform:translate(-50%,40px) scale(.6);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .2s}
+.open #pop{transform:translate(-50%,-70px) scale(1);opacity:1}
+.count{font-family:"Baloo 2",sans-serif;font-size:22px;margin-top:4px}
+.count b{font-size:40px;color:var(--red)}
+.msg{min-height:52px;font-size:16px;margin:4px 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.album h2{font-size:26px;margin-bottom:8px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.slot{aspect-ratio:3/4;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--soft);font-weight:800;font-size:14px;text-align:center;padding:4px;position:relative}
+.slot.got{border-style:solid;border-color:transparent;padding:0}
+.slot .tally{position:absolute;bottom:-22px;left:0;right:0;font-size:13px;color:var(--soft)}
+.pc{width:100%;height:100%;border-radius:12px;display:grid;grid-template-rows:auto 1fr auto;color:#fff;overflow:hidden;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pc .n{font:800 20px "Baloo 2",sans-serif;padding:2px 8px;text-align:left}
+.pc svg{width:70%;margin:auto}
+.pc .nm{font:800 13px Nunito,sans-serif;background:rgba(0,0,0,.22);padding:3px 2px;text-align:center}
+.flash{animation:fl .6s}
+@keyframes fl{0%{transform:scale(1.15)}100%{transform:scale(1)}}
+</style>
+<main class="wrap">
+<section class="stage">
+  <div class="boxzone" id="zone">
+    <svg viewBox="0 0 160 190" aria-hidden="true">
+      <rect x="22" y="52" width="116" height="132" rx="6" fill="#e8492f" stroke="#2a2018" stroke-width="4"/>
+      <rect x="22" y="52" width="116" height="26" fill="#c53a22"/>
+      <circle cx="80" cy="128" r="34" fill="#ffc93c" stroke="#2a2018" stroke-width="3"/>
+      <text x="80" y="124" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#2a2018">CRUNCH</text>
+      <text x="80" y="142" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="#2a2018">O's</text>
+      <text x="80" y="172" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#fff">1 FREE CARD INSIDE</text>
+      <g id="lid"><rect x="18" y="36" width="124" height="18" rx="4" fill="#ffc93c" stroke="#2a2018" stroke-width="4"/></g>
+    </svg>
+    <div id="pop"></div>
+    <div class="count">Boxes opened: <b id="nBoxes">0</b></div>
+    <div class="msg" id="msg">Press <b>Open a box</b> to start a trial.</div>
+    <div class="btns">
+      <button class="main" id="bOpen">Open a box</button>
+      <button id="bFinish">Finish this trial</button>
+    </div>
+  </div>
+  <div class="album">
+    <h2>Jordan's card album</h2>
+    <div class="slots" id="slots"></div>
+    <p style="margin:32px 0 0;color:var(--soft);font-size:15px">Under each card: how many times it came out of a box in this trial. Repeats happen a lot, and that is why it takes more than 5 boxes.</p>
+  </div>
+</section>
+
+<style>
+.tape h2,.how h2,.res h2{font-size:26px;margin:18px 0 8px}
+.seq{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;padding:10px;background:var(--card);border:2px solid var(--line);border-radius:14px}
+.seq span{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;color:#fff}
+.seq span.rep{opacity:.35}
+.seq em{color:var(--soft);font-style:normal;align-self:center}
+.legend{font-size:15px;color:var(--soft);margin:6px 0 0}
+.how ol{margin:0;padding-left:22px;display:grid;gap:6px;max-width:80ch}
+.how li{padding:6px 10px;border-radius:10px;transition:background .2s}
+.how li.on{background:light-dark(#fff1c2,#3b3220)}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.key span{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700}
+.key i{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:#fff;font:800 15px "Baloo 2",sans-serif;font-style:normal}
+</style>
+<section class="tape">
+  <h2>The random-number tape (one number = one box)</h2>
+  <div class="seq" id="seq"><em>No boxes opened yet.</em></div>
+  <p class="legend">Bright = a new card. Faded = a repeat (a card Jordan already has). The trial stops at the number that completes the set.</p>
+</section>
+
+<section class="how">
+  <h2>How to simulate this with random numbers</h2>
+  <ol>
+    <li id="h1"><b>Assign numbers to cards.</b> Each of the integers 1 to 5 stands for one card, so each has probability 1/5.
+      <div class="key" id="key"></div></li>
+    <li id="h2"><b>Generate and record.</b> Generate random integers from 1 to 5, one integer for each box. Repeats are allowed, because two boxes can contain the same card.</li>
+    <li id="h3"><b>Stop and record.</b> Stop as soon as all five integers 1–5 have appeared. Record how many integers you generated: that is the number of boxes for this trial.</li>
+    <li id="h4"><b>Repeat many times.</b> Estimate P(10 or fewer boxes) = (trials with 10 or fewer) ÷ (total trials).</li>
+  </ol>
+</section>
+
+<style>
+.res .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.res .grid{grid-template-columns:minmax(0,1fr)}}
+.runs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.fig{position:relative;height:300px;background:var(--card);border:2px solid var(--line);border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:grid;gap:10px}
+.st{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.st .l{font-size:14px;color:var(--soft);font-weight:700}
+.st .v{font:800 clamp(28px,4vw,38px) "Baloo 2",sans-serif;line-height:1.1}
+.st .v.g{color:var(--grn)}
+.st .t{font-size:14px;color:var(--soft)}
+.log{margin-top:14px;max-height:260px;overflow:auto;background:var(--card);border:2px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.r,th.r{text-align:right;white-space:nowrap}
+td.tp{font-family:"Baloo 2",sans-serif;letter-spacing:1px;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--soft);margin:8px 0 24px}
+</style>
+<section class="res">
+  <h2>Results of all trials</h2>
+  <div class="runs">
+    <button id="r1">Run 1 trial</button><button id="r10">Run 10</button><button id="r100">Run 100</button><button id="r1000">Run 1,000</button>
+    <button id="rClass">Load the class's 50 trials (FRQ table)</button><button id="rReset">Clear results</button>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="fig" id="fig"><svg id="plot" role="img" aria-label="Dotplot of boxes needed per trial"></svg></div>
+      <p class="note">Green: trials that needed 10 or fewer boxes. Up to 200 trials, each dot is one trial; after that the dots become bars.</p>
+    </div>
+    <div class="stats">
+      <div class="st"><div class="l">Trials so far</div><div class="v" id="sN">0</div></div>
+      <div class="st"><div class="l">Estimated P(10 or fewer boxes)</div><div class="v g" id="sP">–</div><div class="t" id="sPf"></div></div>
+      <div class="st"><div class="l">Mean number of boxes</div><div class="v" id="sM">–</div><div class="t">True values: P(10 or fewer) ≈ 0.52, mean ≈ 11.4 boxes. Run 1,000 trials and watch the estimates get close (law of large numbers).</div></div>
+    </div>
+  </div>
+  <div class="log"><table><thead><tr><th class="r">Trial</th><th>Random numbers (boxes)</th><th class="r">Boxes needed</th></tr></thead><tbody id="logb"></tbody></table></div>
+  <p class="note">The log shows the most recent 200 trials.</p>
+</section>
+</main>
+
+<script>
+{
+const CARDS=[
+ {nm:'Fox',c:'#e8692f',ic:'<path d="M20 70 L10 20 L35 40 L50 30 L65 40 L90 20 L80 70 Q50 95 20 70Z" fill="#fff"/><circle cx="38" cy="55" r="5" fill="#2a2018"/><circle cx="62" cy="55" r="5" fill="#2a2018"/><path d="M45 70 L55 70 L50 77Z" fill="#2a2018"/>'},
+ {nm:'Owl',c:'#7b4fc9',ic:'<ellipse cx="50" cy="58" rx="34" ry="36" fill="#fff"/><circle cx="36" cy="50" r="12" fill="#ffc93c"/><circle cx="64" cy="50" r="12" fill="#ffc93c"/><circle cx="36" cy="50" r="5" fill="#2a2018"/><circle cx="64" cy="50" r="5" fill="#2a2018"/><path d="M45 64 L55 64 L50 74Z" fill="#e8492f"/>'},
+ {nm:'Bear',c:'#8a5a2b',ic:'<circle cx="24" cy="28" r="12" fill="#fff"/><circle cx="76" cy="28" r="12" fill="#fff"/><circle cx="50" cy="58" r="34" fill="#fff"/><circle cx="38" cy="50" r="5" fill="#2a2018"/><circle cx="62" cy="50" r="5" fill="#2a2018"/><ellipse cx="50" cy="68" rx="9" ry="6" fill="#2a2018"/>'},
+ {nm:'Otter',c:'#1f8fa0',ic:'<ellipse cx="50" cy="56" rx="36" ry="30" fill="#fff"/><circle cx="37" cy="50" r="5" fill="#2a2018"/><circle cx="63" cy="50" r="5" fill="#2a2018"/><ellipse cx="50" cy="64" rx="7" ry="5" fill="#2a2018"/><path d="M30 70 L14 66 M30 74 L14 76 M70 70 L86 66 M70 74 L86 76" stroke="#fff" stroke-width="3"/>'},
+ {nm:'Hawk',c:'#2f8a4a',ic:'<path d="M50 20 Q85 30 80 65 Q65 88 50 90 Q35 88 20 65 Q15 30 50 20Z" fill="#fff"/><circle cx="38" cy="50" r="6" fill="#2a2018"/><circle cx="62" cy="50" r="6" fill="#2a2018"/><path d="M42 62 L58 62 L50 80Z" fill="#ffc93c"/>'}
+];
+const card=(i,small)=>`<div class="pc" style="background:${CARDS[i].c}"><div class="n">${i+1}</div><svg viewBox="0 0 100 100">${CARDS[i].ic}</svg><div class="nm">${CARDS[i].nm}</div></div>`;
+const $=id=>document.getElementById(id);
+const rnd=()=>1+Math.floor(Math.random()*5);
+
+/* key */
+$('key').innerHTML=CARDS.map((c,i)=>`<span><i style="background:${c.c}">${i+1}</i>${c.nm}</span>`).join('');
+
+/* live trial state */
+let seq=[],got=new Set(),done=false,busy=false;
+function drawAlbum(){
+  const cnt=[0,0,0,0,0];seq.forEach(n=>cnt[n-1]++);
+  $('slots').innerHTML=CARDS.map((c,i)=>got.has(i+1)
+    ?`<div class="slot got" id="s${i}">${card(i)}<div class="tally">×${cnt[i]}</div></div>`
+    :`<div class="slot" id="s${i}">${i+1}<br>${c.nm}<br>missing</div>`).join('');
+}
+function drawSeq(){
+  if(!seq.length){$('seq').innerHTML='<em>No boxes opened yet.</em>';return}
+  const seen=new Set();
+  $('seq').innerHTML=seq.map(n=>{const rep=seen.has(n);seen.add(n);return `<span class="${rep?'rep':''}" style="background:${CARDS[n-1].c}" title="${CARDS[n-1].nm}${rep?' (repeat)':' (new)'}">${n}</span>`}).join('');
+}
+function step(h){['h1','h2','h3','h4'].forEach(x=>$(x).classList.toggle('on',x===h))}
+function newTrial(){seq=[];got=new Set();done=false;$('nBoxes').textContent=0;drawAlbum();drawSeq()}
+function openBox(animate){
+  if(done)newTrial();
+  const n=rnd(),isNew=!got.has(n);
+  seq.push(n);got.add(n);
+  $('nBoxes').textContent=seq.length;
+  if(got.size===5)done=true;
+  const c=CARDS[n-1];
+  $('msg').innerHTML=`Box ${seq.length}: random number <b>${n}</b> → <b>${c.nm}</b> card. `+
+    (done?`<b style="color:var(--grn)">All 5 cards! This trial needed ${seq.length} boxes.</b>`
+         :isNew?`New card! ${got.size} of 5 collected.`:`A repeat. Still ${got.size} of 5.`);
+  step(done?'h3':'h2');
+  drawAlbum();drawSeq();
+  if(isNew){const s=$('s'+(n-1));s&&s.classList.add('flash')}
+  if(animate){
+    $('pop').innerHTML=card(n-1);
+    const z=$('zone');z.classList.remove('open');void z.offsetWidth;z.classList.add('open');
+    setTimeout(()=>z.classList.remove('open'),900);
+  }
+  if(done)record(seq.slice());
+}
+$('bOpen').onclick=()=>openBox(true);
+$('bFinish').onclick=async()=>{
+  if(busy)return;busy=true;
+  if(done)newTrial();
+  const slow=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  while(!done){openBox(true);if(slow)await new Promise(r=>setTimeout(r,550))}
+  busy=false;
+};
+
+/* results */
+let trials=[];   // each: {seq:[...] or null, n}
+function sim(){const s=[],g=new Set();while(g.size<5){const n=rnd();s.push(n);g.add(n)}return s}
+function record(s){trials.push({seq:s,n:s.length});refresh()}
+function runMany(k){for(let i=0;i<k;i++){const s=sim();trials.push({seq:s,n:s.length})}step('h4');refresh()}
+$('r1').onclick=()=>runMany(1);$('r10').onclick=()=>runMany(10);$('r100').onclick=()=>runMany(100);$('r1000').onclick=()=>runMany(1000);
+const CLASS=[[5,1],[6,3],[7,2],[8,9],[9,4],[10,5],[11,5],[12,2],[13,2],[14,5],[15,2],[16,2],[17,1],[20,2],[21,3],[25,1],[39,1]];
+$('rClass').onclick=()=>{trials=[];CLASS.forEach(([b,k])=>{for(let i=0;i<k;i++)trials.push({seq:null,n:b})});step('h4');refresh()};
+$('rReset').onclick=()=>{trials=[];refresh()};
+
+function refresh(){
+  const N=trials.length;
+  $('sN').textContent=N.toLocaleString();
+  if(N){
+    const k=trials.filter(t=>t.n<=10).length, m=trials.reduce((a,t)=>a+t.n,0)/N;
+    $('sP').textContent=(k/N).toFixed(3);
+    $('sPf').textContent=`${k.toLocaleString()} of ${N.toLocaleString()} trials needed 10 or fewer boxes`;
+    $('sM').textContent=m.toFixed(2);
+  }else{$('sP').textContent='–';$('sPf').textContent='';$('sM').textContent='–'}
+  const rows=trials.slice(-200).map((t,j)=>({i:N-Math.min(N,200)+j+1,t})).reverse();
+  $('logb').innerHTML=rows.map(({i,t})=>`<tr><td class="r">${i}</td><td class="tp">${t.seq?t.seq.join(' '):'(class data)'}</td><td class="r"><b style="color:${t.n<=10?'var(--grn)':'inherit'}">${t.n}</b></td></tr>`).join('');
+  draw();
+}
+
+const svg=$('plot');
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const N=trials.length,pad={l:14,r:14,t:16,b:40};
+  const maxX=Math.max(30,...trials.map(t=>t.n));
+  const xs=v=>pad.l+(v-4)*(W-pad.l-pad.r)/(maxX-3);
+  const cnt={};trials.forEach(t=>cnt[t.n]=(cnt[t.n]||0)+1);
+  const top=Math.max(1,...Object.values(cnt));
+  const ink=getComputedStyle(document.body).color;
+  const bw=(W-pad.l-pad.r)/(maxX-3);
+  const step=bw<24?5:1;
+  let g='';
+  const x10=xs(10.5);
+  g+=`<rect x="${pad.l}" y="${pad.t}" width="${x10-pad.l}" height="${H-pad.t-pad.b}" style="fill:var(--grn)" opacity=".08"/>`;
+  g+=`<line x1="${x10}" x2="${x10}" y1="${pad.t}" y2="${H-pad.b}" style="stroke:var(--grn)" stroke-dasharray="4 4" stroke-width="2"/>`;
+  g+=`<text x="${x10-6}" y="${pad.t+14}" text-anchor="end" font-size="13" font-weight="800" style="fill:var(--grn)">10 or fewer</text>`;
+    for(let v=5;v<=maxX;v+=1){const x=xs(v);g+=`<line x1="${x}" x2="${x}" y1="${H-pad.b}" y2="${H-pad.b+(v%5?3:7)}" stroke="${ink}"/>`;if(v%step===0||v===5)g+=`<text x="${x}" y="${H-pad.b+22}" text-anchor="middle" font-size="12" fill="${ink}">${v}</text>`}
+  g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${H-pad.b}" y2="${H-pad.b}" stroke="${ink}" stroke-width="2"/>`;
+  g+=`<text x="${W/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${ink}">Number of boxes needed to collect all 5 cards</text>`;
+  if(N>200){
+    const hh=H-pad.t-pad.b-18;
+    for(const [v,c] of Object.entries(cnt)){const h=c/top*hh;g+=`<rect x="${xs(+v)-bw*0.42}" y="${H-pad.b-h}" width="${bw*0.84}" height="${h}" style="fill:${+v<=10?'var(--grn)':ink}" opacity="${+v<=10?1:.55}"/>`}
+  }else if(N){
+    const r=Math.max(2,Math.min(bw*0.42,(H-pad.t-pad.b-10)/(2*top)));
+    for(const [v,c] of Object.entries(cnt))for(let k=0;k<c;k++)g+=`<circle cx="${xs(+v)}" cy="${H-pad.b-r-1-k*2*r}" r="${r*0.9}" style="fill:${+v<=10?'var(--grn)':ink}" opacity="${+v<=10?1:.6}"/>`;
+  }else g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="15" fill="${ink}" opacity=".6">Finish a trial or run some trials to see the dotplot.</text>`;
+  svg.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+newTrial();refresh();step('h1');
+}
+</script>
+</body>
+</html>

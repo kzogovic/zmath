@@ -140,6 +140,13 @@ RESOURCES.newfrq = {
       {t:"FRQ 10: Changing units, reading graphs, and regression reasoning", by:"Hard · Units 1 and 2", u:"frqs-up-to-unit-4/#frq-10", p:"hard", d:"Practices 3 and 4. Linear transformations, Why z-scores don't change, Comparing z-scores, Finding μ and σ from two percentiles, Outlier rules that disagree, Histogram vs. boxplot."},
       {t:"FRQ 11: Flu shot reminders: design, two-way tables, and probability", by:"Hard · Unit 3 (experiments) with Units 2 and 4", u:"frqs-up-to-unit-4/#frq-11", p:"hard", d:"Experimental units and treatments, conditional proportions with notation, conditional probability, independence, binomial, extraneous vs. confounding, scope, block design, investigative question."},
       {t:"FRQ 12: Medical screening and a card game", by:"Hard · Unit 4 (probability and simulation)", u:"frqs-up-to-unit-4/#frq-12", p:"hard", d:"Practices 2, 3, and 4. Reverse conditional (Bayes), Repeated independent tests, Independent vs. mutually exclusive, Drawing without replacement, Fair price, SD of a random variable."}
+    ]},
+    {title:"Quiz 2 FRQs for test up to unit 4", items:[
+      {t:"FRQ 1: Collect the Cards", by:"Mrs. Zogovic · Unit 4 (simulation and probability)", u:"quiz2-frqs/#frq-1", p:"quiz 2", d:"Investigative question, designing a simulation with random numbers, estimating and interpreting a probability, exact probability with the multiplication rule, law of large numbers. Full solutions included."},
+      {t:"FRQ 3: Airline Overbooking", by:"Mrs. Zogovic · Units 1–4", u:"quiz2-frqs/#frq-3", p:"quiz 2", d:"Investigative question, stratified random sample, z-score, binomial mean and SD, independence condition, binomial probabilities, backwards binomial problem, slope and causation. Full solutions included."},
+      {t:"Cereal Cards Simulation", by:"Interactive · for FRQ 1", u:"quiz2-frqs/cards-simulation/", p:"quiz 2", d:"Open cereal boxes, collect the 5 cards, watch the random-number tape, then run 1,000 trials and see the estimate of P(10 or fewer boxes) settle near 0.52."},
+      {t:"Printable FRQs 1 and 3: full solutions (PDF)", by:"Question page, then perfect answers, steps, reasons and common mistakes", u:"quiz2-frqs/FRQ-1-and-3-Full-Solutions.pdf", p:"pdf", d:"13 pages. Print the question pages for students and keep the solutions as the key."},
+      {t:"Printable FRQs 1 and 3: short solutions (PDF)", by:"Question on the front, solution on the back", u:"quiz2-frqs/FRQ-1-and-3-Short-Solutions.pdf", p:"pdf", d:"4 pages: print double-sided for 2 sheets."}
     ]}
   ]
 };
