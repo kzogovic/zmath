@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part-Time Jobs by Grade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lively classroom demo, clear enough to project
+   IDEA: a school hallway of 500 student lockers, lit up by the question being asked
+   PICTURE: 500 dots in four grade groups, filled for a job; each probability lights up its dots
+   COLOUR and TYPE: school green band, job = deep teal, no job = pale; overlap amber; Baloo 2 + Nunito
+   LAYOUT: dot picture beside the two-way table, the fraction it makes; then Parts A–E and the answers */
+:root{color-scheme:light dark;--bg:light-dark(#f6faf7,#101a15);--ink:light-dark(#14261d,#e6f1ea);--soft:light-dark(#587064,#a3b8ac);--card:light-dark(#ffffff,#18261f);--line:light-dark(#d5e4da,#2b3e33);--grn:light-dark(#1d7a4e,#4fd08a);--band:#1d6b47;--job:#0f766e;--no:light-dark(#d9e6df,#2f4239);--amb:#f0a020;--red:#d9473a;--blu:light-dark(#2459c7,#7aa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:800 15px Nunito,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+button.main{background:var(--band);border-color:var(--band);color:#fff}
+button.on{background:var(--ink);color:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 3px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}.frac>span:last-child{padding:0 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:#fff;padding:20px 0 24px}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero p{margin:6px 0 0;max-width:68ch}
+.hero a{color:#fff;font-weight:800}
+</style>
+<header class="hero"><div class="wrap">
+<a href="../" style="color:#fff;font-weight:800;font-size:15px">← Up to Unit 4 · Additional practice</a>
+<h1>Part-time jobs: who has one?</h1>
+<p>A high school surveyed all <b>500</b> of its students about whether they have a part-time job. Each dot below is one student. Press a question to light up the students it is about. <a href="#live">Answers to FRQ 2 ↓</a> · <a href="#parts">See each part ↓</a></p>
+</div></header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;padding:22px 0 6px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.hall{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gcol{text-align:center}
+.gcol h3{font-size:19px;margin:0 0 6px}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
+.dt{aspect-ratio:1;border-radius:50%;background:var(--no);transition:opacity .25s,background .25s,transform .25s}
+.dt.j{background:var(--job)}
+.dt.dim{opacity:.13}
+.dt.ov{background:var(--amb)}
+.dt.ns{background:#5c7a6b}
+.dt.pk{transform:scale(1.9);outline:3px solid var(--red);z-index:2;position:relative}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;font-weight:700;margin-top:10px}
+.key span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.qs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.qs button{min-height:40px;font-size:14px;padding:0 10px}
+.out{background:#10231a;color:#e6f1ea;border-radius:16px;padding:14px 16px;font-family:"Baloo 2",sans-serif}
+.out .q{font-size:19px;line-height:1.2;min-height:46px}
+.out .big{font-size:clamp(30px,4.5vw,42px);margin-top:6px;line-height:1.1}
+.out .how{font-family:Nunito,sans-serif;font-size:15px;color:#b9d4c4;margin-top:6px}
+table.tw{border-collapse:collapse;width:100%;margin:12px 0 0;font-size:16px;background:var(--card)}
+table.tw th,table.tw td{border:2px solid var(--line);padding:6px 6px;text-align:center}
+table.tw th{background:light-dark(#e9f3ed,#1f3229)}
+table.tw td.hi{background:light-dark(#c9eee1,#1d4a3e);font-weight:800}
+table.tw td.hd{background:light-dark(#ffe7b3,#4a3a12);font-weight:800}
+table.tw td.dn{outline:3px solid var(--red);outline-offset:-3px}
+.pick{margin-top:10px;font-size:16px;min-height:26px}
+</style>
+<main class="wrap">
+<section class="stage">
+  <div class="hall">
+    <div class="grades" id="grades"></div>
+    <div class="key"><span style="--c:var(--job)">has a part-time job</span><span style="--c:var(--no);">no job</span><span style="--c:var(--amb)">counted twice (overlap)</span><span style="--c:#5c7a6b">12th, no job</span></div>
+  </div>
+  <div>
+    <div class="qs" id="qs">
+      <button data-m="all" class="on">All 500</button>
+      <button data-m="job">P(job)</button>
+      <button data-m="g12">P(12th)</button>
+      <button data-m="given">P(job | 12th)</button>
+      <button data-m="and">P(job and 12th)</button>
+      <button data-m="or">P(job or 12th)</button>
+    </div>
+    <div class="out"><div class="q" id="oq">Every dot is one of the 500 students.</div><div class="big" id="ob">500 students</div><div class="how" id="oh">Dark dots have a job. Pick a question.</div></div>
+    <table class="tw" id="tw"></table>
+    <div class="btns"><button class="main" id="pick1">Pick a random student</button><button id="pick100">Pick 100 students</button></div>
+    <div class="pick" id="pickout"></div>
+  </div>
+</section>
+
+<style>
+.parts>h2,.live h2{font-size:clamp(28px,4vw,38px);margin:28px 0 4px}
+.pp{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0 18px}
+.pp h3{font-size:24px;margin:0 0 4px}
+.pp h3 span{display:inline-block;background:var(--band);color:#fff;border-radius:8px;padding:0 9px;margin-right:8px;font-size:18px;vertical-align:3px}
+.pp .q{color:var(--soft);font-size:15px;margin:0 0 10px}
+.ansb{background:light-dark(#eaf7ef,#183326);border:2px solid var(--grn);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+.ansb b.k{color:var(--grn)}
+.warn{background:light-dark(#fff1ef,#3a1d18);border:2px solid var(--red);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+.bars{display:grid;gap:8px;margin:8px 0}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.2em;gap:8px;align-items:center;font-size:15px}
+.bar .tr{background:light-dark(#e6efe9,#26382e);border-radius:8px;height:28px;position:relative;overflow:visible}
+.bar .f{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.bar .ln{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--red)}
+.bar .v{font:800 18px "Baloo 2",sans-serif;text-align:right;white-space:nowrap}
+.sum{font:800 20px "Baloo 2",sans-serif;margin:6px 0}
+.ven{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+.vb{border-radius:14px;padding:10px;text-align:center;color:#fff}
+.vb b{display:block;font:800 30px "Baloo 2",sans-serif}
+.tree{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:800 20px "Baloo 2",sans-serif;margin:8px 0}
+.tree .st{border:2px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg);text-align:center}
+.tree .st small{display:block;font:700 13px Nunito,sans-serif;color:var(--soft)}
+.ck{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}
+.ck li{padding:6px 10px;border-radius:10px;border:2px solid var(--line);font-size:15px}
+.ck li.y{border-color:var(--grn)}.ck li.n{border-color:var(--red)}
+.ck li b{font-family:"Baloo 2",sans-serif;font-size:17px;margin-right:6px}
+.ck li.y b{color:var(--grn)}.ck li.n b{color:var(--red)}
+.vt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.vt,.ven{grid-template-columns:minmax(0,1fr)}}
+.vt div{border:2px solid var(--line);border-radius:12px;padding:10px}
+.vt h4{margin:0 0 4px;font:800 19px "Baloo 2",sans-serif}
+.live{background:var(--card);border:3px solid var(--grn);border-radius:18px;padding:16px 18px;margin:26px 0 8px}
+.live h2{margin-top:0}
+.live .sub{color:var(--soft);font-size:15px;margin:0 0 8px}
+.la{border-top:2px solid var(--line);padding:10px 0}
+.la h3{font-size:20px;margin:0 0 4px}
+.la h3 span{display:inline-block;background:var(--grn);color:#fff;border-radius:7px;padding:0 8px;margin-right:6px;font-size:16px}
+.la p{margin:3px 0}
+.la .ys{background:light-dark(#eef4fc,#1d2c44);border-left:4px solid var(--blu);border-radius:6px;padding:5px 10px;margin-top:6px;font-size:15.5px}
+.la .ys b.t{color:var(--blu)}
+.la .n{background:light-dark(#fff2a8,#4a3f12);padding:0 4px;border-radius:4px;font-weight:800}
+</style>
+
+<section class="live" id="live">
+<h2>Answers to FRQ 2</h2>
+<p class="sub">The answer for every part, as it goes on the answer key. Under some of them, <b>From your simulation</b> shows the same idea with the random students picked on this page.</p>
+<div id="liveA"></div>
+</section>
+
+<section class="parts" id="parts">
+<h2>Part by part: see each answer</h2>
+
+<div class="pp">
+<h3><span>A</span>P(job) and P(job | 12th)</h3>
+<p class="q">"Given" means: shrink the table to that group first.</p>
+<div class="btns"><button data-go="job">Show P(job) above</button><button data-go="given">Show P(job | 12th) above</button></div>
+<div class="sum">P(job) = <span class="frac"><span>180</span><span>500</span></span> = 0.36 &nbsp;·&nbsp; P(job | 12th) = <span class="frac"><span>75</span><span>115</span></span> ≈ 0.652</div>
+<div class="warn"><b>Not 75/500 = 0.15.</b> That is P(job <i>and</i> 12th): it divides by all 500 students. "Given 12th" divides by the 115 seniors only.</div>
+</div>
+
+<div class="pp">
+<h3><span>B</span>Independent?</h3>
+<p class="q">If having a job did not depend on grade, every grade would have the same proportion with a job: 0.36 (the red line).</p>
+<div class="bars" id="indep"></div>
+<div class="ansb"><b class="k">Answer:</b> Not independent. P(job | 12th) ≈ 0.652 is not equal to P(job) = 0.36. Knowing a student is a 12th grader raises the probability of having a job.</div>
+</div>
+
+<div class="pp">
+<h3><span>C</span>P(job or 12th): the addition rule</h3>
+<p class="q">"Or" means a student with a job, or a 12th grader, or both. The 75 seniors with jobs are in both groups.</p>
+<div class="btns"><button data-go="or">Show it on the dots above</button></div>
+<div class="ven">
+  <div class="vb" style="background:var(--job)">Job, not 12th<b>105</b>180 − 75</div>
+  <div class="vb" style="background:var(--amb);color:#2a2018">Job and 12th<b>75</b>in both groups</div>
+  <div class="vb" style="background:#5c7a6b">12th, no job<b>40</b>115 − 75</div>
+</div>
+<div class="sum">180 + 115 = 295 counts the 75 twice → 295 − 75 = 220 · P = <span class="frac"><span>220</span><span>500</span></span> = 0.44</div>
+<div class="ansb"><b class="k">Check:</b> students in neither group = 9th–11th graders with no job = 112 + 98 + 70 = 280, and 500 − 280 = 220.</div>
+</div>
+
+<div class="pp">
+<h3><span>D</span>Two different students: without replacement</h3>
+<p class="q">After the first student with a job is picked, there is one fewer student with a job and one fewer student in total.</p>
+<div class="tree">
+  <div class="st"><small>1st has a job</small><span class="frac"><span>180</span><span>500</span></span></div>×
+  <div class="st"><small>2nd has a job, given the 1st did</small><span class="frac"><span>179</span><span>499</span></span></div>= 0.1291
+</div>
+<div class="btns"><button class="main" id="pairs">Pick 10,000 pairs of different students</button></div>
+<div class="bars" id="pairbars"></div>
+<div class="ansb"><b class="k">Answer:</b> (180/500)(179/499) ≈ 0.129. Using (0.36)² ≈ 0.1296 treats the picks as independent; it is very close because 2 students are less than 10% of 500.</div>
+</div>
+
+<div class="pp">
+<h3><span>E</span>Investigative question and variable types</h3>
+<div class="vt">
+<div><h4>Grade level</h4>9th, 10th, 11th, 12th: each student is put in a <b>group</b>. <b style="color:var(--grn)">Categorical</b>, even though the labels are numbers (you would not average "grade 11").</div>
+<div><h4>Part-time job</h4>Yes or no. <b style="color:var(--grn)">Categorical</b>.</div>
+</div>
+<ul class="ck">
+<li class="y"><b>✓</b>"For all students at this high school, is there an association between grade level and whether a student has a part-time job?"</li>
+<li class="n"><b>✗</b>"How many students have jobs?" Only one variable.</li>
+<li class="n"><b>✗</b>"Do jobs lower GPA?" GPA was not measured.</li>
+</ul>
+</div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const G=[{g:'9th',y:18,t:130},{g:'10th',y:32,t:130},{g:'11th',y:55,t:125},{g:'12th',y:75,t:115}];
+/* build dots */
+const S=[];
+$('grades').innerHTML=G.map((c,gi)=>`<div class="gcol"><h3>${c.g}<br><small style="font:700 13px Nunito,sans-serif;color:var(--soft)">${c.y} of ${c.t}</small></h3><div class="dots">${Array.from({length:c.t},(_,i)=>{S.push({gi,j:i<c.y});return `<div class="dt${i<c.y?' j':''}" data-i="${S.length-1}"></div>`}).join('')}</div></div>`).join('');
+const D=[...document.querySelectorAll('.dt')];
+/* table */
+function table(m){
+  const cls=(gi,row)=>{ // row: 'y','n','t'
+    const is12=gi===3,isY=row==='y';
+    if(m==='job')return isY?'hi':'';
+    if(m==='g12')return is12&&row!=='t'?'hi':'';
+    if(m==='given')return is12&&isY?'hi':(is12&&row==='t'?'hi dn':'');
+    if(m==='and')return is12&&isY?'hi':'';
+    if(m==='or')return is12&&isY?'hd':((isY||is12)&&row!=='t'?'hi':'');
+    return '';
+  };
+  const tot=r=>m==='job'&&r==='y'?'hi dn':(m==='and'&&false?'':'');
+  $('tw').innerHTML=`<tr><th>Job?</th>${G.map(c=>`<th>${c.g}</th>`).join('')}<th>Total</th></tr>`+
+   `<tr><th>Yes</th>${G.map((c,gi)=>`<td class="${cls(gi,'y')}">${c.y}</td>`).join('')}<td class="${m==='job'?'hi':''}">180</td></tr>`+
+   `<tr><th>No</th>${G.map((c,gi)=>`<td class="${cls(gi,'n')}">${c.t-c.y}</td>`).join('')}<td>320</td></tr>`+
+   `<tr><th>Total</th>${G.map((c,gi)=>`<td class="${cls(gi,'t')}">${c.t}</td>`).join('')}<td class="${['job','g12','and','or'].includes(m)?'dn':''}">500</td></tr>`;
+}
+const MODES={
+  all:{q:'Every dot is one of the 500 students.',b:'500 students',h:'Dark dots have a job. Pick a question.',f:()=>({on:true})},
+  job:{q:'P(job): of all 500 students, how many have a job?',b:'<span class="frac"><span>180</span><span>500</span></span> = 0.36',h:'Count the dark dots in every grade: 18 + 32 + 55 + 75 = 180. Divide by all 500.',f:s=>({on:s.j})},
+  g12:{q:'P(12th): of all 500 students, how many are 12th graders?',b:'<span class="frac"><span>115</span><span>500</span></span> = 0.23',h:'The whole 12th-grade group, job or not.',f:s=>({on:s.gi===3})},
+  given:{q:'P(job | 12th): look ONLY at the 12th graders.',b:'<span class="frac"><span>75</span><span>115</span></span> ≈ 0.652',h:'"Given 12th" throws away the other grades. The denominator is the 115 seniors (red box in the table), not 500.',f:s=>({on:s.gi===3,dimOthers:true})},
+  and:{q:'P(job and 12th): seniors who have a job, out of all 500.',b:'<span class="frac"><span>75</span><span>500</span></span> = 0.15',h:'Both things at once. Denominator: all 500 students.',f:s=>({on:s.gi===3&&s.j})},
+  or:{q:'P(job or 12th): has a job, or is a senior, or both.',b:'<span class="frac"><span>180 + 115 − 75</span><span>500</span></span> = <span class="frac"><span>220</span><span>500</span></span> = 0.44',h:'Amber dots (seniors with a job) are in both groups: count them once, so subtract 75.',f:s=>({on:s.j||s.gi===3,ov:s.j&&s.gi===3,ns:!s.j&&s.gi===3})}
+};
+let mode='all';
+function setMode(m){
+  mode=m;document.querySelectorAll('#qs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  const M=MODES[m];$('oq').textContent=M.q;$('ob').innerHTML=M.b;$('oh').textContent=M.h;
+  D.forEach((d,i)=>{const r=M.f(S[i]);d.classList.toggle('dim',!r.on);d.classList.toggle('ov',!!r.ov);d.classList.toggle('ns',!!r.ns)});
+  table(m);
+}
+document.querySelectorAll('#qs button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{setMode(b.dataset.go);document.querySelector('.stage').scrollIntoView({behavior:'smooth'})});
+
+/* random picks */
+let picks=[];
+function pickOne(show){
+  const i=Math.floor(Math.random()*500);picks.push(i);
+  if(show){D.forEach(d=>d.classList.remove('pk'));D[i].classList.add('pk');
+    const s=S[i];$('pickout').innerHTML=`Picked a <b>${G[s.gi].g} grader</b> who ${s.j?'<b style="color:var(--job)">has a job</b>':'<b>has no job</b>'}.`}
+  liveDraw();
+}
+$('pick1').onclick=()=>pickOne(true);
+$('pick100').onclick=()=>{for(let k=0;k<100;k++)pickOne(false);D.forEach(d=>d.classList.remove('pk'));const n=picks.length,j=picks.filter(i=>S[i].j).length;$('pickout').innerHTML=`You have picked <b>${n}</b> students; <b>${j}</b> had a job (${(j/n).toFixed(3)}).`};
+
+/* independence bars */
+$('indep').innerHTML=[['All students',180/500,'var(--soft)'],...G.map(c=>[c.g+' graders',c.y/c.t,c.g==='12th'?'var(--amb)':'var(--job)'])]
+ .map(([l,v,c])=>`<div class="bar"><span>${l}</span><div class="tr"><div class="f" style="width:${v*100}%;background:${c}"></div><div class="ln" style="left:36%"></div></div><span class="v">${v.toFixed(3)}</span></div>`).join('');
+
+/* pairs */
+let pr=null;
+$('pairs').onclick=()=>{
+  let w=0,wr=0;const T=10000;
+  for(let k=0;k<T;k++){const a=Math.floor(Math.random()*500);let b=Math.floor(Math.random()*499);if(b>=a)b++;if(S[a].j&&S[b].j)w++;
+    const c=Math.floor(Math.random()*500),d=Math.floor(Math.random()*500);if(S[c].j&&S[d].j)wr++}
+  pr={w:w/T,wr:wr/T};
+  $('pairbars').innerHTML=[['Your 10,000 pairs (different students)',pr.w,'var(--job)'],['Exact: (180/500)(179/499)',0.1291,'var(--grn)'],['With replacement (0.36)²',0.1296,'var(--soft)']]
+   .map(([l,v,c])=>`<div class="bar"><span>${l}</span><div class="tr"><div class="f" style="width:${v/0.2*100}%;background:${c}"></div></div><span class="v">${v.toFixed(4)}</span></div>`).join('');
+  liveDraw();
+};
+
+/* answers */
+function liveDraw(){
+  const H=x=>`<span class="n">${x}</span>`, ys=t=>`<div class="ys"><b class="t">From your simulation:</b> ${t}</div>`;
+  const n=picks.length,j=picks.filter(i=>S[i].j).length,s12=picks.filter(i=>S[i].gi===3),j12=s12.filter(i=>S[i].j).length;
+  const a1=n?`you picked ${H(n)} random students and ${H(j)} had a job: ${H((j/n).toFixed(3))}, close to 0.36${n<200?' (pick more to get closer)':''}.`:'press "Pick 100 students" at the top a few times.';
+  const a2=s12.length?`${H(s12.length)} of your picks were 12th graders and ${H(j12)} of them had a job: ${H((j12/s12.length).toFixed(3))}, close to 0.652.`:'pick some students first; then look only at the 12th graders you picked.';
+  const d=pr?`in your 10,000 pairs of different students, both had a job ${H((pr.w*100).toFixed(2)+'%')} of the time (${pr.w.toFixed(4)}), close to 0.129.`:'press "Pick 10,000 pairs" in Part D below.';
+  $('liveA').innerHTML=`
+  <div class="la"><h3><span>A (i)</span>P(job)</h3><p>P(job) = 180/500 = <b>0.36</b>.</p>${ys(a1)}</div>
+  <div class="la"><h3><span>A (ii)</span>P(job | 12th)</h3><p>P(job | 12th grader) = 75/115 ≈ <b>0.652</b>.</p>${ys(a2)}</div>
+  <div class="la"><h3><span>B (i)</span>Independent?</h3><p>No, the events "has a part-time job" and "is a 12th grader" are <b>not independent</b>.</p></div>
+  <div class="la"><h3><span>B (ii)</span>Justify</h3><p>P(job | 12th grader) ≈ 0.652 is not equal to P(job) = 0.36. Knowing that a student is a 12th grader changes (increases) the probability that the student has a part-time job, so the events are not independent.</p></div>
+  <div class="la"><h3><span>C (i)</span>Addition rule</h3><p>P(job or 12th) = P(job) + P(12th) − P(job and 12th) = 180/500 + 115/500 − 75/500.</p></div>
+  <div class="la"><h3><span>C (ii)</span>Calculate</h3><p>P(job or 12th) = 220/500 = <b>0.44</b>.</p></div>
+  <div class="la"><h3><span>D (i)</span>Without replacement</h3><p>P(both have a job) = P(1st has a job) × P(2nd has a job | 1st has a job) = (180/500) × (179/499).</p></div>
+  <div class="la"><h3><span>D (ii)</span>Calculate</h3><p>P(both have a job) = (180/500)(179/499) ≈ <b>0.129</b>.</p>${ys(d)}</div>
+  <div class="la"><h3><span>E (i)</span>Investigative question</h3><p>"For all students at this high school, is there an association between grade level and whether a student has a part-time job?"</p></div>
+  <div class="la"><h3><span>E (ii)</span>Variable types</h3><p>Grade level (9th, 10th, 11th, 12th) is <b>categorical</b>. Whether a student has a part-time job (yes or no) is <b>categorical</b>.</p></div>`;
+}
+setMode('all');liveDraw();
+}
+</script>
+<button id="toTop" type="button" aria-label="Back to top">↑ Top</button>
+<style>
+#toTop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:20px;z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:#14233a;color:#fff;font:800 16px Nunito,"DejaVu Sans",Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+@media print{#toTop{display:none}}
+</style>
+<script>{const b=document.getElementById('toTop');const f=()=>b.classList.toggle('show',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body>
+</html>

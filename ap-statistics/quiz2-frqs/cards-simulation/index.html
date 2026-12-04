@@ -33,7 +33,7 @@ button:disabled{opacity:.45;cursor:default}
 .hero p{margin:6px 0 0;max-width:62ch;font-size:17px}
 </style>
 <header class="hero"><div class="wrap">
-<a href="../" style="color:#2a2018;font-weight:800;font-size:15px">← Quiz 2 FRQs</a>
+<a href="../" style="color:#2a2018;font-weight:800;font-size:15px">← Up to Unit 4 · Additional practice</a>
 <h1>Collect the Cards: how many boxes?</h1>
 <p>Each cereal box has <b>one</b> of 5 cards, all equally likely. Jordan keeps buying boxes until all 5 cards are collected. Open the boxes yourself, then let the computer run hundreds of trials. <a href="#live" style="color:#2a2018;font-weight:800">Answers from your simulation ↓</a> · <a href="#parts" style="color:#2a2018;font-weight:800">See each part of FRQ 1 ↓</a></p>
 </div></header>
@@ -564,7 +564,7 @@ newTrial();refresh();step('h1');
 <script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
  function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
  function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
- once("zmVisit","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
  var acc=0,last=Date.now(),act=Date.now();
  ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
  setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhoneHub Warranty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lively classroom demo, clear enough to project
+   IDEA: a phone repair counter: a row of phones sold this month, each one flipping to its repair ticket
+   PICTURE: 10 phones turning into $0 / $150 / $400 / $900 tickets, piling into a total against the $1,200 line
+   COLOUR and TYPE: deep indigo band, coral for losses, teal for fine, amber for repairs; Baloo 2 + Nunito
+   LAYOUT: month machine and results up top, answers, then Parts A–E with a picture each */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6fc,#12101d);--ink:light-dark(#1d1838,#ece9f8);--soft:light-dark(#625c80,#aaa4c6);--card:light-dark(#ffffff,#1c1830);--line:light-dark(#dedaf0,#332d52);--ind:#3b2fa0;--cor:#e4573d;--tea:light-dark(#0f8a6e,#3fd1a8);--amb:#f0a020;--grn:light-dark(#1f8a4c,#4fd08a);--blu:light-dark(#2459c7,#7aa2ff);--nor:#2b7de9;--sou:#c2571a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:800 15px Nunito,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+button.main{background:var(--ind);border-color:var(--ind);color:#fff}
+button.on{background:var(--ink);color:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 3px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}.frac>span:last-child{padding:0 4px}
+.fig{position:relative;height:270px;background:var(--card);border:2px solid var(--line);border-radius:14px;margin:8px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ind);color:#fff;padding:20px 0 24px}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero p{margin:6px 0 0;max-width:70ch}
+.hero a{color:#fff;font-weight:800}
+</style>
+<header class="hero"><div class="wrap">
+<a href="../" style="color:#fff;font-weight:800;font-size:15px">← Up to Unit 4 · Additional practice</a>
+<h1>PhoneHub warranty: does it pay off?</h1>
+<p>Each warranty costs <b>$120</b>. PhoneHub pays $0 if the phone is fine (80%), $150 for a screen (12%), $400 for a circuit board (6%) and $900 for a new phone (2%). A small store sells <b>10 warranties a month</b> and loses money if repairs cost more than <b>$1,200</b>. <a href="#live">Answers to FRQ 4 ↓</a> · <a href="#parts">See each part ↓</a></p>
+</div></header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;padding:22px 0 6px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.counter{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px}
+.phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ph{aspect-ratio:3/5;border-radius:14px;border:3px solid var(--ink);background:light-dark(#eceaf6,#2a2545);display:grid;place-items:center;text-align:center;font:800 15px "Baloo 2",sans-serif;padding:4px;transition:transform .3s,background .3s}
+.ph b{display:block;font-size:22px}
+.ph.c0{background:light-dark(#dcf3ec,#163a31);border-color:var(--tea)}
+.ph.c150{background:#ffe9b8;border-color:var(--amb);color:#2a2018}
+.ph.c400{background:#ffd1c4;border-color:var(--cor);color:#2a2018}
+.ph.c900{background:var(--cor);border-color:#8a2a17;color:#fff}
+.ph.flip{transform:rotateY(180deg) scale(.9)}
+.tot{margin-top:12px}
+.tot .tr{position:relative;height:30px;background:light-dark(#eceaf6,#2a2545);border-radius:8px;overflow:visible}
+.tot .f{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--tea);transition:width .4s}
+.tot .f.loss{background:var(--cor)}
+.tot .ln{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+.tot .lt{position:absolute;top:-26px;font:800 13px Nunito,sans-serif;transform:translateX(-50%);white-space:nowrap}
+.board{background:#17132b;color:#ece9f8;border-radius:16px;padding:14px 16px;font-family:"Baloo 2",sans-serif}
+.board .row{display:flex;justify-content:space-between;border-bottom:1px solid #332d52;padding:6px 0;font-size:19px}
+.board .row b{font-size:24px}
+.board .st{margin-top:10px;font-size:22px;text-align:center;padding:6px;border-radius:10px;background:#332d52}
+.board .st.ok{background:#0f8a6e}.board .st.bad{background:var(--cor)}
+.stt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.stt>div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 10px}
+.stt .l{font-size:13px;color:var(--soft);font-weight:700}
+.stt .v{font:800 24px "Baloo 2",sans-serif}
+</style>
+<main class="wrap">
+<section class="stage">
+  <div class="counter">
+    <div class="phones" id="phones"></div>
+    <div class="tot"><div class="tr" id="totbar"><div class="f" id="totf" style="width:0"></div></div></div>
+    <p style="margin:8px 0 0;font-size:15px;color:var(--soft)">Each phone is one warranty sold this month. Its ticket shows what PhoneHub paid. The bar is this month's total; the line is the $1,200 collected.</p>
+  </div>
+  <div>
+    <div class="board">
+      <div class="row"><span>Collected (10 × $120)</span><b>$1,200</b></div>
+      <div class="row"><span>Repairs this month</span><b id="mTot">–</b></div>
+      <div class="st" id="mSt">Press Run one month</div>
+    </div>
+    <div class="btns"><button class="main" id="m1">Run one month</button><button id="m200">Run 200 months</button><button id="m1000">Run 1,000 months</button><button id="mClr">Clear</button></div>
+    <div class="stt"><div><div class="l">Months</div><div class="v" id="sN">0</div></div><div><div class="l">P(loss) estimate</div><div class="v" id="sP" style="color:var(--cor)">–</div></div><div><div class="l">Mean repairs / month</div><div class="v" id="sM">–</div></div></div>
+  </div>
+</section>
+<div class="fig" style="height:250px"><svg id="mplot" role="img" aria-label="Monthly repair totals"></svg></div>
+<p style="font-size:14px;color:var(--soft);margin:0">Red: months with a loss (more than $1,200 in repairs). Exact P(loss) ≈ 0.115; exact mean = 10 × $60 = $600 per month.</p>
+
+<style>
+.parts>h2,.live h2{font-size:clamp(28px,4vw,38px);margin:28px 0 4px}
+.pp{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0 18px}
+.pp h3{font-size:24px;margin:0 0 4px}
+.pp h3 span{display:inline-block;background:var(--ind);color:#fff;border-radius:8px;padding:0 9px;margin-right:8px;font-size:18px;vertical-align:3px}
+.pp .q{color:var(--soft);font-size:15px;margin:0 0 10px}
+.ansb{background:light-dark(#eaf7ef,#183326);border:2px solid var(--grn);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+.ansb b.k{color:var(--grn)}
+.warn{background:light-dark(#fff1ef,#3a1d18);border:2px solid var(--cor);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+.sum{font:800 20px "Baloo 2",sans-serif;margin:6px 0}
+table.st2{border-collapse:collapse;font-size:15px;margin:8px 0}
+table.st2 th,table.st2 td{border:1px solid var(--line);padding:4px 10px;text-align:center}
+table.st2 th{background:light-dark(#efedf8,#2a2545)}
+td.big{color:var(--cor);font-weight:800}td.sm{color:var(--tea);font-weight:800}
+.bars{display:grid;gap:8px;margin:8px 0}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.4em;gap:8px;align-items:center;font-size:15px}
+.bar .tr{background:light-dark(#eceaf6,#2a2545);border-radius:8px;height:26px;position:relative;overflow:visible}
+.bar .f{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.bar .v{font:800 18px "Baloo 2",sans-serif;text-align:right;white-space:nowrap}
+.ck{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}
+.ck li{padding:6px 10px;border-radius:10px;border:2px solid var(--line);font-size:15px}
+.ck li.y{border-color:var(--grn)}.ck li.n{border-color:var(--cor)}
+.ck li b{font-family:"Baloo 2",sans-serif;font-size:17px;margin-right:6px}
+.ck li.y b{color:var(--grn)}.ck li.n b{color:var(--cor)}
+.ppl{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;margin:8px 0;max-width:620px}
+.ppl i{aspect-ratio:1;border-radius:50%;display:block;background:light-dark(#d4d0e8,#3a3460)}
+.ppl i.cs{background:var(--tea)}.ppl i.nc{background:var(--cor)}
+.ppl i.cf{box-shadow:inset 0 0 0 2px var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;font-weight:700}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c);box-shadow:var(--s,none)}
+input[type=range]{width:100%;accent-color:var(--ind);height:30px}
+.live{background:var(--card);border:3px solid var(--grn);border-radius:18px;padding:16px 18px;margin:26px 0 8px}
+.live h2{margin-top:0}
+.live .sub{color:var(--soft);font-size:15px;margin:0 0 8px}
+.la{border-top:2px solid var(--line);padding:10px 0}
+.la h3{font-size:20px;margin:0 0 4px}
+.la h3 span{display:inline-block;background:var(--grn);color:#fff;border-radius:7px;padding:0 8px;margin-right:6px;font-size:16px}
+.la p{margin:3px 0}
+.la .ys{background:light-dark(#eef4fc,#1d2c44);border-left:4px solid var(--blu);border-radius:6px;padding:5px 10px;margin-top:6px;font-size:15.5px}
+.la .ys b.t{color:var(--blu)}
+.la .n{background:light-dark(#fff2a8,#4a3f12);padding:0 4px;border-radius:4px;font-weight:800}
+</style>
+
+<section class="live" id="live">
+<h2>Answers to FRQ 4</h2>
+<p class="sub">The answer for every part, as it goes on the answer key. Under some of them, <b>From your simulation</b> shows the same idea with what you have run on this page.</p>
+<div id="liveA"></div>
+</section>
+
+<section class="parts" id="parts">
+<h2>Part by part: see each answer</h2>
+
+<div class="pp">
+<h3><span>A</span>North turnaround times: outliers and the best summary</h3>
+<p class="q">20 North repairs (days). The dashed lines are the two outlier rules.</p>
+<div class="fig" style="height:230px"><svg id="nplot" role="img" aria-label="North turnaround times with outlier fences"></svg></div>
+<div class="btns"><button id="rm15">Make the 15 into 30 days</button></div>
+<table class="st2" id="ntab"></table>
+<div class="ansb"><b class="k">1.5 × IQR rule:</b> Q1 = 4, Q3 = 7.5, IQR = 3.5, upper fence = 7.5 + 1.5(3.5) = 12.75; 15 &gt; 12.75, so 15 is an outlier. <b class="k">2 SD rule:</b> 6.1 + 2(2.95) = 12.0; 15 &gt; 12.0, also an outlier. <b class="k">Best summary:</b> median and IQR, because North is skewed right with an outlier and they are resistant. Press the button: if the outlier gets even bigger, the mean and SD go up, but the median and IQR do not change at all. That is what resistant means.</div>
+</div>
+
+<div class="pp">
+<h3><span>B</span>North vs. South, and what the boxplot hides</h3>
+<p class="q">Switch South between a boxplot, a histogram and the actual dots.</p>
+<div class="btns" id="sview"><button data-v="box" class="on">Boxplots</button><button data-v="hist">South histogram</button><button data-v="dots">South dots</button></div>
+<div class="fig" style="height:250px"><svg id="bplot" role="img" aria-label="Turnaround times for North and South"></svg></div>
+<div class="ansb"><b class="k">Compare:</b> North's median (5.5 days) is lower than South's (10.5 days), and North's IQR (3.5 days) is much smaller than South's (10 days). <b class="k">Shape:</b> South is bimodal: a cluster at 1–4 days, a gap from 5 to 9 days, and a cluster at 10–15 days. The boxplot hides the gap; the median of 10.5 sits at its edge while 9 of 20 South repairs took 4 days or fewer.</div>
+</div>
+
+<div class="pp">
+<h3><span>C</span>Expected value: $60 per warranty in the long run</h3>
+<div class="bars" id="evbars"></div>
+<div class="sum">E(X) = 0(0.80) + 150(0.12) + 400(0.06) + 900(0.02) = 0 + 18 + 24 + 18 = $60</div>
+<div class="btns"><button class="main" id="ev">Sell 5,000 warranties</button></div>
+<div class="fig" style="height:230px"><svg id="evplot" role="img" aria-label="Running average cost per warranty"></svg></div>
+<div class="warn"><b>No single warranty costs $60.</b> Each one costs $0, $150, $400 or $900. $60 is the average over many warranties: watch the running average settle at $60.</div>
+</div>
+
+<div class="pp">
+<h3><span>D (i)</span>At least 3 of 12 warranties need a repair</h3>
+<p class="q">Y = number of the 12 that need a repair. Y ~ binomial(n = 12, p = 0.20). Red bars: 3 or more.</p>
+<div class="fig" style="height:230px"><svg id="yplot" role="img" aria-label="Binomial distribution n equals 12 p equals 0.2"></svg></div>
+<div class="sum">P(Y ≥ 3) = 1 − P(Y ≤ 2) = 1 − 0.558 ≈ 0.442</div>
+</div>
+
+<div class="pp">
+<h3><span>D (ii)</span>How many warranties to review?</h3>
+<p class="q">P(at least one needed a repair) = 1 − (0.80)<sup>n</sup>. Move the slider until the bar passes 0.95.</p>
+<label for="nsl"><b>Sample size n = <span id="nv">10</span></b></label><input type="range" id="nsl" min="1" max="20" value="10">
+<div class="bars" id="nbars"></div>
+<div class="ansb"><b class="k">Answer:</b> n = 13 gives 1 − 0.80<sup>13</sup> ≈ 0.945 &lt; 0.95; n = 14 gives 1 − 0.80<sup>14</sup> ≈ 0.956 &gt; 0.95. The smallest sample is <b>14</b>.</div>
+</div>
+
+<div class="pp">
+<h3><span>E (ii)</span>Why random assignment makes cause and effect possible</h3>
+<p class="q">300 customers. About 40% are "careful" people (ringed), who drop their phones less. Compare a survey where customers choose with an experiment that randomly assigns.</p>
+<div class="leg"><span style="--c:var(--tea)">gets a case</span><span style="--c:var(--cor)">no case</span><span style="--c:light-dark(#d4d0e8,#3a3460);--s:inset 0 0 0 2px var(--ink)">careful customer (ringed)</span></div>
+<div class="ppl" id="ppl"></div>
+<div class="btns"><button id="choose">Survey: customers choose</button><button class="main" id="assign">Experiment: randomly assign 150 + 150</button></div>
+<div class="bars" id="cbars"></div>
+<div class="ansb"><b class="k">Answer:</b> Number the customers 1–300 and use a random number generator to pick 150 different numbers for a free case; the other 150 get no case. Compare the proportion needing a repair. Random assignment makes the groups roughly balanced on other variables, like carefulness (press it a few times: both groups stay near 40% careful), so a difference in repairs can be attributed to the case. In the survey, careful customers choose cases more often, so carefulness is confounded with the case.</div>
+</div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ink=()=>getComputedStyle(document.body).color;
+const COST=[0,150,400,900],PR=[.8,.12,.06,.02];
+const draw1=()=>{const r=Math.random();return r<.8?0:r<.92?150:r<.98?400:900};
+const LF=[0];for(let i=1;i<=60;i++)LF[i]=LF[i-1]+Math.log(i);
+const pmf=(n,k,p)=>Math.exp(LF[n]-LF[k]-LF[n-k]+k*Math.log(p)+(n-k)*Math.log(1-p));
+
+/* month machine */
+$('phones').innerHTML=Array.from({length:10},(_,i)=>`<div class="ph" id="ph${i}">📱<br>${i+1}</div>`).join('').replace(/📱<br>/g,'Phone<br>');
+const tb=$('totbar');tb.insertAdjacentHTML('beforeend',`<div class="ln" style="left:${1200/2500*100}%"></div><div class="lt" style="left:${1200/2500*100}%">$1,200</div>`);
+let months=[],busy=false;
+function showMonth(c,anim){
+  const t=c.reduce((a,b)=>a+b,0);
+  c.forEach((v,i)=>{const e=$('ph'+i);e.className='ph c'+v;e.innerHTML=v?`${['','Screen','Board','New phone'][COST.indexOf(v)]}<b>$${v}</b>`:`Fine<b>$0</b>`;if(anim){e.classList.add('flip');setTimeout(()=>e.classList.remove('flip'),250+i*40)}});
+  $('totf').style.width=Math.min(100,t/2500*100)+'%';$('totf').classList.toggle('loss',t>1200);
+  $('mTot').textContent='$'+t.toLocaleString();const st=$('mSt');st.className='st '+(t>1200?'bad':'ok');st.textContent=t>1200?`LOSS: $${(t-1200).toLocaleString()} more than collected`:`Profit: $${(1200-t).toLocaleString()} left over`;
+}
+const month=()=>Array.from({length:10},draw1);
+$('m1').onclick=()=>{const c=month();months.push(c.reduce((a,b)=>a+b,0));showMonth(c,true);refresh()};
+const many=k=>{let c;for(let i=0;i<k;i++){c=month();months.push(c.reduce((a,b)=>a+b,0))}showMonth(c,false);refresh()};
+$('m200').onclick=()=>many(200);$('m1000').onclick=()=>many(1000);$('mClr').onclick=()=>{months=[];refresh()};
+const ms=$('mplot');
+function mDraw(){
+  const W=ms.clientWidth,H=ms.clientHeight;if(!W)return;const p={l:14,r:14,t:14,b:40},c=ink();
+  const bw=50,mx=3000,nb=mx/bw+1,xs=v=>p.l+v/(mx+bw)*(W-p.l-p.r),cw=(W-p.l-p.r)/nb;
+  const cnt=new Array(nb).fill(0);months.forEach(t=>cnt[Math.min(nb-1,Math.floor(t/bw))]++);
+  const top=Math.max(1,...cnt);let g='';
+  g+=`<rect x="${xs(1200)}" y="${p.t}" width="${W-p.r-xs(1200)}" height="${H-p.t-p.b}" style="fill:var(--cor)" opacity=".08"/><line x1="${xs(1200)}" x2="${xs(1200)}" y1="${p.t}" y2="${H-p.b}" stroke="${c}" stroke-width="2" stroke-dasharray="5 4"/><text x="${xs(1200)+5}" y="${p.t+13}" font-size="13" font-weight="800" style="fill:var(--cor)">loss</text>`;
+  if(months.length)cnt.forEach((k,i)=>{if(!k)return;const h=k/top*(H-p.t-p.b-16);g+=`<rect x="${xs(i*bw)+1}" y="${H-p.b-h}" width="${cw-2}" height="${h}" style="fill:${i*bw>1200?'var(--cor)':'var(--tea)'}"/>`});
+  else g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="15" fill="${c}" opacity=".6">Run some months to see the distribution of monthly repair totals.</text>`;
+  [0,500,1000,1500,2000,2500,3000].forEach(v=>g+=`<text x="${xs(v)}" y="${H-p.b+18}" text-anchor="middle" font-size="12" fill="${c}">$${v.toLocaleString()}</text>`);
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${H-p.b}" y2="${H-p.b}" stroke="${c}" stroke-width="2"/><text x="${W/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">Total repair cost in one month (10 warranties)</text>`;
+  ms.innerHTML=g;
+}
+function refresh(){const n=months.length;$('sN').textContent=n.toLocaleString();
+  if(n){const k=months.filter(t=>t>1200).length;$('sP').textContent=(k/n).toFixed(3);$('sM').textContent='$'+Math.round(months.reduce((a,b)=>a+b,0)/n).toLocaleString()}else{$('sP').textContent='–';$('sM').textContent='–'}
+  mDraw();liveDraw()}
+
+/* A: north */
+const N=[2,3,3,4,4,4,5,5,5,5,6,6,6,7,7,8,8,9,10,15],SO=[1,1,2,2,2,3,3,3,4,10,11,11,12,12,12,13,13,14,14,15];
+const med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};
+const qs=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length,h=Math.floor(n/2);return [med(s.slice(0,h)),med(s),med(s.slice(n%2?h+1:h))]};
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))};
+let big=false;
+const ND=()=>big?N.map(v=>v===15?30:v):N;
+const ns=$('nplot');
+function nDraw(){
+  const W=ns.clientWidth,H=ns.clientHeight;if(!W)return;const p={l:18,r:18,t:30,b:40},c=ink(),lo=0,hi=big?32:16;
+  const data=ND(),q=qs(data),iqr=q[2]-q[0],fence=q[2]+1.5*iqr,sd2=mean(data)+2*sd(data),out=big?30:15;
+  const xs=v=>p.l+(v-lo)/(hi-lo)*(W-p.l-p.r),r=Math.min(8,(W-p.l-p.r)/(hi-lo)/2.4);
+  const st={};let g='';
+  g+=`<line x1="${xs(fence)}" x2="${xs(fence)}" y1="${p.t-6}" y2="${H-p.b}" style="stroke:var(--cor)" stroke-width="2" stroke-dasharray="5 4"/><text x="${xs(fence)+4}" y="${p.t-10}" font-size="12" font-weight="800" style="fill:var(--cor)">Q3 + 1.5·IQR = ${fence.toFixed(2)}</text>`;
+  g+=`<line x1="${xs(sd2)}" x2="${xs(sd2)}" y1="${p.t+10}" y2="${H-p.b}" style="stroke:var(--ind)" stroke-width="2" stroke-dasharray="2 3"/><text x="${xs(sd2)+(big?4:-4)}" y="${p.t+8}" text-anchor="${big?'start':'end'}" font-size="12" font-weight="800" style="fill:var(--ind)">mean + 2 SD = ${sd2.toFixed(1)}</text>`;
+  [[q[0],'Q1'],[q[1],'median'],[q[2],'Q3']].forEach(([v,l])=>g+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${H-p.b}" y2="${H-p.b-6}" stroke="${c}" stroke-width="3"/><text x="${xs(v)}" y="${H-p.b+32}" text-anchor="middle" font-size="11" font-weight="700" fill="${c}">${l}</text>`);
+  data.forEach(v=>{st[v]=(st[v]||0)+1;g+=`<circle cx="${xs(v)}" cy="${H-p.b-r-2-(st[v]-1)*2*r}" r="${r*.9}" style="fill:${v===out?'var(--cor)':'var(--nor)'}"/>`});
+  for(let v=0;v<=hi;v+=big?4:2)g+=`<text x="${xs(v)}" y="${H-p.b+16}" text-anchor="middle" font-size="12" fill="${c}">${v}</text>`;
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${H-p.b}" y2="${H-p.b}" stroke="${c}" stroke-width="2"/>`;
+  ns.innerHTML=g;
+}
+function nTab(){
+  const A=N,B=N.map(v=>v===15?30:v),qa=qs(A),qb=qs(B);
+  const rows=[['Mean',mean(A),mean(B)],['Standard deviation',sd(A),sd(B)],['Median',qa[1],qb[1]],['IQR',qa[2]-qa[0],qb[2]-qb[0]]];
+  $('ntab').innerHTML=`<tr><th></th><th>Outlier = 15</th><th>Outlier = 30</th><th>Change</th></tr>`+rows.map(([l,a,b])=>{const d=b-a;return `<tr><th>${l}</th><td>${a.toFixed(2)}</td><td>${big?b.toFixed(2):'?'}</td><td class="${Math.abs(d)>0.01?'big':'sm'}">${big?(Math.abs(d)>0.01?'changes (+'+d.toFixed(2)+')':'no change'):''}</td></tr>`}).join('');
+}
+$('rm15').onclick=()=>{big=!big;$('rm15').textContent=big?'Put the 15 back':'Make the 15 into 30 days';nDraw();nTab();liveDraw()};
+
+/* B: compare */
+let sv='box';const bs=$('bplot');
+document.querySelectorAll('#sview button').forEach(b=>b.onclick=()=>{sv=b.dataset.v;document.querySelectorAll('#sview button').forEach(x=>x.classList.toggle('on',x===b));bDraw()});
+function bDraw(){
+  const W=bs.clientWidth,H=bs.clientHeight;if(!W)return;const p={l:64,r:18,t:16,b:40},c=ink(),lo=0,hi=16;
+  const xs=v=>p.l+(v-lo)/(hi-lo)*(W-p.l-p.r);let g='';
+  const box=(y,f,col,lab,out)=>{const [a,q1,m,q3,b]=f,h=34;g+=`<text x="${p.l-8}" y="${y+5}" text-anchor="end" font-size="14" font-weight="800" fill="${c}">${lab}</text><line x1="${xs(a)}" x2="${xs(q1)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2"/><line x1="${xs(q3)}" x2="${xs(b)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2"/><rect x="${xs(q1)}" y="${y-h/2}" width="${xs(q3)-xs(q1)}" height="${h}" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="2.5"/><line x1="${xs(m)}" x2="${xs(m)}" y1="${y-h/2}" y2="${y+h/2}" stroke="${c}" stroke-width="3"/>`+(out?`<circle cx="${xs(out)}" cy="${y}" r="5" fill="none" stroke="${c}" stroke-width="2"/>`:'')};
+  const yN=p.t+40,yS=p.t+125;
+  box(yN,[2,4,5.5,7.5,10],'var(--nor)','North',15);
+  g+=`<rect x="${xs(4.5)}" y="${yS-50}" width="${xs(9.5)-xs(4.5)}" height="100" style="fill:var(--amb)" opacity="${sv==='box'?0:.18}"/>`;
+  if(sv==='box')box(yS,[1,2.5,10.5,12.5,15],'var(--sou)','South');
+  else if(sv==='hist'){const bins=[0,2,4,6,8,10,12,14,16],cnt=bins.slice(0,-1).map((a,i)=>SO.filter(v=>v>=a&&v<bins[i+1]).length),mxc=Math.max(...cnt);
+    g+=`<text x="${p.l-8}" y="${yS+5}" text-anchor="end" font-size="14" font-weight="800" fill="${c}">South</text>`;
+    cnt.forEach((k,i)=>{const h=k/mxc*90;g+=`<rect x="${xs(bins[i])+1}" y="${yS+45-h}" width="${xs(bins[i+1])-xs(bins[i])-2}" height="${h}" style="fill:var(--sou)" opacity=".8"/>${k?`<text x="${(xs(bins[i])+xs(bins[i+1]))/2}" y="${yS+40-h}" text-anchor="middle" font-size="12" fill="${c}">${k}</text>`:''}`})}
+  else{const st={},r=Math.min(7,(W-p.l-p.r)/16/2.4);g+=`<text x="${p.l-8}" y="${yS+5}" text-anchor="end" font-size="14" font-weight="800" fill="${c}">South</text>`;SO.forEach(v=>{st[v]=(st[v]||0)+1;g+=`<circle cx="${xs(v)}" cy="${yS+40-(st[v]-1)*2*r}" r="${r*.9}" style="fill:var(--sou)"/>`})}
+  if(sv!=='box')g+=`<text x="${xs(7)}" y="${yS-36}" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--amb)">gap: no repairs 5–9 days</text><line x1="${xs(10.5)}" x2="${xs(10.5)}" y1="${yS-30}" y2="${yS+50}" stroke="${c}" stroke-dasharray="4 3"/><text x="${xs(10.5)+4}" y="${yS-22}" font-size="12" font-weight="700" fill="${c}">median 10.5</text>`;
+  for(let v=0;v<=16;v+=2)g+=`<text x="${xs(v)}" y="${H-p.b+18}" text-anchor="middle" font-size="12" fill="${c}">${v}</text>`;
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${H-p.b}" y2="${H-p.b}" stroke="${c}" stroke-width="2"/><text x="${(p.l+W-p.r)/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">Turnaround time (days)</text>`;
+  bs.innerHTML=g;
+}
+
+/* C: expected value */
+$('evbars').innerHTML=COST.map((v,i)=>[`$${v} × ${PR[i].toFixed(2)}`,v*PR[i]]).map(([l,v])=>`<div class="bar"><span>${l}</span><div class="tr"><div class="f" style="width:${v/24*100}%;background:var(--amb)"></div></div><span class="v">$${v}</span></div>`).join('')+`<div class="bar"><span><b>Add them: E(X)</b></span><div class="tr"><div class="f" style="width:100%;background:var(--ind)"></div></div><span class="v">$60</span></div>`;
+let evRun=null;const es=$('evplot');
+$('ev').onclick=()=>{let s=0;evRun=[];for(let i=1;i<=5000;i++){s+=draw1();evRun.push(s/i)}eDraw();liveDraw()};
+function eDraw(){
+  const W=es.clientWidth,H=es.clientHeight;if(!W)return;const p={l:48,r:16,t:14,b:40},c=ink(),N2=5000;
+  const xs=n=>p.l+Math.log10(n)/Math.log10(N2)*(W-p.l-p.r),ys=v=>H-p.b-Math.min(v,300)/300*(H-p.t-p.b);let g='';
+  [0,60,150,300].forEach(v=>g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${c}" opacity=".12"/><text x="${p.l-6}" y="${ys(v)+4}" text-anchor="end" font-size="12" fill="${c}">$${v}</text>`);
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${ys(60)}" y2="${ys(60)}" style="stroke:var(--grn)" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-p.r-4}" y="${ys(60)-6}" text-anchor="end" font-size="13" font-weight="800" style="fill:var(--grn)">E(X) = $60</text>`;
+  [1,10,100,1000,5000].forEach(n=>g+=`<text x="${xs(n)}" y="${H-p.b+18}" text-anchor="middle" font-size="12" fill="${c}">${n.toLocaleString()}</text>`);
+  if(evRun){let d='';for(let n=1;n<=evRun.length;n=n<100?n+1:Math.ceil(n*1.03))d+=(d?'L':'M')+xs(n).toFixed(1)+' '+ys(evRun[n-1]).toFixed(1);g+=`<path d="${d}" fill="none" style="stroke:var(--ind)" stroke-width="2.5"/>`}
+  else g+=`<text x="${(p.l+W)/2}" y="${H/2}" text-anchor="middle" font-size="15" fill="${c}" opacity=".6">Press the button to sell warranties.</text>`;
+  g+=`<text x="${(p.l+W-p.r)/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">Warranties sold (log scale) · line = average cost so far</text>`;
+  es.innerHTML=g;
+}
+
+/* D(i) binomial */
+const ysv=$('yplot');
+function yDraw(){
+  const W=ysv.clientWidth,H=ysv.clientHeight;if(!W)return;const p={l:14,r:14,t:16,b:40},c=ink();
+  const bw=(W-p.l-p.r)/13,xs=k=>p.l+(k+.5)*bw,mx=pmf(12,2,.2),ys=v=>H-p.b-v/mx*(H-p.t-p.b-18);let g='';
+  for(let k=0;k<=12;k++){const v=pmf(12,k,.2);g+=`<rect x="${xs(k)-bw*.4}" y="${ys(v)}" width="${bw*.8}" height="${H-p.b-ys(v)}" style="fill:${k>=3?'var(--cor)':'var(--tea)'}"/><text x="${xs(k)}" y="${H-p.b+16}" text-anchor="middle" font-size="12" fill="${c}">${k}</text>`;if(k<=6&&W>480)g+=`<text x="${xs(k)}" y="${ys(v)-4}" text-anchor="middle" font-size="11" fill="${c}">${v.toFixed(3)}</text>`}
+  g+=`<text x="${xs(6)}" y="${p.t+12}" font-size="13" font-weight="800" style="fill:var(--cor)">red total = P(Y ≥ 3) ≈ 0.442</text>`;
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${H-p.b}" y2="${H-p.b}" stroke="${c}" stroke-width="2"/><text x="${W/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">Y = warranties out of 12 that need a repair</text>`;
+  ysv.innerHTML=g;
+}
+
+/* D(ii) slider */
+function nBars(){const n=+$('nsl').value;$('nv').textContent=n;
+  $('nbars').innerHTML=[n-1,n,n+1].filter(k=>k>=1&&k<=20).map(k=>{const v=1-0.8**k;return `<div class="bar"><span>n = ${k}${k===n?' (slider)':''}</span><div class="tr"><div class="f" style="width:${v*100}%;background:${v>0.95?'var(--grn)':'var(--cor)'}"></div><div style="position:absolute;top:-4px;bottom:-4px;left:95%;width:3px;background:var(--ink)"></div></div><span class="v">${v.toFixed(3)}</span></div>`}).join('')+`<p style="margin:2px 0;font-size:14px;color:var(--soft)">Black line = 0.95. Green = more than 0.95.</p>`;liveDraw()}
+$('nsl').oninput=nBars;
+
+/* E(ii) experiment */
+const P=Array.from({length:300},(_,i)=>({careful:Math.random()<0.4,grp:null}));
+$('ppl').innerHTML=P.map(()=>'<i></i>').join('');const PD=[...$('ppl').children];
+let lastAssign=null;
+function pShow(label){
+  PD.forEach((d,i)=>{d.className=(P[i].grp===1?'cs':P[i].grp===0?'nc':'')+(P[i].careful?' cf':'')});
+  const g1=P.filter(x=>x.grp===1),g0=P.filter(x=>x.grp===0),f=a=>a.length?a.filter(x=>x.careful).length/a.length:0;
+  lastAssign={label,c1:f(g1),c0:f(g0),n1:g1.length,n0:g0.length};
+  $('cbars').innerHTML=[['Case group: % careful',f(g1),'var(--tea)'],['No-case group: % careful',f(g0),'var(--cor)']].map(([l,v,col])=>`<div class="bar"><span>${l}</span><div class="tr"><div class="f" style="width:${v*100}%;background:${col}"></div></div><span class="v">${(v*100).toFixed(0)}%</span></div>`).join('')+`<p style="margin:2px 0;font-size:14px;color:var(--soft)">${label}: ${g1.length} with a case, ${g0.length} without.</p>`;
+  liveDraw();
+}
+$('choose').onclick=()=>{P.forEach(x=>x.grp=Math.random()<(x.careful?0.75:0.3)?1:0);pShow('Survey (customers chose)')};
+$('assign').onclick=()=>{const idx=P.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}idx.forEach((k,r)=>P[k].grp=r<150?1:0);pShow('Experiment (random assignment)')};
+
+/* answers */
+function liveDraw(){
+  const H=x=>`<span class="n">${x}</span>`,ys=t=>`<div class="ys"><b class="t">From your simulation:</b> ${t}</div>`;
+  const n=months.length,k=months.filter(t=>t>1200).length;
+  const c=evRun?`after selling 5,000 warranties, the average cost per warranty was ${H('$'+evRun[4999].toFixed(2))}, close to $60. Early on (after 10 warranties) it was $${evRun[9].toFixed(0)}: single warranties vary a lot.`:'press "Sell 5,000 warranties" in Part C below.';
+  const e1=n?`${H(k.toLocaleString())} of your ${H(n.toLocaleString())} months had a loss: ${H((k/n).toFixed(3))}. The exact probability is about 0.115, so the class's 21/200 = 0.105 was a good estimate.`:'press "Run 200 months" at the top.';
+  const e2=lastAssign?`in your last ${lastAssign.label.toLowerCase()}, ${H((lastAssign.c1*100).toFixed(0)+'%')} of the case group and ${H((lastAssign.c0*100).toFixed(0)+'%')} of the no-case group were careful customers. ${lastAssign.label.startsWith('Exp')?'Random assignment kept them close.':'When customers choose, the case group has far more careful people: confounding.'}`:'try both buttons in Part E (ii) below.';
+  const sl=$('nsl')?+$('nsl').value:10;
+  $('liveA').innerHTML=`
+  <div class="la"><h3><span>A (i)</span>Investigative question</h3><p>"For all warranty repairs at PhoneHub's North and South repair centers, how do the turnaround times (in days) compare?"</p></div>
+  <div class="la"><h3><span>A (ii)</span>1.5 × IQR rule</h3><p>Q1 = 4 days and Q3 = 7.5 days, so IQR = 7.5 − 4 = 3.5 days. Upper fence = Q3 + 1.5(IQR) = 7.5 + 1.5(3.5) = 12.75 days. Because 15 &gt; 12.75, the 15-day repair is an outlier.</p></div>
+  <div class="la"><h3><span>A (iii)</span>2 SD rule; best summary</h3><p>x̄ + 2s = 6.1 + 2(2.95) = 12.0 days. Because 15 &gt; 12.0, the 15-day repair is also an outlier by this rule. The median and IQR better summarize the North data because the distribution is skewed right with an outlier, and the median and IQR are resistant, while the mean and standard deviation are pulled up by the 15-day repair.</p>${ys(big?'with the outlier changed from 15 to 30 days, the mean rose from 6.10 to 6.85 and the SD from 2.95 to '+sd(N.map(v=>v===15?30:v)).toFixed(2)+', but the median stayed 5.5 and the IQR stayed 3.5. The median and IQR are resistant.':'press "Make the 15 into 30 days" in Part A below and compare the changes.')}</div>
+  <div class="la"><h3><span>B (i)</span>Compare</h3><p>The median turnaround time at North (5.5 days) is less than the median at South (10.5 days). The turnaround times at North are less variable (IQR = 3.5 days) than at South (IQR = 10 days).</p></div>
+  <div class="la"><h3><span>B (ii)</span>Shape and what the boxplot hides</h3><p>The distribution of South turnaround times is bimodal, with one cluster at about 1–4 days and another at about 10–15 days and a gap from about 5 to 9 days. The boxplot does not show the gap or the two clusters. The median of 10.5 days is at the edge of the gap, but 9 of the 20 South repairs took 4 days or fewer, so 10.5 days does not describe a typical South repair.</p></div>
+  <div class="la"><h3><span>C</span>Expected value</h3><p>E(X) = 0(0.80) + 150(0.12) + 400(0.06) + 900(0.02) = <b>$60</b>. Over many randomly selected warranties, the mean repair cost to PhoneHub is about $60 per warranty.</p>${ys(c)}</div>
+  <div class="la"><h3><span>D (i)</span>Binomial</h3><p>Y is binomial with n = 12 and p = 0.20. P(Y ≥ 3) = 1 − P(Y ≤ 2) ≈ 1 − 0.558 = <b>0.442</b>.</p></div>
+  <div class="la"><h3><span>D (ii)</span>Smallest sample</h3><p>P(at least one repair in n warranties) = 1 − (0.80)<sup>n</sup>. For n = 13: 1 − 0.80<sup>13</sup> ≈ 0.945 &lt; 0.95. For n = 14: 1 − 0.80<sup>14</sup> ≈ 0.956 &gt; 0.95. The team should sample <b>14</b> warranties.</p>${ys(`the slider is at n = ${H(sl)}: 1 − 0.80<sup>${sl}</sup> = ${H((1-0.8**sl).toFixed(3))}, which is ${1-0.8**sl>0.95?'more':'less'} than 0.95.`)}</div>
+  <div class="la"><h3><span>E (i)</span>Simulation estimate</h3><p>P(loss) ≈ 21/200 = <b>0.105</b>. In about 10.5% of the simulated months, the location's total repair cost was more than $1,200, so we estimate the location takes a loss in about 10.5% of months.</p>${ys(e1)}</div>
+  <div class="la"><h3><span>E (ii)</span>Experiment</h3><p>Number the 300 customers 1–300 and use a random number generator to select 150 different numbers; those customers receive a free protective case, and the remaining 150 do not. At the end of the warranty period, compare the proportion of phones that needed a repair in the two groups. Random assignment creates groups that are roughly balanced on other variables (such as how careful customers are), so a difference in repair rates can be attributed to the case. In the survey, customers chose whether to use a case, so confounding variables could explain the difference.</p>${ys(e2)}</div>`;
+}
+
+const all=()=>{mDraw();nDraw();bDraw();eDraw();yDraw()};
+const ro=new ResizeObserver(all);[ms,ns,bs,es,ysv].forEach(s=>ro.observe(s));
+nTab();nBars();refresh();
+}
+</script>
+<button id="toTop" type="button" aria-label="Back to top">↑ Top</button>
+<style>
+#toTop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:20px;z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:#14233a;color:#fff;font:800 16px Nunito,"DejaVu Sans",Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+@media print{#toTop{display:none}}
+</style>
+<script>{const b=document.getElementById('toTop');const f=()=>b.classList.toggle('show',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body>
+</html>

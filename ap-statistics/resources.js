@@ -121,11 +121,11 @@ RESOURCES.newfrq = {
     {title:"Study guides", items:[
       {t:"Study Guides for Every FRQ Topic", by:"Mrs. Zogovic · 22 topics", u:"study/", p:"study", d:"Definitions, step-by-step methods, solved examples with graphs, posters, study cards, and Easy · Medium · Advanced practice with new problems every time."}
     ]},
-    {title:"FRQs 1–6", items:[
-      {t:"AP Statistics Practice FRQs (Set 1): FRQs 1–6", by:"Mrs. Zogovic · Sampling, design, and data analysis", u:"https://claude.ai/artifact/Hrxwtuq27VuUja7xnipTHP", p:"set 1", d:"Six practice FRQs on sampling, study design, and data analysis, with full solutions."}
+    {title:"Up to Unit 3 · Set 1: FRQs 1–6", fold:"closed", items:[
+      {t:"AP Statistics Practice FRQs (Set 1): FRQs 1–6", by:"Sampling, design, and data analysis", u:"https://claude.ai/artifact/Hrxwtuq27VuUja7xnipTHP", p:"set 1", d:"Six practice FRQs on sampling, study design, and data analysis, with full solutions."}
     ]},
-    {title:"FRQs 7–12", items:[
-      {t:"AP Statistics Practice FRQs (Set 2): FRQs 7–12", by:"Mrs. Zogovic", u:"https://claude.ai/artifact/8iWeyMwqLFvnWK7ptmxSsc", p:"set 2", d:"Six more practice FRQs, starting with Units 1 and 2 and adding later units, with full solutions."}
+    {title:"Up to Unit 3 · Set 2: FRQs 7–12", fold:"closed", items:[
+      {t:"AP Statistics Practice FRQs (Set 2): FRQs 7–12", by:"Units 1 and 2, then later units", u:"https://claude.ai/artifact/8iWeyMwqLFvnWK7ptmxSsc", p:"set 2", d:"Six more practice FRQs, starting with Units 1 and 2 and adding later units, with full solutions."}
     ]},
     {title:"Up to Unit 4 · Easy 1–4", fold:"closed", items:[
       {t:"FRQ 1: Cafeteria survey and pizza taste test", by:"Easy · Unit 3 (collecting data)", u:"frqs-up-to-unit-4/#frq-1", p:"easy", d:"Practices 1 and 2. Sampling methods, Convenience, wording, and nonresponse bias, Completely randomized design, Control group, Blinding, Scope of inference."},
@@ -145,15 +145,17 @@ RESOURCES.newfrq = {
       {t:"FRQ 11: Flu shot reminders: design, two-way tables, and probability", by:"Hard · Unit 3 (experiments) with Units 2 and 4", u:"frqs-up-to-unit-4/#frq-11", p:"hard", d:"Experimental units and treatments, conditional proportions with notation, conditional probability, independence, binomial, extraneous vs. confounding, scope, block design, investigative question."},
       {t:"FRQ 12: Medical screening and a card game", by:"Hard · Unit 4 (probability and simulation)", u:"frqs-up-to-unit-4/#frq-12", p:"hard", d:"Practices 2, 3, and 4. Reverse conditional (Bayes), Repeated independent tests, Independent vs. mutually exclusive, Drawing without replacement, Fair price, SD of a random variable."}
     ]},
-    {title:"Quiz 2 FRQs for test up to unit 4", fold:"open", items:[
-      {t:"FRQ 1: Collect the Cards", by:"Mrs. Zogovic · Unit 4 (simulation and probability)", u:"quiz2-frqs/#frq-1", p:"quiz 2", d:"Investigative question, designing a simulation with random numbers, estimating and interpreting a probability, exact probability with the multiplication rule, law of large numbers. Full solutions included."},
-      {t:"FRQ 3: Airline Overbooking", by:"Mrs. Zogovic · Units 1–4", u:"quiz2-frqs/#frq-3", p:"quiz 2", d:"Investigative question, stratified random sample, z-score, binomial mean and SD, independence condition, binomial probabilities, backwards binomial problem, slope and causation. Full solutions included."},
-      {t:"Printable FRQs 1 and 3: full solutions (PDF)", by:"Question page, then perfect answers, steps, reasons and common mistakes", u:"quiz2-frqs/FRQ-1-and-3-Full-Solutions.pdf", p:"pdf", d:"13 pages. Print the question pages for students and keep the solutions as the key."},
-      {t:"Printable FRQs 1 and 3: short solutions (PDF)", by:"Question on the front, solution on the back", u:"quiz2-frqs/FRQ-1-and-3-Short-Solutions.pdf", p:"pdf", d:"4 pages: print double-sided for 2 sheets."}
-    ]},
-    {title:"Quiz 2 extras: simulations", fold:"open", items:[
-      {t:"Cereal Cards Simulation", by:"Interactive · for FRQ 1", u:"quiz2-frqs/cards-simulation/", p:"extra", d:"Open cereal boxes, collect the 5 cards, watch the random-number tape, run 1,000 trials, and see every part of FRQ 1 drawn out with its answer."},
-      {t:"Airline Overbooking Simulation", by:"Interactive · for FRQ 3", u:"quiz2-frqs/airline-simulation/", p:"extra", d:"Fly flights with 160 tickets for 150 seats, see the binomial distribution, the stratified sample, the z-score, groups breaking independence, and how many tickets meet the 5% policy."}
+    {title:"Up to Unit 4 · Additional practice with simulations", fold:"closed", items:[
+      {t:"FRQ 1: Collect the Cards", by:"Simulation and probability", u:"quiz2-frqs/#frq-1", p:"frq", d:"Investigative question, designing a simulation with random numbers, estimating and interpreting a probability, the multiplication rule, law of large numbers. Full solutions."},
+      {t:"FRQ 2: Part-Time Jobs by Grade", by:"Two-way tables and probability rules", u:"quiz2-frqs/#frq-2", p:"frq", d:"Probability from a two-way table, conditional probability, independence, the addition rule, two students without replacement, variable types. Full solutions."},
+      {t:"FRQ 3: Airline Overbooking", by:"Units 1–4", u:"quiz2-frqs/#frq-3", p:"frq", d:"Investigative question, stratified random sample, z-score, binomial mean and SD, independence condition, binomial probabilities, backwards binomial problem, slope and causation. Full solutions."},
+      {t:"FRQ 4: Phone Warranty", by:"Units 1–4", u:"quiz2-frqs/#frq-4", p:"frq", d:"Stemplot, boxplots and histogram, outliers by two rules, comparing distributions, expected value, binomial, backwards problem, simulation estimate, randomized experiment. Full solutions."},
+      {t:"Cereal Cards Simulation", by:"Interactive · for FRQ 1", u:"quiz2-frqs/cards-simulation/", p:"simulation", d:"Open cereal boxes, collect the 5 cards, run thousands of trials, and see every part of FRQ 1 answered from your trials."},
+      {t:"Part-Time Jobs Simulation", by:"Interactive · for FRQ 2", u:"quiz2-frqs/jobs-simulation/", p:"simulation", d:"All 500 students as dots: light up P(job), P(job | 12th), job and 12th, job or 12th, see why the events are not independent, and pick pairs of students."},
+      {t:"Airline Overbooking Simulation", by:"Interactive · for FRQ 3", u:"quiz2-frqs/airline-simulation/", p:"simulation", d:"Fly flights with 160 tickets for 150 seats, the stratified sample, the z-score, groups breaking independence, and how many tickets meet the 5% policy."},
+      {t:"Phone Warranty Simulation", by:"Interactive · for FRQ 4", u:"quiz2-frqs/warranty-simulation/", p:"simulation", d:"Run months of 10 warranties against the $1,200 line, see outliers and resistance, the $60 long-run average, the binomial and the backwards problem, and random assignment."},
+      {t:"Printable FRQs 1–4: full solutions (PDF)", by:"Each question page, then perfect answers, steps, reasons and common mistakes", u:"quiz2-frqs/FRQs-1-4-Full-Solutions.pdf", p:"pdf", d:"Also as pairs on the page: FRQs 1 and 3, FRQs 2 and 4."},
+      {t:"Printable FRQs 1–4: short solutions (PDF)", by:"Question on the front, solution on the back", u:"quiz2-frqs/FRQs-1-4-Short-Solutions.pdf", p:"pdf", d:"8 pages: print double-sided for 4 sheets."}
     ]}
   ]
 };
@@ -169,7 +171,7 @@ function resSection(id, term){
   const cards = groups.map(g=>{
     if(!g.fold) return `<div class="rescard"><h3>${esc(g.title)}</h3><ul>${g.items.map(plain).join("")}</ul></div>`;
     const open = (g.fold==="open"||term) ? " open" : "";
-    return `<div class="rescard"><details class="resfold"${open}><summary><h3>${esc(g.title)}</h3><span class="cnt">${g.items.length} items · click to show or hide</span></summary><ul>${g.items.map(folded).join("")}</ul></details></div>`;
+    return `<div class="rescard"><details class="resfold"${open}><summary><h3>${esc(g.title)}</h3><span class="cnt">${g.items.length} ${g.items.length===1?"item":"items"} · click to show or hide</span></summary><ul>${g.items.map(folded).join("")}</ul></details></div>`;
   }).join("");
   return (term?"":`<div class="callout">${R.callout}</div>`) + `<div class="resgrid">${cards}</div>`;
 }

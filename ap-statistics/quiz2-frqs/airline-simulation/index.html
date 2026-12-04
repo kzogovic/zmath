@@ -38,7 +38,7 @@ button.on{background:var(--ink);color:var(--bg)}
 .hero a{color:#fff;font-weight:800}
 </style>
 <header class="hero"><div class="wrap">
-<a href="../" style="color:#fff;font-weight:800;font-size:15px">← Quiz 2 FRQs</a>
+<a href="../" style="color:#fff;font-weight:800;font-size:15px">← Up to Unit 4 · Additional practice</a>
 <h1>SkyLine overbooking: will everyone get a seat?</h1>
 <p>The jet has <b>150 seats</b>. SkyLine sells <b>160 tickets</b>, and each ticketed passenger shows up with probability <b>0.90</b>. If more than 150 show up, the flight is overbooked and the extra passengers get a $400 voucher. <a href="#live">Answers to FRQ 3 ↓</a> · <a href="#parts">See each part ↓</a></p>
 </div></header>
@@ -482,7 +482,7 @@ refresh();$('strat').click();
 <script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
  function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
  function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
- once("zmVisit","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
  var acc=0,last=Date.now(),act=Date.now();
  ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
  setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
