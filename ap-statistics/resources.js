@@ -157,7 +157,7 @@ RESOURCES.newfrq = {
       {t:"FRQ 12: Medical screening and a card game", by:"Hard · Unit 4 (probability and simulation)", u:"frqs-up-to-unit-4/#frq-12", p:"hard", d:"Practices 2, 3, and 4. Reverse conditional (Bayes), Repeated independent tests, Independent vs. mutually exclusive, Drawing without replacement, Fair price, SD of a random variable."},
       {t:"FRQ 12 · See it: simulations and visuals", by:"Run the simulations; every part answered with a picture", u:"frqs-up-to-unit-4/sims/frq-12/", p:"sim", d:"Interactive simulations for this FRQ, with the full-credit answer and a picture for every part."}
     ]},
-    {title:"Probability & random variables · FRQs 1–15 (with simulations)", fold:"closed", items:[
+    {title:"Probability & random variables · FRQs 1–15 (with simulations) · For additional practice – optional at this moment (12/5/26)", fold:"closed", items:[
       {t:"Probability & random variables · FRQs 1–15 (all on one page)", by:"Easy 1–5 · Medium 6–10 · Hard 11–15 · full solutions", u:"frqs-probability/", p:"page", d:"15 new-style FRQs, 10 points each: an investigative question (2 points), probability and random variables, and points from Units 1–3. Show solutions gives the perfect answer, scoring and steps for every point."},
       {t:"Simulations and visuals for all 15", by:"Run them in class; every part answered with a picture", u:"frqs-probability/sims/", p:"sim", d:"One simulation page per FRQ."},
       {t:"FRQ 1: Rideshare tips", by:"Easy · Discrete random variable, Expected value and SD, Binomial", u:"frqs-probability/#frq-1", p:"easy", d:"Investigative question, Discrete random variable, Expected value and SD, Binomial, Mean vs. median (Unit 1), Voluntary response bias (Unit 3)."},
