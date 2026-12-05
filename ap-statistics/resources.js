@@ -209,7 +209,7 @@ RESOURCES.newfrq = {
       {t:"FRQ 15 · See it: simulations and visuals", by:"Run the simulations; every part answered with a picture", u:"frqs-probability/sims/frq-15/", p:"sim", d:"Interactive simulations for this FRQ, with the full-credit answer and a picture for every part."},
       {t:"FRQ 15 · Print PDF: question and full solutions", by:"Question with work space (one double-sided sheet), then perfect answers, scoring and steps", u:"frqs-probability/pdf/FRQ-15.pdf", p:"pdf", d:"Print this one FRQ."}
     ]},
-    {title:"Up to Unit 4 · Additional practice with simulations", note:"FRQs 1 & 3 were on the test (12/2/26)", tone:"blue", fold:"closed", items:[
+    {title:"Up to Unit 4 · Additional practice with simulations", note:"FRQs 1 & 3 were on the test (12/2/26) · FRQs 2 & 4 are for extra credit", tone:"blue", fold:"closed", items:[
       {t:"FRQ 1: Collect the Cards", by:"Simulation and probability", u:"quiz2-frqs/#frq-1", p:"frq", d:"Investigative question, designing a simulation with random numbers, estimating and interpreting a probability, the multiplication rule, law of large numbers. Full solutions."},
       {t:"FRQ 2: Part-Time Jobs by Grade", by:"Two-way tables and probability rules", u:"quiz2-frqs/#frq-2", p:"frq", d:"Probability from a two-way table, conditional probability, independence, the addition rule, two students without replacement, variable types. Full solutions."},
       {t:"FRQ 3: Airline Overbooking", by:"Units 1–4", u:"quiz2-frqs/#frq-3", p:"frq", d:"Investigative question, stratified random sample, z-score, binomial mean and SD, independence condition, binomial probabilities, backwards binomial problem, slope and causation. Full solutions."},
