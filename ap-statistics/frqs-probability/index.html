@@ -105,6 +105,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 60px}
 @media(max-width:560px){.part{grid-template-columns:minmax(0,1fr)}}
 @media print{.tools,.nav,.toTop,.intro-box .noprint{display:none}.frq{break-before:page;border:0}.work{height:1.6in}.sols[hidden]{display:none}}
 body.printq .sols{display:none!important}
+.ptog{font:800 13px Nunito,sans-serif;min-height:32px;padding:0 10px;margin:4px 0;border-radius:8px;border:2px solid var(--lv);background:transparent;color:var(--ink);cursor:pointer}.ptog[aria-expanded=true]{background:var(--lv);color:#fff}.pdflink{display:inline-block;padding:7px 13px;border:2px solid var(--line);border-radius:10px;font-weight:800;text-decoration:none}
+@media print{.ptog,.pdflink,.stog{display:none}}
 </style></head><body>
 <header class="hero" id="top"><div class="wrap"><a class="back" href="../">← AP Statistics</a> · <a class="back" href="sims/">All 15 simulation pages</a>
 <h1>Probability &amp; random variables: FRQs 1–15</h1><p>New-style FRQs (10 points each, 1 point per criterion), mostly on probability, random variables and the binomial distribution, with points from summary statistics, regression and data collection. Easy 1–5, Medium 6–10, Hard 11–15.</p></div></header>
@@ -121,7 +123,7 @@ body.printq .sols{display:none!important}
 <section class="frq" id="frq-1" style="--lv:#2a7a46">
 <header class="fh"><span class="lv">Easy</span><h2>FRQ 1: Rideshare tips <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Discrete random variable</span><span class="chip">Expected value and SD</span><span class="chip">Binomial</span><span class="chip">Mean vs. median (Unit 1)</span><span class="chip">Voluntary response bias (Unit 3)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-1/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="1">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-1/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="1">Show all solutions</button></div>
 <div class="stem"><p>Maria drives for a rideshare company in Miami. From her records, the tip X (in dollars) she gets on a randomly selected ride has this probability distribution.</p>
 <table><tr><th>Tip X</th><td>$0</td><td>$2</td><td>$5</td><td>$10</td></tr><tr><th>P(X)</th><td>0.20</td><td>0.40</td><td>0.30</td><td>0.10</td></tr></table></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question about Maria's tips that could be answered with data from all of her rides this month.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"For all of Maria's rides this month, what is the mean tip per ride?"</div>
@@ -158,7 +160,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-2" style="--lv:#2a7a46">
 <header class="fh"><span class="lv">Easy</span><h2>FRQ 2: Free throws and the hot hand <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Designing a simulation</span><span class="chip">Binomial</span><span class="chip">Independence</span><span class="chip">Regression slope (Unit 2)</span><span class="chip">Observational study (Unit 3)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-2/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="2">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-2/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="2">Show all solutions</button></div>
 <div class="stem"><p>Jalen, a high school basketball player, makes 75% of his free throws. Assume each free throw is independent of the others.</p></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question about Jalen's free throws for the whole season.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"Of all the free throws Jalen attempts this season, what proportion does he make?"</div>
 <div class="crit"><div><b>Earns the point:</b> states a question about ALL individuals in the population (the word "all" or "every" and the population named in context) AND names the variable in context.</div><div><b>Does not earn the point:</b> a question about one person or about the sample only, a yes/no question about a single value, or a question with no context.</div></div>
@@ -194,7 +196,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-3" style="--lv:#2a7a46">
 <header class="fh"><span class="lv">Easy</span><h2>FRQ 3: Getting to school and being late <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Two-way table</span><span class="chip">Conditional probability</span><span class="chip">Independence</span><span class="chip">Confounding (Unit 3)</span><span class="chip">Scope of inference (Unit 3)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-3/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="3">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-3/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="3">Show all solutions</button></div>
 <div class="stem"><p>A random sample of 400 students at a large Miami high school were asked how they usually get to school and whether they were late at least once this month.</p>
 <table><tr><th></th><th>Late at least once</th><th>Not late</th><th>Total</th></tr><tr><th>School bus</th><td>60</td><td>100</td><td>160</td></tr><tr><th>Car</th><td>45</td><td>135</td><td>180</td></tr><tr><th>Walk or bike</th><td>9</td><td>51</td><td>60</td></tr><tr><th>Total</th><td>114</td><td>286</td><td>400</td></tr></table></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question the principal could answer with these data.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"For all students at this school, is there an association between how a student gets to school and whether the student was late this month?"</div>
@@ -231,7 +233,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-4" style="--lv:#2a7a46">
 <header class="fh"><span class="lv">Easy</span><h2>FRQ 4: Lightning and soccer practice <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">"At least one"</span><span class="chip">Binomial distribution</span><span class="chip">Independence in context</span><span class="chip">z-score (Unit 1)</span><span class="chip">Misleading graph (Unit 1)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-4/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="4">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-4/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="4">Show all solutions</button></div>
 <div class="stem"><p>In July, outdoor soccer practice at a Miami school is canceled whenever lightning is detected. On any July afternoon, the probability of lightning is 0.35. Practice is held 5 afternoons a week. Assume that afternoons are independent.</p></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question about canceled practices for all July weeks.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"For all practice weeks in July, what is the mean number of canceled practices per week?"</div>
 <div class="crit"><div><b>Earns the point:</b> states a question about ALL individuals in the population (the word "all" or "every" and the population named in context) AND names the variable in context.</div><div><b>Does not earn the point:</b> a question about one person or about the sample only, a yes/no question about a single value, or a question with no context.</div></div>
@@ -267,7 +269,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-5" style="--lv:#2a7a46">
 <header class="fh"><span class="lv">Easy</span><h2>FRQ 5: Scratch-off tickets <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Probability of winning</span><span class="chip">Expected value</span><span class="chip">Binomial: at least one</span><span class="chip">Law of large numbers</span><span class="chip">Misleading ad</span><span class="chip">Shape of a distribution (Unit 1)</span><span class="chip">Convenience sample (Unit 3)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-5/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="5">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-5/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="5">Show all solutions</button></div>
 <div class="stem"><p>A $2 scratch-off ticket pays a prize W with these probabilities.</p>
 <table><tr><th>Prize W</th><td>$50</td><td>$10</td><td>$2</td><td>$0</td></tr><tr><th>P(W)</th><td>0.004</td><td>0.03</td><td>0.15</td><td>0.816</td></tr></table></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question about these tickets.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"Of all the $2 tickets of this game that are printed, what proportion win a prize?"</div>
@@ -304,7 +306,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-6" style="--lv:#b26b00">
 <header class="fh"><span class="lv">Medium</span><h2>FRQ 6: The spam filter <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Tree diagram</span><span class="chip">Conditional probability (Bayes)</span><span class="chip">Independence</span><span class="chip">Binomial</span><span class="chip">Residual (Unit 2)</span><span class="chip">Generalizing (Unit 3)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-6/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="6">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-6/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="6">Show all solutions</button></div>
 <div class="stem"><p>Of all emails sent to a school's staff accounts, 40% are spam. A filter flags 92% of spam emails and also (by mistake) flags 4% of legitimate emails.</p></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question about the filter.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"Of all emails the filter flags this school year, what proportion are actually spam?"</div>
 <div class="crit"><div><b>Earns the point:</b> states a question about ALL individuals in the population (the word "all" or "every" and the population named in context) AND names the variable in context.</div><div><b>Does not earn the point:</b> a question about one person or about the sample only, a yes/no question about a single value, or a question with no context.</div></div>
@@ -340,7 +342,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-7" style="--lv:#b26b00">
 <header class="fh"><span class="lv">Medium</span><h2>FRQ 7: Drone deliveries <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Binomial</span><span class="chip">Mean and SD</span><span class="chip">Comparing models</span><span class="chip">Same p condition</span><span class="chip">Slope and residual (Unit 2)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-7/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="7">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-7/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="7">Show all solutions</button></div>
 <div class="stem"><p>A company delivers small packages by drone. Each delivery succeeds with probability 0.92, independently of other deliveries. A drone makes 15 deliveries on a route. Let X = the number of failed deliveries on a route.</p></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question about the company's deliveries.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"Of all drone deliveries the company makes this year, what proportion fail?"</div>
 <div class="crit"><div><b>Earns the point:</b> states a question about ALL individuals in the population (the word "all" or "every" and the population named in context) AND names the variable in context.</div><div><b>Does not earn the point:</b> a question about one person or about the sample only, a yes/no question about a single value, or a question with no context.</div></div>
@@ -376,7 +378,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-8" style="--lv:#b26b00">
 <header class="fh"><span class="lv">Medium</span><h2>FRQ 8: Birthday months in a study group <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Designing a simulation</span><span class="chip">Estimating from a simulation</span><span class="chip">Exact probability</span><span class="chip">Assumptions</span><span class="chip">Interpreting SD (Unit 1)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-8/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="8">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-8/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="8">Show all solutions</button></div>
 <div class="stem"><p>Six students form a study group. Assume each student's birth month is equally likely to be any of the 12 months, independently of the others. They wonder how likely it is that at least two of them share a birth month.</p></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question about birth months that could be answered with data from the school.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"Of all students at our school, what proportion were born in the summer months (June, July, August)?"</div>
 <div class="crit"><div><b>Earns the point:</b> states a question about ALL individuals in the population (the word "all" or "every" and the population named in context) AND names the variable in context.</div><div><b>Does not earn the point:</b> a question about one person or about the sample only, a yes/no question about a single value, or a question with no context.</div></div>
@@ -412,7 +414,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-9" style="--lv:#b26b00">
 <header class="fh"><span class="lv">Medium</span><h2>FRQ 9: Cars per household <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Discrete random variable</span><span class="chip">Conditional probability</span><span class="chip">Mean and SD</span><span class="chip">Binomial with the 10% condition</span><span class="chip">Nonresponse bias (Unit 3)</span><span class="chip">Stratified sample (Unit 3)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-9/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="9">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-9/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="9">Show all solutions</button></div>
 <div class="stem"><p>A neighborhood has 2,000 households. Let X = the number of cars owned by a randomly selected household.</p>
 <table><tr><th>X</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>P(X)</th><td>0.08</td><td>0.32</td><td>0.40</td><td>0.15</td><td>0.05</td></tr></table></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question that the city could answer about the neighborhood.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"For all 2,000 households in the neighborhood, what is the mean number of cars per household?"</div>
@@ -449,7 +451,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-10" style="--lv:#b26b00">
 <header class="fh"><span class="lv">Medium</span><h2>FRQ 10: The food truck <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Expected value with a loss</span><span class="chip">SD and risk</span><span class="chip">Binomial</span><span class="chip">Comparing boxplots (Unit 1)</span><span class="chip">Confounding (Unit 3)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-10/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="10">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-10/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="10">Show all solutions</button></div>
 <div class="stem"><p>A food truck's daily profit depends on the weather. Let X = the profit on a randomly selected day in March.</p>
 <table><tr><th>Weather</th><td>Sunny</td><td>Cloudy</td><td>Rainy</td></tr><tr><th>Profit X</th><td>$900</td><td>$500</td><td>−$150</td></tr><tr><th>Probability</th><td>0.55</td><td>0.30</td><td>0.15</td></tr></table></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question about the truck's profits.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"For all days the truck operates in March, what is the mean daily profit?"</div>
@@ -486,7 +488,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-11" style="--lv:#a8326e">
 <header class="fh"><span class="lv">Hard</span><h2>FRQ 11: Best of three in esports <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Probability of winning a series</span><span class="chip">Distribution of games played</span><span class="chip">Best of 5 vs. best of 3</span><span class="chip">Simulation design</span><span class="chip">Binomial</span><span class="chip">Independence</span><span class="chip">Generalizing (Unit 3)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-11/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="11">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-11/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="11">Show all solutions</button></div>
 <div class="stem"><p>Ana plays a video game in best-of-3 matches: the first player to win 2 games wins the match. Ana wins each game against a certain opponent with probability 0.6, and games are independent.</p></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question about Ana's matches.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"Of all of Ana's best-of-3 matches against this opponent this season, what proportion does she win?"</div>
 <div class="crit"><div><b>Earns the point:</b> states a question about ALL individuals in the population (the word "all" or "every" and the population named in context) AND names the variable in context.</div><div><b>Does not earn the point:</b> a question about one person or about the sample only, a yes/no question about a single value, or a question with no context.</div></div>
@@ -522,7 +524,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-12" style="--lv:#a8326e">
 <header class="fh"><span class="lv">Hard</span><h2>FRQ 12: Avocado weights <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Normal probability</span><span class="chip">Percentile (backward)</span><span class="chip">Binomial from a normal</span><span class="chip">Sampling bias (Unit 3)</span><span class="chip">Slope and r² (Unit 2)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-12/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="12">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-12/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="12">Show all solutions</button></div>
 <div class="stem"><p>The weights of avocados from a Florida grove are approximately normal with mean 210 grams and standard deviation 28 grams. An avocado is labeled "large" if it weighs more than 250 grams.</p></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question about the grove's avocados.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"Of all avocados harvested from this grove this season, what proportion weigh more than 250 grams?"</div>
 <div class="crit"><div><b>Earns the point:</b> states a question about ALL individuals in the population (the word "all" or "every" and the population named in context) AND names the variable in context.</div><div><b>Does not earn the point:</b> a question about one person or about the sample only, a yes/no question about a single value, or a question with no context.</div></div>
@@ -558,7 +560,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-13" style="--lv:#a8326e">
 <header class="fh"><span class="lv">Hard</span><h2>FRQ 13: Phone brands and cracked screens <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Three-branch tree</span><span class="chip">Bayes: P(brand | crack)</span><span class="chip">Independence</span><span class="chip">Binomial</span><span class="chip">Confounding and experiments (Unit 3)</span><span class="chip">Voluntary response (Unit 3)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-13/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="13">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-13/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="13">Show all solutions</button></div>
 <div class="stem"><p>At a large high school, 55% of students have an Apple phone, 30% Samsung, and 15% another brand. Within a year, 22% of Apple phones, 15% of Samsung phones and 30% of other phones get a cracked screen.</p></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question about phones at the school.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"Of all students' phones at the school, what proportion get a cracked screen within a year?"</div>
 <div class="crit"><div><b>Earns the point:</b> states a question about ALL individuals in the population (the word "all" or "every" and the population named in context) AND names the variable in context.</div><div><b>Does not earn the point:</b> a question about one person or about the sample only, a yes/no question about a single value, or a question with no context.</div></div>
@@ -594,7 +596,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-14" style="--lv:#a8326e">
 <header class="fh"><span class="lv">Hard</span><h2>FRQ 14: Mystery bags fundraiser <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Expected profit</span><span class="chip">SD and risk</span><span class="chip">P(loss)</span><span class="chip">Binomial</span><span class="chip">Slope and extrapolation (Unit 2)</span><span class="chip">Law of large numbers</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-14/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="14">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-14/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="14">Show all solutions</button></div>
 <div class="stem"><p>A club sells mystery bags for $5. Each bag holds a prize, and the club's profit X on a bag depends on the prize inside.</p>
 <table><tr><th>Prize</th><td>$1 toy</td><td>$5 gift card</td><td>$20 gift card</td><td>$50 gift card</td></tr><tr><th>Profit X</th><td>$3.50</td><td>−$0.50</td><td>−$15.50</td><td>−$45.50</td></tr><tr><th>Probability</th><td>0.60</td><td>0.30</td><td>0.09</td><td>0.01</td></tr></table></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question about the fundraiser.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"For all mystery bags the club sells this year, what is the mean profit per bag?"</div>
@@ -631,7 +633,7 @@ body.printq .sols{display:none!important}
 </section><section class="frq" id="frq-15" style="--lv:#a8326e">
 <header class="fh"><span class="lv">Hard</span><h2>FRQ 15: Do 30% of teens sleep 8 hours? <span class="pts">10 points</span></h2></header>
 <div class="chips"><span class="chip">Investigative question</span><span class="chip">Binomial probability as evidence</span><span class="chip">Simulation estimate</span><span class="chip">Using probability to judge a claim</span><span class="chip">Convenience sample (Unit 3)</span><span class="chip">Response bias (Unit 3)</span><span class="chip">z-score (Unit 1)</span></div>
-<div class="tools"><a class="simlink" href="sims/frq-15/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="15">Show solutions</button></div>
+<div class="tools"><a class="simlink" href="sims/frq-15/">▶ See it: simulations and a picture for every part</a><button class="tog" data-f="15">Show all solutions</button></div>
 <div class="stem"><p>A health app claims that 30% of U.S. teens sleep at least 8 hours on school nights. A teacher asks her class of 28 students, and only 4 say they sleep at least 8 hours.</p></div><div class="part"><div class="pl">Part A</div><div class="pb"><div class="sub"><div class="sq">(i) Write an investigative question related to the app's claim.</div><div class="work" aria-hidden="true"></div><div class="sols" hidden><div class="sol"><div class="sh">Point 1: Investigative question</div>
 <div class="ans"><span class="pa">Perfect answer</span>"What proportion of all U.S. teens sleep at least 8 hours on school nights?"</div>
 <div class="crit"><div><b>Earns the point:</b> states a question about ALL individuals in the population (the word "all" or "every" and the population named in context) AND names the variable in context.</div><div><b>Does not earn the point:</b> a question about one person or about the sample only, a yes/no question about a single value, or a question with no context.</div></div>
@@ -669,7 +671,28 @@ body.printq .sols{display:none!important}
 <button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
 <footer>Created and maintained by Zogovic. Probability is the language of uncertainty: learn it, and chance stops being a mystery.</footer>
 <script>
-document.querySelectorAll('.tog[data-f]').forEach(b=>b.onclick=()=>{const s=document.getElementById('frq-'+b.dataset.f),open=b.textContent.startsWith('Show');s.querySelectorAll('.sols').forEach(x=>x.hidden=!open);b.textContent=open?'Hide solutions':'Show solutions'});
+document.querySelectorAll('.tog[data-f]').forEach(b=>b.onclick=()=>{const s=document.getElementById('frq-'+b.dataset.f),open=b.textContent.startsWith('Show');s.querySelectorAll('.sols').forEach(x=>x.hidden=!open);b.textContent=open?'Hide all solutions':'Show all solutions'});
+
+(function(){
+ function lab(b,open,t){b.textContent=(open?'Hide ':'Show ')+t;b.setAttribute('aria-expanded',open)}
+ document.querySelectorAll('section.frq').forEach(function(sec){
+  var n=sec.id.split('-')[1], tools=sec.querySelector('.tools');
+  var pdf=document.createElement('a');pdf.className='pdflink';pdf.href='pdf/FRQ-'+(n<10?'0':'')+n+'.pdf';pdf.target='_blank';pdf.rel='noopener';pdf.textContent='🖨 Print PDF (question + full solutions)';tools.appendChild(pdf);
+  var sc=sec.querySelector('.sols.score');
+  if(sc){var sb=document.createElement('button');sb.className='ptog stog';lab(sb,false,'scoring guide');sb.onclick=function(){var o=sc.hidden;sc.hidden=!o;lab(sb,o,'scoring guide')};tools.appendChild(sb);}
+  sec.querySelectorAll('.part').forEach(function(p){
+   var pl=p.querySelector('.pl'),t=pl.textContent.trim(),ss=p.querySelectorAll('.sols');
+   if(!ss.length)return;
+   var b=document.createElement('button');b.className='ptog';lab(b,false,t+' solution');
+   b.onclick=function(){var o=ss[0].hidden;ss.forEach(function(x){x.hidden=!o});lab(b,o,t+' solution')};
+   pl.appendChild(document.createElement('br'));pl.appendChild(b);
+  });
+ });
+ document.querySelectorAll('.tog[data-f]').forEach(function(g){g.addEventListener('click',function(){
+  var sec=document.getElementById('frq-'+g.dataset.f),open=g.textContent.startsWith('Hide');
+  sec.querySelectorAll('.ptog').forEach(function(b){lab(b,open,b.textContent.replace(/^(Show|Hide) /,''))});
+ })});
+})();
 let s=17;try{s=+localStorage.getItem('zfs')||17}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
 document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
 </script>
