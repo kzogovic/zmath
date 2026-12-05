@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRQ 1 simulations · Rideshare tips · Z-AP Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--acc:#2a7a46;--ok:light-dark(#1f8a4c,#4fd08a);--bad:#d9473a;--amb:#f0a020;--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:var(--acc);color:#fff;padding:16px 0 20px}
+.hero .back{color:#fff;font-weight:800;font-size:15px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 4px}
+.hero p{margin:0;max-width:75ch}
+.lvl{display:inline-block;background:#fff;color:var(--acc);font:800 13px Nunito,sans-serif;border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:3px}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:7px 0}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nav a{font:800 14px Nunito,sans-serif;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card)}
+.nav a:hover{border-color:var(--acc)}
+.nav .sz{margin-left:auto;display:flex;gap:4px}
+.nav .sz button{font:800 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:38px;min-height:34px;cursor:pointer}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0;scroll-margin-top:60px}
+.box>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.stem table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto;max-width:100%}
+.stem td,.stem th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+img{max-width:100%;height:auto}.stem img,.q img{background:#fff;border-radius:8px}
+.lab{border:2px solid var(--acc);border-radius:16px;padding:12px 14px;margin:14px 0;scroll-margin-top:60px}
+.lab>h3{font-size:22px;color:var(--acc)}
+.lab>.ln{margin:2px 0 8px;font-size:15.5px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:6px 0}
+.ctl label{display:flex;flex-direction:column;font-size:15px;min-width:160px;flex:1}
+.ctl input[type=range]{accent-color:var(--acc);height:28px}
+.ctl select{font:700 15px Nunito,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.ctl button,.steps button{font:800 15px Nunito,sans-serif;min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.ctl button.ghost,.steps .clr{background:transparent;color:inherit;border-color:var(--line)}
+.ctl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%}.stl{font-weight:800}.steps button{min-width:62px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.fig{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:12px;margin:6px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flab{font:800 14px Nunito,sans-serif;color:var(--soft);margin-top:8px}
+.out{font-size:15.5px;margin:4px 0 2px}
+.out.note{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin-top:8px}
+.part{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:16px 0;scroll-margin-top:60px}
+.part>summary{list-style:none;cursor:pointer;padding:12px 16px;font:800 22px "Baloo 2",Nunito,sans-serif;display:flex;gap:10px;align-items:center}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary::before{content:"▸";color:var(--acc)}
+.part[open]>summary::before{content:"▾"}
+.part>summary .pts{font:700 14px Nunito,sans-serif;color:var(--soft)}
+.pin{padding:0 16px 14px}
+.it{border-top:1.5px dashed var(--line);padding-top:10px;margin-top:6px}
+.it:first-child{border-top:0;margin-top:0;padding-top:0}
+.q{margin:0 0 8px}.q p{margin:0 0 6px}
+.q table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}.q td,.q th{border:1.5px solid var(--line);padding:3px 9px;text-align:center}
+.ans{background:light-dark(#eaf7ef,#183326);border:2px solid var(--ok);border-radius:12px;padding:8px 12px;margin:8px 0}
+.ans .pa{display:inline-block;background:var(--ok);color:#fff;padding:0 8px;border-radius:5px;margin-right:6px;font:800 14px Nunito,sans-serif}
+.ans .pt{font:800 13px Nunito,sans-serif;color:var(--soft);display:block;margin-bottom:2px}
+.viz{margin:8px 0}
+.live{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.live::before{content:"From your simulation: ";font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbl{border-collapse:collapse;margin:6px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.tbl td,.tbl th{border:1.5px solid var(--line);padding:3px 10px;text-align:center}
+.tbl .hl{background:light-dark(#ffe3dc,#4a1f18);font-weight:800}
+.big{font:800 26px "Baloo 2",sans-serif}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.card{width:54px;height:76px;border-radius:9px;border:2.5px solid var(--ink);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;background:var(--card)}
+.card.r{color:#d33;border-color:#d33}.card.b{color:light-dark(#111,#eee)}
+.card.dim{opacity:.25}
+.toTop{position:fixed;right:14px;bottom:14px;z-index:30;font:800 15px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.toTop,.ctl,.steps{display:none}.part{break-inside:avoid}}
+</style></head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#frq-1">← Back to FRQ 1</a> · <a class="back" href="../">All 15 simulation pages</a> · <a class="back" href="../../../">AP Statistics</a>
+<h1>FRQ 1: Rideshare tips: see it</h1><p><span class="lvl">Easy</span>Give rides and watch the average tip settle near $3.30, drive nights of 8 rides, and see how a rating-only sample overestimates the tips.</p></div></header>
+<nav class="nav"><div class="wrap"><a href="#problem">The problem</a><a href="#labs">Simulations</a><a href="#A">Part A</a><a href="#B">Part B</a><a href="#C">Part C</a><a href="#D">Part D</a><a href="#E">Part E</a><span class="sz" aria-label="Text size"><button data-z="-1" aria-label="Smaller text">A−</button><button data-z="1" aria-label="Bigger text">A+</button></span></div></nav>
+<main class="wrap">
+<section class="box" id="problem"><h2>The problem</h2><div class="stem"><p>Maria drives for a rideshare company in Miami. From her records, the tip X (in dollars) she gets on a randomly selected ride has this probability distribution.</p>
+<table><tr><th>Tip X</th><td>$0</td><td>$2</td><td>$5</td><td>$10</td></tr><tr><th>P(X)</th><td>0.20</td><td>0.40</td><td>0.30</td><td>0.10</td></tr></table></div></section>
+<section class="box" id="labs"><h2>Simulations</h2><p style="margin:0">Simulated results change each time you run them. The exact answers from the problem are shown next to your results.</p><section class="lab" id="lab-tips"><h3>1 · Tips on single rides: Part B</h3><p class="ln">Each trial is one ride with a random tip from the table.</p><div data-lab="tips"></div></section><section class="lab" id="lab-night"><h3>2 · Nights of 8 rides: Part C</h3><p class="ln">Count the rides with a tip of at least $5 in each night.</p><div data-lab="night"></div></section><section class="lab" id="lab-resp"><h3>3 · Only riders who answer the rating: Part E</h3><p class="ln">Compare samples of rides where the rider answered with simple random samples.</p><div data-lab="resp"></div></section></section>
+<h2 style="font-size:clamp(24px,3.4vw,32px);margin:26px 0 4px">Answers to every part, with a picture</h2>
+<p style="margin:0 0 6px;color:var(--soft)">Each part shows the question, the full-credit answer, and a picture. Yellow boxes change as you run the simulations above.</p>
+<details class="part" id="A" open><summary>Part A <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q">(i) Write an investigative question about Maria's tips that could be answered with data from all of her rides this month.</div><div class="ans"><span class="pt">Point 1: Investigative question</span><span class="pa">Answer</span>"For all of Maria's rides this month, what is the mean tip per ride?"</div><div class="viz" data-viz="iq"></div></div><div class="it"><div class="q">(ii) Identify the parameter your question asks about, using correct notation.</div><div class="ans"><span class="pt">Point 2: Parameter</span><span class="pa">Answer</span>The parameter is μ, the mean tip for all of Maria's rides this month.</div></div></div></details><details class="part" id="B" open><summary>Part B <span class="pts">3 points</span></summary><div class="pin"><div class="it"><div class="q">(i) Show that the table is a valid probability distribution, and find the probability that Maria gets a tip of at least $5 on a randomly selected ride.</div><div class="ans"><span class="pt">Point 3: Valid distribution and P(X ≥ 5)</span><span class="pa">Answer</span>Every probability is between 0 and 1 and 0.20 + 0.40 + 0.30 + 0.10 = 1, so it is valid. P(X ≥ 5) = P(X = 5) + P(X = 10) = 0.30 + 0.10 = 0.40.</div><div class="live" data-live="p5" hidden></div></div><div class="it"><div class="q">(ii) Calculate and interpret the expected value of X.</div><div class="ans"><span class="pt">Point 4: Expected value</span><span class="pa">Answer</span>E(X) = 0(0.20) + 2(0.40) + 5(0.30) + 10(0.10) = $3.30. If we look at many, many of Maria's rides, her tips average about $3.30 per ride in the long run.</div><div class="live" data-live="ev" hidden></div></div><div class="it"><div class="q">(iii) Calculate the standard deviation of X.</div><div class="ans"><span class="pt">Point 5: Standard deviation</span><span class="pa">Answer</span>σ = √[(0 − 3.3)²(0.2) + (2 − 3.3)²(0.4) + (5 − 3.3)²(0.3) + (10 − 3.3)²(0.1)] = √8.21 ≈ $2.87.</div><div class="live" data-live="sd" hidden></div></div></div></details><details class="part" id="C" open><summary>Part C <span class="pts">3 points</span></summary><div class="pin"><div class="it"><div class="q"><p><i>Tonight Maria will give 8 rides. Assume the tips on different rides are independent. Let Y be the number of these 8 rides with a tip of at least $5.</i></p>(i) Explain why Y has a binomial distribution, and give its parameters.</div><div class="ans"><span class="pt">Point 6: Binomial setting</span><span class="pa">Answer</span>Each ride either has a tip of at least $5 (success) or not; the probability of success is 0.40 for each ride; the rides are independent; and there is a fixed number of 8 rides. So Y is binomial with n = 8 and p = 0.40.</div></div><div class="it"><div class="q">(ii) Find the probability that at least 4 of the 8 rides have a tip of at least $5.</div><div class="ans"><span class="pt">Point 7: Binomial probability</span><span class="pa">Answer</span>P(Y ≥ 4) = 1 − P(Y ≤ 3) = 1 − binomcdf(n = 8, p = 0.4, 3) = 1 − 0.594 ≈ 0.406.</div><div class="live" data-live="b4" hidden></div></div><div class="it"><div class="q">(iii) Find the mean of Y and interpret it.</div><div class="ans"><span class="pt">Point 8: Mean of a binomial</span><span class="pa">Answer</span>μ<sub>Y</sub> = np = 8(0.4) = 3.2 rides. Over many nights of 8 rides, Maria averages about 3.2 rides with a tip of at least $5 per night.</div><div class="live" data-live="bm" hidden></div></div></div></details><details class="part" id="D" open><summary>Part D <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q">Over her last 200 rides, Maria's mean tip was $3.40 and her median tip was $2. Explain why the mean is larger than the median, and which measure better describes a typical tip.</div><div class="ans"><span class="pt">Point 9: Mean vs. median (Unit 1)</span><span class="pa">Answer</span>The distribution of tips is skewed right: a few large tips ($10) pull the mean up, but they do not affect the median. The median ($2) better describes a typical tip, because the median is resistant to the few large tips.</div><div class="viz" data-viz="skew"></div></div></div></details><details class="part" id="E" open><summary>Part E <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q">The rideshare app asks riders to rate their driver after a trip, and about 15% of riders answer. Maria plans to estimate her mean tip using only the rides where the rider answered. Explain how this could bias her estimate.</div><div class="ans"><span class="pt">Point 10: Voluntary response bias (Unit 3)</span><span class="pa">Answer</span>Riders who choose to answer may be different from those who don't: for example, very happy riders are more likely to rate and also more likely to tip well. Using only those rides would likely overestimate Maria's mean tip for all of her rides.</div><div class="live" data-live="vr" hidden></div></div></div></details>
+</main>
+<button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+<footer>Created and maintained by Zogovic. Run each simulation a few times: chance changes the details, never the big picture.</footer>
+<script src="../frqlab.js?v=1796500786"></script>
+<script src="f1.js?v=1796500786"></script>
+<script>(function(){
+ document.querySelectorAll('[data-lab]').forEach(el=>{const f=ZL.labs[el.dataset.lab];if(f)f(el)});
+ document.querySelectorAll('[data-viz]').forEach(el=>{const f=ZL.viz[el.dataset.viz];if(f)f(el)});
+ if(ZL.init)ZL.init();
+ let s=17;try{s=+localStorage.getItem('zfs')||17}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
+ document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
+})();</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body></html>

@@ -1,0 +1,7 @@
+(function(){const ZL=window.ZL={labs:{},viz:{}};const V=[0,2,5,10],Pp=[.2,.4,.3,.1];
+ZL.labs.tips=el=>Z.labRV(el,{vals:V,probs:Pp,labels:['$0','$2','$5','$10'],steps:'Give rides',play:()=>{const v=Z.pick(V,Pp);return {v,d:`the rider tipped <b>$${v}</b>.`}},fmt:v=>'$'+(+v).toFixed(2),mu:3.3,sd:2.87,rlo:0,rhi:8,color:v=>v>=5?'var(--ok)':'var(--acc)',ev:[{t:'P(tip ≥ $5)',f:v=>v>=5,exact:'0.40',key:'p5'}],key:{mean:'ev',sd:'sd'}});
+ZL.labs.night=el=>Z.labBinom(el,{n:8,p:.4,what:'rides with a tip of at least $5',steps:'Drive nights of 8 rides',ev:{t:'4 or more',f:k=>k>=4,exact:'0.406',key:'b4'},keyMean:'bm'});
+ZL.labs.resp=el=>Z.labBias(el,{N:2000,gen:()=>Z.pick(V,Pp),w:v=>v>=5?3:v===2?1:.5,n:50,biasT:'Only rides where the rider answered the rating',biasShort:'rating-only',stat:s=>Z.mean(s),lo:1,hi:7,step:1,fmt:v=>'$'+(+v).toFixed(2),lab:'mean tip in each sample of 50 rides',key:'vr',why:'Happy riders (who tip more) are more likely to answer the rating.'});
+ZL.viz.iq=el=>Z.iq(el,[['Variable','tip on a ride (dollars)','var(--acc)'],['Parameter','mean tip μ','#2f6fde'],['Population','ALL of Maria\'s rides this month','var(--ok)']]);
+ZL.viz.skew=el=>{const s=Z.fig(el,170);const d=[];for(let i=0;i<200;i++)d.push(Z.pick(V,Pp)+(Math.random()<.5?0:0));Z.watch(s,()=>Z.bars(s,[{label:'$0',v:.2,color:'#9aa4b5'},{label:'$2',v:.4,color:'var(--acc)'},{label:'$5',v:.3,color:'var(--acc)'},{label:'$10',v:.1,color:'var(--bad)'}],{max:.5,fmt:v=>v.toFixed(1),lab:'long right tail: the $10 tips pull the mean above the median'}))};
+})();

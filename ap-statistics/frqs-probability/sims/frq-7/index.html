@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRQ 7 simulations · Drone deliveries · Z-AP Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--acc:#b26b00;--ok:light-dark(#1f8a4c,#4fd08a);--bad:#d9473a;--amb:#f0a020;--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:var(--acc);color:#fff;padding:16px 0 20px}
+.hero .back{color:#fff;font-weight:800;font-size:15px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 4px}
+.hero p{margin:0;max-width:75ch}
+.lvl{display:inline-block;background:#fff;color:var(--acc);font:800 13px Nunito,sans-serif;border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:3px}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:7px 0}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nav a{font:800 14px Nunito,sans-serif;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card)}
+.nav a:hover{border-color:var(--acc)}
+.nav .sz{margin-left:auto;display:flex;gap:4px}
+.nav .sz button{font:800 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:38px;min-height:34px;cursor:pointer}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0;scroll-margin-top:60px}
+.box>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.stem table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto;max-width:100%}
+.stem td,.stem th{border:1.5px solid var(--line);padding:4px 10px;text-align:center}
+img{max-width:100%;height:auto}.stem img,.q img{background:#fff;border-radius:8px}
+.lab{border:2px solid var(--acc);border-radius:16px;padding:12px 14px;margin:14px 0;scroll-margin-top:60px}
+.lab>h3{font-size:22px;color:var(--acc)}
+.lab>.ln{margin:2px 0 8px;font-size:15.5px;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:6px 0}
+.ctl label{display:flex;flex-direction:column;font-size:15px;min-width:160px;flex:1}
+.ctl input[type=range]{accent-color:var(--acc);height:28px}
+.ctl select{font:700 15px Nunito,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.ctl button,.steps button{font:800 15px Nunito,sans-serif;min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.ctl button.ghost,.steps .clr{background:transparent;color:inherit;border-color:var(--line)}
+.ctl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%}.stl{font-weight:800}.steps button{min-width:62px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.fig{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:12px;margin:6px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flab{font:800 14px Nunito,sans-serif;color:var(--soft);margin-top:8px}
+.out{font-size:15.5px;margin:4px 0 2px}
+.out.note{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin-top:8px}
+.part{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:16px 0;scroll-margin-top:60px}
+.part>summary{list-style:none;cursor:pointer;padding:12px 16px;font:800 22px "Baloo 2",Nunito,sans-serif;display:flex;gap:10px;align-items:center}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary::before{content:"▸";color:var(--acc)}
+.part[open]>summary::before{content:"▾"}
+.part>summary .pts{font:700 14px Nunito,sans-serif;color:var(--soft)}
+.pin{padding:0 16px 14px}
+.it{border-top:1.5px dashed var(--line);padding-top:10px;margin-top:6px}
+.it:first-child{border-top:0;margin-top:0;padding-top:0}
+.q{margin:0 0 8px}.q p{margin:0 0 6px}
+.q table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}.q td,.q th{border:1.5px solid var(--line);padding:3px 9px;text-align:center}
+.ans{background:light-dark(#eaf7ef,#183326);border:2px solid var(--ok);border-radius:12px;padding:8px 12px;margin:8px 0}
+.ans .pa{display:inline-block;background:var(--ok);color:#fff;padding:0 8px;border-radius:5px;margin-right:6px;font:800 14px Nunito,sans-serif}
+.ans .pt{font:800 13px Nunito,sans-serif;color:var(--soft);display:block;margin-bottom:2px}
+.viz{margin:8px 0}
+.live{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15.5px}
+.live::before{content:"From your simulation: ";font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbl{border-collapse:collapse;margin:6px 0;font-size:15px;display:block;overflow-x:auto;max-width:100%}
+.tbl td,.tbl th{border:1.5px solid var(--line);padding:3px 10px;text-align:center}
+.tbl .hl{background:light-dark(#ffe3dc,#4a1f18);font-weight:800}
+.big{font:800 26px "Baloo 2",sans-serif}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.card{width:54px;height:76px;border-radius:9px;border:2.5px solid var(--ink);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;background:var(--card)}
+.card.r{color:#d33;border-color:#d33}.card.b{color:light-dark(#111,#eee)}
+.card.dim{opacity:.25}
+.toTop{position:fixed;right:14px;bottom:14px;z-index:30;font:800 15px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,.toTop,.ctl,.steps{display:none}.part{break-inside:avoid}}
+</style></head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#frq-7">← Back to FRQ 7</a> · <a class="back" href="../">All 15 simulation pages</a> · <a class="back" href="../../../">AP Statistics</a>
+<h1>FRQ 7: Drone deliveries: see it</h1><p><span class="lvl">Medium</span>Fly routes of 15 deliveries, see how fast P(all succeed) changes with p, and add windy days to break the binomial model.</p></div></header>
+<nav class="nav"><div class="wrap"><a href="#problem">The problem</a><a href="#labs">Simulations</a><a href="#A">Part A</a><a href="#B">Part B</a><a href="#C">Part C</a><a href="#D">Part D</a><a href="#E">Part E</a><a href="#F">Part F</a><a href="#G">Part G</a><span class="sz" aria-label="Text size"><button data-z="-1" aria-label="Smaller text">A−</button><button data-z="1" aria-label="Bigger text">A+</button></span></div></nav>
+<main class="wrap">
+<section class="box" id="problem"><h2>The problem</h2><div class="stem"><p>A company delivers small packages by drone. Each delivery succeeds with probability 0.92, independently of other deliveries. A drone makes 15 deliveries on a route. Let X = the number of failed deliveries on a route.</p></div></section>
+<section class="box" id="labs"><h2>Simulations</h2><p style="margin:0">Simulated results change each time you run them. The exact answers from the problem are shown next to your results.</p><section class="lab" id="lab-route"><h3>1 · Routes of 15 deliveries: Parts B and C</h3><p class="ln">Count the failed deliveries on each route.</p><div data-lab="route"></div></section><section class="lab" id="lab-models"><h3>2 · Old vs. new drone: Part D</h3><p class="ln">Move p and watch P(all 15 succeed).</p><div data-lab="models"></div></section><section class="lab" id="lab-wind"><h3>3 · Windy days: Part E</h3><p class="ln">Add windy days and compare with the binomial model.</p><div data-lab="wind"></div></section></section>
+<h2 style="font-size:clamp(24px,3.4vw,32px);margin:26px 0 4px">Answers to every part, with a picture</h2>
+<p style="margin:0 0 6px;color:var(--soft)">Each part shows the question, the full-credit answer, and a picture. Yellow boxes change as you run the simulations above.</p>
+<details class="part" id="A" open><summary>Part A <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q">(i) Write an investigative question about the company's deliveries.</div><div class="ans"><span class="pt">Point 1: Investigative question</span><span class="pa">Answer</span>"Of all drone deliveries the company makes this year, what proportion fail?"</div></div><div class="it"><div class="q">(ii) Explain why 0.92 is a parameter and not a statistic in this setting.</div><div class="ans"><span class="pt">Point 2: Parameter</span><span class="pa">Answer</span>0.92 describes the long-run success rate for all of the company's deliveries (the population), not one sample of routes, so it is a parameter (p).</div></div></div></details><details class="part" id="B" open><summary>Part B <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q">(i) Find the probability that all 15 deliveries on a route succeed. (ii) Find the probability of at most 1 failure.</div><div class="ans"><span class="pt">Point 3: All succeed</span><span class="pa">Answer</span>P(X = 0) = 0.92¹⁵ ≈ 0.286.</div><div class="live" data-live="mod" hidden></div></div><div class="it"><div class="q"></div><div class="ans"><span class="pt">Point 4: At most 1 failure</span><span class="pa">Answer</span>X ~ B(15, 0.08). P(X ≤ 1) = 0.286 + 15(0.08)(0.92)¹⁴ ≈ 0.660.</div><div class="live" data-live="b1" hidden></div></div></div></details><details class="part" id="C" open><summary>Part C <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q">Find the mean and standard deviation of X, and interpret the mean.</div><div class="ans"><span class="pt">Point 5: Mean and SD</span><span class="pa">Answer</span>μ = 15(0.08) = 1.2 failures; σ = √(15(0.08)(0.92)) ≈ 1.05. Over many routes, there are about 1.2 failed deliveries per route on average.</div><div class="live" data-live="bm" hidden></div></div></div></details><details class="part" id="D" open><summary>Part D <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q">A new drone model succeeds with probability 0.97. Find the probability that all 15 deliveries succeed with the new model, and compare with B(i).</div><div class="ans"><span class="pt">Point 6: Comparing models</span><span class="pa">Answer</span>0.97¹⁵ ≈ 0.633, more than twice 0.286: a small increase in p for each delivery makes a perfect route much more likely, because the probabilities are multiplied 15 times.</div><div class="live" data-live="mod" hidden></div></div></div></details><details class="part" id="E" open><summary>Part E <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q">Deliveries fail much more often on windy days. If a route has some windy deliveries, which binomial condition is not met? Explain.</div><div class="ans"><span class="pt">Point 7: Same p condition</span><span class="pa">Answer</span>The probability of success would not be the same for every delivery (lower on windy days), so the "same p" condition fails (and windy deliveries on the same day are not independent).</div><div class="live" data-live="wind" hidden></div></div></div></details><details class="part" id="F" open><summary>Part F <span class="pts">2 points</span></summary><div class="pin"><div class="it"><div class="q">For 30 routes, the company found ŷ = 4.1 + 2.6x, where x = route distance (miles) and ŷ = predicted delivery time (minutes). (i) Interpret the slope. (ii) A 6-mile delivery took 22 minutes; find its residual.</div><div class="ans"><span class="pt">Point 8: Slope (Unit 2)</span><span class="pa">Answer</span>For each additional mile, the predicted delivery time increases by about 2.6 minutes.</div><div class="viz" data-viz="reg"></div></div><div class="it"><div class="q"></div><div class="ans"><span class="pt">Point 9: Residual (Unit 2)</span><span class="pa">Answer</span>ŷ = 4.1 + 2.6(6) = 19.7 minutes; residual = 22 − 19.7 = 2.3 minutes: this delivery took 2.3 minutes longer than predicted.</div><div class="viz" data-viz="reg"></div></div></div></details><details class="part" id="G" open><summary>Part G <span class="pts">1 point</span></summary><div class="pin"><div class="it"><div class="q">A day has 3 routes (45 deliveries). Find the probability that at least one delivery fails that day.</div><div class="ans"><span class="pt">Point 10: At least one</span><span class="pa">Answer</span>1 − 0.92⁴⁵ ≈ 0.977.</div></div></div></details>
+</main>
+<button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+<footer>Created and maintained by Zogovic. Run each simulation a few times: chance changes the details, never the big picture.</footer>
+<script src="../frqlab.js?v=1796500786"></script>
+<script src="f7.js?v=1796500786"></script>
+<script>(function(){
+ document.querySelectorAll('[data-lab]').forEach(el=>{const f=ZL.labs[el.dataset.lab];if(f)f(el)});
+ document.querySelectorAll('[data-viz]').forEach(el=>{const f=ZL.viz[el.dataset.viz];if(f)f(el)});
+ if(ZL.init)ZL.init();
+ let s=17;try{s=+localStorage.getItem('zfs')||17}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
+ document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
+})();</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body></html>

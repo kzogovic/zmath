@@ -120,3 +120,81 @@ Z.iq=function(el,bits){el.innerHTML=`<div class="legend">${bits.map(([k,v,c])=>`
 })();
 
 Z.money=v=>(v<0?'−':'')+'$'+Math.abs(v).toFixed(2);
+/* ===== generic labs (used by the probability FRQs) ===== */
+(function(){const Z=window.Z;
+function runMean(svg,path,n,o){const [W,H]=Z.dims(svg);if(!W)return;const p={l:70,r:12,t:12,b:34},lo=o.lo,hi=o.hi,xs=i=>p.l+(path.length>1?i/(path.length-1):0)*(W-p.l-p.r),ys=v=>H-p.b-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(H-p.t-p.b);
+  let g=`<line x1="${p.l}" x2="${W-p.r}" y1="${ys(o.mu)}" y2="${ys(o.mu)}" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-p.r}" y="${ys(o.mu)-5}" text-anchor="end" font-size="12" font-weight="800" fill="var(--ok)">${o.muT}</text>`;
+  if(path.length>1)g+=`<path d="${path.map((v,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join('')}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`;else g+=Z.empty(W,H,'The running average appears here.');
+  g+=Z.yaxis(W,H,p,ys,lo,hi,(hi-lo)/4,'running mean',o.fmt)+`<text x="${(W+p.l)/2}" y="${H-8}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">number of trials: ${Z.c(n)}</text>`;svg.innerHTML=g}
+/* discrete random variable / game: cfg {vals:[..], probs:[..] (optional), labels, play:()=>({v,d}), fmt, steps, key:{mean,sd,ev}, ev:[{t,f,exact,key}], mu, sd, muT, rlo, rhi, unit} */
+Z.labRV=function(el,cfg){
+  const c=Z.ctl(el,Z.steps(cfg.steps||'Play'));const last=document.createElement('div');last.className='out';last.style.fontSize='16px';el.appendChild(last);
+  const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px';el.appendChild(row);
+  const a=document.createElement('div'),b=document.createElement('div');row.append(a,b);Z.lab(a,cfg.barLab||'Relative frequency of each value (dots = exact probabilities)');const sb=Z.fig(a,220);Z.lab(b,'Running average of all trials so far');const sr=Z.fig(b,220);const o=Z.out(el,'note');
+  const V=[],path=[];let tot=0,lastR=null;const fm=cfg.fmt||(v=>v);
+  function draw(){const n=V.length,cnt={};V.forEach(v=>cnt[v]=(cnt[v]||0)+1);
+    const bars=cfg.vals.map((v,i)=>({label:cfg.labels?cfg.labels[i]:fm(v),v:n?(cnt[v]||0)/n:(cfg.probs?cfg.probs[i]:0),color:cfg.color?cfg.color(v):'var(--acc)'}));
+    const mx=Math.max(...(cfg.probs||[0.1]),...bars.map(x=>x.v))*1.15;Z.bars(sb,bars,{max:mx,fmt:x=>x.toFixed(cfg.vals.length>8?2:3),val:cfg.vals.length<=8,lab:n?`${Z.c(n)} trials`:'exact probabilities (press +1 to start)'});
+    if(cfg.probs){const [W,H]=Z.dims(sb);if(W){const p={l:14,r:14,t:20,b:40},bw=(W-p.l-p.r)/bars.length;sb.insertAdjacentHTML('beforeend',cfg.probs.map((q,i)=>`<circle cx="${p.l+(i+.5)*bw}" cy="${H-p.b-q/mx*(H-p.t-p.b)}" r="5" fill="var(--ink)"/>`).join(''))}}
+    runMean(sr,path,n,{lo:cfg.rlo,hi:cfg.rhi,mu:cfg.mu,muT:cfg.muT||('mean = '+fm(cfg.mu)),fmt:cfg.yfmt||fm});
+    last.innerHTML=lastR?`<b>Last trial:</b> ${lastR.d}`:(cfg.start||'Press +1 for one trial, then +10, +100, +1,000.');
+    if(!n){o.innerHTML='';return}const m=tot/n,s=n>1?Z.sd(V):0;
+    let t=`<b>${Z.c(n)}</b> trials. Average = <b>${fm(m)}</b> (theory ${fm(cfg.mu)})${n>1&&cfg.sd!=null?`, SD = <b>${fm(s)}</b> (theory ${fm(cfg.sd)})`:''}.`;
+    (cfg.ev||[]).forEach(e=>{const k=V.filter(e.f).length;t+=` ${e.t} ≈ ${k}/${Z.c(n)} = <b>${Z.f(k/n,3)}</b> (exact ${e.exact}).`;if(e.key)Z.live(e.key,`${e.t} happened in ${Z.f(k/n,3)} of your ${Z.c(n)} trials (exact ${e.exact}).`)});
+    if(cfg.extra)t+=' '+cfg.extra(V,m,s);o.innerHTML=t;
+    if(cfg.key&&cfg.key.mean)Z.live(cfg.key.mean,`your ${Z.c(n)} trials averaged <b>${fm(m)}</b> (theory ${fm(cfg.mu)}).`);if(cfg.key&&cfg.key.sd&&n>1)Z.live(cfg.key.sd,`the SD of your ${Z.c(n)} results is <b>${fm(s)}</b> (theory ${fm(cfg.sd)}).`)}
+  Z.stepper(c,k=>{for(let i=0;i<k;i++){lastR=cfg.play();V.push(lastR.v);tot+=lastR.v;const n=V.length;if(n<=60||n%Math.ceil(n/500)===0)path.push(tot/n)}},()=>{V.length=0;path.length=0;tot=0;lastR=null},draw);Z.watch(sb,draw);Z.watch(sr,draw)};
+/* from a table of values/probabilities */
+Z.pick=(vals,probs)=>{let u=Math.random();for(let i=0;i<vals.length;i++){if(u<probs[i])return vals[i];u-=probs[i]}return vals[vals.length-1]};
+/* binomial sets: cfg {n,p,what,ev:{t,f,exact,key},keyMean,lo,hi} */
+Z.labBinom=function(el,cfg){
+  const c=Z.ctl(el,Z.steps(cfg.steps||`Repeat sets of ${cfg.n}`));const svg=Z.fig(el,240),o=Z.out(el,'note');const V=[];const lo=cfg.lo!=null?cfg.lo:0,hi=cfg.hi!=null?cfg.hi:cfg.n;
+  function draw(){const n=V.length,cnt={};V.forEach(v=>cnt[v]=(cnt[v]||0)+1);const bars=[];let mx=0;for(let k=lo;k<=hi;k++){const ex=Z.bpmf(cfg.n,cfg.p,k);mx=Math.max(mx,ex);bars.push({label:k,v:n?(cnt[k]||0)/n:ex,color:cfg.ev&&cfg.ev.f(k)?'var(--bad)':'var(--acc)'})}
+    mx=Math.max(mx,...bars.map(b=>b.v))*1.15;Z.bars(svg,bars,{max:mx,val:bars.length<=13,fmt:v=>v.toFixed(2),lab:`${cfg.what} in each set of ${cfg.n}${cfg.ev?` (red = ${cfg.ev.t})`:''}`});
+    const [W,H]=Z.dims(svg);if(W){const p={l:14,r:14,t:20,b:40},bw=(W-p.l-p.r)/bars.length;let g='';for(let k=lo;k<=hi;k++)g+=`<circle cx="${p.l+(k-lo+.5)*bw}" cy="${H-p.b-Z.bpmf(cfg.n,cfg.p,k)/mx*(H-p.t-p.b)}" r="${bars.length>20?3:4.5}" fill="var(--ink)"/>`;svg.insertAdjacentHTML('beforeend',g)}
+    const mu=cfg.n*cfg.p,sd=Math.sqrt(cfg.n*cfg.p*(1-cfg.p));
+    if(!n){o.innerHTML=`Binomial: n = ${cfg.n}, p = ${cfg.p}. Bars show exact probabilities until you start; then they show your sets and the black dots stay as the exact probabilities.`;return}
+    let t=`<b>${Z.c(n)}</b> sets. Average ${cfg.what} per set = <b>${Z.f(Z.mean(V),2)}</b> (np = ${Z.f(mu,2)})${n>1?`, SD = ${Z.f(Z.sd(V),2)} (√(np(1 − p)) = ${Z.f(sd,2)})`:''}. Last set: <b>${V[n-1]}</b>.`;
+    if(cfg.ev){const k=V.filter(cfg.ev.f).length;t+=` ${cfg.ev.t}: ${k}/${Z.c(n)} = <b>${Z.f(k/n,3)}</b> (exact ${cfg.ev.exact}).`;if(cfg.ev.key)Z.live(cfg.ev.key,`${cfg.ev.t} happened in ${Z.f(k/n,3)} of your ${Z.c(n)} sets (exact ${cfg.ev.exact}).`)}
+    if(cfg.keyMean)Z.live(cfg.keyMean,`your ${Z.c(n)} sets averaged ${Z.f(Z.mean(V),2)} ${cfg.what} (np = ${Z.f(mu,2)}).`);o.innerHTML=t}
+  Z.stepper(c,k=>{for(let i=0;i<k;i++)V.push(Z.binom(cfg.n,cfg.p))},()=>{V.length=0},draw);Z.watch(svg,draw)};
+/* natural frequencies: cfg {N, groups:[{name,share,rate,cy,cn}], event, key} */
+Z.labFreq=function(el,cfg){
+  const c=Z.ctl(el,`<button data-m="1">${cfg.btn||'Make '+Z.c(cfg.N)+' at random'}</button>`);const svg=Z.fig(el,cfg.h||250);
+  const lg=document.createElement('div');lg.className='legend';lg.innerHTML=cfg.groups.map(g=>`<span><i style="background:${g.cy}"></i>${g.name}, ${cfg.event}</span><span><i style="background:${g.cn}"></i>${g.name}, not</span>`).join('');el.appendChild(lg);
+  const o=Z.out(el,'note');let A=null;
+  function make(){A=[...Array(cfg.N)].map(()=>{let u=Math.random(),gi=0;while(gi<cfg.groups.length-1&&u>cfg.groups[gi].share){u-=cfg.groups[gi].share;gi++}return {g:gi,e:Math.random()<cfg.groups[gi].rate}}).sort((x,y)=>(x.g-y.g)||(y.e-x.e))}
+  function draw(){if(!A)make();Z.grid(svg,cfg.N,cfg.cols||50,i=>{const q=A[i],g=cfg.groups[q.g];return q.e?g.cy:g.cn},{square:true,gap:.6});
+    const E=A.filter(q=>q.e).length;let t=`${cfg.event[0].toUpperCase()+cfg.event.slice(1)}: <b>${E}</b> of ${Z.c(cfg.N)} = <b>${Z.f(E/cfg.N,3)}</b> (exact ${cfg.exact}). Of these ${E}: `;
+    t+=cfg.groups.map((g,i)=>{const k=A.filter(q=>q.g===i&&q.e).length;return `${g.name} ${k} (${Z.f(k/(E||1),3)})`}).join(', ')+'.';if(cfg.note)t+=' '+cfg.note;o.innerHTML=t;
+    if(cfg.key){const g0=A.filter(q=>q.g===cfg.keyGroup&&q.e).length;Z.live(cfg.key,`${g0} of the ${E} ${cfg.eventShort||cfg.event} in your ${Z.c(cfg.N)} were ${cfg.groups[cfg.keyGroup].name} (${Z.f(g0/(E||1),3)}; exact ${cfg.keyExact}).`)}
+    if(cfg.keyTot)Z.live(cfg.keyTot,`${E} of your ${Z.c(cfg.N)} (${Z.f(E/cfg.N,3)}) ${cfg.eventShort||cfg.event}; exact ${cfg.exact}.`)}
+  c.onclick=e=>{if(e.target.dataset.m){make();draw()}};Z.watch(svg,draw)};
+/* two-way table with random picks: cfg {rows:[name], cols:[name], cells:[[..]], colors:[..], ev:[{t,f:(r,c)=>bool,given:(r,c)=>bool,exact,key}]} */
+Z.labTable=function(el,cfg){
+  const c=Z.ctl(el,Z.steps('Pick random individuals'));const svg=Z.fig(el,40+50*cfg.rows.length);const lg=document.createElement('div');lg.className='legend';lg.innerHTML=cfg.cols.map((n,i)=>`<span><i style="background:${cfg.colors[i]}"></i>${n}</span>`).join('');el.appendChild(lg);const o=Z.out(el,'note');
+  const tot=cfg.cells.flat().reduce((a,b)=>a+b,0);const L=[];cfg.cells.forEach((r,i)=>r.forEach((k,j)=>{for(let q=0;q<k;q++)L.push([i,j])}));const P=[];
+  function draw(){Z.seg(svg,cfg.rows.map((n,i)=>({name:n,parts:cfg.cells[i].map((k,j)=>({v:k,color:cfg.colors[j],t:k+' ('+Z.pct(k/cfg.cells[i].reduce((a,b)=>a+b,0),1)+')'}))})),{nl:cfg.nl||130});
+    const n=P.length;if(!n){o.innerHTML=`Each bar is one row of the table (${Z.c(tot)} individuals). Press +1 to pick one at random.`;return}const [lr,lc]=P[n-1];
+    let t=`Last pick: <b>${cfg.rows[lr]}, ${cfg.cols[lc]}</b>. After ${Z.c(n)} picks:`;cfg.ev.forEach(e=>{const base=e.given?P.filter(([r,c])=>e.given(r,c)):P,k=base.filter(([r,c])=>e.f(r,c)).length;t+=` ${e.t} ≈ ${k}/${base.length} = <b>${Z.f(k/(base.length||1),3)}</b> (exact ${e.exact}).`;if(e.key)Z.live(e.key,`your ${Z.c(n)} random picks gave ${e.t} ≈ ${Z.f(k/(base.length||1),3)} (exact ${e.exact}).`)});o.innerHTML=t}
+  Z.stepper(c,k=>{for(let i=0;i<k;i++)P.push(L[Math.floor(Math.random()*L.length)])},()=>{P.length=0},draw);Z.watch(svg,draw)};
+/* observational vs experiment: cfg {treat,resp,conf,effect,cEff,lo,hi,step,fmt,unit,keyObs,keyExp,n} */
+Z.labConf=function(el,cfg){
+  const c=Z.ctl(el,`<label>How ${cfg.treat} is decided <select data-i="m"><option value="o">${cfg.obsT||'People choose for themselves (observational)'}</option><option value="e">Random assignment (experiment)</option></select></label>`+Z.steps('Run the study'));
+  const svg=Z.fig(el,220),o=Z.out(el,'note');const R={o:[],e:[]};const m=()=>Z.$(c,'[data-i=m]').value;const N=cfg.n||100;
+  function run(M){const g=[[],[]];for(let i=0;i<N;i++){const cv=Z.randn(),t=M==='o'?Math.random()<1/(1+Math.exp(-1.7*cv)):i<N/2;g[t?1:0].push(cfg.base+cfg.effect*(t?1:0)+cfg.cEff*cv+Z.randn()*cfg.noise)}return Z.mean(g[1])-Z.mean(g[0])}
+  function draw(){const V=R[m()];Z.hist(svg,V,{lo:cfg.lo,hi:cfg.hi,nb:40,step:cfg.step,fmt:cfg.fmt,lab:`difference in mean ${cfg.resp} (${cfg.tYes} − ${cfg.tNo})`,marks:[{x:cfg.effect,t:'true effect = '+cfg.fmt(cfg.effect),color:'var(--ok)',left:true}].concat(V.length?[{x:Z.mean(V),t:'average '+cfg.fmt(Z.mean(V))}]:[]),empty:'Press +1 to run the study.'});
+    o.innerHTML=V.length?(m()==='o'?`In this simulation ${cfg.treat} has ${cfg.effect===0?'<b>no effect</b>':'a true effect of '+cfg.fmt(cfg.effect)}. ${cfg.why} The studies still average <b>${cfg.fmt(Z.mean(V))}</b>: ${cfg.conf} is confounded with ${cfg.treat}.`:`With random assignment, ${cfg.conf} is balanced between the groups, so the estimates center on the true effect (${cfg.fmt(cfg.effect)}): average <b>${cfg.fmt(Z.mean(V))}</b>.`):cfg.start;
+    if(R.o.length&&cfg.keyObs)Z.live(cfg.keyObs,`when people chose for themselves, the studies averaged a difference of ${cfg.fmt(Z.mean(R.o))}${R.e.length?`; with random assignment, ${cfg.fmt(Z.mean(R.e))}`:''} (true effect ${cfg.fmt(cfg.effect)}).`)}
+  Z.stepper(c,k=>{for(let i=0;i<k;i++)R[m()].push(run(m()))},()=>{R[m()]=[]},draw);c.onchange=draw;Z.watch(svg,draw)};
+/* biased vs random sample: cfg {N, gen:()=>value, w:v=>weight for the biased method, n, biasT, lo,hi,step,fmt,lab,key,why} */
+Z.labBias=function(el,cfg){
+  const pop=[...Array(cfg.N)].map(cfg.gen),TRUE=Z.mean(pop),W=pop.map(cfg.w),SW=W.reduce((a,b)=>a+b,0);
+  const c=Z.ctl(el,`<label>Sampling method <select data-i="m"><option value="b">${cfg.biasT}</option><option value="r">Simple random sample</option></select></label>`+Z.steps(`Take samples of ${cfg.n}`));
+  const svg=Z.fig(el,220),o=Z.out(el,'note');const R={b:[],r:[]};const m=()=>Z.$(c,'[data-i=m]').value;
+  function biased(){const s=[];const used=new Set();while(s.length<cfg.n){let u=Math.random()*SW,i=0;while(u>W[i]){u-=W[i];i++}if(!used.has(i)){used.add(i);s.push(pop[Math.min(i,pop.length-1)])}}return s}
+  function draw(){const V=R[m()];Z.hist(svg,V,{lo:cfg.lo,hi:cfg.hi,nb:40,step:cfg.step,fmt:cfg.fmt,lab:cfg.lab,marks:[{x:TRUE,t:'population value '+cfg.fmt(TRUE),color:'var(--ok)',left:true}].concat(V.length?[{x:Z.mean(V),t:'average '+cfg.fmt(Z.mean(V))}]:[]),empty:'Press +1 to take a sample.'});
+    o.innerHTML=V.length?(m()==='b'?`${cfg.why} The estimates average <b>${cfg.fmt(Z.mean(V))}</b> vs. the true ${cfg.fmt(TRUE)}: <b>${Z.mean(V)>TRUE?'too high':'too low'}</b>, sample after sample. Bias does not go away with more samples.`:`Random samples are centered on the true value (${cfg.fmt(TRUE)}): average <b>${cfg.fmt(Z.mean(V))}</b>.`):`Simulated population of ${Z.c(cfg.N)}. Its true value is ${cfg.fmt(TRUE)}.`;
+    if(R.b.length&&cfg.key)Z.live(cfg.key,`the ${cfg.biasShort||'biased'} samples averaged ${cfg.fmt(Z.mean(R.b))}, but the population value is ${cfg.fmt(TRUE)} (${Z.mean(R.b)>TRUE?'overestimate':'underestimate'}).`)}
+  Z.stepper(c,k=>{for(let i=0;i<k;i++)R[m()].push(cfg.stat(m()==='b'?biased():Z.sample(cfg.N,cfg.n).map(j=>pop[j])))},()=>{R[m()]=[]},draw);c.onchange=draw;Z.watch(svg,draw)};
+})();

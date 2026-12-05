@@ -1,0 +1,8 @@
+(function(){const ZL=window.ZL={labs:{},viz:{}};
+ZL.labs.class=el=>Z.labBinom(el,{n:28,p:.3,what:'students who sleep 8+ hours',lo:0,hi:18,steps:'Simulate random classes of 28',ev:{t:'4 or fewer',f:k=>k<=4,exact:'0.047',key:'b4'},keyMean:'bm'});
+ZL.labs.digits=el=>{const c=Z.ctl(el,`<button data-t="1">One trial: 28 random digits</button>`);const o=Z.out(el);const box=document.createElement('div');box.className='cards';el.appendChild(box);
+  c.onclick=e=>{if(!e.target.dataset.t)return;const d=[...Array(28)].map(()=>Math.floor(Math.random()*10)),k=d.filter(v=>v<=2).length;box.innerHTML=d.map(v=>`<div class="card ${v<=2?'r':'b'}" style="width:34px;height:42px;font-size:16px">${v}</div>`).join('');o.innerHTML=`0–2 = sleeps 8+ hours (red). Count = <b>${k}</b> → ${k<=4?'<b style="color:var(--ok)">4 or fewer</b>':'more than 4'}.`;Z.live('dig',`your trial had ${k} students sleeping 8+ hours.`)}};
+ZL.labs.sample=el=>Z.labBias(el,{N:3000,gen:()=>Math.random()<.3?1:0,w:v=>v?.45:1,n:28,biasT:'One AP class (lots of homework)',biasShort:'AP-class',stat:s=>Z.mean(s),lo:0,hi:.6,step:.1,fmt:v=>(+v).toFixed(3),lab:'proportion who sleep 8+ hours in each class of 28',key:'ap',why:'Students with heavy homework loads sleep less than typical teens.'});
+ZL.viz.z=el=>{const s=Z.fig(el,160);Z.watch(s,()=>Z.normal(s,{mu:6.4,sd:1.1,shade:[[8.6,99]],marks:[{x:8.6,t:'Maya 8.6 h: z = 2.0',color:'var(--bad)'}],step:1.1,fmt:v=>v.toFixed(1),lab:'sleep (hours): class mean 6.4, SD 1.1'}))};
+ZL.viz.ps=el=>{el.innerHTML='<table class="tbl"><tr><th>Parameter (all U.S. teens)</th><th>Statistic (this class)</th></tr><tr><td>p, claimed 0.30</td><td>p̂ = 4/28 ≈ 0.143</td></tr></table>'};
+})();

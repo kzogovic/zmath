@@ -1,0 +1,9 @@
+(function(){const ZL=window.ZL={labs:{},viz:{}};
+ZL.labs.digits=el=>{const c=Z.ctl(el,`<button data-t="1">Run one trial: 10 random numbers 00–99</button>`);const o=Z.out(el);const box=document.createElement('div');box.className='cards';el.appendChild(box);
+  c.onclick=e=>{if(!e.target.dataset.t)return;const r=[...Array(10)].map(()=>Math.floor(Math.random()*100));const k=r.filter(v=>v<75).length;box.innerHTML=r.map(v=>`<div class="card ${v<75?'b':'r'}" style="width:48px;height:56px;font-size:18px">${String(v).padStart(2,'0')}</div>`).join('');o.innerHTML=`00–74 = make (dark), 75–99 = miss (red). Makes: <b>${k}</b> → ${k>=8?'<b style="color:var(--ok)">success (8 or more)</b>':'not a success'}.`;Z.live('trial',`your trial was ${r.map(v=>String(v).padStart(2,'0')).join(', ')} → ${k} makes.`)}};
+ZL.labs.sets=el=>Z.labBinom(el,{n:10,p:.75,what:'made free throws',steps:'Shoot sets of 10',ev:{t:'8 or more',f:k=>k>=8,exact:'0.526',key:'b8'},keyMean:'bm'});
+ZL.labs.low=el=>Z.labBinom(el,{n:10,p:.75,what:'made free throws',steps:'Shoot sets of 10',ev:{t:'5 or fewer',f:k=>k<=5,exact:'0.078',key:'b5'}});
+ZL.labs.conf=el=>Z.labConf(el,{treat:'practice time',resp:'free-throw proportion',conf:'experience',tYes:'practice more',tNo:'practice less',effect:0,cEff:.06,base:.7,noise:.05,lo:-.04,hi:.12,step:.02,fmt:v=>(+v).toFixed(3),why:'Experienced players practice more AND shoot better.',start:'In this made-up world, practice does nothing; only experience matters.',keyObs:'conf'});
+ZL.viz.iq=el=>Z.iq(el,[['Variable','made or missed','var(--acc)'],['Parameter','proportion p','#2f6fde'],['Population','ALL of Jalen\'s free throws this season','var(--ok)']]);
+ZL.viz.sim=el=>{const s=Z.fig(el,170);const d={4:1,5:2,6:7,7:13,8:14,9:10,10:3};Z.watch(s,()=>Z.bars(s,[4,5,6,7,8,9,10].map(k=>({label:k,v:d[k],color:k>=8?'var(--ok)':'var(--acc)'})),{max:16,fmt:v=>v,lab:'the class\'s 50 trials: green = 8 or more (27 of 50)'}))};
+})();
