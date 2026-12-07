@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 1 study lab · Z-AP Statistics</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css?v=2">
+</head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#unit-1">← Unit 1 in Z-AP Statistics</a> · <a class="back" href="../../study/">Study guides</a> · <a class="back" href="../../probability-lab/">Unit 4 lab</a>
+<p class="kick">Chapter I · Unit 1</p><h1>Exploring one-variable data: learn it, see it, test yourself</h1>
+<p>Variables and graphs, describing distributions (shape, outliers, center, spread), mean, median, SD and IQR, boxplots and outliers, comparing distributions, transforming data, z-scores, percentiles and normal calculations, forward and backward. Every rule has a formula, a picture and a worked example, and the practice problems change every time you click.</p></div></header>
+<nav class="nav"><div class="wrap" id="navw"></div></nav>
+<main class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav>
+<section class="box" id="map" data-g="Start here" data-s="Which tool do I use?"><h2>Which tool do I use? Read the question for these words</h2>
+<p class="lead">Unit 1 questions follow a few patterns. Find the key words, then use the matching tool.</p>
+<div class="tw"><table class="rules">
+<tr><th>The question says…</th><th>What to do</th><th>Tool</th></tr>
+<tr><td>"describe the distribution"</td><td>shape, outliers, center, spread, in context</td><td>SOCS (with numbers)</td></tr>
+<tr><td>"compare the distributions"</td><td>SOCS for both, with comparison words ("greater than", "similar to")</td><td>parallel boxplots / back-to-back stemplot</td></tr>
+<tr><td>"is it an outlier?"</td><td>compute the fences and compare</td><td>Q1 − 1.5·IQR and Q3 + 1.5·IQR</td></tr>
+<tr><td>"which measure of center/spread is better?"</td><td>skewed or outliers → median and IQR; roughly symmetric → mean and SD</td><td>resistance</td></tr>
+<tr><td>"how many SDs above the mean?", "relative standing"</td><td>standardize</td><td>z = (x − μ)/σ</td></tr>
+<tr><td>"proportion of values less than / greater than / between"</td><td>normal forward calculation</td><td>normalcdf, with a shaded sketch</td></tr>
+<tr><td>"what value is at the 90th percentile?", "find the cutoff"</td><td>normal backward calculation</td><td>invNorm, then x = μ + zσ</td></tr>
+<tr><td>"convert units", "add a fee", "multiply by"</td><td>transform the summary statistics</td><td>center: a + b·(center); spread: |b|·(spread)</td></tr>
+<tr><td>"about what percent within 1, 2, 3 SDs"</td><td>empirical rule (only for normal)</td><td>68 – 95 – 99.7</td></tr>
+</table></div>
+</section>
+
+<section class="box" id="vars" data-g="Learn the ideas" data-s="Variables and graphs"><h2>Variables and the right graph</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">Categorical variable</div><div class="w">places each individual in a group: favorite sport, eye color, zip code (numbers that are labels are categorical!)</div></div>
+<div class="fbox"><div class="f">Quantitative variable</div><div class="w">a number where arithmetic makes sense: height, time, number of siblings</div></div>
+<div class="tw"><table class="rules"><tr><th>Variable</th><th>Good graphs</th></tr>
+<tr><td>Categorical</td><td>bar chart, pie chart (whole = 100%), segmented or side-by-side bar chart for two categorical variables</td></tr>
+<tr><td>Quantitative</td><td>dotplot (small data), stemplot (keeps the values), histogram (large data), boxplot (five-number summary, outliers)</td></tr></table></div>
+<div class="warn">Making a histogram of categorical data or a bar chart where the bars touch. Bar charts have gaps; histograms don't.</div>
+</div><div><div data-fig="bars"></div><p class="cap">Bar chart: categorical (favorite lunch). Bars have gaps; order doesn't matter.</p><div data-fig="hist"></div><p class="cap">Histogram: quantitative (minutes of homework). Bars touch; the x-axis is a number line.</p></div></div>
+<div class="tip">Relative frequency = count ÷ total. Use relative frequencies to compare groups of different sizes.</div>
+</section>
+
+<section class="box" id="describe" data-g="Learn the ideas" data-s="Describing a distribution"><h2>Describing a distribution: SOCS in context</h2>
+<div class="grid2"><div>
+<p><b>S</b>hape: roughly symmetric, skewed right (long tail to the right), skewed left, unimodal / bimodal, uniform.<br><b>O</b>utliers: name them, or say there are none (use the 1.5·IQR rule).<br><b>C</b>enter: mean or median, with the number and units.<br><b>S</b>pread: SD, IQR or range, with the number and units.</p>
+<div class="ex"><b>Full-credit example.</b> "The distribution of commute times for these 30 students is skewed right with a possible high outlier at 72 minutes. The median commute is 18 minutes and the IQR is 14 minutes."</div>
+<div class="warn">Writing "the data is skewed right". Say "the distribution of <i>commute times</i> is skewed right". Context every time.</div>
+</div><div><div data-fig="shapes"></div><p class="cap">Mean is pulled toward the tail: skewed right → mean &gt; median; skewed left → mean &lt; median; symmetric → mean ≈ median.</p></div></div>
+</section>
+
+<section class="box" id="center" data-g="Learn the ideas" data-s="Center and spread"><h2>Measures of center and spread</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">x̄ = Σx / n</div><div class="w">mean: the balance point; NOT resistant</div></div>
+<div class="fbox"><div class="f">Median = middle value of the sorted data</div><div class="w">position (n + 1)/2; resistant to outliers</div></div>
+<div class="fbox"><div class="f">s<sub>x</sub> = √( Σ(x − x̄)² / (n − 1) )</div><div class="w">standard deviation: typical distance of values from the mean; NOT resistant</div></div>
+<div class="fbox"><div class="f">IQR = Q3 − Q1 &nbsp; Range = max − min</div><div class="w">IQR is resistant; range is not</div></div>
+</div><div>
+<div class="ex"><b>Worked example.</b> Data: 4, 7, 8, 10, 16.<br>Mean = 45/5 = <b>9</b>. Median = <b>8</b>.<br>Deviations: −5, −2, −1, 1, 7. Squares: 25, 4, 1, 1, 49 → sum 80.<br>s = √(80/4) = √20 ≈ <b>4.47</b>.<br><i>Interpretation:</i> the values typically vary from the mean of 9 by about 4.47.</div>
+<div class="tip">Skewed or outliers → report median and IQR. Roughly symmetric, no outliers → mean and SD.</div>
+<div class="tip">Calculator: STAT → Edit (enter list) → STAT → CALC → 1-Var Stats L1.</div>
+</div></div>
+</section>
+
+<section class="box" id="box" data-g="Learn the ideas" data-s="Boxplots and outliers"><h2>Five-number summary, boxplots and outliers</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">Min · Q1 · Median · Q3 · Max</div><div class="w">Q1 = median of the lower half, Q3 = median of the upper half (leave out the median when n is odd)</div></div>
+<div class="fbox"><div class="f">Outlier if x &lt; Q1 − 1.5·IQR or x &gt; Q3 + 1.5·IQR</div><div class="w">the 1.5 × IQR rule</div></div>
+<div class="fbox"><div class="f">Outlier if more than 2 SDs from the mean</div><div class="w">the 2-SD rule (for roughly symmetric data)</div></div>
+<div class="ex"><b>Worked example.</b> 2, 5, 6, 7, 8, 9, 11, 12, 13, 30.<br>Median = (8 + 9)/2 = 8.5; Q1 = 6; Q3 = 12; IQR = 6.<br>Fences: 6 − 9 = −3 and 12 + 9 = 21. 30 &gt; 21, so <b>30 is an outlier</b>.<br>In a modified boxplot the whisker stops at 13 and 30 is a dot.</div>
+</div><div><div data-fig="boxex"></div><p class="cap">Dashed lines are the fences. The whisker ends at the largest value inside the fence.</p>
+<div class="warn">Saying "the median is in the middle of the box, so the data are symmetric." A boxplot can hide gaps and clusters; describe only what it shows.</div></div></div>
+</section>
+
+<section class="box" id="compare" data-g="Learn the ideas" data-s="Comparing distributions"><h2>Comparing distributions</h2>
+<div class="grid2"><div>
+<p>Compare <b>all four</b> features, <b>both groups</b>, using <b>comparison words</b> and numbers:</p>
+<ol><li>Shape: "Both distributions are skewed right."</li><li>Outliers: "Group A has a high outlier; B has none."</li><li>Center: "The median for A (42) is <b>greater than</b> the median for B (35)."</li><li>Spread: "A is <b>more variable</b> than B (IQR 18 vs. 9)."</li></ol>
+<div class="warn">Listing A's features, then B's features, without ever comparing. "A's median is 42. B's median is 35." earns less than "A's median (42) is greater than B's (35)."</div>
+</div><div><div data-fig="parallel"></div><p class="cap">Parallel boxplots on one scale make comparing easy.</p></div></div>
+</section>
+
+<section class="box" id="transform" data-g="Learn the ideas" data-s="Transforming data"><h2>Transforming data: new = a + b·old</h2>
+<div class="tw"><table class="rules"><tr><th>Change</th><th>Mean, median, quartiles</th><th>SD, IQR, range</th><th>Shape</th></tr>
+<tr><td>Add a (e.g. +5 points to every score)</td><td>+ a</td><td><b>no change</b></td><td>no change</td></tr>
+<tr><td>Multiply by b (e.g. inches → cm, ×2.54)</td><td>× b</td><td>× |b|</td><td>no change</td></tr>
+<tr><td>Both: a + b·x</td><td>a + b·(old)</td><td>|b|·(old)</td><td>no change</td></tr></table></div>
+<div class="ex"><b>Example.</b> Temperatures: mean 25 °C, SD 4 °C. F = 32 + 1.8C → mean 32 + 1.8(25) = <b>77 °F</b>, SD 1.8(4) = <b>7.2 °F</b>.</div>
+<div class="tip">z-scores don't change under a + bx with b &gt; 0, because both the value and the mean shift, and the SD scales the same way.</div>
+</section>
+
+<section class="box" id="z" data-g="Learn the ideas" data-s="z-scores and percentiles"><h2>z-scores, percentiles and relative standing</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">z = (x − mean) / SD</div><div class="w">how many SDs a value is above (+) or below (−) the mean</div></div>
+<div class="fbox"><div class="f">Percentile = percent of values less than (or equal to) x</div></div>
+<div class="ex"><b>Example.</b> Ana scored 85 on a test with mean 76 and SD 6: z = (85 − 76)/6 = <b>1.5</b>. Ben scored 30 on a quiz with mean 24 and SD 5: z = <b>1.2</b>. Ana did better <i>relative to her class</i>.</div>
+<p><b>Interpret z:</b> "Ana's score of 85 is 1.5 standard deviations above the class mean of 76."</p>
+</div><div>
+<p><b>Cumulative relative frequency graph (ogive):</b> read up from a value to find its percentile; read across from a percentile to find the value. Steep parts = lots of data.</p>
+<div class="warn">"z = 1.5 means 1.5% of the data is above." No: z counts standard deviations, not percents.</div>
+</div></div>
+</section>
+
+<section class="box" id="normal" data-g="Learn the ideas" data-s="Normal distributions"><h2>Normal distributions: empirical rule, forward and backward</h2>
+<div data-fig="empirical"></div><p class="cap">Empirical rule: about 68%, 95% and 99.7% of values within 1, 2 and 3 SDs of the mean (only for normal distributions).</p>
+<div class="grid2"><div>
+<h3>Forward: value → proportion</h3>
+<ol><li>Draw and label the curve, shade the area.</li><li>z = (x − μ)/σ.</li><li>normalcdf(lower, upper, μ, σ).</li><li>Answer in context.</li></ol>
+<div class="ex"><b>Example.</b> Heights N(64, 2.5) inches. P(X &gt; 68): z = 1.6, normalcdf(68, 1E99, 64, 2.5) = <b>0.0548</b>. About 5.5% of women are taller than 68 inches.</div>
+</div><div>
+<h3>Backward: proportion → value</h3>
+<ol><li>Find the area to the <b>left</b> of the value.</li><li>z = invNorm(area).</li><li>x = μ + zσ.</li></ol>
+<div class="ex"><b>Example.</b> Tallest 10% of the same heights: area left = 0.90, z = invNorm(0.90) = 1.2816, x = 64 + 1.2816(2.5) = <b>67.2 inches</b>.</div>
+<div class="tip">On an FRQ, name the distribution, the parameters and the boundary: "X ~ N(64, 2.5); P(X &gt; 68) = 0.0548." Never calculator syntax alone.</div>
+</div></div>
+</section>
+
+<section class="box" id="dataex" data-g="Explore" data-s="Data explorer"><h2>Data explorer: paste any data</h2>
+<p class="lead">Type or paste numbers separated by spaces or commas. Everything updates as you type.</p>
+<textarea class="data-in" id="dIn">12 15 18 18 20 21 22 24 25 27 28 30 31 33 35 38 41 47 52 75</textarea>
+<div class="kv" id="dOut"></div>
+<div id="dBox"></div><div id="dHist"></div>
+<div class="out" id="dSocs"></div>
+</section>
+
+<section class="box" id="normex" data-g="Explore" data-s="Normal calculator"><h2>Normal calculator with picture</h2>
+<div class="ctl"><label>Mean μ<input type="number" id="nMu" value="64" step="any"></label><label>SD σ<input type="number" id="nSd" value="2.5" step="any" min="0"></label>
+<label>Question<select id="nMode"><option value="lt">P(X &lt; a)</option><option value="gt">P(X &gt; a)</option><option value="bt">P(a &lt; X &lt; b)</option><option value="inv">Find x at percentile</option></select></label>
+<label>a (or percentile, 0–100)<input type="number" id="nA" value="68" step="any"></label><label>b<input type="number" id="nB" value="70" step="any"></label></div>
+<div class="grid2"><div class="fig" id="nFig"></div><div class="out" id="nOut"></div></div>
+</section>
+
+<section class="box" id="mistakes" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
+<ol><li>No context in a description. → Name the variable and units.</li><li>Only listing numbers in a comparison. → Use comparison words.</li><li>Using mean/SD for strongly skewed data. → Median/IQR.</li><li>Calling a value an outlier by eye. → Show the fences.</li><li>Forgetting units on center and spread.</li><li>Thinking adding a constant changes the SD. → Only multiplying changes spread.</li><li>Using the empirical rule for non-normal data.</li><li>Calculator syntax only on an FRQ. → Distribution, parameters, boundary, answer.</li><li>invNorm with the area to the right. → Use the area to the left (or the tail option carefully).</li><li>Saying "z = 2 means the 2nd percentile". → z counts SDs.</li></ol>
+</section>
+
+<section class="box" id="formulas" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 1 formulas on one page</h2>
+<div class="tw"><table class="rules">
+<tr><th>Topic</th><th>Formula</th><th>Notes</th></tr>
+<tr><td>Mean</td><td>x̄ = Σx/n</td><td>not resistant</td></tr>
+<tr><td>Median</td><td>middle of sorted data, position (n + 1)/2</td><td>resistant</td></tr>
+<tr><td>Standard deviation</td><td>s = √(Σ(x − x̄)²/(n − 1))</td><td>typical distance from the mean</td></tr>
+<tr><td>Variance</td><td>s²</td><td>SD squared</td></tr>
+<tr><td>Range, IQR</td><td>max − min; Q3 − Q1</td><td>IQR is resistant</td></tr>
+<tr><td>Outlier fences</td><td>Q1 − 1.5·IQR, Q3 + 1.5·IQR</td><td>or x̄ ± 2s for symmetric data</td></tr>
+<tr><td>z-score</td><td>z = (x − x̄)/s or (x − μ)/σ</td><td>SDs above/below the mean</td></tr>
+<tr><td>Transform a + bx</td><td>center → a + b·center; spread → |b|·spread</td><td>shape unchanged</td></tr>
+<tr><td>Empirical rule</td><td>68% / 95% / 99.7% within 1 / 2 / 3 SDs</td><td>normal only</td></tr>
+<tr><td>Normal forward</td><td>normalcdf(lower, upper, μ, σ)</td><td>area = proportion</td></tr>
+<tr><td>Normal backward</td><td>z = invNorm(area left); x = μ + zσ</td><td>value from a percentile</td></tr>
+<tr><td>Find μ or σ</td><td>z = (x − μ)/σ, solve for the unknown</td><td>z from invNorm</td></tr>
+</table></div>
+</section>
+
+<section class="box" id="practice" data-g="Review, practice &amp; test" data-s="Practice generator"><h2>Practice generator: new numbers every click</h2>
+<p class="lead">Pick a topic and press <b>New problem</b>. Type answers as decimals, fractions or percents; keep at least 3 decimal places for probabilities. <b>Check</b> grades each part; <b>Show solution</b> gives the steps.</p><div class="gen-area"></div></section>
+<section class="box" id="test" data-g="Review, practice &amp; test" data-s="Self-test"><h2>Self-test: mixed problems</h2>
+<p class="lead">A fresh test each time. Work on paper, type your answers, then press <b>Grade my test</b>. Solutions appear after grading.</p><div class="gen-area"></div></section>
+</main>
+<div class="float"><a href="../../#unit-1">← Unit 1</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
+<footer>Created and maintained by Zogovic · AP Statistics Unit 1. Practice problems are generated in your browser with invented data and change every time.</footer>
+<script src="../core.js?v=2"></script><script src="unit.js?v=2"></script>
+</body></html>

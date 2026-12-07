@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 8 study lab · Z-AP Statistics</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css?v=2">
+</head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#unit-8">← Unit 8 in Z-AP Statistics</a> · <a class="back" href="../../study/">Study guides</a> · <a class="back" href="../../probability-lab/">Unit 4 lab</a>
+<p class="kick">Chapter VIII · Unit 8</p><h1>Chi-square: learn it, see it, test yourself</h1>
+<p>Chi-square goodness of fit, homogeneity and independence: hypotheses, expected counts, conditions, the χ² statistic, degrees of freedom, p-values, conclusions and follow-up analysis. Every rule has a formula, a picture and a worked example, and the practice problems change every time you click.</p></div></header>
+<nav class="nav"><div class="wrap" id="navw"></div></nav>
+<main class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav>
+<section class="box" id="map" data-g="Start here" data-s="Which chi-square test?"><h2>Which chi-square test? Read the question for these words</h2>
+<div class="tw"><table class="rules">
+<tr><th>Situation</th><th>Test</th><th>Hypotheses</th><th>Expected count</th><th>df</th></tr>
+<tr><td><b>one</b> categorical variable, <b>one</b> sample, compared with a claimed distribution</td><td>goodness of fit (GOF)</td><td>H₀: the claimed distribution is correct</td><td>n · p<sub>i</sub></td><td>categories − 1</td></tr>
+<tr><td>one categorical variable, <b>several</b> samples or treatment groups</td><td>homogeneity</td><td>H₀: the distribution is the same for all groups</td><td>row total · column total / grand total</td><td>(r − 1)(c − 1)</td></tr>
+<tr><td><b>two</b> categorical variables, <b>one</b> sample</td><td>independence</td><td>H₀: no association between the variables</td><td>row total · column total / grand total</td><td>(r − 1)(c − 1)</td></tr>
+</table></div>
+<div class="tip">Homogeneity vs. independence: count the samples. Several samples (or groups made by random assignment) → homogeneity. One sample classified two ways → independence. The math is the same.</div>
+</section>
+
+<section class="box" id="chidist" data-g="Learn the ideas" data-s="χ² statistic and distribution"><h2>The χ² statistic and distributions</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">χ² = Σ (Observed − Expected)² / Expected</div><div class="w">add one component per cell; use <b>counts</b>, never percents</div></div>
+<ul><li>χ² ≥ 0. Big χ² → observed counts far from expected → evidence against H₀.</li><li>χ² distributions are skewed right; the mean equals df.</li><li>p-value = area to the <b>right</b> of χ²: χ²cdf(χ², 1E99, df).</li></ul>
+<p><b>Conditions:</b> <b>Random</b> · <b>10%</b> · <b>Large Counts</b>: all <b>expected</b> counts ≥ 5.</p>
+<div class="warn">Checking Large Counts with observed counts. It's the expected counts.</div>
+</div><div data-fig="chidists"></div></div>
+</section>
+
+<section class="box" id="gof" data-g="Learn the ideas" data-s="Goodness of fit"><h2>Chi-square goodness-of-fit test</h2>
+<div class="grid2"><div>
+<div class="ex"><b>Example.</b> A candy company claims its bags are 30% red, 20% orange, 20% yellow, 30% green. A random sample of 200 candies: 50 red, 45 orange, 48 yellow, 57 green.<br>H₀: the company's distribution is correct. Hₐ: at least one proportion differs.<br>Expected: 60, 40, 40, 60 (all ≥ 5 ✓).<br>χ² = (50−60)²/60 + (45−40)²/40 + (48−40)²/40 + (57−60)²/60 = 1.667 + 0.625 + 1.6 + 0.15 = <b>4.042</b>, df = 3.<br>p-value = <b>0.257</b> &gt; 0.05 → fail to reject H₀. Not convincing evidence that the color distribution differs from the claim.</div>
+</div><div>
+<p><b>Follow-up:</b> the largest components show which categories contribute most. Say whether observed was above or below expected: "There were more yellow candies than expected (48 vs. 40)."</p>
+<div data-fig="gofbars"></div>
+</div></div>
+</section>
+
+<section class="box" id="twoway" data-g="Learn the ideas" data-s="Homogeneity and independence"><h2>Homogeneity and independence (two-way tables)</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">Expected = (row total)(column total) / grand total</div></div>
+<div class="fbox"><div class="f">df = (rows − 1)(columns − 1)</div></div>
+<div class="ex"><b>Independence example.</b> A random sample of 300 students: grade (9, 10, 11) and favorite subject (math, English). Expected count for grade 9 &amp; math with 100 ninth graders and 140 math fans: 100·140/300 = <b>46.67</b>.</div>
+<p><b>Conclusions:</b> homogeneity → "convincing evidence that the distribution of ___ differs among the ___ groups"; independence → "convincing evidence of an association between ___ and ___ among all ___".</p>
+</div><div>
+<div class="warn">Writing H₀ as "the variables are dependent". H₀ is always "no difference / no association".</div>
+<div class="tip">Calculator: enter observed counts in matrix [A], run χ²-Test; expected counts go to [B].</div>
+<div class="tip">With a 2×2 table, the χ² test for homogeneity gives the same p-value as a two-sided two-proportion z test (χ² = z²).</div>
+</div></div>
+</section>
+
+<section class="box" id="gofex" data-g="Explore" data-s="Goodness-of-fit calculator"><h2>Goodness-of-fit calculator</h2>
+<p class="lead">One category per line: name, observed count, claimed proportion (or percent).</p>
+<textarea class="data-in" id="gIn" style="min-height:110px">Red, 50, 0.30
+Orange, 45, 0.20
+Yellow, 48, 0.20
+Green, 57, 0.30</textarea>
+<div class="grid2"><div class="fig" id="gFig"></div><div class="out" id="gOut"></div></div>
+</section>
+
+<section class="box" id="tabex" data-g="Explore" data-s="Two-way table calculator"><h2>Two-way table calculator</h2>
+<p class="lead">One row per line, counts separated by spaces or commas.</p>
+<textarea class="data-in" id="xIn">30 45 25
+40 35 25</textarea>
+<div class="out" id="xOut"></div>
+</section>
+
+<section class="box" id="mistakes" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
+<ol><li>Using percents in χ². → Counts only.</li><li>Large Counts with observed counts. → Expected ≥ 5.</li><li>df = n − 1. → Categories − 1 (GOF) or (r − 1)(c − 1).</li><li>Mixing up homogeneity and independence.</li><li>Hypotheses about specific proportions only in words like "they are related". → Write H₀ as "no association / same distribution".</li><li>Concluding "the variables are independent" after failing to reject. → Not convincing evidence of association.</li><li>Rounding expected counts to whole numbers. → Keep decimals.</li><li>Left-tail p-value. → χ² tests are always right-tailed.</li><li>Follow-up without direction. → Say above or below expected.</li><li>Causation from an observational study.</li></ol>
+</section>
+
+<section class="box" id="formulas" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 8 formulas on one page</h2>
+<div class="tw"><table class="rules">
+<tr><th>Item</th><th>Formula</th></tr>
+<tr><td>χ² statistic</td><td>Σ (O − E)²/E</td></tr>
+<tr><td>GOF expected</td><td>n · p<sub>i</sub>; df = k − 1</td></tr>
+<tr><td>Two-way expected</td><td>row total · column total / grand total; df = (r − 1)(c − 1)</td></tr>
+<tr><td>p-value</td><td>P(χ²<sub>df</sub> ≥ χ²) = χ²cdf(χ², 1E99, df)</td></tr>
+<tr><td>Conditions</td><td>random · 10% · all expected counts ≥ 5</td></tr>
+<tr><td>Mean of χ² distribution</td><td>df</td></tr>
+</table></div>
+</section>
+
+<section class="box" id="practice" data-g="Review, practice &amp; test" data-s="Practice generator"><h2>Practice generator: new numbers every click</h2>
+<p class="lead">Pick a topic and press <b>New problem</b>. Type answers as decimals, fractions or percents; keep at least 3 decimal places for probabilities. <b>Check</b> grades each part; <b>Show solution</b> gives the steps.</p><div class="gen-area"></div></section>
+<section class="box" id="test" data-g="Review, practice &amp; test" data-s="Self-test"><h2>Self-test: mixed problems</h2>
+<p class="lead">A fresh test each time. Work on paper, type your answers, then press <b>Grade my test</b>. Solutions appear after grading.</p><div class="gen-area"></div></section>
+</main>
+<div class="float"><a href="../../#unit-8">← Unit 8</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
+<footer>Created and maintained by Zogovic · AP Statistics Unit 8. Practice problems are generated in your browser with invented data and change every time.</footer>
+<script src="../core.js?v=2"></script><script src="unit.js?v=2"></script>
+</body></html>

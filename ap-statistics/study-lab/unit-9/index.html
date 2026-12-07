@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 9 study lab · Z-AP Statistics</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css?v=2">
+</head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#unit-9">← Unit 9 in Z-AP Statistics</a> · <a class="back" href="../../study/">Study guides</a> · <a class="back" href="../../probability-lab/">Unit 4 lab</a>
+<p class="kick">Chapter IX · Unit 9</p><h1>Inference for slopes: learn it, see it, test yourself</h1>
+<p>The regression model, conditions (LINER), reading computer output, the standard error of the slope, t intervals and t tests for the slope, and interpretation in context. Every rule has a formula, a picture and a worked example, and the practice problems change every time you click.</p></div></header>
+<nav class="nav"><div class="wrap" id="navw"></div></nav>
+<main class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav>
+<section class="box" id="map" data-g="Start here" data-s="What's being asked?"><h2>What's being asked? Read the question for these words</h2>
+<div class="tw"><table class="rules">
+<tr><th>The question says…</th><th>What to do</th><th>Formula</th></tr>
+<tr><td>"construct a C% confidence interval for the slope"</td><td>t interval for β</td><td>b ± t*·SE<sub>b</sub>, df = n − 2</td></tr>
+<tr><td>"is there convincing evidence of a (positive/negative) linear relationship?"</td><td>t test for β (H₀: β = 0)</td><td>t = (b − 0)/SE<sub>b</sub>, df = n − 2</td></tr>
+<tr><td>"use the computer output"</td><td>read b, SE<sub>b</sub>, t, p from the x-variable row</td><td>output p-value is two-sided</td></tr>
+<tr><td>"check the conditions"</td><td>LINER</td><td>scatterplot, residual plot, histogram of residuals</td></tr>
+<tr><td>"interpret the slope / s / r²"</td><td>Unit 2 templates</td><td>predicted, per unit of x, in context</td></tr>
+</table></div>
+</section>
+
+<section class="box" id="model" data-g="Learn the ideas" data-s="Regression model and conditions"><h2>The regression model and conditions (LINER)</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">μ<sub>y</sub> = α + βx</div><div class="w">population (true) regression line; the sample line ŷ = a + bx estimates it; b estimates β</div></div>
+<p>For each x, the y-values vary normally around the true line with the same SD σ (estimated by s).</p>
+<ul><li><b>L</b>inear: scatterplot looks linear; residual plot has no pattern.</li><li><b>I</b>ndependent: 10% condition when sampling without replacement.</li><li><b>N</b>ormal: for each x, y is normal; check a histogram/dotplot of residuals for strong skew or outliers.</li><li><b>E</b>qual SD: residual plot shows no fan (similar spread for all x).</li><li><b>R</b>andom: random sample or randomized experiment.</li></ul>
+</div><div data-fig="modelfig"></div></div>
+</section>
+
+<section class="box" id="output" data-g="Learn the ideas" data-s="Reading computer output"><h2>Reading computer output</h2>
+<div class="grid2"><div>
+<div class="tw"><table class="t"><tr><th>Predictor</th><th>Coef</th><th>SE Coef</th><th>T</th><th>P</th></tr>
+<tr><td>Constant</td><td>42.31</td><td>5.12</td><td>8.26</td><td>0.000</td></tr>
+<tr><td class="hl">Hours</td><td class="hl">3.87</td><td class="hl">1.05</td><td class="hl">3.69</td><td class="hl">0.002</td></tr></table></div>
+<p>S = 6.41 &nbsp; R-Sq = 45.9% &nbsp; n = 18</p>
+<ul><li>Equation: ŷ = 42.31 + 3.87x (Coef column).</li><li>b = <b>3.87</b>, SE<sub>b</sub> = <b>1.05</b> (the x-row, highlighted).</li><li>T = b/SE<sub>b</sub> = 3.69, tests H₀: β = 0.</li><li>P = 0.002 is <b>two-sided</b>; for a one-sided Hₐ in the direction of b, use 0.001.</li><li>S = s (typical prediction error); R-Sq = r².</li></ul>
+</div><div>
+<div class="warn">Using the Constant row for the slope test. The slope is always the row named with the x-variable.</div>
+<div class="tip">SE<sub>b</sub> = s / (s<sub>x</sub>√(n − 1)): the slope is estimated more precisely with less scatter (small s), more spread in x and more data.</div>
+</div></div>
+</section>
+
+<section class="box" id="ci" data-g="Learn the ideas" data-s="Confidence interval for β"><h2>t interval for the slope β</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">b ± t* · SE<sub>b</sub>, df = n − 2</div></div>
+<div class="ex"><b>Example (output above).</b> 95%, df = 16, t* = 2.120.<br>3.87 ± 2.120(1.05) = 3.87 ± 2.226 → <b>(1.644, 6.096)</b>.<br>We are 95% confident that the interval from 1.644 to 6.096 captures the slope of the population regression line relating test score to hours studied: for each additional hour, the predicted score increases by between 1.6 and 6.1 points on average.</div>
+</div><div>
+<div class="tip">If 0 is not in the interval, there is convincing evidence of a linear relationship (at the matching α).</div>
+<div class="warn">Writing df = n − 1. Two parameters (α and β) are estimated, so df = n − 2.</div>
+</div></div>
+</section>
+
+<section class="box" id="test" data-g="Learn the ideas" data-s="Test for β"><h2>t test for the slope β</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">H₀: β = 0 &nbsp; Hₐ: β &gt; 0, β &lt; 0 or β ≠ 0</div><div class="w">β = slope of the population regression line relating y to x (in context)</div></div>
+<div class="fbox"><div class="f">t = (b − 0)/SE<sub>b</sub>, df = n − 2</div></div>
+</div><div>
+<div class="ex"><b>Example.</b> Hₐ: β &gt; 0. t = 3.87/1.05 = 3.686, df = 16, p-value = P(t &gt; 3.686) = <b>0.0010</b>. Because 0.0010 &lt; 0.05, reject H₀: convincing evidence of a positive linear relationship between hours studied and test score for all students in the population.</div>
+</div></div>
+</section>
+
+<section class="box" id="outex" data-g="Explore" data-s="Output generator"><h2>Make your own regression output</h2>
+<div class="ctl"><label>True slope β<input type="range" id="oB" min="-3" max="3" step="0.1" value="1.5"></label><label>Scatter σ<input type="range" id="oS" min="1" max="20" step="1" value="6"></label><label>n<input type="range" id="oN" min="6" max="60" step="1" value="18"></label><button class="b" id="oGo" type="button">New sample</button></div>
+<div class="grid2"><div><div class="fig" id="oFig"></div><div class="fig" id="oRes"></div></div><div class="out" id="oOut"></div></div>
+</section>
+
+<section class="box" id="slopesim" data-g="Explore" data-s="Sampling distribution of b"><h2>Sampling distribution of the slope b</h2>
+<p class="lead">Take 1,000 samples from the same population line (true β shown) and look at all the slopes.</p>
+<div class="ctl"><label>n<input type="range" id="bN" min="6" max="80" step="1" value="15"></label><label>Scatter σ<input type="range" id="bS" min="1" max="20" step="1" value="6"></label></div>
+<div class="grid2"><div class="fig" id="bFig"></div><div class="out" id="bOut"></div></div>
+</section>
+
+<section class="box" id="mistakes" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
+<ol><li>df = n − 1. → n − 2.</li><li>Reading the Constant row. → Use the x-variable row.</li><li>Hypotheses with b. → Use β.</li><li>Forgetting the output p-value is two-sided.</li><li>Checking Normal with the y-values. → Use the residuals.</li><li>Ignoring a fan in the residual plot (Equal SD fails).</li><li>Interval interpretation without "slope of the population regression line".</li><li>Using z* instead of t*.</li><li>Concluding cause from an observational study.</li><li>Calling R-Sq the correlation. → r = ±√R-Sq.</li></ol>
+</section>
+
+<section class="box" id="formulas" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 9 formulas on one page</h2>
+<div class="tw"><table class="rules">
+<tr><th>Item</th><th>Formula</th></tr>
+<tr><td>Population model</td><td>μ<sub>y</sub> = α + βx</td></tr>
+<tr><td>Sample line</td><td>ŷ = a + bx</td></tr>
+<tr><td>SE of the slope</td><td>SE<sub>b</sub> = s/(s<sub>x</sub>√(n − 1))</td></tr>
+<tr><td>s (residual SD)</td><td>√(Σ residual²/(n − 2))</td></tr>
+<tr><td>Interval</td><td>b ± t* SE<sub>b</sub>, df = n − 2</td></tr>
+<tr><td>Test</td><td>t = (b − β₀)/SE<sub>b</sub>, usually β₀ = 0, df = n − 2</td></tr>
+<tr><td>Conditions</td><td>LINER: linear, independent (10%), normal residuals, equal SD, random</td></tr>
+</table></div>
+</section>
+
+<section class="box" id="practice" data-g="Review, practice &amp; test" data-s="Practice generator"><h2>Practice generator: new numbers every click</h2>
+<p class="lead">Pick a topic and press <b>New problem</b>. Type answers as decimals, fractions or percents; keep at least 3 decimal places for probabilities. <b>Check</b> grades each part; <b>Show solution</b> gives the steps.</p><div class="gen-area"></div></section>
+<section class="box" id="test" data-g="Review, practice &amp; test" data-s="Self-test"><h2>Self-test: mixed problems</h2>
+<p class="lead">A fresh test each time. Work on paper, type your answers, then press <b>Grade my test</b>. Solutions appear after grading.</p><div class="gen-area"></div></section>
+</main>
+<div class="float"><a href="../../#unit-9">← Unit 9</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
+<footer>Created and maintained by Zogovic · AP Statistics Unit 9. Practice problems are generated in your browser with invented data and change every time.</footer>
+<script src="../core.js?v=2"></script><script src="unit.js?v=2"></script>
+</body></html>

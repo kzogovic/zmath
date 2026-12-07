@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 3 study lab · Z-AP Statistics</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css?v=2">
+</head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#unit-3">← Unit 3 in Z-AP Statistics</a> · <a class="back" href="../../study/">Study guides</a> · <a class="back" href="../../probability-lab/">Unit 4 lab</a>
+<p class="kick">Chapter III · Unit 3</p><h1>Collecting data: learn it, see it, test yourself</h1>
+<p>Populations and samples, sampling methods, bias, observational studies vs. experiments, experimental design (random assignment, control, replication, blocking, matched pairs, blinding), confounding and the scope of inference. Every rule has a formula, a picture and a worked example, and the practice problems change every time you click.</p></div></header>
+<nav class="nav"><div class="wrap" id="navw"></div></nav>
+<main class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav>
+<section class="box" id="map" data-g="Start here" data-s="Which idea do I use?"><h2>Which idea do I use? Read the question for these words</h2>
+<div class="tw"><table class="rules">
+<tr><th>The question says…</th><th>What to write</th></tr>
+<tr><td>"identify the population / sample"</td><td>population = everyone you want to know about; sample = those actually measured</td></tr>
+<tr><td>"describe how to select a random sample"</td><td>label, randomize (generator or digits), select, ignore repeats, measure</td></tr>
+<tr><td>"name the sampling method"</td><td>SRS, stratified, cluster, systematic, convenience, voluntary response</td></tr>
+<tr><td>"explain the bias"</td><td>name it, say who is missed / why answers are wrong, and the <b>direction</b> (too high / too low)</td></tr>
+<tr><td>"observational study or experiment?"</td><td>experiment only if a treatment is <b>imposed</b></td></tr>
+<tr><td>"identify units, treatments, response"</td><td>who gets treated, the conditions, what is measured</td></tr>
+<tr><td>"describe a design / randomization"</td><td>completely randomized, randomized block, matched pairs; explain the random assignment</td></tr>
+<tr><td>"can we conclude cause? can we generalize?"</td><td>scope of inference: random assignment → cause; random selection → generalize</td></tr>
+<tr><td>"confounding"</td><td>a variable related to both the explanatory variable and the response, so their effects can't be separated</td></tr>
+</table></div>
+</section>
+
+<section class="box" id="pop" data-g="Learn the ideas" data-s="Populations and samples"><h2>Populations, samples, census, statistic vs. parameter</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">Population</div><div class="w">the entire group we want information about</div></div>
+<div class="fbox"><div class="f">Sample</div><div class="w">the part of the population we actually collect data from</div></div>
+<div class="fbox"><div class="f">Census</div><div class="w">data from every individual in the population</div></div>
+</div><div>
+<div class="fbox"><div class="f">Parameter (p, μ, σ)</div><div class="w">a number describing the population: usually unknown</div></div>
+<div class="fbox"><div class="f">Statistic (p̂, x̄, s)</div><div class="w">a number computed from the sample: estimates the parameter</div></div>
+<div class="ex"><b>Example.</b> A random sample of 400 voters: 54% support a bond. Population: all voters in the city. Sample: the 400. Statistic: p̂ = 0.54. Parameter: p = proportion of all voters who support it.</div>
+</div></div>
+</section>
+
+<section class="box" id="methods" data-g="Learn the ideas" data-s="Sampling methods"><h2>Sampling methods</h2>
+<div data-fig="methodsfig"></div>
+<div class="tw"><table class="rules">
+<tr><th>Method</th><th>How</th><th>Why use it</th></tr>
+<tr><td><b>Simple random sample (SRS)</b></td><td>every group of n individuals has the same chance to be chosen</td><td>unbiased baseline</td></tr>
+<tr><td><b>Stratified random sample</b></td><td>split into <b>strata</b> of similar individuals; take an SRS from <b>each</b> stratum</td><td>more precise estimates (less variability) when strata differ in the response; guarantees each group is represented</td></tr>
+<tr><td><b>Cluster sample</b></td><td>split into <b>clusters</b> (usually by location); randomly choose some <b>whole</b> clusters</td><td>cheaper and easier; clusters should look like the population</td></tr>
+<tr><td><b>Systematic random sample</b></td><td>random start, then every k-th individual</td><td>easy with a list or a line</td></tr>
+<tr><td>Convenience</td><td>whoever is easy to reach</td><td>biased</td></tr>
+<tr><td>Voluntary response</td><td>people choose themselves (call-in, online poll)</td><td>biased: strong opinions (often negative) overrepresented</td></tr></table></div>
+<div class="tip">Stratified: "<b>some from every</b> group". Cluster: "<b>all from some</b> groups".</div>
+<div class="ex"><b>Describing an SRS.</b> "Number the 1,200 students from 1 to 1,200. Use a random number generator to pick 50 different integers from 1 to 1,200, ignoring repeats. Survey the students with those numbers."</div>
+</section>
+
+<section class="box" id="bias" data-g="Learn the ideas" data-s="Bias"><h2>Bias: what goes wrong in sampling</h2>
+<div class="tw"><table class="rules">
+<tr><th>Bias</th><th>What happens</th><th>Example</th></tr>
+<tr><td>Undercoverage</td><td>some groups have less chance (or no chance) to be in the sample</td><td>phone survey from a landline list misses young adults</td></tr>
+<tr><td>Nonresponse</td><td>chosen individuals can't be reached or refuse</td><td>busy parents don't return a survey on free time</td></tr>
+<tr><td>Response bias</td><td>answers are inaccurate (lying, memory, interviewer, sensitive questions)</td><td>students asked by their teacher whether they cheat</td></tr>
+<tr><td>Question wording</td><td>leading or confusing questions push answers</td><td>"Don't you agree the unfair tax should be cut?"</td></tr>
+<tr><td>Voluntary response</td><td>self-selected sample</td><td>online poll on a news site</td></tr>
+<tr><td>Convenience</td><td>easy-to-reach individuals differ from the population</td><td>surveying shoppers at one mall about income</td></tr></table></div>
+<div class="ex"><b>Full-credit bias answer.</b> "Students who work after school are less likely to be in the library at 4 p.m., and they probably have less free time. So the sample will likely <b>overestimate</b> the average hours of free time for all students." (Name it → explain who → direction.)</div>
+<div class="warn">"The sample is too small, so it's biased." Small samples have more <i>variability</i>, not bias. A larger biased sample is still biased.</div>
+</section>
+
+<section class="box" id="obsexp" data-g="Learn the ideas" data-s="Observational vs. experiment"><h2>Observational studies vs. experiments; confounding</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">Observational study</div><div class="w">observes individuals and measures variables; no treatment imposed → association only</div></div>
+<div class="fbox"><div class="f">Experiment</div><div class="w">deliberately imposes treatments on experimental units (subjects) → can show cause and effect</div></div>
+<p><b>Explanatory variable</b> = factor; its values are <b>levels</b>; a <b>treatment</b> is a combination of levels. <b>Response</b> = what is measured.</p>
+</div><div>
+<div class="fbox"><div class="f">Confounding variable</div><div class="w">related to the explanatory variable AND affects the response, so their effects can't be separated</div></div>
+<div class="ex"><b>Example.</b> Students who drink coffee have lower GPAs (observational). Confounding: hours of sleep: students who sleep less drink more coffee <i>and</i> tired students earn lower grades.</div>
+<div class="warn">Naming a confounder without linking it to <b>both</b> variables.</div>
+</div></div>
+</section>
+
+<section class="box" id="design" data-g="Learn the ideas" data-s="Experimental design"><h2>Designing experiments</h2>
+<div class="grid2"><div>
+<p><b>Four principles:</b></p>
+<ol><li><b>Comparison</b> of two or more treatments (or a treatment and a control).</li><li><b>Random assignment</b> of units to treatments: creates roughly equivalent groups, so the only systematic difference is the treatment.</li><li><b>Control</b> other variables: keep them the same for all groups.</li><li><b>Replication</b>: enough units in each group so chance differences average out.</li></ol>
+<p><b>Placebo:</b> a fake treatment. <b>Single-blind:</b> subjects don't know their treatment. <b>Double-blind:</b> neither subjects nor the people measuring the response know.</p>
+</div><div>
+<div class="tw"><table class="rules"><tr><th>Design</th><th>How</th></tr>
+<tr><td>Completely randomized</td><td>all units randomly assigned to treatments</td></tr>
+<tr><td>Randomized block</td><td>form <b>blocks</b> of similar units (by a variable that affects the response); randomize treatments <b>within each block</b></td></tr>
+<tr><td>Matched pairs</td><td>pairs of similar units (or each unit gets both treatments in random order); compare within pairs</td></tr></table></div>
+<div class="ex"><b>Describing random assignment.</b> "Write each of the 40 names on identical slips, mix them in a hat, draw 20: they get the new method; the remaining 20 get the old method."</div>
+<div class="tip">Blocking reduces variability in the response caused by the blocking variable, which makes treatment differences easier to detect.</div>
+</div></div>
+<div data-fig="designfig"></div>
+</section>
+
+<section class="box" id="scope" data-g="Learn the ideas" data-s="Scope of inference"><h2>Scope of inference</h2>
+<div class="tw"><table class="rules">
+<tr><th></th><th>Random assignment (experiment)</th><th>No random assignment</th></tr>
+<tr><th>Random selection</th><td>✓ cause and effect · ✓ generalize to the population</td><td>✗ association only · ✓ generalize to the population</td></tr>
+<tr><th>No random selection</th><td>✓ cause and effect · ✗ only for subjects like these</td><td>✗ association only · ✗ only for these individuals</td></tr></table></div>
+<div class="ex"><b>Example.</b> 60 volunteers are randomly assigned to two sleep routines. Random assignment → we can conclude the routine <b>causes</b> the difference, but only for people like these volunteers (no random selection).</div>
+<div class="tip">Statistically significant + random assignment → "convincing evidence that the treatment caused…". Without random assignment, say "is associated with".</div>
+</section>
+
+<section class="box" id="sampex" data-g="Explore" data-s="Sampling methods explorer"><h2>Sampling methods explorer</h2>
+<p class="lead">100 houses on 5 streets (each street is two rows of the same color); the richest street is at the top. Each method picks 10 houses (the cluster sample takes 2 whole blocks, i.e. columns, 20 houses). Compare the sample mean income with the true mean.</p>
+<div class="bar"><button class="b" data-m="srs">SRS</button><button class="b" data-m="strat">Stratified (2 per street)</button><button class="b" data-m="clus">Cluster (2 whole columns)</button><button class="b" data-m="sys">Systematic (every 10th)</button><button class="b ghost" data-m="conv">Convenience (first 10)</button></div>
+<div class="grid2"><div class="fig" id="sFig"></div><div class="out" id="sOut"></div></div>
+</section>
+
+<section class="box" id="assignex" data-g="Explore" data-s="Random assignment explorer"><h2>Why random assignment works</h2>
+<p class="lead">20 volunteers with different fitness levels (a lurking variable). Assign them to two groups and compare average fitness.</p>
+<div class="bar"><button class="b" id="aRand">Randomly assign</button><button class="b ghost" id="aChoice">Let subjects choose</button><button class="b ghost" id="aMany">Randomly assign 500 times</button></div>
+<div class="grid2"><div class="fig" id="aFig"></div><div class="out" id="aOut"></div></div>
+</section>
+
+<section class="box" id="mistakes" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
+<ol><li>Mixing up stratified and cluster. → Some from every vs. all from some.</li><li>"Random" without a method. → Say how: generator, digits, slips.</li><li>Bias without a direction. → Over- or underestimate, and why.</li><li>Small sample = bias. → It's variability.</li><li>Calling an observational study an experiment because it has groups.</li><li>Concluding cause from an observational study.</li><li>Generalizing to everyone from volunteers.</li><li>Confounding variable not linked to both variables.</li><li>Blocking by a variable unrelated to the response.</li><li>"Random assignment removes all differences." → It balances them on average.</li></ol>
+</section>
+
+<section class="box" id="formulas" data-g="Review, practice &amp; test" data-s="Key facts"><h2>Unit 3 key facts on one page</h2>
+<div class="tw"><table class="rules">
+<tr><th>Idea</th><th>One-line version</th></tr>
+<tr><td>SRS</td><td>every set of n individuals equally likely</td></tr>
+<tr><td>Stratified</td><td>SRS within every stratum (similar individuals)</td></tr>
+<tr><td>Cluster</td><td>all individuals in randomly chosen clusters</td></tr>
+<tr><td>Systematic</td><td>random start, every k-th</td></tr>
+<tr><td>Bias</td><td>systematic over- or underestimation</td></tr>
+<tr><td>Variability</td><td>decreases as sample size increases</td></tr>
+<tr><td>Experiment</td><td>treatments imposed; random assignment → cause</td></tr>
+<tr><td>Confounding</td><td>linked to explanatory and response</td></tr>
+<tr><td>Block</td><td>group of similar units; randomize within</td></tr>
+<tr><td>Matched pairs</td><td>compare within pairs (or both treatments per unit)</td></tr>
+<tr><td>Scope</td><td>random selection → generalize; random assignment → causation</td></tr>
+</table></div>
+</section>
+
+<section class="box" id="practice" data-g="Review, practice &amp; test" data-s="Practice generator"><h2>Practice generator: new numbers every click</h2>
+<p class="lead">Pick a topic and press <b>New problem</b>. Type answers as decimals, fractions or percents; keep at least 3 decimal places for probabilities. <b>Check</b> grades each part; <b>Show solution</b> gives the steps.</p><div class="gen-area"></div></section>
+<section class="box" id="test" data-g="Review, practice &amp; test" data-s="Self-test"><h2>Self-test: mixed problems</h2>
+<p class="lead">A fresh test each time. Work on paper, type your answers, then press <b>Grade my test</b>. Solutions appear after grading.</p><div class="gen-area"></div></section>
+</main>
+<div class="float"><a href="../../#unit-3">← Unit 3</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
+<footer>Created and maintained by Zogovic · AP Statistics Unit 3. Practice problems are generated in your browser with invented data and change every time.</footer>
+<script src="../core.js?v=2"></script><script src="unit.js?v=2"></script>
+</body></html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 2 study lab · Z-AP Statistics</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css?v=2">
+</head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#unit-2">← Unit 2 in Z-AP Statistics</a> · <a class="back" href="../../study/">Study guides</a> · <a class="back" href="../../probability-lab/">Unit 4 lab</a>
+<p class="kick">Chapter II · Unit 2</p><h1>Exploring two-variable data: learn it, see it, test yourself</h1>
+<p>Two-way tables and association, scatterplots, correlation, the least-squares regression line, interpreting slope and intercept, residuals and residual plots, r², s, outliers and influential points, and extrapolation. Every rule has a formula, a picture and a worked example, and the practice problems change every time you click.</p></div></header>
+<nav class="nav"><div class="wrap" id="navw"></div></nav>
+<main class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav>
+<section class="box" id="map" data-g="Start here" data-s="Which tool do I use?"><h2>Which tool do I use? Read the question for these words</h2>
+<div class="tw"><table class="rules">
+<tr><th>The question says…</th><th>What to do</th><th>Tool</th></tr>
+<tr><td>two categorical variables, "is there an association?"</td><td>compare conditional proportions (same denominator group)</td><td>two-way table, segmented bar chart</td></tr>
+<tr><td>"describe the relationship" (scatterplot)</td><td>direction, form, strength, unusual features, in context</td><td>DOFS</td></tr>
+<tr><td>"interpret r"</td><td>strength and direction of the <b>linear</b> relationship</td><td>−1 ≤ r ≤ 1</td></tr>
+<tr><td>"find the regression line" from summary statistics</td><td>slope, then intercept</td><td>b = r·s<sub>y</sub>/s<sub>x</sub>, a = ȳ − b·x̄</td></tr>
+<tr><td>"interpret the slope / y-intercept"</td><td>predicted y, per unit of x, in context</td><td>sentence templates</td></tr>
+<tr><td>"calculate the residual"</td><td>actual minus predicted</td><td>residual = y − ŷ</td></tr>
+<tr><td>"is a linear model appropriate?"</td><td>look at the residual plot: random scatter = yes; curve = no</td><td>residual plot</td></tr>
+<tr><td>"interpret r²" / "interpret s"</td><td>% of variation explained / typical prediction error</td><td>templates</td></tr>
+<tr><td>"predict y when x = …" (far outside the data)</td><td>warn about extrapolation</td><td>range of x in the data</td></tr>
+</table></div>
+</section>
+
+<section class="box" id="twoway" data-g="Learn the ideas" data-s="Two-way tables and association"><h2>Two categorical variables: two-way tables and association</h2>
+<div class="grid2"><div>
+<p><b>Marginal distribution:</b> totals of one variable ÷ grand total. <b>Joint:</b> a cell ÷ grand total. <b>Conditional distribution:</b> the distribution of one variable <i>within</i> one group (cell ÷ that group's total).</p>
+<p><b>Association:</b> two categorical variables are associated if knowing the value of one changes the distribution of the other, i.e. the conditional distributions are <b>different</b>.</p>
+<div class="ex"><b>Example.</b> 120 juniors: 48 prefer online homework (40%). 80 seniors: 52 prefer online (65%). 40% ≠ 65%, so grade and homework preference are <b>associated</b> in this sample: seniors were more likely to prefer online homework.</div>
+<div class="warn">Comparing counts (48 vs. 52) when the groups have different sizes. Always compare proportions.</div>
+</div><div><div data-fig="segbar"></div><p class="cap">Segmented bar chart of the conditional distributions. Different segment heights → association.</p></div></div>
+</section>
+
+<section class="box" id="scatter" data-g="Learn the ideas" data-s="Scatterplots"><h2>Scatterplots: describing a relationship (DOFS)</h2>
+<div class="grid2"><div>
+<p><b>Explanatory variable</b> (x) may help predict or explain the <b>response variable</b> (y).</p>
+<p><b>D</b>irection: positive / negative. <b>O</b>utliers and unusual features: points far from the pattern, clusters. <b>F</b>orm: linear / curved. <b>S</b>trength: weak / moderate / strong (how closely the points follow the form).</p>
+<div class="ex"><b>Full-credit example.</b> "There is a strong, positive, linear relationship between hours studied and test score for these 20 students, with one unusual student who studied 2 hours and scored 95."</div>
+<div class="warn">Describing only the direction. Every description needs all four features and context.</div>
+</div><div><div data-fig="scat"></div><p class="cap">Strong, positive, linear, with one unusual point (dark).</p></div></div>
+</section>
+
+<section class="box" id="corr" data-g="Learn the ideas" data-s="Correlation r"><h2>Correlation r</h2>
+<div data-fig="rgrid"></div>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">r = <span class="fr"><span>1</span><span>n − 1</span></span> Σ z<sub>x</sub> z<sub>y</sub></div><div class="w">average product of z-scores; calculator: LinReg(a+bx) with Diagnostics on</div></div>
+<ul><li>−1 ≤ r ≤ 1; sign = direction; closer to ±1 = stronger <b>linear</b> relationship.</li><li>No units; switching x and y doesn't change r; changing units doesn't change r.</li><li>Only measures <b>linear</b> relationships (a perfect curve can have r ≈ 0).</li><li>Not resistant: one outlier can change r a lot.</li></ul>
+</div><div>
+<div class="ex"><b>Interpret r = −0.82:</b> "There is a strong, negative, linear relationship between car age and price."</div>
+<div class="warn">"Correlation 0.9 means 90% of …". That's r², not r. And correlation never proves causation: a lurking variable can explain both.</div>
+</div></div>
+</section>
+
+<section class="box" id="lsrl" data-g="Learn the ideas" data-s="Regression line"><h2>The least-squares regression line</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">ŷ = a + b x</div><div class="w">ŷ = predicted y; minimizes the sum of squared residuals</div></div>
+<div class="fbox"><div class="f">b = r · <span class="fr"><span>s<sub>y</sub></span><span>s<sub>x</sub></span></span> &nbsp; a = ȳ − b x̄</div><div class="w">the line always passes through (x̄, ȳ)</div></div>
+<div class="ex"><b>Example.</b> x̄ = 5 hours, s<sub>x</sub> = 2; ȳ = 70 points, s<sub>y</sub> = 10; r = 0.8.<br>b = 0.8(10/2) = <b>4</b>; a = 70 − 4(5) = <b>50</b>. ŷ = 50 + 4x.<br>Prediction for 6 hours: ŷ = 50 + 4(6) = <b>74 points</b>.</div>
+</div><div>
+<h3 style="margin-top:0">Interpretation templates</h3>
+<p><b>Slope:</b> "For each additional <i>1 hour studied</i>, the <b>predicted</b> <i>test score</i> increases by <i>4 points</i>."</p>
+<p><b>Intercept:</b> "The <b>predicted</b> <i>test score</i> for a student who studies <i>0 hours</i> is <i>50 points</i>." (Say if x = 0 makes no sense.)</p>
+<div class="warn">Leaving out "predicted" (or "on average"). The line gives predictions, not exact values.</div>
+<div class="tip">With a z-score view: for each 1 SD increase in x, the predicted y increases by r SDs.</div>
+</div></div>
+</section>
+
+<section class="box" id="resid" data-g="Learn the ideas" data-s="Residuals, r² and s"><h2>Residuals, residual plots, r² and s</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">residual = y − ŷ = actual − predicted</div><div class="w">positive → point is above the line (model underestimated)</div></div>
+<p><b>Residual plot:</b> residuals vs. x. <b>Random scatter</b> around 0 → a linear model is appropriate. A <b>curve</b> → not linear. A fan shape → predictions get less reliable.</p>
+<div class="fbox"><div class="f">r² (coefficient of determination)</div><div class="w">"About 64% of the variation in test score is accounted for by the linear model with hours studied."</div></div>
+<div class="fbox"><div class="f">s (standard deviation of residuals)</div><div class="w">"The actual test scores typically vary about 5.2 points from the scores predicted by the line."</div></div>
+<div class="ex"><b>Example.</b> ŷ = 50 + 4x. A student studied 6 hours and scored 70: ŷ = 74, residual = 70 − 74 = <b>−4</b>. The line overestimated her score by 4 points.</div>
+</div><div><div data-fig="residplots"></div></div></div>
+</section>
+
+<section class="box" id="influence" data-g="Learn the ideas" data-s="Outliers, leverage, influence"><h2>Outliers, high-leverage and influential points; extrapolation</h2>
+<div class="grid2"><div>
+<ul><li><b>Outlier (regression):</b> large residual: far from the line vertically.</li><li><b>High leverage:</b> x-value far from the other x-values.</li><li><b>Influential:</b> removing it changes the slope, intercept or r a lot (often high-leverage points).</li></ul>
+<div class="ex"><b>Effect on r.</b> A point far from the pattern usually weakens r; a high-leverage point that lines up with the pattern can make r look stronger.</div>
+<p><b>Extrapolation:</b> predicting for x far outside the observed x-values. The pattern may not continue, so the prediction is unreliable.</p>
+<p><b>Curved data:</b> transform (e.g. log y, √x) until the scatterplot is linear and the residual plot shows no pattern, then fit a line to the transformed data.</p>
+</div><div><div data-fig="leverage"></div><p class="cap">Dark point: high leverage and influential. Blue line: with it. Red line: without it.</p></div></div>
+</section>
+
+<section class="box" id="rex" data-g="Explore" data-s="Correlation explorer"><h2>Correlation explorer: what does r look like?</h2>
+<div class="ctl"><label>Target r<input type="range" id="rR" min="-1" max="1" step="0.05" value="0.7"></label><label>Number of points<input type="range" id="rN" min="10" max="120" step="5" value="40"></label><label>Add an outlier<select id="rO"><option value="0">no</option><option value="1">yes</option></select></label><button class="b" id="rGo" type="button">New sample</button></div>
+<div class="grid2"><div><div class="fig" id="rFig"></div><div class="fig" id="rRes"></div></div><div class="out" id="rOut"></div></div>
+</section>
+
+<section class="box" id="fitex" data-g="Explore" data-s="Regression calculator"><h2>Regression calculator: paste your own data</h2>
+<p class="lead">One x,y pair per line, or two rows of numbers (x values, then y values).</p>
+<textarea class="data-in" id="fIn">1, 52
+2, 57
+3, 61
+4, 63
+5, 70
+6, 72
+7, 79
+8, 80</textarea>
+<div class="grid2"><div><div class="fig" id="fFig"></div><div class="fig" id="fRes"></div></div><div class="out" id="fOut"></div></div>
+</section>
+
+<section class="box" id="mistakes" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
+<ol><li>Comparing counts instead of conditional proportions.</li><li>Describing a scatterplot without form or strength.</li><li>"r = 0 means no relationship." → No <i>linear</i> relationship.</li><li>"Strong correlation proves cause." → Only an experiment shows cause.</li><li>Missing "predicted" in slope and intercept interpretations.</li><li>Residual = ŷ − y. → It's actual − predicted.</li><li>Judging linearity from r alone. → Use the residual plot.</li><li>Interpreting r² as r, or r as a percent.</li><li>Extrapolating without a warning.</li><li>Forgetting the hat: write ŷ, not y, for the line.</li></ol>
+</section>
+
+<section class="box" id="formulas" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 2 formulas on one page</h2>
+<div class="tw"><table class="rules">
+<tr><th>Topic</th><th>Formula</th><th>Notes</th></tr>
+<tr><td>Conditional proportion</td><td>cell ÷ group total</td><td>compare across groups for association</td></tr>
+<tr><td>Correlation</td><td>r = Σ z<sub>x</sub>z<sub>y</sub>/(n − 1)</td><td>−1 ≤ r ≤ 1, linear only</td></tr>
+<tr><td>Regression line</td><td>ŷ = a + bx</td><td>passes through (x̄, ȳ)</td></tr>
+<tr><td>Slope</td><td>b = r·s<sub>y</sub>/s<sub>x</sub></td><td>same sign as r</td></tr>
+<tr><td>Intercept</td><td>a = ȳ − b·x̄</td><td></td></tr>
+<tr><td>Residual</td><td>y − ŷ</td><td>Σ residuals = 0</td></tr>
+<tr><td>Coefficient of determination</td><td>r²</td><td>% of variation in y explained by the line</td></tr>
+<tr><td>SD of residuals</td><td>s = √(Σ residual²/(n − 2))</td><td>typical prediction error</td></tr>
+<tr><td>Find r from r²</td><td>r = ±√r², sign of the slope</td><td></td></tr>
+</table></div>
+</section>
+
+<section class="box" id="practice" data-g="Review, practice &amp; test" data-s="Practice generator"><h2>Practice generator: new numbers every click</h2>
+<p class="lead">Pick a topic and press <b>New problem</b>. Type answers as decimals, fractions or percents; keep at least 3 decimal places for probabilities. <b>Check</b> grades each part; <b>Show solution</b> gives the steps.</p><div class="gen-area"></div></section>
+<section class="box" id="test" data-g="Review, practice &amp; test" data-s="Self-test"><h2>Self-test: mixed problems</h2>
+<p class="lead">A fresh test each time. Work on paper, type your answers, then press <b>Grade my test</b>. Solutions appear after grading.</p><div class="gen-area"></div></section>
+</main>
+<div class="float"><a href="../../#unit-2">← Unit 2</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
+<footer>Created and maintained by Zogovic · AP Statistics Unit 2. Practice problems are generated in your browser with invented data and change every time.</footer>
+<script src="../core.js?v=2"></script><script src="unit.js?v=2"></script>
+</body></html>

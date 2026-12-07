@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 5 study lab · Z-AP Statistics</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css?v=2">
+</head><body>
+<header class="hero" id="top"><div class="wrap"><a class="back" href="../../#unit-5">← Unit 5 in Z-AP Statistics</a> · <a class="back" href="../../study/">Study guides</a> · <a class="back" href="../../probability-lab/">Unit 4 lab</a>
+<p class="kick">Chapter V · Unit 5</p><h1>Sampling distributions: learn it, see it, test yourself</h1>
+<p>Parameters and statistics, sampling variability, bias and variability, sampling distributions of p̂ and x̄, the Central Limit Theorem, differences of proportions and means, and the conditions that make the formulas work. Every rule has a formula, a picture and a worked example, and the practice problems change every time you click.</p></div></header>
+<nav class="nav"><div class="wrap" id="navw"></div></nav>
+<main class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav>
+<section class="box" id="map" data-g="Start here" data-s="Which tool do I use?"><h2>Which tool do I use? Read the question for these words</h2>
+<div class="tw"><table class="rules">
+<tr><th>The question is about…</th><th>Center</th><th>Spread (SD)</th><th>Shape is approximately normal if…</th></tr>
+<tr><td>a sample proportion p̂</td><td>μ<sub>p̂</sub> = p</td><td>σ<sub>p̂</sub> = √(p(1 − p)/n)</td><td>np ≥ 10 and n(1 − p) ≥ 10 (Large Counts)</td></tr>
+<tr><td>a sample mean x̄</td><td>μ<sub>x̄</sub> = μ</td><td>σ<sub>x̄</sub> = σ/√n</td><td>population normal, or n ≥ 30 (CLT)</td></tr>
+<tr><td>a difference p̂₁ − p̂₂</td><td>p₁ − p₂</td><td>√(p₁(1−p₁)/n₁ + p₂(1−p₂)/n₂)</td><td>Large Counts in both samples</td></tr>
+<tr><td>a difference x̄₁ − x̄₂</td><td>μ₁ − μ₂</td><td>√(σ₁²/n₁ + σ₂²/n₂)</td><td>both populations normal or both n ≥ 30</td></tr>
+<tr><td>a single individual X</td><td>μ</td><td>σ</td><td>only if the population is normal</td></tr>
+</table></div>
+<div class="tip">Every SD formula above needs the <b>10% condition</b> when sampling without replacement: n ≤ 10% of the population.</div>
+</section>
+
+<section class="box" id="params" data-g="Learn the ideas" data-s="Parameters, statistics, variability"><h2>Parameters, statistics and sampling variability</h2>
+<div class="grid2"><div>
+<p>A <b>parameter</b> (p, μ, σ) describes the population and is fixed (but usually unknown). A <b>statistic</b> (p̂, x̄, s) comes from a sample and <b>changes from sample to sample</b>: that's <b>sampling variability</b>.</p>
+<p>The <b>sampling distribution</b> of a statistic is the distribution of its values in <b>all possible samples</b> of the same size from the same population.</p>
+<div class="warn">Mixing up three distributions: the <b>population</b> (all individuals), the <b>sample</b> (the data you collected) and the <b>sampling distribution</b> (the statistic from every possible sample).</div>
+</div><div data-fig="three"></div></div>
+</section>
+
+<section class="box" id="biasvar" data-g="Learn the ideas" data-s="Bias and variability"><h2>Unbiased estimators and variability</h2>
+<div class="grid2"><div>
+<p>A statistic is an <b>unbiased estimator</b> if the center (mean) of its sampling distribution equals the parameter. p̂ and x̄ are unbiased. The sample range is biased (it underestimates the population range).</p>
+<p><b>Variability</b> = spread of the sampling distribution. <b>Larger samples → less variability.</b> To cut the SD in half, use <b>4 times</b> the sample size (because of √n).</p>
+<div class="ex"><b>Example.</b> n = 100 gives σ<sub>p̂</sub> = 0.05 when p = 0.5. With n = 400: √(0.25/400) = 0.025. Four times the sample, half the SD.</div>
+</div><div data-fig="dart"></div></div>
+</section>
+
+<section class="box" id="phat" data-g="Learn the ideas" data-s="Sampling distribution of p̂"><h2>Sampling distribution of a sample proportion p̂</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">μ<sub>p̂</sub> = p &nbsp;&nbsp; σ<sub>p̂</sub> = √( p(1 − p) / n )</div><div class="w">SD formula needs n ≤ 10% of the population</div></div>
+<div class="fbox"><div class="f">Approximately normal if np ≥ 10 and n(1 − p) ≥ 10</div><div class="w">Large Counts condition</div></div>
+<div class="ex"><b>Example.</b> 30% of a school's students bike to school. Take an SRS of 150 from 2,000 students.<br>μ = <b>0.30</b>; σ = √(0.3·0.7/150) = <b>0.0374</b> (150 ≤ 200 ✓).<br>Large counts: 150(0.3) = 45 ≥ 10, 150(0.7) = 105 ≥ 10 ✓ → approximately normal.<br>P(p̂ ≥ 0.35) = normalcdf(0.35, 1, 0.30, 0.0374) = <b>0.0907</b>.</div>
+</div><div data-fig="phatfig"></div></div>
+</section>
+
+<section class="box" id="xbar" data-g="Learn the ideas" data-s="Sampling distribution of x̄ and the CLT"><h2>Sampling distribution of a sample mean x̄ and the Central Limit Theorem</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">μ<sub>x̄</sub> = μ &nbsp;&nbsp; σ<sub>x̄</sub> = σ / √n</div><div class="w">10% condition for the SD formula</div></div>
+<div class="fbox"><div class="f">Shape</div><div class="w">population normal → x̄ exactly normal for any n. Population not normal → x̄ approximately normal when n ≥ 30 (<b>Central Limit Theorem</b>).</div></div>
+<div class="ex"><b>Example.</b> Bottle fills: μ = 500 mL, σ = 4 mL. Sample n = 16 bottles (population normal).<br>σ<sub>x̄</sub> = 4/√16 = <b>1 mL</b>. P(x̄ &lt; 498) = normalcdf(−1E99, 498, 500, 1) = <b>0.0228</b>.<br>Compare one bottle: P(X &lt; 498) = normalcdf(−1E99, 498, 500, 4) = 0.3085. Averages vary much less than individuals.</div>
+<div class="warn">Using the CLT for a single value. The CLT is about x̄, not X.</div>
+</div><div data-fig="xbarfig"></div></div>
+</section>
+
+<section class="box" id="diff" data-g="Learn the ideas" data-s="Differences"><h2>Differences: p̂₁ − p̂₂ and x̄₁ − x̄₂</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">μ = p₁ − p₂ &nbsp; σ = √( p₁(1−p₁)/n₁ + p₂(1−p₂)/n₂ )</div><div class="w">independent random samples; Large Counts in both</div></div>
+<div class="fbox"><div class="f">μ = μ₁ − μ₂ &nbsp; σ = √( σ₁²/n₁ + σ₂²/n₂ )</div><div class="w">independent samples; normal populations or both n ≥ 30</div></div>
+</div><div>
+<div class="ex"><b>Example.</b> 60% of seniors and 45% of juniors support a later start. Samples of 100 seniors and 120 juniors.<br>μ = 0.15; σ = √(0.6·0.4/100 + 0.45·0.55/120) = <b>0.0667</b>.<br>P(p̂<sub>S</sub> − p̂<sub>J</sub> &lt; 0) = normalcdf(−1E99, 0, 0.15, 0.0667) = <b>0.0124</b>.</div>
+<div class="tip">Variances add, so the SD of a difference is bigger than either SD alone.</div>
+</div></div>
+</section>
+
+<section class="box" id="cltex" data-g="Explore" data-s="CLT simulator"><h2>Central Limit Theorem simulator</h2>
+<div class="ctl"><label>Population shape<select id="cPop"><option value="skew">skewed right</option><option value="unif">uniform</option><option value="bim">bimodal</option><option value="norm">normal</option></select></label><label>Sample size n<input type="range" id="cN" min="1" max="60" step="1" value="5"></label><button class="b" id="cGo" type="button">Take 2,000 samples</button></div>
+<div class="grid2"><div><div class="fig" id="cPopFig"></div><p class="cap">Population (one individual per value)</p></div><div><div class="fig" id="cSamp"></div><p class="cap">Sampling distribution of x̄ (2,000 samples)</p></div></div>
+<div class="out" id="cOut"></div>
+</section>
+
+<section class="box" id="phatex" data-g="Explore" data-s="p̂ simulator"><h2>Sample proportion simulator</h2>
+<div class="ctl"><label>True proportion p<input type="range" id="pP" min="0.02" max="0.98" step="0.01" value="0.3"></label><label>Sample size n<input type="range" id="pN" min="5" max="400" step="5" value="50"></label></div>
+<div class="grid2"><div class="fig" id="pFig"></div><div class="out" id="pOut"></div></div>
+</section>
+
+<section class="box" id="mistakes" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
+<ol><li>Using σ instead of σ/√n for x̄.</li><li>Using the CLT for an individual.</li><li>Checking Large Counts with p̂ when p is known. → Use p.</li><li>Forgetting the 10% condition when sampling without replacement.</li><li>"Larger n makes the mean bigger." → n changes spread, not center.</li><li>"n doubles, SD halves." → n must quadruple.</li><li>Calling a statistic a parameter.</li><li>Adding SDs for a difference. → Add variances.</li><li>"n ≥ 30 makes the population normal." → It makes the sampling distribution of x̄ approximately normal.</li><li>Bias confused with variability: a big biased sample is still biased.</li></ol>
+</section>
+
+<section class="box" id="formulas" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 5 formulas on one page</h2>
+<div class="tw"><table class="rules">
+<tr><th>Statistic</th><th>Mean</th><th>SD</th><th>Normal when</th></tr>
+<tr><td>p̂</td><td>p</td><td>√(p(1 − p)/n)</td><td>np ≥ 10, n(1 − p) ≥ 10</td></tr>
+<tr><td>x̄</td><td>μ</td><td>σ/√n</td><td>population normal or n ≥ 30</td></tr>
+<tr><td>p̂₁ − p̂₂</td><td>p₁ − p₂</td><td>√(p₁q₁/n₁ + p₂q₂/n₂)</td><td>Large Counts both</td></tr>
+<tr><td>x̄₁ − x̄₂</td><td>μ₁ − μ₂</td><td>√(σ₁²/n₁ + σ₂²/n₂)</td><td>both normal or both n ≥ 30</td></tr>
+<tr><td>10% condition</td><td colspan="3">n ≤ 0.10 N for each sample taken without replacement</td></tr>
+<tr><td>z-score of a statistic</td><td colspan="3">z = (statistic − mean)/SD of the statistic</td></tr>
+</table></div>
+</section>
+
+<section class="box" id="practice" data-g="Review, practice &amp; test" data-s="Practice generator"><h2>Practice generator: new numbers every click</h2>
+<p class="lead">Pick a topic and press <b>New problem</b>. Type answers as decimals, fractions or percents; keep at least 3 decimal places for probabilities. <b>Check</b> grades each part; <b>Show solution</b> gives the steps.</p><div class="gen-area"></div></section>
+<section class="box" id="test" data-g="Review, practice &amp; test" data-s="Self-test"><h2>Self-test: mixed problems</h2>
+<p class="lead">A fresh test each time. Work on paper, type your answers, then press <b>Grade my test</b>. Solutions appear after grading.</p><div class="gen-area"></div></section>
+</main>
+<div class="float"><a href="../../#unit-5">← Unit 5</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
+<footer>Created and maintained by Zogovic · AP Statistics Unit 5. Practice problems are generated in your browser with invented data and change every time.</footer>
+<script src="../core.js?v=2"></script><script src="unit.js?v=2"></script>
+</body></html>

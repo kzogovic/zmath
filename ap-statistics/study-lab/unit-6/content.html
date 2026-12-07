@@ -1,0 +1,96 @@
+<section class="box" id="map" data-g="Start here" data-s="Which procedure?"><h2>Which procedure? Read the question for these words</h2>
+<div class="tw"><table class="rules">
+<tr><th>The question asks…</th><th>Procedure</th><th>Formula</th></tr>
+<tr><td>"estimate the proportion", "construct a C% interval" (one group)</td><td>one-sample z interval for p</td><td>p̂ ± z*√(p̂(1−p̂)/n)</td></tr>
+<tr><td>"is there convincing evidence that p ≠ / &gt; / &lt; …" (one group)</td><td>one-sample z test for p</td><td>z = (p̂ − p₀)/√(p₀(1−p₀)/n)</td></tr>
+<tr><td>"estimate the difference" (two groups)</td><td>two-sample z interval for p₁ − p₂</td><td>(p̂₁ − p̂₂) ± z*√(p̂₁q̂₁/n₁ + p̂₂q̂₂/n₂)</td></tr>
+<tr><td>"is there a difference" (two groups)</td><td>two-sample z test for p₁ − p₂</td><td>z = (p̂₁ − p̂₂)/√(p̂c(1−p̂c)(1/n₁ + 1/n₂))</td></tr>
+<tr><td>"how large a sample for margin of error ≤ …"</td><td>sample size</td><td>n ≥ (z*/ME)² p̂(1 − p̂); use p̂ = 0.5 if unknown</td></tr>
+<tr><td>"describe a Type I / II error"</td><td>errors in context</td><td>I: reject a true H₀; II: fail to reject a false H₀</td></tr>
+</table></div>
+<div class="tip">Every inference answer has 4 steps: <b>State</b> (parameter, hypotheses or confidence level) · <b>Plan</b> (name the procedure, check conditions) · <b>Do</b> (calculate) · <b>Conclude</b> (in context).</div>
+</section>
+
+<section class="box" id="ci" data-g="Learn the ideas" data-s="Confidence intervals"><h2>Confidence intervals: the idea</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">point estimate ± margin of error</div><div class="w">margin of error = critical value × standard error</div></div>
+<p><b>Interpret the interval:</b> "We are 95% confident that the interval from 0.42 to 0.51 captures the true proportion of <i>all students at this school</i> who <i>bike to school</i>."</p>
+<p><b>Interpret the confidence level:</b> "If we took many random samples of this size and built a 95% interval from each, about 95% of the intervals would capture the true proportion."</p>
+<div class="warn">"There is a 95% probability that p is in this interval." Once the interval is built, p is either in it or not. The 95% describes the <b>method</b>.</div>
+</div><div data-fig="cifig"></div></div>
+</section>
+
+<section class="box" id="oneci" data-g="Learn the ideas" data-s="One-proportion z interval"><h2>One-proportion z interval</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">p̂ ± z* √( p̂(1 − p̂) / n )</div><div class="w">z* = invNorm((1 + C)/2): 90% → 1.645, 95% → 1.960, 99% → 2.576</div></div>
+<p><b>Conditions:</b> <b>Random</b> (random sample or random assignment) · <b>10%</b> (n ≤ 10% of the population) · <b>Large Counts</b>: n p̂ ≥ 10 and n(1 − p̂) ≥ 10 (successes and failures).</p>
+<div class="ex"><b>Example.</b> 112 of 250 randomly selected students bike. p̂ = 0.448. Successes 112 ≥ 10, failures 138 ≥ 10; 250 ≤ 10% of 4,000 ✓.<br>SE = √(0.448·0.552/250) = 0.0315. 95%: 0.448 ± 1.96(0.0315) = 0.448 ± 0.0617 → <b>(0.386, 0.510)</b>.<br>We are 95% confident the interval from 0.386 to 0.510 captures the true proportion of all students at the school who bike.</div>
+</div><div>
+<h3 style="margin-top:0">Margin of error and sample size</h3>
+<ul><li>Higher confidence → wider interval.</li><li>Larger n → narrower interval (ME ∝ 1/√n).</li><li>ME covers only <b>sampling variability</b>, not bias.</li></ul>
+<div class="fbox"><div class="f">n ≥ (z*/ME)² · p̂(1 − p̂)</div><div class="w">use p̂ = 0.5 if no estimate (most conservative); always round <b>up</b></div></div>
+<div class="ex"><b>Example.</b> ME ≤ 0.03 at 95%, no estimate: n ≥ (1.96/0.03)²(0.25) = 1067.1 → <b>1068</b>.</div>
+<div class="tip">Does the interval contain a claimed value? Inside → plausible; outside → convincing evidence against it.</div>
+</div></div>
+</section>
+
+<section class="box" id="test" data-g="Learn the ideas" data-s="Significance tests"><h2>Significance tests for one proportion</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">H₀: p = p₀ &nbsp; Hₐ: p &gt; p₀, p &lt; p₀ or p ≠ p₀</div><div class="w">hypotheses are about the parameter p, never p̂; define p in context</div></div>
+<div class="fbox"><div class="f">z = (p̂ − p₀) / √( p₀(1 − p₀) / n )</div><div class="w">use p₀ in the SD and in Large Counts (np₀ ≥ 10, n(1 − p₀) ≥ 10)</div></div>
+<p><b>p-value:</b> the probability, assuming H₀ is true, of getting a sample proportion as extreme as (or more extreme than) the one observed, by chance.</p>
+<p><b>Decision:</b> p-value &lt; α → reject H₀: convincing evidence for Hₐ. p-value ≥ α → fail to reject H₀: not convincing evidence for Hₐ. Never "accept H₀".</p>
+</div><div>
+<div class="ex"><b>Example.</b> A company claims 90% of customers are satisfied. In a random sample of 200, 172 are satisfied (p̂ = 0.86). α = 0.05.<br>H₀: p = 0.90, Hₐ: p &lt; 0.90, p = true proportion of all customers who are satisfied.<br>Random ✓; 200 &lt; 10% of customers ✓; 200(0.9) = 180 ≥ 10, 200(0.1) = 20 ≥ 10 ✓.<br>z = (0.86 − 0.90)/√(0.9·0.1/200) = −1.886; p-value = P(Z &lt; −1.886) = <b>0.0297</b>.<br>0.0297 &lt; 0.05 → reject H₀. There is convincing evidence that fewer than 90% of all customers are satisfied.</div>
+<div data-fig="pvfig"></div>
+</div></div>
+</section>
+
+<section class="box" id="errors" data-g="Learn the ideas" data-s="Errors and power"><h2>Type I and Type II errors, and power</h2>
+<div class="tw"><table class="rules"><tr><th></th><th>H₀ true</th><th>H₀ false</th></tr>
+<tr><th>Reject H₀</th><td><b>Type I error</b> (probability α)</td><td>correct (probability = <b>power</b>)</td></tr>
+<tr><th>Fail to reject H₀</th><td>correct</td><td><b>Type II error</b> (probability β = 1 − power)</td></tr></table></div>
+<div class="grid2"><div>
+<div class="ex"><b>In context (customer example).</b> Type I: concluding fewer than 90% are satisfied when actually 90% are. Type II: not finding convincing evidence that fewer than 90% are satisfied when actually fewer are.</div>
+</div><div>
+<p><b>Power increases when:</b> sample size increases · α increases · the true value is farther from p₀. Increasing α lowers the chance of a Type II error but raises the chance of a Type I error.</p>
+<div class="warn">Describing an error without context or without the "actually" part.</div>
+</div></div>
+</section>
+
+<section class="box" id="two" data-g="Learn the ideas" data-s="Two proportions"><h2>Two proportions: interval and test</h2>
+<div class="grid2"><div>
+<div class="fbox"><div class="f">(p̂₁ − p̂₂) ± z* √( p̂₁(1−p̂₁)/n₁ + p̂₂(1−p̂₂)/n₂ )</div><div class="w">interval: unpooled; Large Counts with each p̂</div></div>
+<div class="fbox"><div class="f">z = (p̂₁ − p̂₂) / √( p̂c(1 − p̂c)(1/n₁ + 1/n₂) ), p̂c = (x₁ + x₂)/(n₁ + n₂)</div><div class="w">test of H₀: p₁ = p₂ uses the pooled proportion</div></div>
+</div><div>
+<div class="ex"><b>Example.</b> Reminder texts: 84 of 150 texted patients got flu shots (0.56) vs. 63 of 150 not texted (0.42). p̂c = 147/300 = 0.49.<br>z = 0.14/√(0.49·0.51·(2/150)) = 2.425; p-value (Hₐ: p₁ &gt; p₂) = <b>0.0077</b>. Convincing evidence (random assignment) that texts cause a higher vaccination rate for patients like these.</div>
+<div class="tip">If the interval for p₁ − p₂ contains 0, "no difference" is plausible.</div>
+</div></div>
+</section>
+
+<section class="box" id="ciex" data-g="Explore" data-s="Confidence interval simulator"><h2>What does 95% confidence mean? Build 100 intervals</h2>
+<div class="ctl"><label>True p<input type="range" id="iP" min="0.1" max="0.9" step="0.01" value="0.4"></label><label>n<input type="range" id="iN" min="20" max="500" step="10" value="100"></label><label>Confidence<select id="iC"><option>0.80</option><option>0.90</option><option selected>0.95</option><option>0.99</option></select></label><button class="b" id="iGo" type="button">Take 100 samples</button></div>
+<div class="grid2"><div class="fig" id="iFig"></div><div class="out" id="iOut"></div></div>
+</section>
+
+<section class="box" id="pvex" data-g="Explore" data-s="p-value picture"><h2>p-value picture</h2>
+<div class="ctl"><label>p₀<input type="number" id="vP0" value="0.5" step="0.01"></label><label>n<input type="number" id="vN" value="100"></label><label>p̂<input type="number" id="vPh" value="0.58" step="0.01"></label><label>Hₐ<select id="vA"><option value="gt">p &gt; p₀</option><option value="lt">p &lt; p₀</option><option value="ne">p ≠ p₀</option></select></label><label>α<select id="vAl"><option>0.01</option><option selected>0.05</option><option>0.10</option></select></label></div>
+<div class="grid2"><div class="fig" id="vFig"></div><div class="out" id="vOut"></div></div>
+</section>
+
+<section class="box" id="mistakes" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
+<ol><li>Hypotheses with p̂. → Always the parameter p.</li><li>Using p̂ in the test's SD. → Use p₀.</li><li>Large Counts with p₀ for an interval. → Intervals use p̂; tests use p₀.</li><li>"Accept H₀". → Fail to reject.</li><li>"p-value = probability H₀ is true". → It assumes H₀ is true.</li><li>Conclusion without context or without "convincing evidence".</li><li>Interpreting the confidence level as the probability for one interval.</li><li>Rounding the sample size down. → Always up.</li><li>Forgetting to pool in a two-proportion test.</li><li>Errors described without context.</li></ol>
+</section>
+
+<section class="box" id="formulas" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 6 formulas on one page</h2>
+<div class="tw"><table class="rules">
+<tr><th>Procedure</th><th>Statistic</th><th>Conditions</th></tr>
+<tr><td>1-prop z interval</td><td>p̂ ± z*√(p̂(1−p̂)/n)</td><td>random, 10%, np̂ ≥ 10 &amp; n(1−p̂) ≥ 10</td></tr>
+<tr><td>1-prop z test</td><td>z = (p̂ − p₀)/√(p₀(1−p₀)/n)</td><td>random, 10%, np₀ ≥ 10 &amp; n(1−p₀) ≥ 10</td></tr>
+<tr><td>2-prop z interval</td><td>(p̂₁ − p̂₂) ± z*√(p̂₁q̂₁/n₁ + p̂₂q̂₂/n₂)</td><td>both samples: random, 10%, large counts</td></tr>
+<tr><td>2-prop z test</td><td>z = (p̂₁ − p̂₂)/√(p̂c q̂c(1/n₁ + 1/n₂))</td><td>p̂c = (x₁ + x₂)/(n₁ + n₂); large counts with p̂c</td></tr>
+<tr><td>Critical values</td><td>z* = invNorm((1 + C)/2)</td><td>1.645 · 1.960 · 2.576</td></tr>
+<tr><td>Sample size</td><td>n ≥ (z*/ME)² p̂(1 − p̂)</td><td>p̂ = 0.5 if unknown; round up</td></tr>
+<tr><td>Errors</td><td>P(Type I) = α; power = 1 − P(Type II)</td><td></td></tr>
+</table></div>
+</section>
