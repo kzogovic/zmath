@@ -5,7 +5,7 @@ const L=G.ZL,{R,P,f,n,pct,Phi,invPhi,V}=L; const T=G.ZT=G.ZT||[];
 /* ===================== TWO-WAY TABLES & PROBABILITY RULES ===================== */
 function table2(){const c=P([["Grade","Senior","Junior","Plays a sport","Doesn't play"],["Class","AP","Regular","Has a job","No job"],["Group","Adult","Teen","Uses the app","Doesn't use it"]]);const a=R(15,45),b=R(30,70),c2=R(20,60),d=R(30,80);return{c,a,b,c2,d,N:a+b+c2+d,r1:a+b,r2:c2+d,k1:a+c2,k2:b+d};}
 const tvis=t=>V.table([["",t.c[3],t.c[4],"Total"],[t.c[1],t.a,t.b,t.r1],[t.c[2],t.c2,t.d,t.r2],["Total",t.k1,t.k2,t.N]]);
-T.push({id:"probrules",unit:"Unit 2",title:"Two-Way Tables & Probability Rules",
+T.push({id:"probrules",unit:"Unit 4",title:"Two-Way Tables & Probability Rules",
 why:"FRQs ask for P(A or B), conditional probabilities from a table, and whether two events are independent or mutually exclusive, with justification.",
 terms:[["Complement","P(not A) = 1 − P(A)."],["Addition rule","P(A or B) = P(A) + P(B) − P(A and B)."],["Conditional probability","P(A | B) = P(A and B)/P(B): only look at the B row or column."],["Independent","Knowing B does not change the probability of A: P(A | B) = P(A), or P(A and B) = P(A)·P(B)."],["Mutually exclusive","Can't happen together: P(A and B) = 0."],["Simpson's paradox","A trend in every group reverses when the groups are combined, because of a lurking variable."]],
 method:["\"Given\" tells you which row or column to restrict to: that total is the denominator.","\"Or\": add, then subtract the overlap so it is counted once.","Independence: compare P(A | B) with P(A) using numbers; say equal → independent, not equal → not independent.","Mutually exclusive events with nonzero probabilities are NEVER independent."],
@@ -22,7 +22,7 @@ a:()=>{if(R(0,1)){const pa=P([0.3,0.4,0.5]),pb=P([0.4,0.5,0.6]),indep=R(0,1),pab
 }});
 
 /* ===================== TREE DIAGRAMS & CONDITIONAL PROBABILITY ===================== */
-T.push({id:"tree",unit:"Unit 2",title:"Tree Diagrams & Conditional Probability",
+T.push({id:"tree",unit:"Unit 4",title:"Tree Diagrams & Conditional Probability",
 why:"Medical tests, quality control, and \"given that\" questions are classic Q4 parts.",
 terms:[["Tree diagram","First branches: the first event; second branches: CONDITIONAL probabilities given the first branch."],["Multiplication rule","P(A and B) = P(A)·P(B | A): multiply along a branch."],["Total probability","Add the branches that end in the event."],["Reverse conditional","P(A | B) = P(A and B)/P(B)."],["False positive","A positive test for someone who does not have the condition."]],
 method:["Draw the tree with the given probabilities; complements make each set of branches add to 1.","Multiply along branches.","P(event) = sum of the branches that end in it.","P(first | second) = (the one branch) ÷ (sum of branches with the second event)."],
@@ -40,7 +40,7 @@ a:()=>{const pr=R(1,5)/100,se=R(90,98)/100,fp=R(5,15)/100;const tp=pr*se,fpp=(1-
 /* ===================== DISCRETE RANDOM VARIABLES ===================== */
 function rvDist(){const vals=P([[0,1,5],[0,2,10],[0,1,3,8],[-2,0,4]]);let ps=vals.map(()=>R(1,6));const s=ps.reduce((a,b)=>a+b,0);ps=ps.map(x=>Math.round(x/s*20)/20);ps[0]=+(1-ps.slice(1).reduce((a,b)=>a+b,0)).toFixed(2);if(ps[0]<=0){ps=vals.map(()=>+(1/vals.length).toFixed(2));ps[0]=+(1-ps.slice(1).reduce((a,b)=>a+b,0)).toFixed(2);}const mu=vals.reduce((a,v,i)=>a+v*ps[i],0),va=vals.reduce((a,v,i)=>a+(v-mu)**2*ps[i],0);return{vals,ps,mu,sd:Math.sqrt(va),va};}
 const dvis=d=>V.table([["x ($)",...d.vals],["P(x)",...d.ps]]);
-T.push({id:"randomvar",unit:"Unit 2",title:"Discrete Random Variables: Expected Value & SD",
+T.push({id:"randomvar",unit:"Unit 4",title:"Discrete Random Variables: Expected Value & SD",
 why:"Games, profits, and insurance problems ask for the mean (expected value) and SD of a random variable, interpreted in context.",
 terms:[["Random variable","A numerical outcome of a chance process."],["Expected value μ_X","Σ x·P(x): the long-run average over many repetitions."],["Variance and SD","σ² = Σ (x − μ)²·P(x); σ = √σ²: typical distance of outcomes from the mean."],["Fair game","Expected net gain = 0."]],
 method:["Check the probabilities add to 1.","E(X): multiply each value by its probability and add.","SD: square each deviation from μ, multiply by its probability, add, take the square root (or 1-Var Stats L1, L2).","Interpret E(X) as a long-run average: \"over many games, the average...\"."],
@@ -55,7 +55,7 @@ a:()=>{const d=rvDist(),cost=Math.ceil(d.mu)+R(0,1);return{q:`A game pays X doll
 }});
 
 /* ===================== BINOMIAL ===================== */
-T.push({id:"binomial",unit:"Unit 2",title:"Binomial Distribution",
+T.push({id:"binomial",unit:"Unit 4",title:"Binomial Distribution",
 why:"Counting successes in a fixed number of independent trials is tested every year: check BINS, then calculate with labeled work.",
 terms:[["BINS","Binary outcomes, Independent trials, Number of trials fixed, Same probability of success."],["X ~ B(n, p)","Number of successes in n trials."],["P(X = k)","C(n, k)pᵏ(1 − p)ⁿ⁻ᵏ = binompdf(n, p, k)."],["P(X ≤ k)","binomcdf(n, p, k). P(X ≥ k) = 1 − P(X ≤ k − 1)."],["Mean & SD","μ = np, σ = √(np(1 − p))."]],
 method:["Define X in context and check BINS.","Write the distribution and event: \"X ~ B(10, 0.2), P(X ≥ 3)\".","Use the complement for \"at least\".","Interpret the mean as a long-run average number of successes."],
@@ -70,7 +70,7 @@ a:()=>{const p=P([0.03,0.05,0.08,0.1]),th=P([0.8,0.9,0.95]);let k=1;while(1-Math
 }});
 
 /* ===================== SIMULATION & LAW OF LARGE NUMBERS ===================== */
-T.push({id:"simulation",unit:"Unit 2",title:"Simulation & the Law of Large Numbers",
+T.push({id:"simulation",unit:"Unit 4",title:"Simulation & the Law of Large Numbers",
 why:"You may need to describe one trial of a simulation clearly enough for someone else to carry out, and explain the law of large numbers.",
 terms:[["Simulation","Imitating a chance process with random numbers to estimate a probability."],["Trial","One repetition of the process."],["Law of large numbers","Over many trials, the proportion of times an event happens gets close to its true probability."],["Gambler's fallacy","Believing past results change future independent outcomes (\"I'm due\")."]],
 method:["Assign numbers to outcomes so the probabilities match (e.g., 1–3 = black, 4–8 = red).","Describe one trial: what you generate, whether repeats are skipped (without replacement), what you record.","Repeat many times; estimate = proportion of trials where the event happened."],
@@ -85,7 +85,7 @@ a:()=>({q:"A player says, \"I lost five games in a row, so I'm due for a win.\" 
 }});
 
 /* ===================== SAMPLING DISTRIBUTIONS ===================== */
-T.push({id:"sampdist",unit:"Units 2–3",title:"Sampling Distributions of p̂ and x̄",
+T.push({id:"sampdist",unit:"Unit 5",title:"Sampling Distributions of p̂ and x̄",
 why:"Describing a sampling distribution (shape, center, variability) and finding probabilities about p̂ or x̄ connects probability to inference.",
 terms:[["Sampling distribution","The distribution of a statistic over all possible samples of size n."],["Center","μ_p̂ = p; μ_x̄ = μ (unbiased)."],["Variability","σ_p̂ = √(p(1 − p)/n); σ_x̄ = σ/√n (10% condition)."],["Shape","p̂: approximately normal if np ≥ 10 and n(1 − p) ≥ 10. x̄: normal if the population is normal, or approx. normal if n ≥ 30 (CLT)."]],
 method:["Center: the parameter.","Variability: the formula above, with numbers.","Shape: check large counts (p̂) or population shape / CLT (x̄), with numbers.","Probability: z = (statistic − mean)/SD of the sampling distribution."],

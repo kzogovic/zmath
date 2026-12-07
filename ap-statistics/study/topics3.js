@@ -5,7 +5,7 @@ const zs={0.9:1.645,0.95:1.96,0.99:2.576};
 const CTXP=[["households in the city that recycle","households","recycle"],["students at the school who have a part-time job","students","have a part-time job"],["voters in the county who support the new park","voters","support the park"],["spins of the wheel that pay $5","spins","pay $5"]];
 
 /* ===================== CONFIDENCE INTERVAL FOR p ===================== */
-T.push({id:"ciprop",unit:"Unit 3",title:"Confidence Intervals for a Proportion",
+T.push({id:"ciprop",unit:"Unit 6",title:"Confidence Intervals for a Proportion",
 why:"Construct, interpret, and USE an interval (is a claimed value plausible?). Each step is a scoring point.",
 terms:[["One-sample z interval for p","p̂ ± z*√(p̂(1 − p̂)/n)."],["Margin of error","z*·SE: how far the estimate is likely to be from p."],["Confidence level","In many random samples, about C% of the intervals would capture the true p."],["Conditions","Random; 10% (n ≤ 0.10N); large counts with p̂: np̂ ≥ 10 and n(1 − p̂) ≥ 10."]],
 method:["<b>Name</b> the procedure: one-sample z interval for p.","<b>Check</b> conditions with numbers (use p̂ for large counts in an interval).","<b>Calculate</b>: show p̂ ± z*·SE with numbers.","<b>Interpret</b>: \"We are 95% confident that the interval from __ to __ captures the true proportion of all [population] who [variable].\"","<b>Use</b> it: a claimed value inside → plausible; outside → convincing evidence against it."],
@@ -20,7 +20,7 @@ a:()=>{const p0=P([0.5,0.6,0.7,0.25]),nn=P([200,300,400]),x=Math.round(nn*(p0+P(
 }});
 
 /* ===================== SIGNIFICANCE TESTS FOR PROPORTIONS ===================== */
-T.push({id:"testprop",unit:"Unit 3",title:"Significance Tests for Proportions (one and two samples)",
+T.push({id:"testprop",unit:"Unit 6",title:"Significance Tests for Proportions (one and two samples)",
 why:"Q3 is an inference question. Each part of the test (hypotheses, conditions, calculation, p-value interpretation, conclusion) is a separate point.",
 terms:[["Null hypothesis H₀","No difference or no change: p = p₀, or p₁ − p₂ = 0."],["Alternative Hₐ","What we look for evidence of: <, >, or ≠."],["Test statistic","z = (p̂ − p₀)/√(p₀(1 − p₀)/n). Two samples: z = (p̂₁ − p̂₂)/√(p̂_c(1 − p̂_c)(1/n₁ + 1/n₂)) with the pooled p̂_c."],["p-value","Assuming H₀ is true, the probability of getting a statistic at least as extreme as the one observed, by chance."],["Conclusion","p-value < α → reject H₀: convincing evidence for Hₐ. Otherwise fail to reject: not convincing evidence."]],
 method:["Hypotheses with PARAMETERS (p, not p̂) and define them in context with \"all\".","Conditions: Random; 10%; large counts using p₀ (one sample) or the pooled p̂_c (two samples).","Calculate z and the p-value; show the formula with numbers.","Interpret the p-value: \"Assuming H₀ is true, there is a __ probability of getting a sample proportion as low as __ or lower by chance.\"","Conclude in context and NEVER \"accept H₀\"."],
@@ -36,7 +36,7 @@ a:()=>{const n1=P([200,300,500]),n2=n1,p1=R(50,65)/100,p2=p1-R(2,8)/100,x1=Math.
 
 /* ===================== ERRORS & POWER ===================== */
 const ERRS=[["H₀: p = 0.70 (70% of households recycle); Hₐ: p < 0.70","the newspaper concludes fewer than 70% recycle when actually 70% do","the newspaper concludes there is not convincing evidence that fewer than 70% recycle when actually fewer do"],["H₀: Method A and B give the same mean typing speed; Hₐ: A is faster","the school switches to Method A believing it is faster when it is not","the school keeps Method B, missing that A really is faster"],["H₀: the new drug is no better; Hₐ: the drug is better","doctors adopt a drug that does not actually help","an effective drug is not adopted"]];
-T.push({id:"errors",unit:"Unit 3",title:"Type I & Type II Errors, α, and Power",
+T.push({id:"errors",unit:"Unit 6",title:"Type I & Type II Errors, α, and Power",
 why:"After a test, FRQs ask which error is possible, what it means in context, its consequence, and how to increase power.",
 terms:[["Type I error","Rejecting H₀ when H₀ is true (a false alarm). P(Type I) = α."],["Type II error","Failing to reject H₀ when Hₐ is true (a missed effect)."],["Power","P(rejecting H₀ when Hₐ is true) = 1 − P(Type II)."],["Increase power","Larger n, larger α, bigger true effect, less variability."]],
 method:["Rejected H₀ → only a Type I error is possible. Failed to reject → only Type II.","Describe the error in context: what you concluded vs. what is actually true.","Smaller α → fewer Type I errors but less power (more Type II errors)."],
@@ -52,7 +52,7 @@ a:()=>({q:P(["A clinic will repeat a study next year. Describe two changes that 
 
 /* ===================== CHOOSING A PROCEDURE ===================== */
 const PROCS=[["A random sample of 400 households: does the proportion that recycle differ from 0.70?","one-sample z test for a proportion p"],["Estimate the proportion of all spins that pay $5 from 100 spins.","one-sample z interval for a proportion p"],["Patients randomly assigned to reminders or none; compare the proportions who get a flu shot.","two-sample z test for p₁ − p₂"],["Estimate the mean weight of all cables made today from a random sample of 25.","one-sample t interval for μ"],["Students randomly assigned to typing Method A or B; compare mean typing speeds.","two-sample t test for μ₁ − μ₂"],["Each volunteer sleeps one week with the app and one week without; compare minutes of sleep.","paired t test for μ_diff (one-sample t on the differences)"],["Estimate the difference in the proportions of seniors and juniors who have jobs, using random samples from each grade.","two-sample z interval for p₁ − p₂"]];
-T.push({id:"choose",unit:"Units 3–4",title:"Choosing the Right Inference Procedure",
+T.push({id:"choose",unit:"Units 6–7",title:"Choosing the Right Inference Procedure",
 why:"\"Identify the appropriate inference procedure\" is its own point. The full name is required.",
 terms:[["Categorical response","Proportions → z procedures."],["Quantitative response","Means → t procedures (σ unknown)."],["One sample vs two samples vs paired","Two independent groups → two-sample. Two measurements on the same individual (or matched pairs) → paired t on the differences."],["Interval vs test","Estimate → interval. Is there evidence that / claim → test."]],
 method:["1. Response categorical (proportion) or quantitative (mean)?","2. How many samples or groups? Are the data paired?","3. Estimate (interval) or evidence for a claim (test)?","4. Write the full name, e.g., \"two-sample t test for a difference in means μ_A − μ_B\"."],
@@ -67,7 +67,7 @@ a:()=>{const a=L.SH(PROCS).slice(0,3);return{q:"Identify the procedure for each 
 }});
 
 /* ===================== t PROCEDURES ===================== */
-T.push({id:"tproc",unit:"Unit 4",title:"Inference for Means: t Intervals & t Tests",
+T.push({id:"tproc",unit:"Unit 7",title:"Inference for Means: t Intervals & t Tests",
 why:"Means questions use t procedures: one-sample, paired, and two-sample. You must know why s (not σ) is used and the normal/large sample condition.",
 terms:[["One-sample t interval","x̄ ± t*·s/√n, df = n − 1."],["One-sample t test","t = (x̄ − μ₀)/(s/√n)."],["Paired t","One-sample t procedure on the differences; parameter μ_diff."],["Two-sample t","t = (x̄₁ − x̄₂)/√(s₁²/n₁ + s₂²/n₂); df from the calculator (or the smaller n − 1)."],["Normal/large sample","n ≥ 30, or the population is normal, or the sample data show no strong skew or outliers."],["Why t, not z","σ is unknown, so we estimate it with s; t has heavier tails to account for that."]],
 method:["Name the procedure and parameter.","Conditions: Random; 10%; Normal/large sample (with the graph or n ≥ 30).","Calculate with the formula and numbers; give df.","Interpret / conclude in context about the population MEAN."],
@@ -83,7 +83,7 @@ a:()=>{const n1=30,n2=30,m1=+(R(44,50)+R(0,9)/10).toFixed(1),m2=+(m1-R(2,6)).toF
 
 /* ===================== REGRESSION ===================== */
 function regData(){const a=R(40,60),b=R(3,7),N=12;const pts=[];for(let i=0;i<N;i++){const x=R(1,9)+R(0,9)/10;pts.push([+x.toFixed(1),+(a+b*x+R(-8,8)).toFixed(0)]);}const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),mx=L.mean(xs),my=L.mean(ys),sx=L.sd(xs),sy=L.sd(ys);let r=0;for(let i=0;i<N;i++)r+=(xs[i]-mx)/sx*(ys[i]-my)/sy;r/=N-1;const B=r*sy/sx,A=my-B*mx;const res=pts.map(p=>p[1]-(A+B*p[0]));const s=Math.sqrt(res.reduce((t,e)=>t+e*e,0)/(N-2));return{pts,r,B,A,s};}
-T.push({id:"regression",unit:"Unit 5",title:"Scatterplots, Correlation & the Regression Line",
+T.push({id:"regression",unit:"Unit 2",title:"Scatterplots, Correlation & the Regression Line",
 why:"Q2 asks you to describe an association and interpret the slope, intercept, r², and s in context.",
 terms:[["Describe an association","Direction, form, strength, unusual features, in context."],["Correlation r","Strength and direction of a LINEAR relationship; −1 ≤ r ≤ 1; no units."],["LSRL ŷ = a + bx","b = r·s_y/s_x; the line passes through (x̄, ȳ)."],["Slope","Predicted change in y for each 1-unit increase in x."],["r²","Percent of the variation in y explained by the linear relationship with x."],["s","Typical size of a residual (prediction error)."],["Regression to the mean","Because |r| < 1, predicted y is fewer SDs from ȳ than x is from x̄."]],
 method:["Slope: \"For each additional [x unit], the <b>predicted</b> [y] increases/decreases by [b].\"","Intercept: \"When x = 0, the predicted y is a\"; say whether x = 0 makes sense.","r²: \"About __% of the variation in [y] is explained by the linear relationship with [x].\"","s: \"Actual [y] values typically differ from the predicted values by about [s].\""],
@@ -98,7 +98,7 @@ a:()=>{const d=regData(),r2=d.r*d.r;const z=P([1,1.5,2]);return{q:`For these dat
 }});
 
 /* ===================== RESIDUALS & EXTRAPOLATION ===================== */
-T.push({id:"residuals",unit:"Unit 5",title:"Residuals, Residual Plots & Extrapolation",
+T.push({id:"residuals",unit:"Unit 2",title:"Residuals, Residual Plots & Extrapolation",
 why:"FRQs ask for a residual and its meaning, whether a linear model is appropriate (from the residual plot), and why a prediction is risky.",
 terms:[["Residual","Actual − predicted = y − ŷ. Positive → above the line (underpredicted)."],["Residual plot","Residuals vs x. Random scatter → linear model appropriate; curve → not linear; fan → unequal variability."],["Extrapolation","Predicting outside the range of x values in the data: unreliable."],["Influential point","Removing it changes the slope or r a lot (often an extreme x)."]],
 method:["Residual: compute ŷ first, then y − ŷ, then interpret: \"__ points higher than predicted\".","Appropriateness: look for a pattern in the residual plot; never judge from r alone.","Extrapolation: compare with the range of x in the data."],
