@@ -47,7 +47,7 @@ function venn(o){
 function tree(o){
   const y0=22, nodes={r:[16,120+y0-10], A:[175,62+y0], N:[175,172+y0]};
   const leaves=[[355,26+y0],[355,92+y0],[355,146+y0],[355,212+y0]];
-  const ln=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--soft);stroke-width:2"/>`;
+  const ln=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:#555;stroke-width:1.4"/>`;
   const tx=(x,y,v,anc="start",w=700,col="")=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-size="15" font-weight="${w}"${col?` style="fill:${col}"`:""}>${v}</text>`;
   const r=nodes.r;
   let s=`<svg viewBox="0 0 560 ${250+y0-10}" role="img" aria-label="Tree diagram">`;

@@ -1,96 +1,93 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Probability study lab · Unit 4 · Z-AP Statistics</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--acc:#b03a2e;--ok:light-dark(#1f8a4c,#4fd08a);--bad:#d9473a;--amb:#f0a020;--fs:17px;
---ca:light-dark(#f3a58f,#a8442a);--cb:light-dark(#8fd3bf,#1f7a60);--cab:light-dark(#c98ad8,#7a3d8c);--cn:light-dark(#c3cde0,#3b465e);--hl:light-dark(#ffe3dc,#4a1f18);--den:light-dark(#e2f0ff,#1b2f4a)}
+:root{color-scheme:light;--bg:#faf8f4;--ink:#111;--soft:#555;--card:#fff;--line:#cfcac0;--acc:#b03a2e;--ok:#1f6b3e;--bad:#b03a2e;--amb:#b07d10;--fs:18px;
+--ca:#f2b8a8;--cb:#a9d8c6;--cab:#c9a3d6;--cn:#e3ded3;--hl:#fbe1da;--den:#e6eef9}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+body{margin:0;background:#fff;color:var(--ink);font:var(--fs)/1.5 'EB Garamond',Georgia,'Times New Roman',serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:'EB Garamond',Georgia,serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 max(4vw,14px)}
-.hero{background:var(--acc);color:#fff;padding:16px 0 22px}
-.hero .back{color:#fff;font-weight:800;font-size:15px}
-.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 4px}
-.hero p{margin:0;max-width:78ch}
-.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:7px 0}
-.nav .wrap{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
-.nav a{white-space:nowrap;flex:none;font:800 14px Nunito,sans-serif;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.hero{padding:26px 0 14px;border-bottom:3px solid var(--acc)}
+.hero .back{color:var(--acc);font-weight:600;font-size:16px;text-decoration:none}
+.hero .back:hover{text-decoration:underline}
+.hero .kick{text-transform:uppercase;letter-spacing:.3em;font-size:13px;color:var(--acc);margin:14px 0 2px}
+.hero h1{font-size:clamp(30px,4.4vw,44px);color:var(--acc);margin:0 0 6px}
+.hero p{margin:0;max-width:80ch;font-style:italic;color:#333}
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:6px 0}
+.nav .wrap{display:flex;flex-wrap:nowrap;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.nav a{white-space:nowrap;flex:none;font-size:15.5px;font-weight:600;text-decoration:none;color:var(--acc);border:1px solid transparent;padding:1px 8px}
 .nav a:hover{border-color:var(--acc)}
-.nav a.hot{background:var(--acc);border-color:var(--acc);color:#fff}
+.nav a.hot{border-color:var(--acc)}
 .nav .sz{margin-left:auto;display:flex;gap:4px;flex:none}
-.nav .sz button{font:800 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:38px;min-height:32px;cursor:pointer}
-.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0;scroll-margin-top:58px}
-.box>h2{font-size:clamp(23px,3.3vw,31px);margin-bottom:4px}
-.box>h2 .num{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--acc);color:#fff;font-size:.75em;vertical-align:.12em;margin-right:6px}
-.lead{color:var(--soft);margin:0 0 10px}
-h3{font-size:21px;margin:16px 0 4px;color:var(--acc)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;align-items:start}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.fbox{border:2px solid var(--acc);border-radius:14px;padding:8px 14px;margin:10px 0;background:light-dark(#fff6f4,#261a19)}
-.fbox .f{font:800 clamp(17px,2.3vw,21px) Nunito,sans-serif;margin:2px 0}
-.fbox .w{color:var(--soft);font-size:15.5px}
-.tip{background:light-dark(#fff8e1,#2e2814);border:2px solid light-dark(#f0d78a,#6b5a1c);border-radius:12px;padding:8px 12px;margin:10px 0}
-.tip::before{content:"Tip: ";font-weight:800}
-.warn{background:light-dark(#fdecea,#3a1d1b);border:2px solid light-dark(#f2b8b0,#7a3029);border-radius:12px;padding:8px 12px;margin:10px 0}
-.warn::before{content:"Common mistake: ";font-weight:800}
-.ex{border-left:5px solid var(--acc);background:var(--bg);border-radius:0 12px 12px 0;padding:8px 14px;margin:10px 0}
+.nav .sz button{font:600 15px 'EB Garamond',serif;border:1px solid var(--line);background:#fff;color:var(--ink);min-width:36px;min-height:30px;cursor:pointer}
+.box{background:#fff;border-top:1px solid var(--ink);padding:18px 0 8px;margin:22px 0;scroll-margin-top:52px}
+.box>h2{font-size:clamp(25px,3.3vw,32px);margin-bottom:4px}
+.box>h2 .num{color:var(--acc);margin-right:8px;font-weight:800}
+.box>h2 .num::after{content:"."}
+.lead{color:var(--soft);font-style:italic;margin:0 0 10px}
+h3{font-size:22px;margin:18px 0 4px;color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.fbox{border-left:3px solid var(--acc);padding:4px 12px;margin:10px 0;background:var(--bg)}
+.fbox .f{font-weight:600;font-size:clamp(18px,2.3vw,21px);margin:2px 0}
+.fbox .w{color:var(--soft);font-style:italic;font-size:16px}
+.tip,.warn{border:1px solid var(--line);padding:8px 12px;margin:10px 0;background:var(--bg)}
+.tip::before{content:"Tip. ";font-weight:800;color:var(--ok)}
+.warn::before{content:"Common mistake. ";font-weight:800;color:var(--acc)}
+.ex{border:1px solid var(--line);padding:8px 14px;margin:10px 0}
 .ex>b:first-child{color:var(--acc)}
-.fig{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:6px;margin:6px 0}
+.fig{background:#fff;border:1px solid var(--line);padding:6px;margin:6px 0}
 .fig svg{display:block;width:100%;height:auto}
-.cap{font-size:14.5px;color:var(--soft);text-align:center;margin:2px 0 0}
-table.t{border-collapse:collapse;margin:8px 0;font-size:16px;max-width:100%}
+.cap{font-size:15.5px;font-style:italic;color:var(--soft);text-align:center;margin:2px 0 0}
+table.t{border-collapse:collapse;margin:8px 0;font-size:17px;max-width:100%}
 .tw{overflow-x:auto}
-table.t td,table.t th{border:1.5px solid var(--line);padding:4px 12px;text-align:center}
-table.t th{background:var(--bg)}
+table.t td,table.t th{border:1px solid #999;padding:3px 12px;text-align:center}
+table.t th{background:var(--bg);font-weight:600}
 table.t td.hl{background:var(--hl);font-weight:800}
-table.t td.den,table.t th.den{outline:3px solid #2f6fd0;outline-offset:-3px}
-table.t td.hl.den{background:var(--hl)}
-table.rules{border-collapse:collapse;width:100%;font-size:15.5px}
-table.rules td,table.rules th{border:1.5px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.t td.den,table.t th.den{outline:2.5px solid #2b5c9e;outline-offset:-3px}
+table.rules{border-collapse:collapse;width:100%;font-size:17px}
+table.rules td,table.rules th{border:1px solid #bbb;padding:5px 10px;text-align:left;vertical-align:top}
 table.rules th{background:var(--bg)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:6px 0}
-.ctl label{display:flex;flex-direction:column;font-size:15px;min-width:150px;flex:1}
+.ctl label{display:flex;flex-direction:column;font-size:16px;min-width:150px;flex:1}
 .ctl input[type=range]{accent-color:var(--acc);height:28px}
-.ctl input[type=number],.ans-in,select{font:700 16px Nunito,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
-button.b{font:800 15px Nunito,sans-serif;min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
-button.b.ghost{background:transparent;color:inherit;border-color:var(--line)}
-button.q{font:800 14px Nunito,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;margin:2px}
-button.q.on{background:var(--acc);border-color:var(--acc);color:#fff}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
-.out{font-size:16px;margin:6px 0;background:var(--bg);border-radius:10px;padding:8px 12px}
+.ctl input[type=number],.ans-in,select{font:500 17px 'EB Garamond',serif;min-height:36px;border:1px solid #999;background:#fff;color:var(--ink);padding:0 8px}
+button.b{font:600 17px 'EB Garamond',serif;min-height:38px;padding:0 16px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.b.ghost{background:#fff;color:var(--acc)}
+button.b:hover{filter:brightness(.92)}
+button.q{font:600 16px 'EB Garamond',serif;border:1px solid var(--acc);background:#fff;color:var(--acc);padding:2px 10px;cursor:pointer;margin:2px}
+button.q.on{background:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.out{font-size:17px;margin:6px 0;border:1px solid var(--line);background:var(--bg);padding:8px 12px}
 .verdict{font-weight:800}.verdict.y{color:var(--ok)}.verdict.n{color:var(--bad)}
-details.more{border:2px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card)}
-details.more>summary{cursor:pointer;padding:6px 12px;font-weight:800;color:var(--acc)}
-details.more>div{padding:0 12px 10px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;margin:4px 0}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin:4px 0}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px}
-.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
-/* practice */
-.gen{border:2px solid var(--acc);border-radius:16px;padding:12px 14px;margin:12px 0;background:var(--card)}
-.gen h4{font-size:20px;margin:0 0 6px}
-.gen .tag{display:inline-block;font:800 12px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--acc);color:#fff;border-radius:999px;padding:1px 9px;margin-right:6px;vertical-align:3px}
-.part{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;border-top:1.5px dashed var(--line);padding:8px 0}
-.part .pq{font-size:16.5px}
+.fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.gen{border:1px solid var(--ink);border-left:6px solid var(--acc);padding:12px 16px;margin:14px 0;background:#fff}
+.gen h4{font-size:21px;margin:0 0 6px}
+.gen .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--acc);color:var(--acc);padding:0 6px;margin-right:8px;vertical-align:3px}
+.part{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;border-top:1px dotted #bbb;padding:7px 0}
+.part .pq{font-size:18px}
 .part .pin{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.ans-in{width:120px}
+.ans-in{width:130px}
 .mark{font-weight:800;min-width:24px;text-align:center}
 .mark.y{color:var(--ok)}.mark.n{color:var(--bad)}
-.sol{grid-column:1/-1;background:light-dark(#eaf7ef,#183326);border:2px solid var(--ok);border-radius:12px;padding:8px 12px;font-size:15.5px}
-.score{font:800 18px Nunito,sans-serif;margin:6px 0}
+.sol{grid-column:1/-1;border-left:3px solid var(--ok);background:#f2f8f4;padding:6px 12px;font-size:17px}
+.score{font-weight:600;font-size:18px;margin:6px 0}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.how{font-size:15px;color:var(--soft)}
-.toTop{position:fixed;right:14px;bottom:14px;z-index:30;font:800 15px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
-footer{text-align:center;color:var(--soft);font-size:14px;padding:20px 0 70px}
-svg text{font-family:Nunito,sans-serif;fill:var(--ink)}
-svg .rg{stroke:var(--ink);stroke-width:1.5;fill:none}
+.how{font-style:italic;color:var(--soft)}
+.toTop{position:fixed;right:14px;bottom:14px;z-index:30;font:600 16px 'EB Garamond',serif;border:1px solid var(--acc);background:#fff;color:var(--acc);padding:6px 12px;cursor:pointer}
+footer{text-align:center;font-style:italic;color:#444;font-size:15px;padding:16px 0 70px;border-top:3px double #111;max-width:860px;margin:20px auto 0}
+svg text{font-family:'EB Garamond',Georgia,serif;fill:#111}
+svg .rg{stroke:#111;stroke-width:1.3;fill:none}
 @media (max-width:600px){.part{grid-template-columns:1fr}.part .pin{justify-content:flex-start}}
-@media print{.nav,.toTop,.ctl,.bar,button{display:none!important}.box{break-inside:avoid;border:1px solid #999}.hero{background:#fff;color:#000}.hero .back{display:none}}
+@media print{.nav,.toTop,.ctl,.bar,button{display:none!important}.box{break-inside:avoid}}
 </style></head><body>
 <header class="hero" id="top"><div class="wrap"><a class="back" href="../">← AP Statistics</a> · <a class="back" href="../frqs-probability/">FRQs 1–15</a>
-<h1>Probability study lab: learn it, see it, test yourself</h1>
+<p class="kick">Chapter IV · Unit 4</p><h1>Probability study lab: learn it, see it, test yourself</h1>
 <p>Everything in Unit 4 in one place: "and", "or", "not", "given", mutually exclusive vs. independent, two-way tables, Venn diagrams, tree diagrams, at least one, with and without replacement, random variables, binomial and geometric. Every rule has a formula, a picture, a worked example and practice problems that change every time you click.</p></div></header>
 <nav class="nav"><div class="wrap">
 <a href="#map">Which rule?</a><a href="#notation">Symbols</a><a href="#basics">Basics</a><a href="#venn">And / Or</a><a href="#me">Mutually exclusive</a><a href="#table">Two-way tables</a><a href="#cond">Conditional</a><a href="#indep">Independence</a><a href="#mult">Multiplication</a><a href="#tree">Trees</a><a href="#atleast">At least one</a><a href="#rv">Random variables</a><a href="#binom">Binomial &amp; geometric</a><a href="#mistakes">Mistakes</a><a href="#formulas">All formulas</a><a class="hot" href="#practice">Practice generator</a><a class="hot" href="#test">Self-test</a>
@@ -341,9 +338,9 @@ svg .rg{stroke:var(--ink);stroke-width:1.5;fill:none}
 </main>
 <button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
 <footer>Created and maintained by Zogovic · AP Statistics Unit 4. Practice problems are generated in your browser and change every time.</footer>
-<script src="lab.js?v=1"></script>
+<script src="lab.js?v=2"></script>
 <script>
-let s=17;try{s=+localStorage.getItem('zfs')||17}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
+let s=18;try{s=+localStorage.getItem('zfs')||18}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
 document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
 </script>
 </body></html>

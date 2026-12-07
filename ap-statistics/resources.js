@@ -127,6 +127,25 @@ RESOURCES.newfrq = {
     {title:"Up to Unit 3 · Set 2: FRQs 7–12", fold:"closed", items:[
       {t:"AP Statistics Practice FRQs (Set 2): FRQs 7–12", by:"Units 1 and 2, then later units", u:"https://claude.ai/artifact/8iWeyMwqLFvnWK7ptmxSsc", p:"set 2", d:"Six more practice FRQs, starting with Units 1 and 2 and adding later units, with full solutions."}
     ]},
+    {title:"Probability study lab · Learn it, see it, test yourself", note:"New (12/7/26) · Start here for Unit 4", tone:"red", fold:"closed", items:[
+      {t:"Open the whole Probability study lab", by:"Lessons, diagrams, formulas, explorers, generator and self-test on one page", u:"probability-lab/", p:"page", d:"Start here. Every Unit 4 probability rule with a formula, a picture, a worked example and practice that changes every time."},
+      {t:"Which rule do I use?", by:"Key words in the question → the right rule", u:"probability-lab/#map", p:"lesson", d:"Not, and, or, given, independent, mutually exclusive, at least one, without replacement, expected value, binomial, geometric."},
+      {t:"Symbols and the complement", by:"P(A), Aᶜ, A ∩ B, A ∪ B, A | B · 1 − P(A)", u:"probability-lab/#notation", p:"lesson", d:"What each symbol means, the basic rules, the complement rule and the law of large numbers."},
+      {t:"And, or, not: Venn diagrams", by:"Addition rule with six shaded diagrams and a Venn calculator", u:"probability-lab/#venn", p:"interactive", d:"Type P(A), P(B) and P(A and B); the diagram fills every region and lists every probability."},
+      {t:"Mutually exclusive vs. independent", by:"Definitions, tests and a side-by-side comparison", u:"probability-lab/#me", p:"lesson", d:"Why mutually exclusive events (with positive probabilities) are always dependent."},
+      {t:"Two-way tables", by:"Joint, marginal and conditional: click a question to see numerator and denominator", u:"probability-lab/#table", p:"interactive", d:"Uses the senior / plays-a-sport table from class. The given decides the denominator."},
+      {t:"Conditional probability", by:"P(A | B) = P(A and B) / P(B)", u:"probability-lab/#cond", p:"lesson", d:"“Given” shrinks the world to B. Worked examples and the most common mix-up."},
+      {t:"Independence", by:"Three tests, why the product rule works, an area model you can drag", u:"probability-lab/#indep", p:"interactive", d:"Move the sliders to see when the shading lines up and the events become independent. Includes a write-up template."},
+      {t:"Multiplication rule", by:"With and without replacement, with a tree", u:"probability-lab/#mult", p:"lesson", d:"P(A and B) = P(A)·P(B | A); the 10% condition."},
+      {t:"Tree diagrams and reverse conditional", by:"Bayes from a tree; medical-test explorer with 10,000 people", u:"probability-lab/#tree", p:"interactive", d:"Multiply along branches, add the branches you need, divide for “given”."},
+      {t:"At least one", by:"1 − P(none), with all 16 outcomes of 4 trials", u:"probability-lab/#atleast", p:"lesson", d:"Why adding the probabilities is wrong."},
+      {t:"Random variables", by:"Expected value, SD, transforming and combining", u:"probability-lab/#rv", p:"lesson", d:"Formulas, interpretations, and why variances add."},
+      {t:"Binomial and geometric", by:"BINS, formulas, calculator commands, full-credit write-ups", u:"probability-lab/#binom", p:"lesson", d:"Binomial vs. geometric and the k − 1 rule for “at least”."},
+      {t:"Top 12 mistakes", by:"And the fix for each one", u:"probability-lab/#mistakes", p:"lesson", d:"The errors that cost the most points on Unit 4 FRQs."},
+      {t:"All Unit 4 formulas", by:"One printable table", u:"probability-lab/#formulas", p:"formulas", d:"Every formula with when to use it."},
+      {t:"Practice generator", by:"10 topics · new numbers every click · instant check", u:"probability-lab/#practice", p:"practice", d:"Two-way tables, Venn, conditional/independent, trees, at least one, without replacement, expected value, combining, binomial, geometric. Step-by-step solutions with diagrams."},
+      {t:"Self-test", by:"8 mixed problems, graded with solutions", u:"probability-lab/#test", p:"test", d:"A fresh test every time: probability rules only, or all of Unit 4."}
+    ]},
     {title:"Up to Unit 4 · Easy 1–4", note:"Extra credit (December)", tone:"gold", fold:"closed", items:[
       {t:"FRQ 1: Cafeteria survey and pizza taste test", by:"Easy · Unit 3 (collecting data)", u:"frqs-up-to-unit-4/#frq-1", p:"easy", d:"Practices 1 and 2. Sampling methods, Convenience, wording, and nonresponse bias, Completely randomized design, Control group, Blinding, Scope of inference."},
       {t:"FRQ 1 · See it: simulations and visuals", by:"Run the simulations; every part answered with a picture", u:"frqs-up-to-unit-4/sims/frq-1/", p:"sim", d:"Interactive simulations for this FRQ, with the full-credit answer and a picture for every part."},
@@ -158,7 +177,6 @@ RESOURCES.newfrq = {
       {t:"FRQ 12 · See it: simulations and visuals", by:"Run the simulations; every part answered with a picture", u:"frqs-up-to-unit-4/sims/frq-12/", p:"sim", d:"Interactive simulations for this FRQ, with the full-credit answer and a picture for every part."}
     ]},
     {title:"Probability & random variables · FRQs 1–15 (with simulations)", note:"For additional practice – optional at this moment (12/5/26)", tone:"green", fold:"closed", items:[
-      {t:"Probability study lab: learn it, see it, test yourself", by:"Start here · Or, and, not, given, mutually exclusive, independence, two-way tables, Venn and tree diagrams, all Unit 4 formulas", u:"probability-lab/", p:"study", d:"Lessons with diagrams and worked examples, interactive Venn, area-model and tree explorers, a practice generator with new numbers every click, and an 8-problem self-test graded instantly."},
       {t:"FRQ 1: Rideshare tips", by:"Easy · Discrete random variable, Expected value and SD, Binomial", u:"frqs-probability/paper/frq-1/", p:"easy", d:"Investigative question, Discrete random variable, Expected value and SD, Binomial, Mean vs. median (Unit 1), Voluntary response bias (Unit 3)."},
       {t:"FRQ 1 · Solutions", by:"Perfect answers, what earns each point, steps and the scoring guide", u:"frqs-probability/paper/frq-1/#sol-1", p:"solutions", d:"Full solutions for FRQ 1: Rideshare tips."},
       {t:"FRQ 2: Free throws and the hot hand", by:"Easy · Designing a simulation, Binomial, Independence", u:"frqs-probability/paper/frq-2/", p:"easy", d:"Investigative question, Designing a simulation, Binomial, Independence, Regression slope (Unit 2), Observational study (Unit 3)."},
