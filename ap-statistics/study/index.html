@@ -83,4 +83,5 @@ table.toc tbody tr:not(.ur):hover{background:#fafbfd}
  setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
    if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
 })();</script>
+<script src="../study-lab/math.js?v=2"></script>
 </body></html>

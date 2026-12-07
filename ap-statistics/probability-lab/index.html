@@ -302,6 +302,7 @@ ol.steps{margin:6px 0 10px;padding-left:24px}ol.steps li{margin:4px 0}
 <div class="fbox"><div class="f">σ<sub>X±Y</sub> = √(σ<sub>X</sub><sup>2</sup> + σ<sub>Y</sub><sup>2</sup>)</div><div class="w">only if X and Y are independent. Variances <b>add</b> even for a difference.</div></div>
 <div class="warn">Adding SDs (3 + 4 = 7) instead of variances (√(9 + 16) = 5), or subtracting variances for X − Y.</div>
 <div class="tip">Calculator: x-values in L1, probabilities in L2, then 1-Var Stats L1, L2 gives μ (x̄) and σ.</div>
+<div class="tip">No n − 1 here: for a random variable, σ = √(Σ(x − μ)²·p). The probabilities do the averaging. Use <b>σx</b> from 1-Var Stats, not Sx.</div>
 </div></div>
 </section>
 
@@ -384,6 +385,7 @@ ol.steps{margin:6px 0 10px;padding-left:24px}ol.steps li{margin:4px 0}
 <div class="float"><a href="../#unit-4">← Unit 4</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
 <footer>Created and maintained by Zogovic · AP Statistics Unit 4. Practice problems are generated in your browser and change every time.</footer>
 <script src="lab.js?v=7"></script>
+<script src="../study-lab/math.js?v=2"></script>
 <script>
 let s=18;try{s=+localStorage.getItem('zfs')||18}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
 document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});

@@ -15,6 +15,21 @@
 <p>For each x, the y-values vary normally around the true line with the same SD σ (estimated by s).</p>
 <ul><li><b>L</b>inear: scatterplot looks linear; residual plot has no pattern.</li><li><b>I</b>ndependent: 10% condition when sampling without replacement.</li><li><b>N</b>ormal: for each x, y is normal; check a histogram/dotplot of residuals for strong skew or outliers.</li><li><b>E</b>qual SD: residual plot shows no fan (similar spread for all x).</li><li><b>R</b>andom: random sample or randomized experiment.</li></ul>
 </div><div data-fig="modelfig"></div></div>
+<h3>When is it n − 1? (and n, n − 2, …)</h3>
+<div class="tw"><table class="rules">
+<tr><th>Situation</th><th>Divide by / df</th><th>Why</th></tr>
+<tr><td>Standard deviation of a <b>sample</b>, s</td><td><b>n − 1</b>: s = √(Σ(x − x̄)²/(n − 1))</td><td>The deviations are measured from x̄, which comes from the same data, so one piece of information is used up. Dividing by n would make s too small on average.</td></tr>
+<tr><td>Standard deviation of a whole <b>population</b>, σ</td><td><b>N</b>: σ = √(Σ(x − μ)²/N)</td><td>μ is the true mean, nothing is estimated.</td></tr>
+<tr><td>SD of a <b>random variable</b> (probability distribution)</td><td>no n: σ = √(Σ(x − μ)²·p)</td><td>The probabilities already do the averaging.</td></tr>
+<tr><td>Mean x̄</td><td><b>n</b>: x̄ = Σx/n</td><td>Just an average.</td></tr>
+<tr><td>One-sample t and paired t</td><td>df = <b>n − 1</b></td><td>They use s, which uses n − 1. (Paired: n = number of pairs.)</td></tr>
+<tr><td>Two-sample t</td><td>calculator df, or <b>min(n₁, n₂) − 1</b></td><td>Two separate s values.</td></tr>
+<tr><td>Regression: s and inference for the slope</td><td><b>n − 2</b></td><td>Two values (a and b) are estimated from the data.</td></tr>
+<tr><td>χ² goodness of fit</td><td>df = <b>categories − 1</b></td><td>The counts must add up to n.</td></tr>
+<tr><td>χ² two-way table</td><td>df = <b>(rows − 1)(columns − 1)</b></td><td>Row and column totals are fixed.</td></tr>
+<tr><td>z procedures (proportions, known σ)</td><td><b>no df</b></td><td>They use the normal distribution, not t.</td></tr>
+</table></div>
+<div class="tip">Calculator: 1-Var Stats shows both. <b>Sx</b> uses n − 1 (use this for data from a sample). <b>σx</b> uses n (only for a whole population).</div>
 </section>
 
 <section class="box" id="output" data-gen="read" data-g="Learn the ideas" data-s="Reading computer output"><h2>Reading computer output</h2>
