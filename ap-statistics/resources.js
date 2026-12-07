@@ -333,7 +333,7 @@ RESOURCES._u57 = {callout:`Each topic opens with the <b>key formulas and conditi
       {t:"4 · Two means (two-sample t)", by:"Key ideas · simulation · 3 examples", u:"units-5-7/#t4", p:"topic", d:"Two-sample t intervals and tests, calculator vs. conservative df, and paired vs. two-sample."},
       {t:"Class handout: Units 5 + 7 (PDF)", by:"Key ideas and practice problems for all 4 topics, answer key at the end", u:"units-5-7/Units-5-and-7-Means-Handout.pdf", p:"pdf", d:"10 pages: print for class."}
     ,
-      {t:"Study guide: Sampling distributions of p̂ and x̄", by:"Definitions, step-by-step method, solved examples, study cards", u:"study/#sampdist", p:"study", d:"The Central Limit Theorem and when x̄ is approximately normal."},
+      {t:"Study guide: Sampling distributions of p̂ and x̄", by:"Definitions, step-by-step method, solved examples, study cards", u:"study/#sampdist", p:"study", d:"The Central Limit Theorem and when the sampling distribution of x̄ is approximately normal."},
       {t:"Study guide: t intervals & t tests", by:"Definitions, step-by-step method, solved examples, study cards", u:"study/#tproc", p:"study", d:"One-sample, paired and two-sample t procedures."},
       {t:"Study guide: Choosing the right procedure", by:"Definitions, step-by-step method, solved examples, study cards", u:"study/#choose", p:"study", d:"Interval or test, proportion or mean, one sample, two samples or paired."}
     ]}]};

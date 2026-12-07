@@ -35,7 +35,7 @@ def build(n):
 </main>
 <div class="float"><a href="../../#unit-{n}">← Unit {n}</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
 <footer>Created and maintained by Zogovic · AP Statistics Unit {n}. Practice problems are generated in your browser with invented data and change every time.</footer>
-<script src="../core.js?v=3"></script><script src="../math.js?v=2"></script><script src="unit.js?v=3"></script>
+<script src="../core.js?v=3"></script><script src="../math.js?v=2"></script><script src="unit.js?v=4"></script>
 </body></html>
 '''
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)

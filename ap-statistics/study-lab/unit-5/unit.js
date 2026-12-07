@@ -21,7 +21,7 @@ function ready(){
   $("#cGo").onclick=()=>crun(true); $("#cPop").addEventListener("input",()=>crun(true)); $("#cN").addEventListener("change",()=>crun(true)); crun(true);
   const prun=()=>{ const p=+$("#pP").value, n=+$("#pN").value, sims=Array.from({length:2000},()=>{ let c=0; for(let i=0;i<n;i++) if(Math.random()<p) c++; return c/n; }), sd=Math.sqrt(p*(1-p)/n), ok=n*p>=10&&n*(1-p)>=10;
     $("#pFig").innerHTML=histogram(sims,{lo:0,hi:1,bins:Math.min(50,n+1),H:200,fill:"var(--ca)",marks:[{x:p,label:"p"}],lab:"p̂ from 2,000 samples"});
-    $("#pOut").innerHTML=`Mean of p̂ = ${fmt(mean(sims),3)} (theory: p = ${p})<br>SD of p̂ = ${fmt(sdev(sims),4)} (theory: √(p(1−p)/n) = <b>${fmt(sd,4)}</b>)<br>np = ${fmt(n*p,1)}, n(1 − p) = ${fmt(n*(1-p),1)} → <span class="verdict ${ok?"y":"n"}">${ok?"Large Counts met: approximately normal":"Large Counts NOT met: the shape may be skewed"}</span>`; };
+    $("#pOut").innerHTML=`Mean of p̂ = ${fmt(mean(sims),3)} (theory: p = ${p})<br>SD of p̂ = ${fmt(sdev(sims),4)} (theory: √(p(1−p)/n) = <b>${fmt(sd,4)}</b>)<br>np = ${fmt(n*p,1)}, n(1 − p) = ${fmt(n*(1-p),1)} → <span class="verdict ${ok?"y":"n"}">${ok?"Large Counts met: the sampling distribution of p̂ is approximately normal":"Large Counts NOT met: the shape may be skewed"}</span>`; };
   ["#pP","#pN"].forEach(s=>$(s).addEventListener("input",prun)); prun();
 }
 const T3=0.003;
@@ -41,10 +41,10 @@ const gens={
     return {tag:"x̄", title:`${ctx} are approximately normal with mean ${mu} ${u} and SD ${sg} ${u}. Take an SRS of n = ${n}.`, stem:"", parts:[
       {q:"Mean of x̄", a:mu, sol:`μ<sub>x̄</sub> = μ = <b>${mu}</b>`},
       {q:"SD of x̄", a:sd, sol:`σ/√n = ${sg}/√${n} = <b>${fmt(sd)}</b>`},
-      {q:`P(x̄ ${above?">":"<"} ${c})`, a:pr, tol:T3, sol:`z = (${c} − ${mu})/${fmt(sd)} = ${fmt((c-mu)/sd,2)} → <b>${fmt(pr)}</b> (population normal, so x̄ is normal for any n)`},
+      {q:`P(x̄ ${above?">":"<"} ${c})`, a:pr, tol:T3, sol:`z = (${c} − ${mu})/${fmt(sd)} = ${fmt((c-mu)/sd,2)} → <b>${fmt(pr)}</b> (population normal, so the sampling distribution of x̄ is normal for any n)`},
       {q:`P(one randomly chosen value ${above?">":"<"} ${c})`, a:pr1, tol:T3, sol:`Use σ = ${sg} for one individual: z = ${fmt((c-mu)/sg,2)} → <b>${fmt(pr1)}</b>. Individuals vary more than averages.`}]}; }},
   clt:{name:"Central Limit Theorem and conditions", make(){
-    const S=pick([{t:"The population of household incomes is strongly skewed right. n = 15.",a:"no",w:"Population not normal and n < 30: can't assume x̄ is approximately normal."},{t:"The population of household incomes is strongly skewed right. n = 50.",a:"yes",w:"n ≥ 30, so by the CLT x̄ is approximately normal."},{t:"Heights are approximately normal. n = 5.",a:"yes",w:"The population is normal, so x̄ is normal for any n."},{t:"Shape of the population is unknown. n = 12.",a:"no",w:"Unknown shape and small n: we can't assume normality."}]);
+    const S=pick([{t:"The population of household incomes is strongly skewed right. n = 15.",a:"no",w:"Population not normal and n < 30: can't assume the sampling distribution of x̄ is approximately normal."},{t:"The population of household incomes is strongly skewed right. n = 50.",a:"yes",w:"n ≥ 30, so by the CLT the sampling distribution of x̄ is approximately normal."},{t:"Heights are approximately normal. n = 5.",a:"yes",w:"The population is normal, so the sampling distribution of x̄ is normal for any n."},{t:"Shape of the population is unknown. n = 12.",a:"no",w:"Unknown shape and small n: we can't assume normality."}]);
     const N=pick([300,1200,5000]), n=pick([20,50,100,200]), ten=n<=N/10, sd=rnd(4,20), m=pick([4,9,16]);
     return {tag:"Conditions", title:"Conditions for sampling distributions.", stem:"", parts:[
       {q:`${S.t} Can we use a normal model for x̄?`, a:S.a, choices:["yes","no"], sol:`<b>${S.a}</b>: ${S.w}`},
