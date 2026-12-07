@@ -36,14 +36,43 @@ textarea{display:block;width:100%;min-height:80px;margin:8px 0;padding:8px 10px;
 .notetab table{border-collapse:collapse;margin:8px 0;font-size:17px;background:#fff;width:100%;max-width:640px}.notetab th,.notetab td{border:1px solid #bbb;padding:5px 10px;text-align:center}.notetab th small{font-weight:400;font-size:13px;display:block}.notetab th.pa{background:#1d2b44;color:#fff}.notetab th.sa{background:#2a7a46;color:#fff}.notetab td:first-child,.notetab td:last-child{font-size:22px;font-weight:700;font-family:Georgia,serif}.notetab td:first-child{color:#1f4e8a} .notetab td:last-child{color:#2a7a46} .notetab th.pa{background:#1f4e8a !important}.notetab .nt{font-size:16px;margin:4px 0}
 @media (max-width:640px){body{font-size:18px}h1{font-size:30px}}
 @media print{.top,.jump,.b,textarea,.pn{display:none}.sol[hidden]{display:block}}
+.sec{margin:14px 0;border:1.5px solid var(--rule);border-radius:10px;background:#fff;padding:0 14px;scroll-margin-top:60px}
+.sec>summary,.ug>summary,.lvl>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+.sec>summary::-webkit-details-marker,.ug>summary::-webkit-details-marker,.lvl>summary::-webkit-details-marker{display:none}
+.sec>summary h2{border:0;margin:10px 0;flex:1}
+.sec>summary::after,.ug>summary::after,.lvl>summary::after{content:"▸ open";font:600 14px system-ui,sans-serif;color:var(--acc);white-space:nowrap}
+.sec[open]>summary::after,.ug[open]>summary::after,.lvl[open]>summary::after{content:"▾ close"}
+.sec[open]{padding-bottom:10px}.sec[open]>summary{border-bottom:2px solid var(--rule);margin-bottom:8px}
+.ug{border-bottom:1px solid var(--rule)}.ug>summary h2{flex:1;margin:14px 0 8px;border:0}.ug>summary small{font:500 14px system-ui,sans-serif;color:var(--muted);margin-left:6px}.ug[open]{padding-bottom:12px}
+.lvl>summary h3{flex:1;margin:0}.lvl>summary::after{color:var(--c)}.lvl[open]>summary{margin-bottom:6px}
+.upl{text-align:right;margin:8px 0 0;font-size:15px}.upl a{color:var(--acc)}
+.tgl{font:600 14px system-ui,sans-serif;border:1.5px solid #111;background:#fff;border-radius:999px;padding:2px 10px;cursor:pointer;margin-left:auto}
+.float{position:fixed;right:12px;bottom:12px;z-index:30;display:flex;gap:6px}
+.float a,.float button{font:600 16px 'EB Garamond',Georgia,serif;border:1.5px solid #111;background:#fff;color:#111;border-radius:999px;padding:6px 14px;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.float a:hover,.float button:hover{background:#111;color:#fff}
+.float [hidden]{display:none}
+@media print{.float,.upl,.tgl{display:none}.sec{border:0}}
+table.toc{border-collapse:collapse;width:100%;background:#fff;font-size:17px;margin:8px 0}
+table.toc th,table.toc td{border:1px solid var(--rule);padding:6px 10px;text-align:left;vertical-align:top}
+table.toc thead th{background:#eef2f7;font-size:15px;font-family:system-ui,sans-serif}
+table.toc tr.ur th{background:#f3efe4;font-size:19px;color:var(--acc);padding-top:10px}
+table.toc td.tt a{font-weight:700;color:#111;text-decoration:none;font-size:18px}table.toc td.tt a:hover{color:var(--acc);text-decoration:underline}
+table.toc td.tt span{display:block;font-size:14.5px;color:var(--muted)}
+table.toc td.ql{white-space:normal;min-width:240px}
+table.toc td.ql a{display:inline-block;font:600 13.5px system-ui,sans-serif;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:1px 8px;margin:2px 2px;text-decoration:none}
+table.toc td.ql a:hover{background:var(--acc);color:#fff}
+table.toc tbody tr:not(.ur):hover{background:#fafbfd}
+.tpick{font:16px system-ui,sans-serif;padding:4px 8px;border:1.5px solid #b9c1cc;border-radius:8px;margin-left:8px;max-width:100%}
+@media (max-width:640px){table.toc td.ql{min-width:0}table.toc td,table.toc th{display:block;border-width:0 0 1px}table.toc thead{display:none}}
 </style></head>
 <body><div class="wrap">
 <div class="top"><a href="../frqs-up-to-unit-4/">← FRQs up to Unit 4</a><a href="#">All study guides</a><a href="../">Z-AP Statistics</a></div>
 <main id="main"></main>
+<div class="float"><a href="#" id="fAll">← All study guides</a><button type="button" data-top>↑ Top</button></div>
 <p style="color:var(--muted);font-size:15px;margin-top:40px">Made by Mrs. Zogovic for Z-AP Statistics. Practice problems are generated with invented data.</p>
 </div>
 <script src="../practice.js"></script>
-<script src="lib.js?v=1796650000"></script><script src="topics1.js?v=1796650000"></script><script src="topics2.js?v=1796650000"></script><script src="topics3.js?v=1796650000"></script><script src="study.js?v=1796650000"></script>
+<script src="lib.js?v=1796650000"></script><script src="topics1.js?v=1796650000"></script><script src="topics2.js?v=1796650000"></script><script src="topics3.js?v=1796650000"></script><script src="study.js?v=1796652000"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="0c59c8ac-f594-41fb-ac04-392482ab3e25"></script>
 <script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
  function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }

@@ -409,4 +409,29 @@ if($("#tNew")){
 }
 
 window.PLAB={G,gradePart,parseAns};
+/* ---------- fold sections, back buttons ---------- */
+(function(){
+  const boxes=[...document.querySelectorAll("section.box")];
+  boxes.forEach((b,i)=>{
+    const h=b.querySelector(":scope>h2"); if(!h) return;
+    const bd=document.createElement("div"); bd.className="bd";
+    while(h.nextSibling) bd.appendChild(h.nextSibling);
+    bd.insertAdjacentHTML("beforeend",'<p class="upl"><a href="#top" data-top>↑ Back to top</a></p>');
+    b.appendChild(bd);
+    h.setAttribute("role","button"); h.tabIndex=0; h.classList.add("fold");
+    const set=o=>{b.classList.toggle("shut",!o); h.setAttribute("aria-expanded",o);};
+    set(i===0);
+    h.onclick=()=>set(b.classList.contains("shut"));
+    h.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); h.click(); } };
+  });
+  const openTo=id=>{ const b=document.getElementById(id); if(b&&b.classList.contains("shut")) b.querySelector("h2.fold").click(); };
+  document.querySelectorAll('.nav a[href^="#"], .toc a[href^="#"], .float a[href^="#"]').forEach(a=>a.addEventListener("click",()=>openTo(a.getAttribute("href").slice(1))));
+  if(location.hash) openTo(location.hash.slice(1));
+  addEventListener("hashchange",()=>openTo(location.hash.slice(1)));
+  const all=document.getElementById("openAll");
+  if(all) all.onclick=()=>{ const o=all.textContent==="Open all"; boxes.forEach(b=>{ if(b.classList.contains("shut")===o) b.querySelector("h2.fold").click(); }); all.textContent=o?"Close all":"Open all"; };
+  document.addEventListener("click",e=>{ const a=e.target.closest("[data-top]"); if(a){ e.preventDefault(); scrollTo({top:0,behavior:"smooth"}); } });
+  addEventListener("beforeprint",()=>boxes.forEach(b=>b.classList.remove("shut")));
+})();
+
 })();

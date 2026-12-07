@@ -85,14 +85,34 @@ svg text{font-family:'EB Garamond',Georgia,serif;fill:#111}
 svg .rg{stroke:#111;stroke-width:1.3;fill:none}
 @media (max-width:600px){.part{grid-template-columns:1fr}.part .pin{justify-content:flex-start}}
 @media print{.nav,.toTop,.ctl,.bar,button{display:none!important}.box{break-inside:avoid}}
+.box>h2.fold{cursor:pointer;display:flex;align-items:baseline;gap:8px}
+.box>h2.fold::after{content:"▾ close";margin-left:auto;font:600 15px 'EB Garamond',serif;color:var(--acc);white-space:nowrap}
+.box.shut>h2.fold::after{content:"▸ open"}
+.box.shut>.bd{display:none}
+.box>h2.fold:hover{color:var(--acc)}
+.upl{text-align:right;margin:10px 0 0;font-size:16px}.upl a{color:var(--acc)}
+.float{position:fixed;right:14px;bottom:14px;z-index:30;display:flex;gap:6px}
+.float a,.float button{font:600 16px 'EB Garamond',serif;border:1px solid var(--acc);background:#fff;color:var(--acc);padding:6px 12px;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.float a:hover,.float button:hover{background:var(--acc);color:#fff}
+#openAll{font:600 15px 'EB Garamond',serif;border:1px solid var(--acc);background:#fff;color:var(--acc);padding:1px 10px;cursor:pointer;flex:none}
+@media print{.float,.upl,#openAll{display:none}}
+.toc{margin:20px 0 6px;border:1px solid var(--ink);padding:10px 16px 6px}
+.toc>h2{font-size:24px;margin:0 0 6px}
+.tocg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 22px}
+.toc h3{font-size:17px;margin:6px 0 2px;color:var(--acc);text-transform:uppercase;letter-spacing:.08em}
+.toc ul{list-style:none;margin:0 0 8px;padding:0 0 0 10px;border-left:2px solid var(--line)}
+.toc li a{display:flex;gap:8px;padding:3px 6px;text-decoration:none;font-size:17.5px;color:var(--ink)}
+.toc li a span{color:var(--acc);font-weight:800;min-width:1.4em;text-align:right}
+.toc li a:hover{background:var(--hl)}
 </style></head><body>
 <header class="hero" id="top"><div class="wrap"><a class="back" href="../">← AP Statistics</a> · <a class="back" href="../frqs-probability/">FRQs 1–15</a>
 <p class="kick">Chapter IV · Unit 4</p><h1>Probability study lab: learn it, see it, test yourself</h1>
 <p>Everything in Unit 4 in one place: "and", "or", "not", "given", mutually exclusive vs. independent, two-way tables, Venn diagrams, tree diagrams, at least one, with and without replacement, random variables, binomial and geometric. Every rule has a formula, a picture, a worked example and practice problems that change every time you click.</p></div></header>
 <nav class="nav"><div class="wrap">
 <a href="#map">Which rule?</a><a href="#notation">Symbols</a><a href="#basics">Basics</a><a href="#venn">And / Or</a><a href="#me">Mutually exclusive</a><a href="#table">Two-way tables</a><a href="#cond">Conditional</a><a href="#indep">Independence</a><a href="#mult">Multiplication</a><a href="#tree">Trees</a><a href="#atleast">At least one</a><a href="#rv">Random variables</a><a href="#binom">Binomial &amp; geometric</a><a href="#mistakes">Mistakes</a><a href="#formulas">All formulas</a><a class="hot" href="#practice">Practice generator</a><a class="hot" href="#test">Self-test</a>
-<span class="sz"><button data-z="-1" aria-label="Smaller text">A−</button><button data-z="1" aria-label="Bigger text">A+</button></span></div></nav>
+<button type="button" id="openAll">Open all</button><span class="sz"><button data-z="-1" aria-label="Smaller text">A−</button><button data-z="1" aria-label="Bigger text">A+</button></span></div></nav>
 <main class="wrap">
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><div class="tocg"><div><h3>Learn the rules</h3><ul><li><a href="#map"><span>0</span>Which rule do I use?</a></li><li><a href="#notation"><span>1</span>Symbols and words</a></li><li><a href="#basics"><span>2</span>Basics and the complement</a></li><li><a href="#venn"><span>3</span>And, or: the addition rule</a></li><li><a href="#me"><span>4</span>Mutually exclusive</a></li><li><a href="#cond"><span>6</span>Conditional probability</a></li><li><a href="#indep"><span>7</span>Independence</a></li><li><a href="#mult"><span>8</span>Multiplication rule</a></li><li><a href="#atleast"><span>10</span>At least one</a></li></ul></div><div><h3>Tables & diagrams</h3><ul><li><a href="#table"><span>5</span>Two-way tables</a></li><li><a href="#venn"><span>3</span>Venn diagrams + calculator</a></li><li><a href="#indep"><span>7</span>Area model you can drag</a></li><li><a href="#tree"><span>9</span>Tree diagrams + explorer</a></li><li><a href="#mult"><span>8</span>Tree without replacement</a></li></ul></div><div><h3>Random variables & distributions</h3><ul><li><a href="#rv"><span>11</span>Expected value and SD</a></li><li><a href="#rv"><span>11</span>Transforming and combining</a></li><li><a href="#binom"><span>12</span>Binomial</a></li><li><a href="#binom"><span>12</span>Geometric</a></li></ul></div><div><h3>Review, practice & test</h3><ul><li><a href="#mistakes"><span>13</span>Top 12 mistakes</a></li><li><a href="#formulas"><span>14</span>All formulas (printable)</a></li><li><a href="#practice"><span>15</span>Practice generator</a></li><li><a href="#test"><span>16</span>Self-test</a></li></ul></div></div></nav>
 
 <section class="box" id="map"><h2><span class="num">0</span>Which rule do I use? Read the question for these words</h2>
 <p class="lead">Most probability mistakes happen before any math: the wrong rule gets picked. Find the key word, then use its rule.</p>
@@ -336,9 +356,9 @@ svg .rg{stroke:#111;stroke-width:1.3;fill:none}
 </section>
 
 </main>
-<button class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+<div class="float"><a href="../#unit-4">← Unit 4</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
 <footer>Created and maintained by Zogovic · AP Statistics Unit 4. Practice problems are generated in your browser and change every time.</footer>
-<script src="lab.js?v=2"></script>
+<script src="lab.js?v=4"></script>
 <script>
 let s=18;try{s=+localStorage.getItem('zfs')||18}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
 document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});
