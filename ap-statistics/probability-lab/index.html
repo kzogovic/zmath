@@ -104,6 +104,17 @@ svg .rg{stroke:#111;stroke-width:1.3;fill:none}
 .toc li a{display:flex;gap:8px;padding:3px 6px;text-decoration:none;font-size:17.5px;color:var(--ink)}
 .toc li a span{color:var(--acc);font-weight:800;min-width:1.4em;text-align:right}
 .toc li a:hover{background:var(--hl)}
+ol.steps{margin:6px 0 10px;padding-left:24px}ol.steps li{margin:4px 0}
+.ctl label span{font-weight:800;color:var(--acc)}
+.box>h2.fold::after{content:none!important}
+.box>h2 .tg{margin-left:auto;font:600 15px 'EB Garamond',serif;border:1px solid var(--acc);background:#fff;color:var(--acc);padding:2px 12px;cursor:pointer;white-space:nowrap;align-self:center}
+.box>h2 .tg:hover{background:var(--acc);color:#fff}
+.upl{display:flex;justify-content:flex-end;gap:12px;align-items:center}
+.upl .tgb{min-height:32px;font-size:15px}
+.mini{border:1px dashed var(--acc);background:#fffaf8;padding:8px 12px;margin:14px 0 4px}
+.mini-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mini-h b{color:var(--acc);font-size:18px;margin-right:4px}
+.mini .gen{margin:10px 0 2px}
 </style></head><body>
 <header class="hero" id="top"><div class="wrap"><a class="back" href="../">← AP Statistics</a> · <a class="back" href="../frqs-probability/">FRQs 1–15</a>
 <p class="kick">Chapter IV · Unit 4</p><h1>Probability study lab: learn it, see it, test yourself</h1>
@@ -221,11 +232,22 @@ svg .rg{stroke:#111;stroke-width:1.3;fill:none}
 <div class="fbox"><div class="f">P(A and B) = P(A)·P(B)</div><div class="w">test 3 (product rule)</div></div>
 </div>
 <p>All three tests always agree, so show one. If the two numbers are equal, the events are independent; if not, they are not.</p>
-<h3>Why the product rule works</h3>
-<p>Always true: P(A and B) = P(A) · P(B | A). Independence means P(B | A) = P(B), so it becomes P(A)·P(B). In the area model, the width is P(A) and the height of the shading is P(B | A); the "and" region is width × height.</p>
+<h3>Why the product rule works: the area model in 4 steps</h3>
+<ol class="steps">
+<li><b>The whole square is everybody.</b> Its total area is 1 (100% of the 200 students).</li>
+<li><b>Cut it into two columns.</b> The column for A is P(A) wide. Seniors are 90 of 200, so the Senior column is <b>0.45</b> of the width.</li>
+<li><b>Shade B inside each column.</b> The height of the shading in column A is <b>P(B | A)</b>: the fraction of the A's who are also B's. 30 of the 90 seniors play a sport, so the shading in the Senior column is <b>1/3</b> of the height.</li>
+<li><b>The “A and B” rectangle = width × height = P(A) × P(B | A).</b> 0.45 × 1/3 = 0.15 = 30/200 ✓. This is the general multiplication rule, and it is <b>always</b> true.</li>
+</ol>
+<div class="fbox"><div class="f">So when can we use P(A) × P(B)?</div><div class="w">Only when the shading has the <b>same height in both columns</b>. Then the height P(B | A) is the same as the overall P(B) (the dashed line), so width × height becomes P(A) × P(B). Same heights = independent. Different heights = not independent.</div></div>
+<div class="grid2">
+<div><div class="fig" data-area='{"pA":0.45,"pBA":0.45,"pBN":0.45,"A":"Senior","B":"Sport","nA":"Junior"}'></div><p class="cap"><b>If the events were independent:</b> 45% of seniors AND 45% of juniors play. Same heights, so P(Senior and Sport) = 0.45 × 0.45 = 0.2025 (about 40 students).</p></div>
+<div><div class="fig" data-area='{"pA":0.45,"pBA":0.3333,"pBN":0.5455,"A":"Senior","B":"Sport","nA":"Junior"}'></div><p class="cap"><b>The real class data:</b> 33% of seniors but 55% of juniors play. Different heights, so the events are <b>not</b> independent, and the real “and” area is 0.45 × 0.333 = 0.15 (30 students), not 0.2025.</p></div>
+</div>
 <h3>Try it: area model</h3>
-<div class="ctl"><label>P(A) = width of column A <input type="range" id="aA" min="0.1" max="0.9" step="0.05" value="0.45"></label><label>P(B | A) = shading in A <input type="range" id="aBA" min="0" max="1" step="0.05" value="0.35"></label><label>P(B | not A) = shading in not A <input type="range" id="aBN" min="0" max="1" step="0.05" value="0.55"></label></div>
-<div class="grid2"><div class="fig" id="aFig"></div><div class="out" id="aOut"></div></div>
+<p>Drag the sliders. The <b>width</b> of column A is P(A); the <b>heights</b> of the shading are P(B | A) and P(B | not A). Watch the purple “A and B” rectangle and the check on the right.</p>
+<div class="ctl"><label>Width of column A: P(A) = <span id="aAv"></span><input type="range" id="aA" min="0.1" max="0.9" step="0.05" value="0.45"></label><label>Height of shading in A: P(B | A) = <span id="aBAv"></span><input type="range" id="aBA" min="0" max="1" step="0.05" value="0.35"></label><label>Height of shading in not A: P(B | not A) = <span id="aBNv"></span><input type="range" id="aBN" min="0" max="1" step="0.05" value="0.55"></label></div>
+<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))"><div class="fig" id="aFig"></div><div class="out" id="aOut"></div></div>
 <div class="ex"><b>Write-up template.</b> "P(sport) = 90/200 = 0.45 and P(sport | senior) = 30/90 ≈ 0.333. Because these are not equal, knowing a student is a senior changes the probability that they play a sport, so the events are <b>not independent</b>."</div>
 <div class="warn">Using independence to multiply when the question doesn't say the events are independent. For data from a table, compute from the table.</div>
 <div class="warn">"They are independent because they can both happen" or "dependent because they overlap". Overlap has nothing to do with independence; only the numbers decide.</div>
@@ -358,7 +380,7 @@ svg .rg{stroke:#111;stroke-width:1.3;fill:none}
 </main>
 <div class="float"><a href="../#unit-4">← Unit 4</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
 <footer>Created and maintained by Zogovic · AP Statistics Unit 4. Practice problems are generated in your browser and change every time.</footer>
-<script src="lab.js?v=4"></script>
+<script src="lab.js?v=7"></script>
 <script>
 let s=18;try{s=+localStorage.getItem('zfs')||18}catch(e){};const set=()=>{document.documentElement.style.setProperty('--fs',s+'px');try{localStorage.setItem('zfs',s)}catch(e){}};set();
 document.querySelectorAll('.sz button').forEach(b=>b.onclick=()=>{s=Math.max(14,Math.min(24,s+2*b.dataset.z));set()});

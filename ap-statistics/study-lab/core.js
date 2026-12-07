@@ -170,11 +170,25 @@ function init(cfg){
   // static figures declared with data-fig
   document.querySelectorAll("[data-fig]").forEach(el=>{ try{ el.innerHTML=(cfg.figs||{})[el.dataset.fig](); }catch(e){ console.error(e); } });
   if(cfg.ready) cfg.ready();
+  // "Practice this part" generators inside sections (data-gen="key1,key2")
+  document.querySelectorAll("section.box[data-gen]").forEach(box=>{ const keys=box.dataset.gen.split(",").map(k=>k.trim()).filter(k=>G[k]); if(!keys.length) return;
+    const wrap=document.createElement("div"); wrap.className="mini";
+    wrap.innerHTML=`<div class="mini-h"><b>Practice this part</b>${keys.length>1?`<select class="mini-t" aria-label="Problem type">${keys.length>3?'<option value="mix">Mixed</option>':""}${keys.map(k=>`<option value="${k}">${esc(G[k].name)}</option>`).join("")}</select>`:""}<button type="button" class="b mini-go">Generate a problem</button><button type="button" class="b ghost mini-x" hidden>Hide problem</button></div><div class="mini-box"></div>`;
+    box.appendChild(wrap);
+    const go=()=>{ const sel=wrap.querySelector(".mini-t"); let k=sel?sel.value:keys[0]; if(k==="mix") k=pick(keys); const pr=safeMake(G[k]), mb=wrap.querySelector(".mini-box");
+      mb.innerHTML=probHTML(pr,0,false); const g=mb.querySelector(".gen"); if(cfg.after) cfg.after(g);
+      g.querySelector('[data-act="check"]').onclick=()=>{ const ok=checkBox(g,pr,false); g.querySelector(".how").textContent=`${ok} of ${pr.parts.length} correct`; };
+      g.querySelector('[data-act="sol"]').onclick=()=>checkBox(g,pr,true); g.querySelector('[data-act="new"]').onclick=go;
+      wrap.querySelector(".mini-x").hidden=false; wrap.querySelector(".mini-go").textContent="New problem"; };
+    wrap.querySelector(".mini-go").onclick=go;
+    wrap.querySelector(".mini-x").onclick=()=>{ wrap.querySelector(".mini-box").innerHTML=""; wrap.querySelector(".mini-x").hidden=true; wrap.querySelector(".mini-go").textContent="Generate a problem"; }; });
   // folding
   boxes.forEach((b,i)=>{ const h=b.querySelector(":scope>h2"); if(!h) return; const bd=document.createElement("div"); bd.className="bd"; while(h.nextSibling) bd.appendChild(h.nextSibling);
-    bd.insertAdjacentHTML("beforeend",'<p class="upl"><a href="#top" data-top>↑ Back to top</a></p>'); b.appendChild(bd);
-    h.setAttribute("role","button"); h.tabIndex=0; h.classList.add("fold"); const set=o=>{ b.classList.toggle("shut",!o); h.setAttribute("aria-expanded",o); };
-    set(i===0); h.onclick=()=>set(b.classList.contains("shut")); h.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); h.click(); } }; });
+    bd.insertAdjacentHTML("beforeend",'<p class="upl"><button type="button" class="b ghost tgb">▴ Close this part</button> <a href="#top" data-top>↑ Back to top</a></p>'); b.appendChild(bd);
+    h.insertAdjacentHTML("beforeend",'<button type="button" class="tg" tabindex="-1" aria-hidden="true"></button>'); const tg=h.querySelector(".tg");
+    h.setAttribute("role","button"); h.tabIndex=0; h.classList.add("fold"); const set=o=>{ b.classList.toggle("shut",!o); h.setAttribute("aria-expanded",o); tg.textContent=o?"▾ Close":"▸ Open"; };
+    set(i===0); h.onclick=()=>set(b.classList.contains("shut")); h.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); h.click(); } };
+    bd.querySelector(".tgb").onclick=()=>{ set(false); h.scrollIntoView({block:"start"}); }; });
   const openTo=id=>{ const b=document.getElementById(id); if(b&&b.classList.contains("shut")) b.querySelector("h2.fold").click(); };
   document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="#"]'); if(a&&a.getAttribute("href").length>1) openTo(a.getAttribute("href").slice(1));
     const t=e.target.closest("[data-top]"); if(t){ e.preventDefault(); scrollTo({top:0,behavior:"smooth"}); } });

@@ -67,19 +67,34 @@ function tree(o){
 }
 
 /* ---------- Area model ---------- */
-function area(pA,pBA,pBN,nm){
-  nm=nm||["A","not A","B"]; const X=20,Y=10,W=280,H=180, wA=W*pA, hA=H*pBA, hN=H*pBN, pB=pA*pBA+(1-pA)*pBN;
-  let s=`<svg viewBox="0 0 320 240" role="img" aria-label="Area model">`;
+function area(pA,pBA,pBN,o){
+  o=o||{}; const A=o.A||"A", B=o.B||"B", nA=o.nA||("not "+A);
+  const X=118,Y=52,W=300,H=230,wA=W*pA,hA=H*pBA,hN=H*pBN,pB=pA*pBA+(1-pA)*pBN, VW=540, VH=Y+H+70;
+  const t=(x,y,v,o2={})=>`<text x="${x}" y="${y}" text-anchor="${o2.a||"middle"}" font-size="${o2.fs||14}" font-weight="${o2.w||700}"${o2.c?` style="fill:${o2.c}"`:""}>${v}</text>`;
+  let s=`<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Area model">`;
+  // regions
   s+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" style="fill:var(--cn)"/>`;
   s+=`<rect x="${X}" y="${Y+H-hA}" width="${wA}" height="${hA}" style="fill:var(--cab)"/>`;
   s+=`<rect x="${X+wA}" y="${Y+H-hN}" width="${W-wA}" height="${hN}" style="fill:var(--cb)"/>`;
-  s+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" class="rg"/><line x1="${X+wA}" y1="${Y}" x2="${X+wA}" y2="${Y+H}" class="rg"/>`;
-  s+=`<line x1="${X}" y1="${Y+H-H*pB}" x2="${X+W}" y2="${Y+H-H*pB}" style="stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5"/>`;
-  const t=(x,y,v,w=800)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="14" font-weight="${w}">${v}</text>`;
-  if(hA>22&&wA>40) s+=t(X+wA/2,Y+H-hA/2+5,pct(pBA));
-  if(hN>22&&W-wA>40) s+=t(X+wA+(W-wA)/2,Y+H-hN/2+5,pct(pBN));
-  s+=t(X+wA/2,Y+H+20,`${nm[0]} (${pct(pA)})`)+t(X+wA+(W-wA)/2,Y+H+20,`${nm[1]} (${pct(1-pA)})`);
-  s+=t(160,Y+H+42,`dashed line = overall P(${nm[2]}) = ${pct(pB)}`,700);
+  s+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" class="rg" style="stroke-width:2"/><line x1="${X+wA}" y1="${Y}" x2="${X+wA}" y2="${Y+H}" style="stroke:#111;stroke-width:2"/>`;
+  // region labels
+  const lab=(cx,cy,w,h,name,val)=>{ if(w<46||h<30) return ""; return t(cx,cy-(h>52?8:0),name,{fs:13})+(h>52?t(cx,cy+12,val,{fs:13,w:400}):""); };
+  s+=lab(X+wA/2,Y+H-hA/2,wA,hA,`${A} and ${B}`,`${fmt(pA,3)} × ${fmt(pBA,3)} = ${fmt(pA*pBA)}`);
+  s+=lab(X+wA+(W-wA)/2,Y+H-hN/2,W-wA,hN,`${nA} and ${B}`,`${fmt(1-pA,3)} × ${fmt(pBN,3)} = ${fmt((1-pA)*pBN)}`);
+  s+=lab(X+wA/2,Y+(H-hA)/2,wA,H-hA,`${A}, not ${B}`,fmt(pA*(1-pBA)));
+  s+=lab(X+wA+(W-wA)/2,Y+(H-hN)/2,W-wA,H-hN,`${nA}, not ${B}`,fmt((1-pA)*(1-pBN)));
+  // top brackets: widths
+  const br=(x1,x2,y)=>`<line x1="${x1+2}" y1="${y}" x2="${x2-2}" y2="${y}" style="stroke:var(--acc);stroke-width:1.6"/><line x1="${x1+2}" y1="${y-6}" x2="${x1+2}" y2="${y+6}" style="stroke:var(--acc);stroke-width:1.6"/><line x1="${x2-2}" y1="${y-6}" x2="${x2-2}" y2="${y+6}" style="stroke:var(--acc);stroke-width:1.6"/>`;
+  s+=br(X,X+wA,Y-12)+t(X+wA/2,Y-20,`width = P(${A}) = ${fmt(pA,3)}`,{fs:13,c:"var(--acc)"});
+  if(W-wA>60) s+=br(X+wA,X+W,Y-12)+t(X+wA+(W-wA)/2,Y-20,`P(${nA}) = ${fmt(1-pA,3)}`,{fs:13,c:"var(--acc)"});
+  // left bracket: height in A
+  const vb=(x,y1,y2)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" style="stroke:#2b5c9e;stroke-width:1.6"/><line x1="${x-6}" y1="${y1}" x2="${x+6}" y2="${y1}" style="stroke:#2b5c9e;stroke-width:1.6"/><line x1="${x-6}" y1="${y2}" x2="${x+6}" y2="${y2}" style="stroke:#2b5c9e;stroke-width:1.6"/>`;
+  if(hA>4){ s+=vb(X-12,Y+H-hA,Y+H)+t(X-18,Y+H-hA/2-12,"height =",{a:"end",fs:12.5,c:"#2b5c9e"})+t(X-18,Y+H-hA/2+4,`P(${B} | ${A})`,{a:"end",fs:12.5,c:"#2b5c9e"})+t(X-18,Y+H-hA/2+20,`= ${fmt(pBA,3)}`,{a:"end",fs:12.5,c:"#2b5c9e"}); }
+  if(hN>4){ s+=vb(X+W+12,Y+H-hN,Y+H)+t(X+W+18,Y+H-hN/2-4,"height =",{a:"start",fs:12.5,c:"#2b5c9e"})+t(X+W+18,Y+H-hN/2+12,`P(${B} | ${nA})`,{a:"start",fs:12.5,c:"#2b5c9e"})+t(X+W+18,Y+H-hN/2+28,`= ${fmt(pBN,3)}`,{a:"start",fs:12.5,c:"#2b5c9e"}); }
+  // overall P(B)
+  if(!o.noLine) s+=`<line x1="${X}" y1="${Y+H-H*pB}" x2="${X+W}" y2="${Y+H-H*pB}" style="stroke:#111;stroke-width:1.5;stroke-dasharray:6 5"/>`;
+  s+=t(X+wA/2,Y+H+20,A,{fs:15})+t(X+wA+(W-wA)/2,Y+H+20,nA,{fs:15});
+  if(!o.noLine) s+=t(X+W/2,Y+H+44,`dashed line = overall P(${B}) = ${fmt(pB)}`,{fs:13,w:400});
   return s+"</svg>";
 }
 
@@ -102,6 +117,7 @@ const rowKeys = r => [r+",0",r+",1",r+",2"], colKeys = c => ["0,"+c,"1,"+c,"2,"+
 /* ---------- static figures ---------- */
 document.querySelectorAll("[data-venn]").forEach(el=>{ el.innerHTML = venn(JSON.parse(el.dataset.venn)); });
 document.querySelectorAll("[data-tree]").forEach(el=>{ el.innerHTML = tree(JSON.parse(el.dataset.tree)); });
+document.querySelectorAll("[data-area]").forEach(el=>{ const d=JSON.parse(el.dataset.area); el.innerHTML = area(d.pA,d.pBA,d.pBN,d); });
 
 /* at-least-one picture: 16 sequences of 4 flights */
 (function(){
@@ -154,10 +170,21 @@ function vennCalc(){
 /* ---------- Area model explorer ---------- */
 function areaCalc(){
   const pA=+$("#aA").value, pBA=+$("#aBA").value, pBN=+$("#aBN").value, pB=pA*pBA+(1-pA)*pBN, ind=Math.abs(pBA-pBN)<1e-9;
+  ["aA","aBA","aBN"].forEach(k=>{ const v=document.getElementById(k+"v"); if(v) v.textContent=fmt(+$("#"+k).value,2); });
   $("#aFig").innerHTML=area(pA,pBA,pBN);
-  $("#aOut").innerHTML=`P(A) = ${fmt(pA)} · P(B | A) = ${fmt(pBA)} · P(B | not A) = ${fmt(pBN)}<br>P(B) = ${fmt(pA)}(${fmt(pBA)}) + ${fmt(1-pA)}(${fmt(pBN)}) = <b>${fmt(pB)}</b><br>
-  P(A and B) = P(A)·P(B | A) = ${fmt(pA)} × ${fmt(pBA)} = <b>${fmt(pA*pBA)}</b> (the purple area)<br>P(A)·P(B) = ${fmt(pA)} × ${fmt(pB)} = <b>${fmt(pA*pB)}</b><br>
-  <span class="verdict ${ind?"y":"n"}">${ind?"Independent":"Not independent"}</span>: ${ind?"the shading is the same height in both columns, so P(B | A) = P(B) and the product rule works.":"the shading heights differ, so P(B | A) ≠ P(B) and P(A)·P(B) is the wrong answer for “and”."}<br><i>Move the two shading sliders to the same value to make the events independent.</i>`;
+  const N=400, c=[[pA*pBA,pA*(1-pBA)],[(1-pA)*pBN,(1-pA)*(1-pBN)]].map(r=>r.map(v=>Math.round(v*N)));
+  const eq=(a,b)=>Math.abs(a-b)<1e-9;
+  $("#aOut").innerHTML=`<div class="verdict ${ind?"y":"n"}" style="font-size:1.2em;margin-bottom:6px">${ind?"✓ Independent":"✗ Not independent"}</div>
+  <b>Step 1. Compare the shading heights.</b>
+  <table class="t" style="margin:4px 0 8px"><tr><th>P(B | A)</th><th></th><th>P(B | not A)</th></tr><tr><td><b>${fmt(pBA,3)}</b></td><td>${ind?"=":"≠"}</td><td><b>${fmt(pBN,3)}</b></td></tr></table>
+  ${ind?"Same height in both columns: knowing A happened does not change the chance of B. Both equal the overall P(B) = "+fmt(pB)+".":"Different heights: knowing A happened <b>changes</b> the chance of B (from "+fmt(pB)+" overall to "+fmt(pBA,3)+")."}
+  <br><br><b>Step 2. Find the “A and B” area (purple).</b><br>
+  Correct, always: P(A) × P(B | A) = ${fmt(pA,3)} × ${fmt(pBA,3)} = <b>${fmt(pA*pBA)}</b><br>
+  Product rule: P(A) × P(B) = ${fmt(pA,3)} × ${fmt(pB)} = <b>${fmt(pA*pB)}</b> ${eq(pA*pBA,pA*pB)?'<span class="verdict y">✓ same</span>':'<span class="verdict n">✗ wrong here</span>'}
+  <br><br><b>Step 3. The same thing with ${N} people.</b>
+  <table class="t" style="margin:4px 0"><tr><th></th><th>B</th><th>not B</th><th>Total</th></tr><tr><th>A</th><td class="hl">${c[0][0]}</td><td>${c[0][1]}</td><td>${c[0][0]+c[0][1]}</td></tr><tr><th>not A</th><td>${c[1][0]}</td><td>${c[1][1]}</td><td>${c[1][0]+c[1][1]}</td></tr><tr><th>Total</th><td>${c[0][0]+c[1][0]}</td><td>${c[0][1]+c[1][1]}</td><td>${N}</td></tr></table>
+  Among A: ${c[0][0]} of ${c[0][0]+c[0][1]} are B (${pct(pBA)}). Among not A: ${c[1][0]} of ${c[1][0]+c[1][1]} are B (${pct(pBN)}).<br>
+  <i>${ind?"Move one height slider to see the events become dependent.":"Move the two height sliders to the same value to make the events independent."}</i>`;
 }
 ["#aA","#aBA","#aBN"].forEach(s=>$(s)&&$(s).addEventListener("input",areaCalc)); if($("#aA")) areaCalc();
 
@@ -409,20 +436,39 @@ if($("#tNew")){
 }
 
 window.PLAB={G,gradePart,parseAns};
-/* ---------- fold sections, back buttons ---------- */
+/* ---------- "Practice this part" generators inside each section ---------- */
+const MINI={map:["twoway","venn","condind","tree","atleast","norep"], notation:["venn","condind"], basics:["venn","condind"], venn:["venn","condind"], me:["condind","venn"], table:["twoway"], cond:["twoway","condind","tree"], indep:["condind","twoway"], mult:["norep"], tree:["tree"], atleast:["atleast"], rv:["ev","combine"], binom:["binom","geom"], mistakes:Object.keys(G), formulas:Object.keys(G)};
+Object.keys(MINI).forEach(id=>{
+  const box=document.getElementById(id); if(!box) return; const keys=MINI[id];
+  const wrap=document.createElement("div"); wrap.className="mini";
+  wrap.innerHTML=`<div class="mini-h"><b>Practice this part</b>${keys.length>1?`<select class="mini-t" aria-label="Problem type">${keys.length>3?'<option value="mix">Mixed</option>':""}${keys.map(k=>`<option value="${k}">${G[k].name}</option>`).join("")}</select>`:""}<button type="button" class="b mini-go">Generate a problem</button><button type="button" class="b ghost mini-x" hidden>Hide problem</button></div><div class="mini-box"></div>`;
+  box.appendChild(wrap);
+  const go=()=>{ const sel=wrap.querySelector(".mini-t"); let k=sel?sel.value:keys[0]; if(k==="mix") k=pick(keys); const pr=G[k].make(), mb=wrap.querySelector(".mini-box");
+    mb.innerHTML=probHTML(pr,0,false); const g=mb.querySelector(".gen");
+    g.querySelector('[data-act="check"]').onclick=()=>{ const ok=checkBox(g,pr,false); g.querySelector(".how").textContent=`${ok} of ${pr.parts.length} correct`; };
+    g.querySelector('[data-act="sol"]').onclick=()=>checkBox(g,pr,true);
+    g.querySelector('[data-act="new"]').onclick=go; wrap.querySelector(".mini-x").hidden=false; wrap.querySelector(".mini-go").textContent="New problem"; };
+  wrap.querySelector(".mini-go").onclick=go;
+  wrap.querySelector(".mini-x").onclick=()=>{ wrap.querySelector(".mini-box").innerHTML=""; wrap.querySelector(".mini-x").hidden=true; wrap.querySelector(".mini-go").textContent="Generate a problem"; };
+});
+
+/* ---------- open / close every section, back buttons ---------- */
 (function(){
   const boxes=[...document.querySelectorAll("section.box")];
   boxes.forEach((b,i)=>{
     const h=b.querySelector(":scope>h2"); if(!h) return;
     const bd=document.createElement("div"); bd.className="bd";
     while(h.nextSibling) bd.appendChild(h.nextSibling);
-    bd.insertAdjacentHTML("beforeend",'<p class="upl"><a href="#top" data-top>↑ Back to top</a></p>');
+    bd.insertAdjacentHTML("beforeend",'<p class="upl"><button type="button" class="b ghost tgb">▴ Close this part</button> <a href="#top" data-top>↑ Back to top</a></p>');
     b.appendChild(bd);
+    h.insertAdjacentHTML("beforeend",'<button type="button" class="tg" tabindex="-1" aria-hidden="true"></button>');
     h.setAttribute("role","button"); h.tabIndex=0; h.classList.add("fold");
-    const set=o=>{b.classList.toggle("shut",!o); h.setAttribute("aria-expanded",o);};
+    const tg=h.querySelector(".tg");
+    const set=o=>{ b.classList.toggle("shut",!o); h.setAttribute("aria-expanded",o); tg.textContent=o?"▾ Close":"▸ Open"; };
     set(i===0);
     h.onclick=()=>set(b.classList.contains("shut"));
     h.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); h.click(); } };
+    bd.querySelector(".tgb").onclick=()=>{ set(false); h.scrollIntoView({block:"start"}); };
   });
   const openTo=id=>{ const b=document.getElementById(id); if(b&&b.classList.contains("shut")) b.querySelector("h2.fold").click(); };
   document.querySelectorAll('.nav a[href^="#"], .toc a[href^="#"], .float a[href^="#"]').forEach(a=>a.addEventListener("click",()=>openTo(a.getAttribute("href").slice(1))));

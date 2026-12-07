@@ -2,14 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unit 2 study lab · Z-AP Statistics</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../core.css?v=2">
+<link rel="stylesheet" href="../core.css?v=3">
 </head><body>
 <header class="hero" id="top"><div class="wrap"><a class="back" href="../../#unit-2">← Unit 2 in Z-AP Statistics</a> · <a class="back" href="../../study/">Study guides</a> · <a class="back" href="../../probability-lab/">Unit 4 lab</a>
 <p class="kick">Chapter II · Unit 2</p><h1>Exploring two-variable data: learn it, see it, test yourself</h1>
 <p>Two-way tables and association, scatterplots, correlation, the least-squares regression line, interpreting slope and intercept, residuals and residual plots, r², s, outliers and influential points, and extrapolation. Every rule has a formula, a picture and a worked example, and the practice problems change every time you click.</p></div></header>
 <nav class="nav"><div class="wrap" id="navw"></div></nav>
 <main class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav>
-<section class="box" id="map" data-g="Start here" data-s="Which tool do I use?"><h2>Which tool do I use? Read the question for these words</h2>
+<section class="box" id="map" data-gen="twoway,lsrl,residual,rfrom,interp,fit" data-g="Start here" data-s="Which tool do I use?"><h2>Which tool do I use? Read the question for these words</h2>
 <div class="tw"><table class="rules">
 <tr><th>The question says…</th><th>What to do</th><th>Tool</th></tr>
 <tr><td>two categorical variables, "is there an association?"</td><td>compare conditional proportions (same denominator group)</td><td>two-way table, segmented bar chart</td></tr>
@@ -24,7 +24,7 @@
 </table></div>
 </section>
 
-<section class="box" id="twoway" data-g="Learn the ideas" data-s="Two-way tables and association"><h2>Two categorical variables: two-way tables and association</h2>
+<section class="box" id="twoway" data-gen="twoway" data-g="Learn the ideas" data-s="Two-way tables and association"><h2>Two categorical variables: two-way tables and association</h2>
 <div class="grid2"><div>
 <p><b>Marginal distribution:</b> totals of one variable ÷ grand total. <b>Joint:</b> a cell ÷ grand total. <b>Conditional distribution:</b> the distribution of one variable <i>within</i> one group (cell ÷ that group's total).</p>
 <p><b>Association:</b> two categorical variables are associated if knowing the value of one changes the distribution of the other, i.e. the conditional distributions are <b>different</b>.</p>
@@ -33,7 +33,7 @@
 </div><div><div data-fig="segbar"></div><p class="cap">Segmented bar chart of the conditional distributions. Different segment heights → association.</p></div></div>
 </section>
 
-<section class="box" id="scatter" data-g="Learn the ideas" data-s="Scatterplots"><h2>Scatterplots: describing a relationship (DOFS)</h2>
+<section class="box" id="scatter" data-gen="interp,rfrom" data-g="Learn the ideas" data-s="Scatterplots"><h2>Scatterplots: describing a relationship (DOFS)</h2>
 <div class="grid2"><div>
 <p><b>Explanatory variable</b> (x) may help predict or explain the <b>response variable</b> (y).</p>
 <p><b>D</b>irection: positive / negative. <b>O</b>utliers and unusual features: points far from the pattern, clusters. <b>F</b>orm: linear / curved. <b>S</b>trength: weak / moderate / strong (how closely the points follow the form).</p>
@@ -42,7 +42,7 @@
 </div><div><div data-fig="scat"></div><p class="cap">Strong, positive, linear, with one unusual point (dark).</p></div></div>
 </section>
 
-<section class="box" id="corr" data-g="Learn the ideas" data-s="Correlation r"><h2>Correlation r</h2>
+<section class="box" id="corr" data-gen="rfrom" data-g="Learn the ideas" data-s="Correlation r"><h2>Correlation r</h2>
 <div data-fig="rgrid"></div>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">r = <span class="fr"><span>1</span><span>n − 1</span></span> Σ z<sub>x</sub> z<sub>y</sub></div><div class="w">average product of z-scores; calculator: LinReg(a+bx) with Diagnostics on</div></div>
@@ -53,7 +53,7 @@
 </div></div>
 </section>
 
-<section class="box" id="lsrl" data-g="Learn the ideas" data-s="Regression line"><h2>The least-squares regression line</h2>
+<section class="box" id="lsrl" data-gen="lsrl,interp" data-g="Learn the ideas" data-s="Regression line"><h2>The least-squares regression line</h2>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">ŷ = a + b x</div><div class="w">ŷ = predicted y; minimizes the sum of squared residuals</div></div>
 <div class="fbox"><div class="f">b = r · <span class="fr"><span>s<sub>y</sub></span><span>s<sub>x</sub></span></span> &nbsp; a = ȳ − b x̄</div><div class="w">the line always passes through (x̄, ȳ)</div></div>
@@ -67,7 +67,7 @@
 </div></div>
 </section>
 
-<section class="box" id="resid" data-g="Learn the ideas" data-s="Residuals, r² and s"><h2>Residuals, residual plots, r² and s</h2>
+<section class="box" id="resid" data-gen="residual,rfrom,interp" data-g="Learn the ideas" data-s="Residuals, r² and s"><h2>Residuals, residual plots, r² and s</h2>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">residual = y − ŷ = actual − predicted</div><div class="w">positive → point is above the line (model underestimated)</div></div>
 <p><b>Residual plot:</b> residuals vs. x. <b>Random scatter</b> around 0 → a linear model is appropriate. A <b>curve</b> → not linear. A fan shape → predictions get less reliable.</p>
@@ -77,7 +77,7 @@
 </div><div><div data-fig="residplots"></div></div></div>
 </section>
 
-<section class="box" id="influence" data-g="Learn the ideas" data-s="Outliers, leverage, influence"><h2>Outliers, high-leverage and influential points; extrapolation</h2>
+<section class="box" id="influence" data-gen="rfrom,fit" data-g="Learn the ideas" data-s="Outliers, leverage, influence"><h2>Outliers, high-leverage and influential points; extrapolation</h2>
 <div class="grid2"><div>
 <ul><li><b>Outlier (regression):</b> large residual: far from the line vertically.</li><li><b>High leverage:</b> x-value far from the other x-values.</li><li><b>Influential:</b> removing it changes the slope, intercept or r a lot (often high-leverage points).</li></ul>
 <div class="ex"><b>Effect on r.</b> A point far from the pattern usually weakens r; a high-leverage point that lines up with the pattern can make r look stronger.</div>
@@ -86,12 +86,12 @@
 </div><div><div data-fig="leverage"></div><p class="cap">Dark point: high leverage and influential. Blue line: with it. Red line: without it.</p></div></div>
 </section>
 
-<section class="box" id="rex" data-g="Explore" data-s="Correlation explorer"><h2>Correlation explorer: what does r look like?</h2>
+<section class="box" id="rex" data-gen="rfrom" data-g="Explore" data-s="Correlation explorer"><h2>Correlation explorer: what does r look like?</h2>
 <div class="ctl"><label>Target r<input type="range" id="rR" min="-1" max="1" step="0.05" value="0.7"></label><label>Number of points<input type="range" id="rN" min="10" max="120" step="5" value="40"></label><label>Add an outlier<select id="rO"><option value="0">no</option><option value="1">yes</option></select></label><button class="b" id="rGo" type="button">New sample</button></div>
 <div class="grid2"><div><div class="fig" id="rFig"></div><div class="fig" id="rRes"></div></div><div class="out" id="rOut"></div></div>
 </section>
 
-<section class="box" id="fitex" data-g="Explore" data-s="Regression calculator"><h2>Regression calculator: paste your own data</h2>
+<section class="box" id="fitex" data-gen="fit" data-g="Explore" data-s="Regression calculator"><h2>Regression calculator: paste your own data</h2>
 <p class="lead">One x,y pair per line, or two rows of numbers (x values, then y values).</p>
 <textarea class="data-in" id="fIn">1, 52
 2, 57
@@ -104,11 +104,11 @@
 <div class="grid2"><div><div class="fig" id="fFig"></div><div class="fig" id="fRes"></div></div><div class="out" id="fOut"></div></div>
 </section>
 
-<section class="box" id="mistakes" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
+<section class="box" id="mistakes" data-gen="twoway,lsrl,residual,rfrom,interp,fit" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
 <ol><li>Comparing counts instead of conditional proportions.</li><li>Describing a scatterplot without form or strength.</li><li>"r = 0 means no relationship." → No <i>linear</i> relationship.</li><li>"Strong correlation proves cause." → Only an experiment shows cause.</li><li>Missing "predicted" in slope and intercept interpretations.</li><li>Residual = ŷ − y. → It's actual − predicted.</li><li>Judging linearity from r alone. → Use the residual plot.</li><li>Interpreting r² as r, or r as a percent.</li><li>Extrapolating without a warning.</li><li>Forgetting the hat: write ŷ, not y, for the line.</li></ol>
 </section>
 
-<section class="box" id="formulas" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 2 formulas on one page</h2>
+<section class="box" id="formulas" data-gen="twoway,lsrl,residual,rfrom,interp,fit" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 2 formulas on one page</h2>
 <div class="tw"><table class="rules">
 <tr><th>Topic</th><th>Formula</th><th>Notes</th></tr>
 <tr><td>Conditional proportion</td><td>cell ÷ group total</td><td>compare across groups for association</td></tr>
@@ -130,5 +130,5 @@
 </main>
 <div class="float"><a href="../../#unit-2">← Unit 2</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
 <footer>Created and maintained by Zogovic · AP Statistics Unit 2. Practice problems are generated in your browser with invented data and change every time.</footer>
-<script src="../core.js?v=2"></script><script src="unit.js?v=2"></script>
+<script src="../core.js?v=3"></script><script src="unit.js?v=3"></script>
 </body></html>

@@ -20,7 +20,7 @@ def build(n):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unit {n} study lab · Z-AP Statistics</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../core.css?v=2">
+<link rel="stylesheet" href="../core.css?v=3">
 </head><body>
 <header class="hero" id="top"><div class="wrap"><a class="back" href="../../#unit-{n}">← Unit {n} in Z-AP Statistics</a> · <a class="back" href="../../study/">Study guides</a> · <a class="back" href="../../probability-lab/">Unit 4 lab</a>
 <p class="kick">Chapter {roman} · Unit {n}</p><h1>{h1[0].upper()+h1[1:]}</h1>
@@ -35,7 +35,7 @@ def build(n):
 </main>
 <div class="float"><a href="../../#unit-{n}">← Unit {n}</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
 <footer>Created and maintained by Zogovic · AP Statistics Unit {n}. Practice problems are generated in your browser with invented data and change every time.</footer>
-<script src="../core.js?v=2"></script><script src="unit.js?v=2"></script>
+<script src="../core.js?v=3"></script><script src="unit.js?v=3"></script>
 </body></html>
 '''
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)

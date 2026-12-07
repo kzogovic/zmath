@@ -2,14 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unit 7 study lab · Z-AP Statistics</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../core.css?v=2">
+<link rel="stylesheet" href="../core.css?v=3">
 </head><body>
 <header class="hero" id="top"><div class="wrap"><a class="back" href="../../#unit-7">← Unit 7 in Z-AP Statistics</a> · <a class="back" href="../../study/">Study guides</a> · <a class="back" href="../../probability-lab/">Unit 4 lab</a>
 <p class="kick">Chapter VII · Unit 7</p><h1>Inference for means: learn it, see it, test yourself</h1>
 <p>t distributions and degrees of freedom, one-sample t intervals and tests, paired data, two-sample t procedures, conditions, and how to choose the right procedure. Every rule has a formula, a picture and a worked example, and the practice problems change every time you click.</p></div></header>
 <nav class="nav"><div class="wrap" id="navw"></div></nav>
 <main class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav>
-<section class="box" id="map" data-g="Start here" data-s="Which procedure?"><h2>Which procedure? Read the question for these words</h2>
+<section class="box" id="map" data-gen="choose,tci,ttest,paired,twot" data-g="Start here" data-s="Which procedure?"><h2>Which procedure? Read the question for these words</h2>
 <div class="tw"><table class="rules">
 <tr><th>Data</th><th>Procedure</th><th>Statistic</th><th>df</th></tr>
 <tr><td>one quantitative sample, estimate μ</td><td>one-sample t interval</td><td>x̄ ± t*·s/√n</td><td>n − 1</td></tr>
@@ -21,7 +21,7 @@
 <div class="tip">Paired or two-sample? Ask: "Can each value in group 1 be matched to one specific value in group 2?" Yes → paired.</div>
 </section>
 
-<section class="box" id="tdist" data-g="Learn the ideas" data-s="t distributions"><h2>Why t? The t distributions</h2>
+<section class="box" id="tdist" data-gen="tci" data-g="Learn the ideas" data-s="t distributions"><h2>Why t? The t distributions</h2>
 <div class="grid2"><div>
 <p>We almost never know σ, so we use s. The standardized statistic (x̄ − μ)/(s/√n) follows a <b>t distribution</b> with <b>df = n − 1</b>.</p>
 <ul><li>Symmetric, centered at 0, bell-shaped.</li><li><b>Heavier tails</b> than the normal (more variability, because s also varies).</li><li>As df increases, t approaches the standard normal.</li></ul>
@@ -30,7 +30,7 @@
 </div><div data-fig="tz"></div></div>
 </section>
 
-<section class="box" id="onet" data-g="Learn the ideas" data-s="One-sample t interval and test"><h2>One-sample t interval and t test for μ</h2>
+<section class="box" id="onet" data-gen="tci,ttest" data-g="Learn the ideas" data-s="One-sample t interval and test"><h2>One-sample t interval and t test for μ</h2>
 <div class="grid2"><div>
 <p><b>Conditions:</b> <b>Random</b> · <b>10%</b> · <b>Normal/Large Sample</b>: population normal, or n ≥ 30, or (n &lt; 30) a graph of the data shows no strong skew and no outliers.</p>
 <div class="fbox"><div class="f">Interval: x̄ ± t* · s/√n</div></div>
@@ -41,7 +41,7 @@
 </div></div>
 </section>
 
-<section class="box" id="paired" data-g="Learn the ideas" data-s="Paired data"><h2>Paired data</h2>
+<section class="box" id="paired" data-gen="paired" data-g="Learn the ideas" data-s="Paired data"><h2>Paired data</h2>
 <div class="grid2"><div>
 <p>Compute the <b>difference</b> for each pair (always the same order, e.g. after − before), then do a one-sample t procedure on the differences. Parameter: μ<sub>diff</sub> = the true mean difference.</p>
 <div class="fbox"><div class="f">t = (x̄<sub>diff</sub> − 0)/(s<sub>diff</sub>/√n)</div><div class="w">n = number of pairs; check normality on the <b>differences</b></div></div>
@@ -51,7 +51,7 @@
 </div></div>
 </section>
 
-<section class="box" id="twot" data-g="Learn the ideas" data-s="Two-sample t"><h2>Two-sample t interval and test for μ₁ − μ₂</h2>
+<section class="box" id="twot" data-gen="twot" data-g="Learn the ideas" data-s="Two-sample t"><h2>Two-sample t interval and test for μ₁ − μ₂</h2>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">(x̄₁ − x̄₂) ± t* √( s₁²/n₁ + s₂²/n₂ )</div></div>
 <div class="fbox"><div class="f">t = (x̄₁ − x̄₂ − 0) / √( s₁²/n₁ + s₂²/n₂ )</div><div class="w">df from the calculator (2-SampTTest, Pooled: No) or conservative df = min(n₁, n₂) − 1</div></div>
@@ -62,22 +62,22 @@
 </div></div>
 </section>
 
-<section class="box" id="tex" data-g="Explore" data-s="t vs. z explorer"><h2>t vs. z: see the heavier tails</h2>
+<section class="box" id="tex" data-gen="tci" data-g="Explore" data-s="t vs. z explorer"><h2>t vs. z: see the heavier tails</h2>
 <div class="ctl"><label>Degrees of freedom<input type="range" id="tDf" min="1" max="60" step="1" value="5"></label><label>Confidence<select id="tC"><option>0.90</option><option selected>0.95</option><option>0.99</option></select></label></div>
 <div class="grid2"><div class="fig" id="tFig"></div><div class="out" id="tOut"></div></div>
 </section>
 
-<section class="box" id="tcalc" data-g="Explore" data-s="t calculator from data"><h2>One-sample t calculator: paste data</h2>
+<section class="box" id="tcalc" data-gen="tci,ttest" data-g="Explore" data-s="t calculator from data"><h2>One-sample t calculator: paste data</h2>
 <div class="ctl"><label>μ₀ for a test<input type="number" id="dMu" value="30" step="any"></label><label>Hₐ<select id="dA"><option value="ne">μ ≠ μ₀</option><option value="gt">μ &gt; μ₀</option><option value="lt">μ &lt; μ₀</option></select></label><label>Confidence<select id="dC"><option>0.90</option><option selected>0.95</option><option>0.99</option></select></label></div>
 <textarea class="data-in" id="dIn">31.2 28.7 33.5 30.1 29.4 34.8 32.0 27.9 31.7 30.6 33.1 29.8</textarea>
 <div class="grid2"><div class="fig" id="dFig"></div><div class="out" id="dOut"></div></div>
 </section>
 
-<section class="box" id="mistakes" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
+<section class="box" id="mistakes" data-gen="tci,ttest,paired,twot,choose" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
 <ol><li>Using z* instead of t* for means.</li><li>Wrong df (n instead of n − 1).</li><li>Two-sample procedure on paired data.</li><li>Checking normality on each group instead of on the differences (paired).</li><li>"n &lt; 30, so the condition fails". → Check a graph for strong skew/outliers.</li><li>Hypotheses with x̄. → Use μ.</li><li>Pooling variances. → Pooled: No.</li><li>Subtracting variances for x̄₁ − x̄₂.</li><li>No context in the conclusion.</li><li>Concluding cause without random assignment.</li></ol>
 </section>
 
-<section class="box" id="formulas" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 7 formulas on one page</h2>
+<section class="box" id="formulas" data-gen="tci,ttest,paired,twot,choose" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 7 formulas on one page</h2>
 <div class="tw"><table class="rules">
 <tr><th>Procedure</th><th>Formula</th><th>df</th></tr>
 <tr><td>Standard error of x̄</td><td>s/√n</td><td></td></tr>
@@ -98,5 +98,5 @@
 </main>
 <div class="float"><a href="../../#unit-7">← Unit 7</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
 <footer>Created and maintained by Zogovic · AP Statistics Unit 7. Practice problems are generated in your browser with invented data and change every time.</footer>
-<script src="../core.js?v=2"></script><script src="unit.js?v=2"></script>
+<script src="../core.js?v=3"></script><script src="unit.js?v=3"></script>
 </body></html>

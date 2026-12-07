@@ -2,14 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unit 6 study lab · Z-AP Statistics</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../core.css?v=2">
+<link rel="stylesheet" href="../core.css?v=3">
 </head><body>
 <header class="hero" id="top"><div class="wrap"><a class="back" href="../../#unit-6">← Unit 6 in Z-AP Statistics</a> · <a class="back" href="../../study/">Study guides</a> · <a class="back" href="../../probability-lab/">Unit 4 lab</a>
 <p class="kick">Chapter VI · Unit 6</p><h1>Inference for proportions: learn it, see it, test yourself</h1>
 <p>Confidence intervals for one and two proportions, margin of error and sample size, significance tests (hypotheses, conditions, z, p-value, conclusion), Type I and Type II errors and power. Every rule has a formula, a picture and a worked example, and the practice problems change every time you click.</p></div></header>
 <nav class="nav"><div class="wrap" id="navw"></div></nav>
 <main class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav>
-<section class="box" id="map" data-g="Start here" data-s="Which procedure?"><h2>Which procedure? Read the question for these words</h2>
+<section class="box" id="map" data-gen="ci1,size,test1,two,twoci,errs" data-g="Start here" data-s="Which procedure?"><h2>Which procedure? Read the question for these words</h2>
 <div class="tw"><table class="rules">
 <tr><th>The question asks…</th><th>Procedure</th><th>Formula</th></tr>
 <tr><td>"estimate the proportion", "construct a C% interval" (one group)</td><td>one-sample z interval for p</td><td>p̂ ± z*√(p̂(1−p̂)/n)</td></tr>
@@ -22,7 +22,7 @@
 <div class="tip">Every inference answer has 4 steps: <b>State</b> (parameter, hypotheses or confidence level) · <b>Plan</b> (name the procedure, check conditions) · <b>Do</b> (calculate) · <b>Conclude</b> (in context).</div>
 </section>
 
-<section class="box" id="ci" data-g="Learn the ideas" data-s="Confidence intervals"><h2>Confidence intervals: the idea</h2>
+<section class="box" id="ci" data-gen="ci1" data-g="Learn the ideas" data-s="Confidence intervals"><h2>Confidence intervals: the idea</h2>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">point estimate ± margin of error</div><div class="w">margin of error = critical value × standard error</div></div>
 <p><b>Interpret the interval:</b> "We are 95% confident that the interval from 0.42 to 0.51 captures the true proportion of <i>all students at this school</i> who <i>bike to school</i>."</p>
@@ -31,7 +31,7 @@
 </div><div data-fig="cifig"></div></div>
 </section>
 
-<section class="box" id="oneci" data-g="Learn the ideas" data-s="One-proportion z interval"><h2>One-proportion z interval</h2>
+<section class="box" id="oneci" data-gen="ci1,size" data-g="Learn the ideas" data-s="One-proportion z interval"><h2>One-proportion z interval</h2>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">p̂ ± z* √( p̂(1 − p̂) / n )</div><div class="w">z* = invNorm((1 + C)/2): 90% → 1.645, 95% → 1.960, 99% → 2.576</div></div>
 <p><b>Conditions:</b> <b>Random</b> (random sample or random assignment) · <b>10%</b> (n ≤ 10% of the population) · <b>Large Counts</b>: n p̂ ≥ 10 and n(1 − p̂) ≥ 10 (successes and failures).</p>
@@ -45,7 +45,7 @@
 </div></div>
 </section>
 
-<section class="box" id="test" data-g="Learn the ideas" data-s="Significance tests"><h2>Significance tests for one proportion</h2>
+<section class="box" id="test" data-gen="test1" data-g="Learn the ideas" data-s="Significance tests"><h2>Significance tests for one proportion</h2>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">H₀: p = p₀ &nbsp; Hₐ: p &gt; p₀, p &lt; p₀ or p ≠ p₀</div><div class="w">hypotheses are about the parameter p, never p̂; define p in context</div></div>
 <div class="fbox"><div class="f">z = (p̂ − p₀) / √( p₀(1 − p₀) / n )</div><div class="w">use p₀ in the SD and in Large Counts (np₀ ≥ 10, n(1 − p₀) ≥ 10)</div></div>
@@ -57,7 +57,7 @@
 </div></div>
 </section>
 
-<section class="box" id="errors" data-g="Learn the ideas" data-s="Errors and power"><h2>Type I and Type II errors, and power</h2>
+<section class="box" id="errors" data-gen="errs" data-g="Learn the ideas" data-s="Errors and power"><h2>Type I and Type II errors, and power</h2>
 <div class="tw"><table class="rules"><tr><th></th><th>H₀ true</th><th>H₀ false</th></tr>
 <tr><th>Reject H₀</th><td><b>Type I error</b> (probability α)</td><td>correct (probability = <b>power</b>)</td></tr>
 <tr><th>Fail to reject H₀</th><td>correct</td><td><b>Type II error</b> (probability β = 1 − power)</td></tr></table></div>
@@ -69,7 +69,7 @@
 </div></div>
 </section>
 
-<section class="box" id="two" data-g="Learn the ideas" data-s="Two proportions"><h2>Two proportions: interval and test</h2>
+<section class="box" id="two" data-gen="two,twoci" data-g="Learn the ideas" data-s="Two proportions"><h2>Two proportions: interval and test</h2>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">(p̂₁ − p̂₂) ± z* √( p̂₁(1−p̂₁)/n₁ + p̂₂(1−p̂₂)/n₂ )</div><div class="w">interval: unpooled; Large Counts with each p̂</div></div>
 <div class="fbox"><div class="f">z = (p̂₁ − p̂₂) / √( p̂c(1 − p̂c)(1/n₁ + 1/n₂) ), p̂c = (x₁ + x₂)/(n₁ + n₂)</div><div class="w">test of H₀: p₁ = p₂ uses the pooled proportion</div></div>
@@ -79,21 +79,21 @@
 </div></div>
 </section>
 
-<section class="box" id="ciex" data-g="Explore" data-s="Confidence interval simulator"><h2>What does 95% confidence mean? Build 100 intervals</h2>
+<section class="box" id="ciex" data-gen="ci1" data-g="Explore" data-s="Confidence interval simulator"><h2>What does 95% confidence mean? Build 100 intervals</h2>
 <div class="ctl"><label>True p<input type="range" id="iP" min="0.1" max="0.9" step="0.01" value="0.4"></label><label>n<input type="range" id="iN" min="20" max="500" step="10" value="100"></label><label>Confidence<select id="iC"><option>0.80</option><option>0.90</option><option selected>0.95</option><option>0.99</option></select></label><button class="b" id="iGo" type="button">Take 100 samples</button></div>
 <div class="grid2"><div class="fig" id="iFig"></div><div class="out" id="iOut"></div></div>
 </section>
 
-<section class="box" id="pvex" data-g="Explore" data-s="p-value picture"><h2>p-value picture</h2>
+<section class="box" id="pvex" data-gen="test1" data-g="Explore" data-s="p-value picture"><h2>p-value picture</h2>
 <div class="ctl"><label>p₀<input type="number" id="vP0" value="0.5" step="0.01"></label><label>n<input type="number" id="vN" value="100"></label><label>p̂<input type="number" id="vPh" value="0.58" step="0.01"></label><label>Hₐ<select id="vA"><option value="gt">p &gt; p₀</option><option value="lt">p &lt; p₀</option><option value="ne">p ≠ p₀</option></select></label><label>α<select id="vAl"><option>0.01</option><option selected>0.05</option><option>0.10</option></select></label></div>
 <div class="grid2"><div class="fig" id="vFig"></div><div class="out" id="vOut"></div></div>
 </section>
 
-<section class="box" id="mistakes" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
+<section class="box" id="mistakes" data-gen="ci1,size,test1,two,twoci,errs" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
 <ol><li>Hypotheses with p̂. → Always the parameter p.</li><li>Using p̂ in the test's SD. → Use p₀.</li><li>Large Counts with p₀ for an interval. → Intervals use p̂; tests use p₀.</li><li>"Accept H₀". → Fail to reject.</li><li>"p-value = probability H₀ is true". → It assumes H₀ is true.</li><li>Conclusion without context or without "convincing evidence".</li><li>Interpreting the confidence level as the probability for one interval.</li><li>Rounding the sample size down. → Always up.</li><li>Forgetting to pool in a two-proportion test.</li><li>Errors described without context.</li></ol>
 </section>
 
-<section class="box" id="formulas" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 6 formulas on one page</h2>
+<section class="box" id="formulas" data-gen="ci1,size,test1,two,twoci,errs" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 6 formulas on one page</h2>
 <div class="tw"><table class="rules">
 <tr><th>Procedure</th><th>Statistic</th><th>Conditions</th></tr>
 <tr><td>1-prop z interval</td><td>p̂ ± z*√(p̂(1−p̂)/n)</td><td>random, 10%, np̂ ≥ 10 &amp; n(1−p̂) ≥ 10</td></tr>
@@ -113,5 +113,5 @@
 </main>
 <div class="float"><a href="../../#unit-6">← Unit 6</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
 <footer>Created and maintained by Zogovic · AP Statistics Unit 6. Practice problems are generated in your browser with invented data and change every time.</footer>
-<script src="../core.js?v=2"></script><script src="unit.js?v=2"></script>
+<script src="../core.js?v=3"></script><script src="unit.js?v=3"></script>
 </body></html>

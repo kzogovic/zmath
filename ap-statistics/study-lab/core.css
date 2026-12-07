@@ -124,3 +124,13 @@ svg .rg{stroke:#111;stroke-width:1.3;fill:none}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 14px}
 .kv div b{color:var(--acc)}
 @media print{.float,.upl,#openAll{display:none}}
+
+.box>h2.fold::after{content:none!important}
+.box>h2 .tg{margin-left:auto;font:600 15px 'EB Garamond',serif;border:1px solid var(--acc);background:#fff;color:var(--acc);padding:2px 12px;cursor:pointer;white-space:nowrap;align-self:center}
+.box>h2 .tg:hover{background:var(--acc);color:#fff}
+.upl{display:flex;justify-content:flex-end;gap:12px;align-items:center}
+.upl .tgb{min-height:32px;font-size:15px}
+.mini{border:1px dashed var(--acc);background:#fffaf8;padding:8px 12px;margin:14px 0 4px}
+.mini-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mini-h b{color:var(--acc);font-size:18px;margin-right:4px}
+.mini .gen{margin:10px 0 2px}

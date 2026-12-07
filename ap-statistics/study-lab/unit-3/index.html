@@ -2,14 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unit 3 study lab · Z-AP Statistics</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../core.css?v=2">
+<link rel="stylesheet" href="../core.css?v=3">
 </head><body>
 <header class="hero" id="top"><div class="wrap"><a class="back" href="../../#unit-3">← Unit 3 in Z-AP Statistics</a> · <a class="back" href="../../study/">Study guides</a> · <a class="back" href="../../probability-lab/">Unit 4 lab</a>
 <p class="kick">Chapter III · Unit 3</p><h1>Collecting data: learn it, see it, test yourself</h1>
 <p>Populations and samples, sampling methods, bias, observational studies vs. experiments, experimental design (random assignment, control, replication, blocking, matched pairs, blinding), confounding and the scope of inference. Every rule has a formula, a picture and a worked example, and the practice problems change every time you click.</p></div></header>
 <nav class="nav"><div class="wrap" id="navw"></div></nav>
 <main class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav>
-<section class="box" id="map" data-g="Start here" data-s="Which idea do I use?"><h2>Which idea do I use? Read the question for these words</h2>
+<section class="box" id="map" data-gen="method,bias,study,parts,digits,confound" data-g="Start here" data-s="Which idea do I use?"><h2>Which idea do I use? Read the question for these words</h2>
 <div class="tw"><table class="rules">
 <tr><th>The question says…</th><th>What to write</th></tr>
 <tr><td>"identify the population / sample"</td><td>population = everyone you want to know about; sample = those actually measured</td></tr>
@@ -24,7 +24,7 @@
 </table></div>
 </section>
 
-<section class="box" id="pop" data-g="Learn the ideas" data-s="Populations and samples"><h2>Populations, samples, census, statistic vs. parameter</h2>
+<section class="box" id="pop" data-gen="study" data-g="Learn the ideas" data-s="Populations and samples"><h2>Populations, samples, census, statistic vs. parameter</h2>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">Population</div><div class="w">the entire group we want information about</div></div>
 <div class="fbox"><div class="f">Sample</div><div class="w">the part of the population we actually collect data from</div></div>
@@ -36,7 +36,7 @@
 </div></div>
 </section>
 
-<section class="box" id="methods" data-g="Learn the ideas" data-s="Sampling methods"><h2>Sampling methods</h2>
+<section class="box" id="methods" data-gen="method,digits" data-g="Learn the ideas" data-s="Sampling methods"><h2>Sampling methods</h2>
 <div data-fig="methodsfig"></div>
 <div class="tw"><table class="rules">
 <tr><th>Method</th><th>How</th><th>Why use it</th></tr>
@@ -50,7 +50,7 @@
 <div class="ex"><b>Describing an SRS.</b> "Number the 1,200 students from 1 to 1,200. Use a random number generator to pick 50 different integers from 1 to 1,200, ignoring repeats. Survey the students with those numbers."</div>
 </section>
 
-<section class="box" id="bias" data-g="Learn the ideas" data-s="Bias"><h2>Bias: what goes wrong in sampling</h2>
+<section class="box" id="bias" data-gen="bias" data-g="Learn the ideas" data-s="Bias"><h2>Bias: what goes wrong in sampling</h2>
 <div class="tw"><table class="rules">
 <tr><th>Bias</th><th>What happens</th><th>Example</th></tr>
 <tr><td>Undercoverage</td><td>some groups have less chance (or no chance) to be in the sample</td><td>phone survey from a landline list misses young adults</td></tr>
@@ -63,7 +63,7 @@
 <div class="warn">"The sample is too small, so it's biased." Small samples have more <i>variability</i>, not bias. A larger biased sample is still biased.</div>
 </section>
 
-<section class="box" id="obsexp" data-g="Learn the ideas" data-s="Observational vs. experiment"><h2>Observational studies vs. experiments; confounding</h2>
+<section class="box" id="obsexp" data-gen="study,confound" data-g="Learn the ideas" data-s="Observational vs. experiment"><h2>Observational studies vs. experiments; confounding</h2>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">Observational study</div><div class="w">observes individuals and measures variables; no treatment imposed → association only</div></div>
 <div class="fbox"><div class="f">Experiment</div><div class="w">deliberately imposes treatments on experimental units (subjects) → can show cause and effect</div></div>
@@ -75,7 +75,7 @@
 </div></div>
 </section>
 
-<section class="box" id="design" data-g="Learn the ideas" data-s="Experimental design"><h2>Designing experiments</h2>
+<section class="box" id="design" data-gen="parts" data-g="Learn the ideas" data-s="Experimental design"><h2>Designing experiments</h2>
 <div class="grid2"><div>
 <p><b>Four principles:</b></p>
 <ol><li><b>Comparison</b> of two or more treatments (or a treatment and a control).</li><li><b>Random assignment</b> of units to treatments: creates roughly equivalent groups, so the only systematic difference is the treatment.</li><li><b>Control</b> other variables: keep them the same for all groups.</li><li><b>Replication</b>: enough units in each group so chance differences average out.</li></ol>
@@ -91,7 +91,7 @@
 <div data-fig="designfig"></div>
 </section>
 
-<section class="box" id="scope" data-g="Learn the ideas" data-s="Scope of inference"><h2>Scope of inference</h2>
+<section class="box" id="scope" data-gen="study" data-g="Learn the ideas" data-s="Scope of inference"><h2>Scope of inference</h2>
 <div class="tw"><table class="rules">
 <tr><th></th><th>Random assignment (experiment)</th><th>No random assignment</th></tr>
 <tr><th>Random selection</th><td>✓ cause and effect · ✓ generalize to the population</td><td>✗ association only · ✓ generalize to the population</td></tr>
@@ -100,23 +100,23 @@
 <div class="tip">Statistically significant + random assignment → "convincing evidence that the treatment caused…". Without random assignment, say "is associated with".</div>
 </section>
 
-<section class="box" id="sampex" data-g="Explore" data-s="Sampling methods explorer"><h2>Sampling methods explorer</h2>
+<section class="box" id="sampex" data-gen="method" data-g="Explore" data-s="Sampling methods explorer"><h2>Sampling methods explorer</h2>
 <p class="lead">100 houses on 5 streets (each street is two rows of the same color); the richest street is at the top. Each method picks 10 houses (the cluster sample takes 2 whole blocks, i.e. columns, 20 houses). Compare the sample mean income with the true mean.</p>
 <div class="bar"><button class="b" data-m="srs">SRS</button><button class="b" data-m="strat">Stratified (2 per street)</button><button class="b" data-m="clus">Cluster (2 whole columns)</button><button class="b" data-m="sys">Systematic (every 10th)</button><button class="b ghost" data-m="conv">Convenience (first 10)</button></div>
 <div class="grid2"><div class="fig" id="sFig"></div><div class="out" id="sOut"></div></div>
 </section>
 
-<section class="box" id="assignex" data-g="Explore" data-s="Random assignment explorer"><h2>Why random assignment works</h2>
+<section class="box" id="assignex" data-gen="confound,parts" data-g="Explore" data-s="Random assignment explorer"><h2>Why random assignment works</h2>
 <p class="lead">20 volunteers with different fitness levels (a lurking variable). Assign them to two groups and compare average fitness.</p>
 <div class="bar"><button class="b" id="aRand">Randomly assign</button><button class="b ghost" id="aChoice">Let subjects choose</button><button class="b ghost" id="aMany">Randomly assign 500 times</button></div>
 <div class="grid2"><div class="fig" id="aFig"></div><div class="out" id="aOut"></div></div>
 </section>
 
-<section class="box" id="mistakes" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
+<section class="box" id="mistakes" data-gen="method,bias,study,parts,digits,confound" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
 <ol><li>Mixing up stratified and cluster. → Some from every vs. all from some.</li><li>"Random" without a method. → Say how: generator, digits, slips.</li><li>Bias without a direction. → Over- or underestimate, and why.</li><li>Small sample = bias. → It's variability.</li><li>Calling an observational study an experiment because it has groups.</li><li>Concluding cause from an observational study.</li><li>Generalizing to everyone from volunteers.</li><li>Confounding variable not linked to both variables.</li><li>Blocking by a variable unrelated to the response.</li><li>"Random assignment removes all differences." → It balances them on average.</li></ol>
 </section>
 
-<section class="box" id="formulas" data-g="Review, practice &amp; test" data-s="Key facts"><h2>Unit 3 key facts on one page</h2>
+<section class="box" id="formulas" data-gen="method,bias,study,parts,digits,confound" data-g="Review, practice &amp; test" data-s="Key facts"><h2>Unit 3 key facts on one page</h2>
 <div class="tw"><table class="rules">
 <tr><th>Idea</th><th>One-line version</th></tr>
 <tr><td>SRS</td><td>every set of n individuals equally likely</td></tr>
@@ -140,5 +140,5 @@
 </main>
 <div class="float"><a href="../../#unit-3">← Unit 3</a><a href="#practice">Practice</a><button type="button" data-top>↑ Top</button></div>
 <footer>Created and maintained by Zogovic · AP Statistics Unit 3. Practice problems are generated in your browser with invented data and change every time.</footer>
-<script src="../core.js?v=2"></script><script src="unit.js?v=2"></script>
+<script src="../core.js?v=3"></script><script src="unit.js?v=3"></script>
 </body></html>

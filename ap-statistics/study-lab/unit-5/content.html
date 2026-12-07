@@ -1,4 +1,4 @@
-<section class="box" id="map" data-g="Start here" data-s="Which tool do I use?"><h2>Which tool do I use? Read the question for these words</h2>
+<section class="box" id="map" data-gen="phat,xbar,clt,diffp,diffx" data-g="Start here" data-s="Which tool do I use?"><h2>Which tool do I use? Read the question for these words</h2>
 <div class="tw"><table class="rules">
 <tr><th>The question is about…</th><th>Center</th><th>Spread (SD)</th><th>Shape is approximately normal if…</th></tr>
 <tr><td>a sample proportion p̂</td><td>μ<sub>p̂</sub> = p</td><td>σ<sub>p̂</sub> = √(p(1 − p)/n)</td><td>np ≥ 10 and n(1 − p) ≥ 10 (Large Counts)</td></tr>
@@ -10,7 +10,7 @@
 <div class="tip">Every SD formula above needs the <b>10% condition</b> when sampling without replacement: n ≤ 10% of the population.</div>
 </section>
 
-<section class="box" id="params" data-g="Learn the ideas" data-s="Parameters, statistics, variability"><h2>Parameters, statistics and sampling variability</h2>
+<section class="box" id="params" data-gen="clt" data-g="Learn the ideas" data-s="Parameters, statistics, variability"><h2>Parameters, statistics and sampling variability</h2>
 <div class="grid2"><div>
 <p>A <b>parameter</b> (p, μ, σ) describes the population and is fixed (but usually unknown). A <b>statistic</b> (p̂, x̄, s) comes from a sample and <b>changes from sample to sample</b>: that's <b>sampling variability</b>.</p>
 <p>The <b>sampling distribution</b> of a statistic is the distribution of its values in <b>all possible samples</b> of the same size from the same population.</p>
@@ -18,7 +18,7 @@
 </div><div data-fig="three"></div></div>
 </section>
 
-<section class="box" id="biasvar" data-g="Learn the ideas" data-s="Bias and variability"><h2>Unbiased estimators and variability</h2>
+<section class="box" id="biasvar" data-gen="clt" data-g="Learn the ideas" data-s="Bias and variability"><h2>Unbiased estimators and variability</h2>
 <div class="grid2"><div>
 <p>A statistic is an <b>unbiased estimator</b> if the center (mean) of its sampling distribution equals the parameter. p̂ and x̄ are unbiased. The sample range is biased (it underestimates the population range).</p>
 <p><b>Variability</b> = spread of the sampling distribution. <b>Larger samples → less variability.</b> To cut the SD in half, use <b>4 times</b> the sample size (because of √n).</p>
@@ -26,7 +26,7 @@
 </div><div data-fig="dart"></div></div>
 </section>
 
-<section class="box" id="phat" data-g="Learn the ideas" data-s="Sampling distribution of p̂"><h2>Sampling distribution of a sample proportion p̂</h2>
+<section class="box" id="phat" data-gen="phat" data-g="Learn the ideas" data-s="Sampling distribution of p̂"><h2>Sampling distribution of a sample proportion p̂</h2>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">μ<sub>p̂</sub> = p &nbsp;&nbsp; σ<sub>p̂</sub> = √( p(1 − p) / n )</div><div class="w">SD formula needs n ≤ 10% of the population</div></div>
 <div class="fbox"><div class="f">Approximately normal if np ≥ 10 and n(1 − p) ≥ 10</div><div class="w">Large Counts condition</div></div>
@@ -34,7 +34,7 @@
 </div><div data-fig="phatfig"></div></div>
 </section>
 
-<section class="box" id="xbar" data-g="Learn the ideas" data-s="Sampling distribution of x̄ and the CLT"><h2>Sampling distribution of a sample mean x̄ and the Central Limit Theorem</h2>
+<section class="box" id="xbar" data-gen="xbar,clt" data-g="Learn the ideas" data-s="Sampling distribution of x̄ and the CLT"><h2>Sampling distribution of a sample mean x̄ and the Central Limit Theorem</h2>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">μ<sub>x̄</sub> = μ &nbsp;&nbsp; σ<sub>x̄</sub> = σ / √n</div><div class="w">10% condition for the SD formula</div></div>
 <div class="fbox"><div class="f">Shape</div><div class="w">population normal → x̄ exactly normal for any n. Population not normal → x̄ approximately normal when n ≥ 30 (<b>Central Limit Theorem</b>).</div></div>
@@ -43,7 +43,7 @@
 </div><div data-fig="xbarfig"></div></div>
 </section>
 
-<section class="box" id="diff" data-g="Learn the ideas" data-s="Differences"><h2>Differences: p̂₁ − p̂₂ and x̄₁ − x̄₂</h2>
+<section class="box" id="diff" data-gen="diffp,diffx" data-g="Learn the ideas" data-s="Differences"><h2>Differences: p̂₁ − p̂₂ and x̄₁ − x̄₂</h2>
 <div class="grid2"><div>
 <div class="fbox"><div class="f">μ = p₁ − p₂ &nbsp; σ = √( p₁(1−p₁)/n₁ + p₂(1−p₂)/n₂ )</div><div class="w">independent random samples; Large Counts in both</div></div>
 <div class="fbox"><div class="f">μ = μ₁ − μ₂ &nbsp; σ = √( σ₁²/n₁ + σ₂²/n₂ )</div><div class="w">independent samples; normal populations or both n ≥ 30</div></div>
@@ -53,22 +53,22 @@
 </div></div>
 </section>
 
-<section class="box" id="cltex" data-g="Explore" data-s="CLT simulator"><h2>Central Limit Theorem simulator</h2>
+<section class="box" id="cltex" data-gen="clt,xbar" data-g="Explore" data-s="CLT simulator"><h2>Central Limit Theorem simulator</h2>
 <div class="ctl"><label>Population shape<select id="cPop"><option value="skew">skewed right</option><option value="unif">uniform</option><option value="bim">bimodal</option><option value="norm">normal</option></select></label><label>Sample size n<input type="range" id="cN" min="1" max="60" step="1" value="5"></label><button class="b" id="cGo" type="button">Take 2,000 samples</button></div>
 <div class="grid2"><div><div class="fig" id="cPopFig"></div><p class="cap">Population (one individual per value)</p></div><div><div class="fig" id="cSamp"></div><p class="cap">Sampling distribution of x̄ (2,000 samples)</p></div></div>
 <div class="out" id="cOut"></div>
 </section>
 
-<section class="box" id="phatex" data-g="Explore" data-s="p̂ simulator"><h2>Sample proportion simulator</h2>
+<section class="box" id="phatex" data-gen="phat" data-g="Explore" data-s="p̂ simulator"><h2>Sample proportion simulator</h2>
 <div class="ctl"><label>True proportion p<input type="range" id="pP" min="0.02" max="0.98" step="0.01" value="0.3"></label><label>Sample size n<input type="range" id="pN" min="5" max="400" step="5" value="50"></label></div>
 <div class="grid2"><div class="fig" id="pFig"></div><div class="out" id="pOut"></div></div>
 </section>
 
-<section class="box" id="mistakes" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
+<section class="box" id="mistakes" data-gen="phat,xbar,clt,diffp,diffx" data-g="Review, practice &amp; test" data-s="Top mistakes"><h2>Top 10 mistakes (and the fix)</h2>
 <ol><li>Using σ instead of σ/√n for x̄.</li><li>Using the CLT for an individual.</li><li>Checking Large Counts with p̂ when p is known. → Use p.</li><li>Forgetting the 10% condition when sampling without replacement.</li><li>"Larger n makes the mean bigger." → n changes spread, not center.</li><li>"n doubles, SD halves." → n must quadruple.</li><li>Calling a statistic a parameter.</li><li>Adding SDs for a difference. → Add variances.</li><li>"n ≥ 30 makes the population normal." → It makes the sampling distribution of x̄ approximately normal.</li><li>Bias confused with variability: a big biased sample is still biased.</li></ol>
 </section>
 
-<section class="box" id="formulas" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 5 formulas on one page</h2>
+<section class="box" id="formulas" data-gen="phat,xbar,clt,diffp,diffx" data-g="Review, practice &amp; test" data-s="All formulas"><h2>All Unit 5 formulas on one page</h2>
 <div class="tw"><table class="rules">
 <tr><th>Statistic</th><th>Mean</th><th>SD</th><th>Normal when</th></tr>
 <tr><td>p̂</td><td>p</td><td>√(p(1 − p)/n)</td><td>np ≥ 10, n(1 − p) ≥ 10</td></tr>
