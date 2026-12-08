@@ -1,5 +1,5 @@
 /* Z-Math calculus FRQ pages: white paper, ink, teal for regions, coral for what is measured; EB Garamond like the books, Inter for controls and numbers */
-:root{--bg:#fff;--ink:#14161a;--soft:#56636a;--line:#d9e1e4;--panel:#f3f7f7;--teal:#0b5d63;--acc:#e4572e;--ok:#1f7a4c;--fs:17px}
+:root{--bg:#fff;--ink:#14161a;--soft:#56636a;--line:#d9e1e4;--panel:#f3f7f7;--teal:#1d4e89;--acc:#c2571a;--ok:#2a7a46;--fs:17px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:calc(var(--fs) + 1px)/1.55 "EB Garamond",Georgia,serif;overflow-x:clip}
 h1,h2,h3,h4{line-height:1.1;margin:0;text-wrap:balance}
@@ -52,3 +52,11 @@ footer{text-align:center;color:var(--soft);font-size:15px;font-style:italic;padd
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.bar,.toTop,.tools,.acts,.ctl,.zoom{display:none!important}.frq{break-before:page;border:0}.frq:first-child{break-before:auto}body{font-size:13pt}
   body.pq .sol{display:none!important}body.pq .parts .space{display:block;height:2.3in}}
+.tbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.tbar button.pill{cursor:pointer}.tbar .pill.on{background:#111;color:#fff}.msg{font:14px Inter,sans-serif;color:var(--soft)}
+.ctl .pic,.ctl .dl{font-size:13px;min-height:38px;padding:0 10px;border-color:var(--line)}
+body.noans .part .ans,body.noans .part details.why{display:none}
+body.present .hero .small,body.present .tags{display:none}body.present .fig{height:72vh!important;max-height:none}body.present{--fs:20px}
+.hero{text-align:left}.fh h2,.hero h1{font-weight:800}
+@media print{.tbar,.ctl{display:none!important}}
+body[data-page=q] .hero{border:0;padding-top:10px}body[data-page=q] .hero .wrap{text-align:center;border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:20px 10px 16px;max-width:900px}
+body[data-page=q] .hero p{margin-left:auto;margin-right:auto;font-style:italic}body[data-page=q] .acts{justify-content:center}

@@ -1,6 +1,6 @@
 /* 15 original AP Calculus AB FRQs for Z-Math. Every number is computed below and was checked separately. */
 (function(){
-const{PI,integ:I,der,roots,fmt,lbl,hermite,fr,ig}=CF,f3=v=>fmt(v,3),K={ink:'#14161a',mute:'#5a666d',teal:'#0b5d63',acc:'#e4572e',gold:'#b7791f'};
+const{PI,integ:I,der,roots,fmt,lbl,hermite,fr,ig}=CF,f3=v=>fmt(v,3),K={ink:'#14161a',mute:'#5a666d',teal:'#1d4e89',acc:'#c2571a',gold:'#b7791f'};
 const sgn=v=>v>1e-9?'positive':v<-1e-9?'negative':'zero';
 const items=[];
 
@@ -276,6 +276,7 @@ parts:[
 {l:'d',pts:3,q:`While it runs, the heater costs 0.25(15 − G(t)) dollars per hour. Find the total cost of running the heater during 0 ≤ t ≤ 24.`,ans:`<p>0.25${ig(0,f3(t1))}(15 − G(t)) dt + 0.25${ig(f3(t2),24)}(15 − G(t)) dt = <b>$${fmt(cost(24),2)}</b></p>`,score:['1 point: the integrand 0.25(15 − G)','1 point: the correct limits (only when G < 15)','1 point: the answer'],why:`<p>A rate in dollars per hour, integrated over hours, gives dollars. Integrate only where the heater runs.</p>`,
  sim:{s:{name:'t',min:0,max:24,v:24},panels:[{x:[0,24],y:[0,28],title:'Area between 15 and G while the heater runs',draw:(F,t)=>{F.between(()=>15,s=>Math.min(15,G(s)),0,t,K.acc,.35);F.curve(G,0,24,K.ink);F.hline(15,K.acc);F.vline(t)}}],note:t=>`Cost so far: <b>$${fmt(cost(t),3)}</b>`}}]})}
 
+const CYS={"1": {"y": ["50+30sin(x/2)", "20+3x^2"], "w": "0,8,-10,230"}, "2": {"y": ["4sin(x)-x+1"], "w": "0,6,-7,5"}, "3": {"y": ["6x-x^2", "x^2-2x"], "w": "-0.5,4.5,-2,10"}, "5": {"y": ["20+72e^(-0.06x)"], "w": "0,15,50,95"}, "12": {"y": ["4-x^2", "e^x"], "w": "-2.5,1.6,-1,4.5"}, "15": {"y": ["18+8sin(pi(x-8)/12)", "15"], "w": "0,24,0,28"}};items.forEach(q=>{const v=CYS[q.n];if(v){q.cy=v.y;q.cw=v.w}});
 window.FRQ_SET={course:'AB',bookName:'Z-AP Calculus AB',book:'../../',lab:'../../../calc-lab/?from=ab',
  intro:'Fifteen original free-response questions in the style of the AP Calculus AB exam, each worth 9 points. Each FRQ is labeled calculator or no calculator, with a perfect answer, what earns each point, and a step-by-step explanation. The <b>See it</b> button opens a simulation for every part.',items};
 })();

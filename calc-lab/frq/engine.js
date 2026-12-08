@@ -11,7 +11,7 @@ function hermite(xs,ys,ds){return x=>{let i=0;while(i<xs.length-2&&x>xs[i+1])i++
 const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`,ig=(a,b)=>`∫<sub>${a}</sub><sup>${b}</sup>`;
 window.CF={PI,integ,der,d2,roots,fmt,lbl,hermite,fr,ig,f3:v=>fmt(v,3)};
 
-const K={ink:'#14161a',mute:'#5a666d',grid:'#edf1f2',line:'#d5dde0',teal:'#0b5d63',acc:'#e4572e',bg:'#ffffff',gold:'#b7791f',blue:'#1f4fd1'};
+const K={ink:'#14161a',mute:'#5a666d',grid:'#edf1f2',line:'#d5dde0',teal:'#1d4e89',acc:'#c2571a',bg:'#ffffff',gold:'#b7791f',blue:'#1f4fd1'};
 const nice=r=>{const p=10**Math.floor(Math.log10(r)),m=r/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p};
 function prep(cv){const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight,w=Math.round(W*d),h=Math.round(H*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);return{c,W,H}}
 function arw(c,x1,y1,x2,y2,cl,w=2.5){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L<2)return;const hl=Math.min(11,L*.45);c.save();c.strokeStyle=c.fillStyle=cl;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2-Math.cos(a)*hl*.6,y2-Math.sin(a)*hl*.6);c.stroke();c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-hl*Math.cos(a-.4),y2-hl*Math.sin(a-.4));c.lineTo(x2-hl*Math.cos(a+.4),y2-hl*Math.sin(a+.4));c.fill();c.restore()}
@@ -67,7 +67,7 @@ function build3(o,D,reset){const T3=THREE,w=o.world;while(w.children.length){con
     ext=Math.max(ext,hz);tg[2]=hz/4}
   if(reset){o.tg.set(...tg);o.d=o.d0=Math.max(4,ext*(mode==='rev'?1.8:1.7)/Math.min(1,o.cam.aspect*1.1));o.th=-1.2;o.ph=1.05}o.place()}
 const R3=[];
-function init3(fig){if(!window.THREE)return null;const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));fig.prepend(r.domElement);
+function init3(fig){if(!window.THREE)return null;const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));fig.prepend(r.domElement);
   const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.05,2000);cam.up.set(0,0,1);sc.add(new THREE.AmbientLight(0xffffff,.6));const l1=new THREE.DirectionalLight(0xffffff,.75);l1.position.set(4,-6,9);sc.add(l1);const l2=new THREE.DirectionalLight(0xffffff,.4);l2.position.set(-5,5,-6);sc.add(l2);
   const world=new THREE.Group();sc.add(world);const o={r,sc,cam,world,th:-1.2,ph:1.05,d:12,d0:12,tg:new THREE.Vector3()};
   o.place=()=>{const{th,ph,d,tg}=o;cam.position.set(tg.x+d*Math.sin(ph)*Math.cos(th),tg.y+d*Math.sin(ph)*Math.sin(th),tg.z+d*Math.cos(ph));cam.lookAt(tg);r.render(sc,cam)};
@@ -103,23 +103,31 @@ function qPage(){const root=document.getElementById('app');
   document.getElementById('jmp').onchange=e=>{location.hash='frq-'+e.target.value};
   const go=()=>{const m=/^#frq-(\d+)$/.exec(location.hash);if(m){const el=document.getElementById('frq-'+m[1]);if(el)el.scrollIntoView();document.getElementById('jmp').value=m[1]}};addEventListener('hashchange',go);setTimeout(go,50)}
 
+
+const msg=m=>{const t=document.getElementById('msg');if(!t)return;t.textContent=m;clearTimeout(msg.t);msg.t=setTimeout(()=>t.textContent='',4000)};
+let hideA=false;try{hideA=localStorage.getItem('zfrq-hide')==='1'}catch(e){}
+function tools(){const h=document.getElementById('hideA'),pr=document.getElementById('pres'),cl=document.getElementById('cpl');const set=()=>{document.body.classList.toggle('noans',hideA);h.textContent=hideA?'Show answers':'Hide answers';h.classList.toggle('on',hideA)};set();
+  h.onclick=()=>{hideA=!hideA;try{localStorage.setItem('zfrq-hide',hideA?'1':'0')}catch(e){}set()};
+  pr.onclick=()=>{const on=!document.body.classList.contains('present');document.body.classList.toggle('present',on);pr.textContent=on?'Exit present':'Present';if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+  cl.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);msg('Link copied.')}catch(e){msg(location.href)}}}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('present')){document.body.classList.remove('present');const b=document.getElementById('pres');if(b)b.textContent='Present'}});
 function sPage(){const root=document.getElementById('app');
   const render=()=>{R3.splice(0).forEach(o=>{o.ro.disconnect();o.r.dispose();o.r.forceContextLoss&&o.r.forceContextLoss()});
     const m=/^#frq-(\d+)$/.exec(location.hash),n=m?+m[1]:1,q=S.items.find(x=>x.n===n)||S.items[0],i=S.items.indexOf(q),pv=S.items[i-1],nx=S.items[i+1];
     document.title=`FRQ ${q.n} simulations · ${q.title} · ${S.bookName}`;
-    root.innerHTML=`<nav class="bar"><div class="wrap"><a class="pill pri" href="../#frq-${q.n}">← Back to FRQ ${q.n}</a><a class="pill" href="../">All 15 FRQs</a><a class="pill" href="${up}${S.book}">${esc(S.bookName)}</a>${sel(q.n)}<span class="pn">${pv?`<a class="pill" href="#frq-${pv.n}" aria-label="Previous FRQ">‹ FRQ ${pv.n}</a>`:''}${nx?`<a class="pill" href="#frq-${nx.n}" aria-label="Next FRQ">FRQ ${nx.n} ›</a>`:''}</span>${sizeBtns}</div></nav>
+    root.innerHTML=`<nav class="bar"><div class="wrap"><a class="pill pri" href="../#frq-${q.n}">← Back to FRQ ${q.n}</a><a class="pill" href="../">All 15 FRQs</a><a class="pill" href="${up}${S.book}">${esc(S.bookName)}</a>${sel(q.n)}<span class="pn">${pv?`<a class="pill" href="#frq-${pv.n}" aria-label="Previous FRQ">‹ FRQ ${pv.n}</a>`:''}${nx?`<a class="pill" href="#frq-${nx.n}" aria-label="Next FRQ">FRQ ${nx.n} ›</a>`:''}</span>${sizeBtns}</div><div class="wrap tbar"><button type="button" class="pill" id="hideA">Hide answers</button><button type="button" class="pill" id="pres">Present</button><button type="button" class="pill" id="cpl">Copy link</button>${q.cy?`<a class="pill" href="${up}${S.lab}&${q.cy.map((y,i)=>'y'+(i+1)+'='+encodeURIComponent(y)).join('&')}&w=${q.cw}#calculator">Graphing calculator</a>`:''}<span class="msg" id="msg" aria-live="polite"></span></div></nav>
     <header class="hero"><div class="wrap">${head(q)}<div class="stem">${q.stem}</div><p class="small">Every part has its own simulation. Drag the slider, tap − and + to step it, or press Play. The yellow note reads the simulation; the green box is the perfect answer.</p></div></header>
     <main class="wrap">${q.parts.map((p,k)=>`<section class="part" id="p-${p.l}"><h3>Part (${p.l}) <span>${p.pts} point${p.pts>1?'s':''}</span></h3><div class="q">${p.q}</div>
       <div class="viz"><div class="fig" id="fg${k}" style="height:${p.sim.h||420}px">${p.sim.three?'<div class="zoom"><button type="button" data-z="0.8" aria-label="Zoom in">+</button><button type="button" data-z="1.25" aria-label="Zoom out">−</button><button type="button" data-z="0">Reset</button></div>':'<canvas></canvas>'}</div>
-      <div class="ctl"><span class="sl"><span class="sv" id="sv${k}"></span><span class="stp"><button type="button" class="m" aria-label="Step down">−</button><input type="range" id="rg${k}" aria-label="${esc(p.sim.s.name)}"><button type="button" class="p" aria-label="Step up">+</button></span></span><button type="button" class="play">Play</button><button type="button" class="rst">Reset</button></div>
+      <div class="ctl"><span class="sl"><span class="sv" id="sv${k}"></span><span class="stp"><button type="button" class="m" aria-label="Step down">−</button><input type="range" id="rg${k}" aria-label="${esc(p.sim.s.name)}"><button type="button" class="p" aria-label="Step up">+</button></span></span><button type="button" class="play">Play</button><button type="button" class="rst">Reset</button><button type="button" class="pic">Copy picture</button><button type="button" class="dl">Download</button></div>
       <div class="live" id="lv${k}"></div></div>
       <div class="ans"><b class="pt">Perfect answer</b>${p.ans}</div><details class="why"><summary>What earns the points${p.why?' · step by step':''}</summary><ul>${p.score.map(s=>`<li>${s}</li>`).join('')}</ul>${p.why||''}</details></section>`).join('')}
       <div class="pnb">${pv?`<a class="pill" href="#frq-${pv.n}">‹ FRQ ${pv.n}: ${esc(pv.title)}</a>`:'<span></span>'}${nx?`<a class="pill" href="#frq-${nx.n}">FRQ ${nx.n}: ${esc(nx.title)} ›</a>`:''}</div></main>${toTop}`;
     document.getElementById('jmp').onchange=e=>{location.hash='frq-'+e.target.value};
-    q.parts.forEach((p,k)=>mount(p.sim,k));scrollTo(0,0)};
+    q.parts.forEach((p,k)=>mount(p.sim,k,q.n,p.l));tools();scrollTo(0,0)};
   addEventListener('hashchange',render);render()}
 
-function mount(sim,k){const fig=document.getElementById('fg'+k),rg=document.getElementById('rg'+k),sv=document.getElementById('sv'+k),lv=document.getElementById('lv'+k),s=sim.s,box=fig.closest('.part');
+function mount(sim,k,qn,pl){const fig=document.getElementById('fg'+k),rg=document.getElementById('rg'+k),sv=document.getElementById('sv'+k),lv=document.getElementById('lv'+k),s=sim.s,box=fig.closest('.part');
   rg.min=s.min;rg.max=s.max;rg.step=s.step||(s.max-s.min)/1000;rg.value=s.v??s.min;let o=null,key='';
   if(sim.three){o=init3(fig);if(!o)fig.insertAdjacentHTML('beforeend','<p class="small" style="padding:12px">The 3D view needs a connection to load. The numbers below still work.</p>')}
   const draw=()=>{const v=+rg.value;sv.innerHTML=s.f?s.f(v):`${s.name} = <b>${fmt(v,2)}</b>`;
@@ -129,6 +137,10 @@ function mount(sim,k){const fig=document.getElementById('fg'+k),rg=document.getE
     lv.innerHTML=sim.note?sim.note(v):''};
   const st=Math.max(+rg.step,(s.max-s.min)/(s.steps||40)),go=d=>{rg.value=Math.min(s.max,Math.max(s.min,+rg.value+d*st));draw()};
   let tm=0;const stop=()=>clearTimeout(tm);[['.m',-1],['.p',1]].forEach(([c,d])=>{const b=box.querySelector(c);b.addEventListener('pointerdown',e=>{e.preventDefault();go(d);tm=setTimeout(function rep(){go(d);tm=setTimeout(rep,90)},450)});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,stop));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(d)}})});
+  const shot=async mode=>{if(o)o.place();const cv=fig.querySelector('canvas');if(!cv)return;const out=document.createElement('canvas');out.width=cv.width;out.height=cv.height;const x=out.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,out.width,out.height);x.drawImage(cv,0,0);x.fillStyle='#555';x.font=Math.round(out.width/60)+'px Georgia, serif';x.textAlign='right';x.fillText(`Z-Math · ${S.bookName} · FRQ ${qn} (${pl})`,out.width-12,out.height-10);
+    const blob=await new Promise(r=>out.toBlob(r,'image/png'));if(mode==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`zmath-${S.course.toLowerCase()}-frq${qn}${pl}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg('Picture downloaded.')}
+    else{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);msg('Picture copied.')}catch(e){msg('This browser blocked copying a picture. Use Download instead.')}}};
+  box.querySelector('.pic').onclick=()=>shot('pic');box.querySelector('.dl').onclick=()=>shot('dl');
   rg.addEventListener('input',draw);box.querySelector('.rst').onclick=()=>{rg.value=s.v??s.min;draw()};
   let an=0;const pb=box.querySelector('.play');pb.onclick=()=>{if(an){cancelAnimationFrame(an);an=0;pb.textContent='Play';return}if(matchMedia('(prefers-reduced-motion: reduce)').matches){rg.value=s.max;draw();return}
     const t0=performance.now(),ms=sim.play||5000;pb.textContent='Pause';const stp=now=>{const pr=Math.min(1,(now-t0)/ms);rg.value=s.min+(s.max-s.min)*pr;draw();if(pr<1)an=requestAnimationFrame(stp);else{an=0;pb.textContent='Play'}};an=requestAnimationFrame(stp)};

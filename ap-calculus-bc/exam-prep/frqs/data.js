@@ -1,6 +1,6 @@
 /* 15 original AP Calculus BC FRQs for Z-Math. Every number is computed below and was checked separately. */
 (function(){
-const{PI,integ:I,der,roots,fmt,lbl,hermite,fr,ig}=CF,f3=v=>fmt(v,3),K={ink:'#14161a',mute:'#5a666d',teal:'#0b5d63',acc:'#e4572e',gold:'#b7791f'};
+const{PI,integ:I,der,roots,fmt,lbl,hermite,fr,ig}=CF,f3=v=>fmt(v,3),K={ink:'#14161a',mute:'#5a666d',teal:'#1d4e89',acc:'#c2571a',gold:'#b7791f'};
 const items=[];
 const cum=(fp,a,b,x0,N=400)=>{const h=(b-a)/N,P=[x0];for(let i=0;i<N;i++){const t=a+i*h;P.push(P[i]+(fp(t)+4*fp(t+h/2)+fp(t+h))*h/6)}return t=>{const i=Math.min(N-1,Math.max(0,Math.floor((t-a)/h))),r=t-(a+i*h),s=a+i*h;return P[i]+(r>0?(fp(s)+4*fp(s+r/2)+fp(s+r))*r/6:0)}};
 const polar=(r,a,b,n=400)=>Array.from({length:n+1},(_,i)=>{const t=a+(b-a)*i/n;return[r(t)*Math.cos(t),r(t)*Math.sin(t)]});
@@ -195,6 +195,7 @@ parts:[
 {l:'c',pts:2,q:`Write the second-degree Taylor polynomial for r about t = 4, and use it to approximate r(5).`,ans:`<p>P₂(t) = 14 − 1.5(t − 4) − ${fr('0.75',2)}(t − 4)² = 14 − 1.5(t − 4) − 0.375(t − 4)². <b>r(5) ≈ 12.125</b> liters per minute.</p>`,score:['1 point: P₂','1 point: 12.125'],why:`<p>Coefficient of (t − 4)² is r″(4)/2!.</p>`,sim:{s:{name:'t',min:3,max:6,v:5},panels:[{x:[3,6],y:[9,16],title:'P₂ (coral) near t = 4',draw:(F,t)=>{F.curve(P2,3,6,K.acc,2.4);F.dot(4,14,K.ink);F.dot(t,P2(t))}}],note:t=>`P₂(${fmt(t,2)}) = <b>${f3(P2(t))}</b>`}},
 {l:'d',pts:2,q:`If |r‴(t)| ≤ 0.6 for 4 ≤ t ≤ 5, find an upper bound for the error in the approximation from part (c).`,ans:`<p>|error| ≤ ${fr('0.6','3!')}|5 − 4|³ = <b>0.1</b>. So r(5) is between 12.025 and 12.225.</p>`,score:['1 point: Lagrange form','1 point: 0.1'],why:`<p>Use M = 0.6 with n + 1 = 3.</p>`,sim:{s:{name:'t',min:4,max:5,v:5},panels:[{x:[4,5.1],y:[11.5,14.2],title:'P₂ with its error band (shaded)',draw:(F,t)=>{const e=s=>.1*(s-4)**3;F.between(s=>P2(s)+e(s),s=>P2(s)-e(s),4,5.1,K.teal,.25);F.curve(P2,4,5.1,K.acc);F.seg(t,P2(t)-e(t),t,P2(t)+e(t),K.ink,3)}}],note:t=>`Bound at t = ${fmt(t,2)}: <b>${fmt(.1*(t-4)**3,4)}</b>`}}]})}
 
+const CYS={"1": {"y": ["2cos(x^2/3)", "1+sin(x)"], "w": "0,4,-2.2,2.2"}, "2": {"y": ["3+2cos(x)", "4"], "w": "-3.2,3.2,0,6"}, "6": {"y": ["50e^(-0.2x)", "10+3x"], "w": "0,8,0,55"}, "8": {"y": ["sqrt(1+cos(x)^2)", "sin(x)"], "w": "0,3.2,-0.2,1.6"}, "11": {"y": ["x^2-4x+3", "2sin(x)"], "w": "0,5,-2,8"}, "12": {"y": ["2sin(2x)", "1"], "w": "0,1.6,-0.2,2.2"}};items.forEach(q=>{const v=CYS[q.n];if(v){q.cy=v.y;q.cw=v.w}});
 window.FRQ_SET={course:'BC',bookName:'Z-AP Calculus BC',book:'../../',lab:'../../../calc-lab/?from=bc',
  intro:'Fifteen original free-response questions in the style of the AP Calculus BC exam, each worth 9 points: parametric and vector motion, polar area, series and error bounds, Euler\'s method, logistic growth, improper integrals and the AB topics in BC form. Each FRQ comes with a perfect answer, what earns each point, and a step-by-step explanation. The <b>See it</b> button opens a simulation for every part.',items};
 })();

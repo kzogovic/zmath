@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only">
 <title>Calculus Simulation Lab · Z-Math</title>
 <meta name="claude:search" content="An interactive lab of AP Calculus AB and BC simulations, unit by unit, from limits and derivatives to series. Students type functions and drag sliders to see solids of revolution and cross sections in 3D, particle motion, rates in and out, Riemann sums, slope fields with Euler's method, accumulation functions from the graph of f, parametric and vector motion, polar area and Taylor polynomials. It works like a graphing calculator on graph paper, with every integral computed live.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a clear, patient classroom instrument
    IDEA: a graphing-calculator lab bench on graph paper
@@ -14,7 +14,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2{font-family:"EB Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
 .scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
 .fig{position:relative;min-height:340px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -33,8 +33,9 @@ h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:
 .tabs a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 <div class="bk" id="bk"><a href="../ap-calculus-ab/">← Z-AP Calculus AB</a><a href="../ap-calculus-bc/">← Z-AP Calculus BC</a><a href="../">Z-Math: all courses</a></div>
-<header class="hd"><h1>Calculus Simulation Lab</h1><p>Fifteen simulations, in unit order, for AP Calculus AB and BC. Type any function, drag a slider or tap − and + to step it, and watch the limit, derivative, integral or solid change with it.</p><label class="jump">Go to a simulation<select id="jump"><option value="limits">Unit 1: Limits &amp; continuity</option><option value="derivative">Unit 2: Secant to tangent</option><option value="implicit">Unit 3: Implicit curves</option><option value="related">Unit 4: Related rates</option><option value="linear">Unit 4: Linearization &amp; L'Hôpital</option><option value="motion">Unit 4 · 8: Particle motion</option><option value="mvt">Unit 5: MVT &amp; extreme values</option><option value="ftc">Unit 5 · 6: Graph of f &amp; FTC</option><option value="riemann">Unit 6: Riemann sums</option><option value="slope">Unit 7: Slope fields &amp; Euler</option><option value="volume">Unit 8: Area &amp; volume</option><option value="rates">Unit 8: Rates in &amp; out</option><option value="parametric">Unit 9 BC: Parametric &amp; vectors</option><option value="polar">Unit 9 BC: Polar area</option><option value="taylor">Unit 10 BC: Taylor polynomials</option></select></label></header>
-<nav class="tabs scroll" id="tabs" aria-label="Simulations"><a href="#limits">Limits &amp; continuity <small>U1</small></a><a href="#derivative">Secant to tangent <small>U2</small></a><a href="#implicit">Implicit curves <small>U3</small></a><a href="#related">Related rates <small>U4</small></a><a href="#linear">Linearization &amp; L'Hôpital <small>U4</small></a><a href="#motion">Particle motion <small>U4 · 8</small></a><a href="#mvt">MVT &amp; extreme values <small>U5</small></a><a href="#ftc">Graph of f &amp; FTC <small>U5 · 6</small></a><a href="#riemann">Riemann sums <small>U6</small></a><a href="#slope">Slope fields &amp; Euler <small>U7</small></a><a href="#volume">Area &amp; volume <small>U8</small></a><a href="#rates">Rates in &amp; out <small>U8</small></a><a href="#parametric">Parametric &amp; vectors <small>U9 BC</small></a><a href="#polar">Polar area <small>U9 BC</small></a><a href="#taylor">Taylor polynomials <small>U10 BC</small></a></nav>
+<header class="hd"><p class="kick">AP Calculus AB · BC · Z-Math</p><h1>Calculus Simulation Lab</h1><p class="sub">Sixteen tools in unit order, from limits to series, plus a graphing calculator for calculator-active questions. Type any function, drag a slider or tap − and +, and watch the math move.</p><label class="jump">Go to a simulation<select id="jump"><option value="limits">Unit 1: Limits &amp; continuity</option><option value="derivative">Unit 2: Secant to tangent</option><option value="implicit">Unit 3: Implicit curves</option><option value="related">Unit 4: Related rates</option><option value="linear">Unit 4: Linearization &amp; L'Hôpital</option><option value="motion">Unit 4 · 8: Particle motion</option><option value="mvt">Unit 5: MVT &amp; extreme values</option><option value="ftc">Unit 5 · 6: Graph of f &amp; FTC</option><option value="riemann">Unit 6: Riemann sums</option><option value="slope">Unit 7: Slope fields &amp; Euler</option><option value="volume">Unit 8: Area &amp; volume</option><option value="rates">Unit 8: Rates in &amp; out</option><option value="parametric">Unit 9 BC: Parametric &amp; vectors</option><option value="polar">Unit 9 BC: Polar area</option><option value="taylor">Unit 10 BC: Taylor polynomials</option><option value="calculator">All units: Graphing calculator</option></select></label></header>
+<nav class="tabs scroll" id="tabs" aria-label="Simulations"><a href="#limits">Limits &amp; continuity <small>U1</small></a><a href="#derivative">Secant to tangent <small>U2</small></a><a href="#implicit">Implicit curves <small>U3</small></a><a href="#related">Related rates <small>U4</small></a><a href="#linear">Linearization &amp; L'Hôpital <small>U4</small></a><a href="#motion">Particle motion <small>U4 · 8</small></a><a href="#mvt">MVT &amp; extreme values <small>U5</small></a><a href="#ftc">Graph of f &amp; FTC <small>U5 · 6</small></a><a href="#riemann">Riemann sums <small>U6</small></a><a href="#slope">Slope fields &amp; Euler <small>U7</small></a><a href="#volume">Area &amp; volume <small>U8</small></a><a href="#rates">Rates in &amp; out <small>U8</small></a><a href="#parametric">Parametric &amp; vectors <small>U9 BC</small></a><a href="#polar">Polar area <small>U9 BC</small></a><a href="#taylor">Taylor polynomials <small>U10 BC</small></a><a href="#calculator">Graphing calculator <small>All units</small></a></nav>
+<div class="tools" id="tools"><button type="button" data-tt="present">Present</button><button type="button" data-tt="link">Copy link</button><button type="button" data-tt="pic">Copy picture</button><button type="button" data-tt="dl">Download picture</button><button type="button" data-tt="print">Print worksheet</button><span id="tt-msg" class="small" aria-live="polite"></span><input id="tt-link" hidden readonly aria-label="Link to this simulation"></div>
 
 <style>
 .lab{padding:4px max(4vw,16px) 44px;max-width:1320px;margin:0 auto}
@@ -59,10 +60,10 @@ button.go{background:var(--acc);border-color:var(--acc);color:#fff}
 .err{color:var(--acc);font-size:14px;margin:0;min-height:0}.err:empty{display:none}
 .out{background:var(--panel);border-radius:14px;padding:14px 16px}
 .big{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
-.big span{color:var(--mute)}.big b{font-size:clamp(28px,4vw,40px);font-family:"Libre Caslon Text",Georgia,serif;color:var(--acc);white-space:nowrap}
+.big span{color:var(--mute)}.big b{font-size:clamp(28px,4vw,40px);font-family:"EB Garamond",Georgia,serif;color:var(--acc);white-space:nowrap}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px;border-bottom:1px dashed var(--line)}
 .kv span{color:var(--mute)}.kv b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.kv.hi b{color:var(--teal)}
-.math{font-family:"Libre Caslon Text",Georgia,serif;font-style:italic;font-size:18px;margin:12px 0 2px;overflow-wrap:anywhere}
+.math{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:18px;margin:12px 0 2px;overflow-wrap:anywhere}
 .math sub,.math sup{font-size:12px}.small{font-size:14px;color:var(--mute);margin:4px 0 0}
 .zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:2}.zoom button{min-width:44px;padding:6px 10px;background:var(--panel)}
 .hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none;z-index:2}
@@ -72,6 +73,28 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 </style>
 <p class="note">Presets are sample setups written in the style of AP free-response questions, not copies of released exams. Type the functions a problem gives you to reproduce it.</p>
 <details class="syn"><summary>How to type functions</summary><p>Use <code>x^2</code>, <code>sqrt(x)</code>, <code>e^(x/2)</code>, <code>ln(x)</code>, <code>sin(pi x/2)</code>, <code>arctan(x)</code>, <code>abs(x)</code>. Multiplication can be implied: <code>2x</code>, <code>3cos(t)</code>, <code>x y/2</code>. Polar curves use <code>theta</code> or <code>θ</code>. Number boxes accept expressions like <code>pi/2</code> or <code>2pi</code>.</p></details>
+
+<section class="lab" id="lab-calculator" data-k="calculator" hidden>
+<div class="lh"><p class="ukick">All units · calculator-active questions</p><h2>Graphing calculator</h2></div>
+<p class="lede">The toolkit for calculator-active FRQs, laid out like a TI-84: graph up to four functions, trace, read a table, and use value, zero, minimum, maximum, intersect, dy/dx and ∫f(x)dx. Keep intermediate results unrounded and give final answers to three decimal places.</p>
+<div class="lg">
+<div class="fig"><canvas id="c-cv" style="cursor:crosshair"></canvas></div>
+<div class="side">
+<div class="ys">
+<label class="yl"><span style="--k:#1d4e89">Y₁ =</span><input id="c-y1" value="50+30sin(x/2)" spellcheck="false"></label>
+<label class="yl"><span style="--k:#c2571a">Y₂ =</span><input id="c-y2" value="20+3x^2" spellcheck="false"></label>
+<label class="yl"><span style="--k:#2a7a46">Y₃ =</span><input id="c-y3" value="" spellcheck="false" placeholder="optional"></label>
+<label class="yl"><span style="--k:#6a3d9a">Y₄ =</span><input id="c-y4" value="" spellcheck="false" placeholder="optional"></label>
+</div>
+<div class="row"><label>Xmin<input id="c-x0" value="0"></label><label>Xmax<input id="c-x1" value="8"></label><label>Ymin<input id="c-y0" value="-10"></label><label>Ymax<input id="c-yw" value="230"></label></div>
+<div class="btns"><button type="button" data-cz="fit">Zoom fit</button><button type="button" data-cz="std">Standard</button><button type="button" data-cz="in">Zoom in</button><button type="button" data-cz="out">Zoom out</button></div>
+<div class="row"><label>Trace<select id="c-tr"><option value="0">Y₁</option><option value="1">Y₂</option><option value="2">Y₃</option><option value="3">Y₄</option></select></label><label>X for value and dy/dx<input id="c-xv" value="4"></label></div>
+<label><span class="rl">Trace cursor <b id="c-tv"></b></span><input type="range" id="c-t" min="0" max="1" step="0.0005" value="0.5"></label>
+<div class="row"><label>CALC<select id="c-op"><option value="value">1: value</option><option value="zero">2: zero</option><option value="min">3: minimum</option><option value="max">4: maximum</option><option value="int" selected>5: intersect</option><option value="der">6: dy/dx</option><option value="integ">7: ∫f(x)dx</option></select></label><label>Of<select id="c-f"><option value="0">Y₁</option><option value="1">Y₂</option><option value="2">Y₃</option><option value="3">Y₄</option></select></label><label id="c-gl">and<select id="c-g"><option value="0">Y₁</option><option value="1" selected>Y₂</option><option value="2">Y₃</option><option value="3">Y₄</option></select></label></div>
+<div class="row" id="c-lr"><label>Left bound (lower limit)<input id="c-L" value="0"></label><label>Right bound (upper limit)<input id="c-R" value="8"></label></div>
+<p class="err" id="c-err"></p><div class="out" id="c-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+<details class="ctab" open><summary>Table of values</summary><div class="row"><label>TblStart<input id="c-ts" value="0"></label><label>ΔTbl<input id="c-td" value="1"></label></div><div class="scroll" id="c-tab"></div></details>
+</div></div></section>
 
 <section class="lab" id="lab-limits" data-k="limits" hidden>
 <div class="lh"><h2>Limits and continuity</h2></div>
@@ -83,7 +106,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <label>f(x)<input id="l-f" value="(x^2-9)/(x-3)" spellcheck="false"></label>
 <div class="row"><label>a<input id="l-a" value="3"></label><label>f(a), if defined separately<input id="l-fa" value="" placeholder="leave blank"></label></div>
 <label><span class="rl">Zoom: window a ± <b id="l-zv"></b></span><input type="range" id="l-z" min="-3" max="1" step="0.05" value="0.6"></label>
-<p class="err" id="l-err"></p><div class="out" id="l-out"></div>
+<p class="err" id="l-err"></p><div class="out" id="l-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-derivative" data-k="derivative" hidden>
@@ -98,7 +121,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <label><span class="rl">Point a <b id="d-av"></b></span><input type="range" id="d-a" min="0" max="1" step="0.001" value="0.75"></label>
 <label><span class="rl">Step h <b id="d-hv"></b></span><input type="range" id="d-h" min="-2" max="2" step="0.01" value="1.2"></label>
 <div><button type="button" class="go" id="d-play">Shrink h to 0</button></div>
-<p class="err" id="d-err"></p><div class="out" id="d-out"></div>
+<p class="err" id="d-err"></p><div class="out" id="d-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-implicit" data-k="implicit" hidden>
@@ -112,7 +135,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <label>Window: x min, x max, y min, y max<input id="i-w" value="-7, 7, -7, 7"></label>
 <label><span class="rl">Point x <b id="i-xv"></b></span><input type="range" id="i-x" min="0" max="1" step="0.002" value="0.71"></label>
 <label>Which point at this x<select id="i-br"></select></label>
-<p class="err" id="i-err"></p><div class="out" id="i-out"></div>
+<p class="err" id="i-err"></p><div class="out" id="i-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-related" data-k="related" hidden>
@@ -127,7 +150,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <div id="k-rip" class="row" hidden><label>dr/dt (cm/s)<input id="k-c" value="3"></label><label>Watch for (s)<input id="k-T" value="10"></label></div>
 <label><span class="rl">Time <b id="k-tv"></b></span><input type="range" id="k-t" min="0" max="1" step="0.001" value="0.3"></label>
 <div><button type="button" class="go" id="k-play">Play</button></div>
-<p class="err" id="k-err"></p><div class="out" id="k-out"></div>
+<p class="err" id="k-err"></p><div class="out" id="k-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-linear" data-k="linear" hidden>
@@ -148,7 +171,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <label>Limit as x → a<input id="n-la" value="0"></label>
 </div>
 <label><span class="rl">Zoom: window ± <b id="n-zv"></b></span><input type="range" id="n-z" min="-2" max="1" step="0.05" value="0.5"></label>
-<p class="err" id="n-err"></p><div class="out" id="n-out"></div>
+<p class="err" id="n-err"></p><div class="out" id="n-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-mvt" data-k="mvt" hidden>
@@ -161,7 +184,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <label>f(x)<input id="w-f" value="x^3-3x+1" spellcheck="false"></label>
 <div class="row"><label>a<input id="w-a" value="-2"></label><label>b<input id="w-b" value="2"></label></div>
 <label><span class="rl">Tangent at x <b id="w-xv"></b></span><input type="range" id="w-x" min="0" max="1" step="0.002" value="0.2"></label>
-<p class="err" id="w-err"></p><div class="out" id="w-out"></div>
+<p class="err" id="w-err"></p><div class="out" id="w-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-volume" data-k="volume" hidden>
@@ -185,7 +208,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 </div>
 <label><span class="rl">Representative slice <b id="v-xv">x</b></span><input type="range" id="v-x" min="0" max="1" step="0.005" value="0.5"></label>
 <p class="err" id="v-err"></p>
-<div class="out" id="v-out"></div>
+<div class="out" id="v-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-motion" data-k="motion" hidden>
@@ -199,7 +222,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <div class="row"><label>Position x(0)<input id="m-x0" value="0"></label><label>End time T<input id="m-T" value="6"></label></div>
 <label><span class="rl">Time <b id="m-tv">t</b></span><input type="range" id="m-t" min="0" max="1" step="0.001" value="0.42"></label>
 <div><button type="button" class="go" id="m-play">Play</button></div>
-<p class="err" id="m-err"></p><div class="out" id="m-out"></div>
+<p class="err" id="m-err"></p><div class="out" id="m-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-rates" data-k="rates" hidden>
@@ -213,7 +236,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <div class="row"><label>Amount A(0)<input id="q-A" value="100"></label><label>End time T<input id="q-T" value="12"></label></div>
 <label><span class="rl">Time <b id="q-tv">t</b></span><input type="range" id="q-t" min="0" max="1" step="0.001" value="0.5"></label>
 <div><button type="button" class="go" id="q-play">Play</button></div>
-<p class="err" id="q-err"></p><div class="out" id="q-out"></div>
+<p class="err" id="q-err"></p><div class="out" id="q-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-riemann" data-k="riemann" hidden>
@@ -234,7 +257,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <label><span class="rl">Subintervals n <b id="r-nv">4</b></span><input type="range" id="r-n" min="1" max="60" step="1" value="4"></label>
 </div>
 <div class="seg" role="radiogroup" aria-label="Method"><label><input type="radio" name="r-m" value="L" checked>Left</label><label><input type="radio" name="r-m" value="R">Right</label><label><input type="radio" name="r-m" value="M">Midpoint</label><label><input type="radio" name="r-m" value="T">Trapezoid</label></div>
-<p class="err" id="r-err"></p><div class="out" id="r-out"></div>
+<p class="err" id="r-err"></p><div class="out" id="r-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-slope" data-k="slope" hidden>
@@ -248,7 +271,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <label>Window: x min, x max, y min, y max<input id="s-w" value="-3, 3, -3, 3"></label>
 <div class="row"><label>x₀<input id="s-x0" value="0"></label><label>y₀<input id="s-y0" value="1"></label></div>
 <div class="row"><label>Step h<input id="s-h" value="0.5"></label><label>Steps<input id="s-k" type="number" min="1" max="40" value="4"></label></div>
-<p class="err" id="s-err"></p><div class="out" id="s-out"></div>
+<p class="err" id="s-err"></p><div class="out" id="s-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-ftc" data-k="ftc" hidden>
@@ -264,7 +287,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 </div>
 <div class="row"><label>Base point c<input id="f-c" value="0"></label><label>g(c)<input id="f-gc" value="3"></label></div>
 <label><span class="rl">x <b id="f-xv">x</b></span><input type="range" id="f-x" min="0" max="1" step="0.0025" value="0.75"></label>
-<p class="err" id="f-err"></p><div class="out" id="f-out"></div>
+<p class="err" id="f-err"></p><div class="out" id="f-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-parametric" data-k="parametric" hidden>
@@ -278,7 +301,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <div class="row"><label>t start<input id="p-a" value="0"></label><label>t end<input id="p-b" value="2pi"></label></div>
 <label><span class="rl">Time <b id="p-tv">t</b></span><input type="range" id="p-t" min="0" max="1" step="0.001" value="0.15"></label>
 <div><button type="button" class="go" id="p-play">Play</button></div>
-<p class="err" id="p-err"></p><div class="out" id="p-out"></div>
+<p class="err" id="p-err"></p><div class="out" id="p-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-polar" data-k="polar" hidden>
@@ -292,7 +315,7 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <div class="row"><label>θ from α<input id="o-a" value="0"></label><label>to β<input id="o-b" value="2pi"></label></div>
 <label><span class="rl">θ <b id="o-tv">θ</b></span><input type="range" id="o-t" min="0" max="1" step="0.001" value="0.4"></label>
 <div><button type="button" class="go" id="o-play">Play</button></div>
-<p class="err" id="o-err"></p><div class="out" id="o-out"></div>
+<p class="err" id="o-err"></p><div class="out" id="o-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
 <section class="lab" id="lab-taylor" data-k="taylor" hidden>
@@ -305,9 +328,42 @@ details.syn{max-width:1320px;margin:0 auto 10px;padding:0 max(4vw,16px);font-siz
 <label><span class="rl">Degree n <b id="t-nv">3</b></span><input type="range" id="t-n" min="0" max="15" step="1" value="3"></label>
 <label><span class="rl">Center a <b id="t-av">0</b></span><input type="range" id="t-a" min="-2" max="2" step="0.25" value="0"></label>
 <label><span class="rl">Evaluate at <b id="t-xv">x</b></span><input type="range" id="t-x" min="-3.5" max="3.5" step="0.05" value="1"></label>
-<p class="err" id="t-err"></p><div class="out" id="t-out"></div>
+<p class="err" id="t-err"></p><div class="out" id="t-out"></div><div class="wsx"><p>Name ______________________ &nbsp; Date __________ &nbsp; Period ____</p><h3>1. What does the picture show? Name the quantities and their units.</h3><div class="ln"></div><div class="ln"></div><h3>2. Which settings did you change, and what happened?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><h3>3. Write the calculus behind it (the derivative, integral, limit or theorem).</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 </div></div></section>
 
+<style>
+/* Z-Math book look: white paper, black ink and double rules, navy for regions, burnt orange for what is measured, EB Garamond */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#111;--mute:#555;--line:#d9d9d9;--grid:#efefef;--panel:#f8f6f1;--teal:#1d4e89;--acc:#c2571a}
+body{font:18px/1.5 "EB Garamond",Georgia,serif;background:#fff;color:#111}
+h1,h2{font-family:"EB Garamond",Georgia,serif;font-weight:800;letter-spacing:-.01em}
+input,select,button,.kv b,.rl b,table,.seg label,.tabs a,.bk a,.tools,.zoom button,.hint{font-family:Inter,system-ui,sans-serif}
+.bk{max-width:1000px;padding:12px 16px 0}.bk a{border:1.5px solid #111;color:#111;font-family:"EB Garamond",Georgia,serif;font-size:17px;padding:4px 14px;min-height:40px}.bk a.pri{background:#111;border-color:#111;color:#fff}
+.hd{display:block;text-align:center;max-width:900px;margin:18px auto 6px;padding:20px 10px 16px;border-top:3px double #111;border-bottom:3px double #111}
+.hd .kick{text-transform:uppercase;letter-spacing:.3em;font-size:13px;margin:0 0 10px}.hd h1{font-size:clamp(36px,6vw,58px);margin:0 0 6px}
+.hd .sub{margin:0 auto 12px;font-style:italic;color:#333;max-width:640px;font-size:19px;display:block}.hd .jump{max-width:420px;margin:0 auto;text-align:left}
+.tabs{max-width:1000px;padding:12px 16px}.tabs a{border:1.5px solid #111;color:#111;font-size:14px}.tabs a[aria-current=page]{background:#111;border-color:#111;color:#fff}
+.tools{max-width:1000px;margin:0 auto 6px;padding:0 16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tools button{width:auto;min-height:38px;padding:4px 12px;font-size:14px;border:1.5px solid #111;background:#fff;border-radius:999px;font-weight:600}
+.tools #tt-link{flex:1 1 260px;min-height:38px;font-size:14px}
+.note,details.syn{max-width:1000px;padding:0 16px}
+.lab{max-width:1100px}.ukick{text-transform:uppercase;letter-spacing:.22em;font-size:12.5px;margin:0;color:#555;flex-basis:100%;font-family:Inter,sans-serif}
+.lh{border-top:3px double #111;padding-top:12px;margin-top:10px}.lh h2{font-size:clamp(28px,3.6vw,38px)}
+.lede{font-size:18px;color:#333}.fig{border:1.5px solid #111;border-radius:10px}
+.out{background:#f8f6f1;border:1px solid #e4dfd3;border-radius:10px}.big b{color:#c2571a;font-weight:800}
+.kv{font-size:15px}.math{font-size:20px}
+button.go{background:#c2571a;border-color:#c2571a}
+.ys{display:grid;gap:6px}.yl{flex-direction:row;align-items:center;gap:8px;color:#111;font-size:16px}.yl span{font-family:Inter,sans-serif;font-weight:700;white-space:nowrap;color:var(--k);min-width:3.2em}
+.btns{display:flex;flex-wrap:wrap;gap:6px}.btns button{flex:1 1 auto}
+.cres{font:500 17px/1.5 Inter,sans-serif;background:#111;color:#e8f2e3;border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}.cres b{color:#fff}
+.ctab summary{cursor:pointer;font-weight:600;min-height:36px}
+.wsx{display:none}
+body.present .bk,body.present .hd,body.present .note,body.present details.syn,body.present .lede{display:none}
+body.present .fig{height:calc(100vh - 170px)}body.present{font-size:20px}body.present .lg{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}
+@media print{body *{visibility:hidden}.lab:not([hidden]),.lab:not([hidden]) *{visibility:visible}.lab:not([hidden]){position:absolute;left:0;top:0;width:100%}
+ .lab .stp button,.lab button,.lab .zoom,.lab .hint,.lab details.ctab{display:none}.lab .lg{grid-template-columns:1fr}.lab .fig{height:4.2in;break-inside:avoid}
+ body.ws .wsx{display:block}.wsx h3{font-size:18px;margin:14px 0 4px}.wsx .ln{border-bottom:1px solid #999;height:30px}}
+@media(max-width:600px){.hd .sub{display:none}}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -392,7 +448,7 @@ function presets(sel,list,map){const S=$(sel);S.innerHTML=list.map((p,i)=>`<opti
 /* ---------- 1. Area & volume (3D) ---------- */
 let G3=null,vKey='';
 function init3(){if(G3)return G3;if(!window.THREE){$('v-err').textContent='The 3D library did not load, so only the numbers are shown.';return null}
-  const fig=$('vfig'),r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));fig.prepend(r.domElement);
+  const fig=$('vfig'),r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));fig.prepend(r.domElement);
   const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.05,2000);cam.up.set(0,0,1);
   sc.add(new THREE.AmbientLight(0xffffff,.6));const l1=new THREE.DirectionalLight(0xffffff,.75);l1.position.set(4,-6,9);sc.add(l1);const l2=new THREE.DirectionalLight(0xffffff,.4);l2.position.set(-5,5,-6);sc.add(l2);
   const world=new THREE.Group();sc.add(world);
@@ -794,9 +850,9 @@ function mvt(){
   `<p class="math">f′(c) = [f(b) − f(a)] / (b − a)</p><p class="small">${hyp?'Both hypotheses hold, so the MVT guarantees at least one c in (a, b).':'A hypothesis fails, so the MVT guarantees nothing here'+(cs.length?' (a c may still exist by luck).':', and in fact no tangent matches the secant slope.')} The Extreme Value Theorem: a continuous f on [a, b] has an absolute max and min, found among the endpoints and the critical points (${crit.length?crit.map(s=>fmt(s,3)).join(', '):'none'}).</p>`}
 
 /* ---------- routing ---------- */
-const DRAW={limits,derivative:deriv,implicit,related,linear,motion,mvt,ftc,riemann,slope,volume:vol,rates,parametric:para,polar,taylor};
+const DRAW={calculator:calc,limits,derivative:deriv,implicit,related,linear,motion,mvt,ftc,riemann,slope,volume:vol,rates,parametric:para,polar,taylor};
 document.querySelectorAll('.lab').forEach(s=>s.addEventListener('input',()=>DRAW[s.dataset.k]()));
-const sizes={'l-cv':'limits','d-cv':'derivative','i-cv':'implicit','k-cv':'related','n-cv':'linear','w-cv':'mvt','m-cv':'motion','r2-cv':'rates','r-cv':'riemann','s-cv':'slope','f-cv':'ftc','p-cv':'parametric','o-cv':'polar','t-cv':'taylor'};
+const sizes={'c-cv':'calculator','l-cv':'limits','d-cv':'derivative','i-cv':'implicit','k-cv':'related','n-cv':'linear','w-cv':'mvt','m-cv':'motion','r2-cv':'rates','r-cv':'riemann','s-cv':'slope','f-cv':'ftc','p-cv':'parametric','o-cv':'polar','t-cv':'taylor'};
 const ro=new ResizeObserver(es=>es.forEach(e=>DRAW[sizes[e.target.id]]()));Object.keys(sizes).forEach(id=>ro.observe($(id)));
 function route(){const h=location.hash.slice(1),id=DRAW[h]?h:'limits';document.querySelectorAll('.lab').forEach(s=>{s.hidden=s.dataset.k!==id});
   document.querySelectorAll('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.setAttribute('aria-current',on?'page':'false');if(on&&a.parentElement.scrollWidth>a.parentElement.clientWidth)a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-40});$('jump').value=id;DRAW[id]()}
@@ -812,6 +868,58 @@ document.querySelectorAll('input[type=range]').forEach(r=>{const lab=r.closest('
 /* Back to the unit that sent you here */
 {const qs=new URLSearchParams(location.search),from=qs.get('from'),u=qs.get('u'),bk={ab:['Z-AP Calculus AB','../ap-calculus-ab/'],bc:['Z-AP Calculus BC','../ap-calculus-bc/']}[from];
  if(bk){const ok=/^u\d{1,2}$/.test(u||'');$('bk').innerHTML=`<a class="pri" href="${bk[1]}${ok?'#'+u:''}">← Back to ${bk[0]}${ok?' · Unit '+u.slice(1):''}</a><a href="${bk[1]}exam-prep/frqs/">15 FRQs with simulations</a><a href="../">Z-Math: all courses</a>`}}
+/* ---------- Graphing calculator ---------- */
+const CY=['#1d4e89','#c2571a','#2a7a46','#6a3d9a'],SUBN=['₁','₂','₃','₄'],g6=v=>isFinite(v)?String(+(+v).toPrecision(7)).replace('-','−'):'ERROR';
+function calcY(){const Y=[],errs=[];for(let i=1;i<=4;i++){const s=val('c-y'+i).trim();if(!s){Y.push(null);continue}try{Y.push(compile(s,['x']))}catch(e){errs.push('Y'+SUBN[i-1]+': '+e.message);Y.push(null)}}return{Y,errs}}
+function calcFit(){const{Y}=calcY();let x0,x1;try{x0=num('c-x0');x1=num('c-x1')}catch(e){return}const v=[];Y.forEach(y=>{if(y)for(let i=0;i<=300;i++){const t=y(x0+(x1-x0)*i/300);if(isFinite(t))v.push(t)}});if(!v.length)return;v.sort((a,b)=>a-b);
+  let lo=v[Math.floor(v.length*.02)],hi=v[Math.ceil(v.length*.98)-1];if(hi-lo<1e-9){lo-=1;hi+=1}const p=(hi-lo)*.1;$('c-y0').value=+(lo-p).toPrecision(4);$('c-yw').value=+(hi+p).toPrecision(4)}
+document.querySelectorAll('[data-cz]').forEach(b=>b.addEventListener('click',()=>{const z=b.dataset.cz;if(z==='fit')calcFit();else if(z==='std'){['c-x0','c-y0'].forEach(i=>$(i).value=-10);['c-x1','c-yw'].forEach(i=>$(i).value=10)}
+  else{try{const f=z==='in'?.5:2,x0=num('c-x0'),x1=num('c-x1'),y0=num('c-y0'),y1=num('c-yw'),cx=(x0+x1)/2,cy=(y0+y1)/2;$('c-x0').value=+(cx-(cx-x0)*f).toPrecision(5);$('c-x1').value=+(cx+(x1-cx)*f).toPrecision(5);$('c-y0').value=+(cy-(cy-y0)*f).toPrecision(5);$('c-yw').value=+(cy+(y1-cy)*f).toPrecision(5)}catch(e){}}calc()}));
+let cF=null;
+function calc(){
+  pal();const er=$('c-err');const{Y,errs}=calcY();er.textContent=errs.join(' ');let x0,x1,y0,y1,L,R,xv;
+  try{x0=num('c-x0');x1=num('c-x1');y0=num('c-y0');y1=num('c-yw');L=num('c-L');R=num('c-R');xv=num('c-xv');if(!(x1>x0&&y1>y0))throw Error('Window: Xmax must exceed Xmin and Ymax must exceed Ymin.')}catch(e){er.textContent=e.message;return}
+  const op=val('c-op'),fi=+val('c-f'),gi=+val('c-g'),ti=+val('c-tr'),tx=x0+(x1-x0)*+val('c-t'),f=Y[fi],g=Y[gi];$('c-gl').hidden=op!=='int';$('c-lr').hidden=op==='value'||op==='der';
+  const{c,W,H}=prep($('c-cv'));if(!W)return;const F=cF=frame(c,[0,0,W,H],x0,x1,y0,y1,{title:'Y= graphs · trace on Y'+SUBN[ti]});
+  let res='',mark=[];const a=Math.min(L,R),b=Math.max(L,R);
+  if(!f)res=`Y${SUBN[fi]} is empty. Type a function first.`;else switch(op){
+    case'value':{const v=f(xv);res=`X = ${g6(xv)}<br>Y = <b>${g6(v)}</b>`;mark=[[xv,v]];break}
+    case'zero':{const r=roots(f,a,b,3000);res=r.length?r.map(x=>`Zero: X = <b>${g6(x)}</b>`).join('<br>'):'No sign change between the bounds.';r.forEach(x=>mark.push([x,0]));break}
+    case'min':case'max':{const s=op==='min'?1:-1;let bx=a,bv=s*f(a);const N=3000;for(let i=1;i<=N;i++){const x=a+(b-a)*i/N,v=s*f(x);if(v<bv){bv=v;bx=x}}let lo=Math.max(a,bx-(b-a)/N),hi=Math.min(b,bx+(b-a)/N);for(let k=0;k<90;k++){const m1=lo+(hi-lo)*.382,m2=lo+(hi-lo)*.618;if(s*f(m1)<s*f(m2))hi=m2;else lo=m1}bx=(lo+hi)/2;
+      res=`${op==='min'?'Minimum':'Maximum'} on [${g6(a)}, ${g6(b)}]<br>X = <b>${g6(bx)}</b><br>Y = <b>${g6(f(bx))}</b>`;mark=[[bx,f(bx)]];break}
+    case'int':{if(!g||gi===fi){res='Pick a second, different function.';break}const r=roots(x=>f(x)-g(x),a,b,3000);res=r.length?r.map(x=>`Intersection: X = <b>${g6(x)}</b>, Y = ${g6(f(x))}`).join('<br>'):'No intersection between the bounds.';r.forEach(x=>mark.push([x,f(x)]));break}
+    case'der':{const m=der(f,xv,1e-5);res=`At X = ${g6(xv)}<br>dy/dx = <b>${g6(m)}</b>`;mark=[[xv,f(xv)]];F.curve(x=>f(xv)+m*(x-xv),x0,x1,K.acc,1.8,[6,5]);break}
+    case'integ':{const v=integ(f,L,R,6000);res=`∫ from ${g6(L)} to ${g6(R)} of Y${SUBN[fi]} dx<br>= <b>${g6(v)}</b>`;F.signed(f,a,b);break}}
+  if(!['value','der'].includes(op)){F.vline(a,K.mute);F.vline(b,K.mute)}
+  Y.forEach((y,i)=>{if(y)F.curve(y,x0,x1,CY[i],i===fi?3:2.2)});mark.forEach(([x,y])=>F.dot(x,y,K.acc,6));
+  const yt=Y[ti]?Y[ti](tx):NaN;F.vline(tx,K.ink);if(Y[ti])F.dot(tx,yt,CY[ti],7);$('c-tv').textContent=`X=${g6(tx)}  Y=${g6(yt)}`;
+  $('c-out').innerHTML=`<div class="cres">${res}</div><p class="small">Tap the graph to move the trace cursor. Bounds work like the calculator's "Left bound?" and "Right bound?".</p>`;
+  let ts=0,td=1;try{ts=num('c-ts');td=num('c-td')}catch(e){}const used=Y.map((y,i)=>y?i:-1).filter(i=>i>=0);
+  $('c-tab').innerHTML=`<table><thead><tr><th>X</th>${used.map(i=>`<th style="color:${CY[i]}">Y${SUBN[i]}</th>`).join('')}</tr></thead><tbody>${Array.from({length:11},(_,k)=>{const x=ts+k*td;return`<tr><td>${g6(x)}</td>${used.map(i=>`<td>${g6(Y[i](x))}</td>`).join('')}</tr>`}).join('')}</tbody></table>`}
+$('c-cv').addEventListener('click',e=>{if(!cF)return;const r=e.currentTarget.getBoundingClientRect(),px=e.clientX-r.left;if(px<cF.L||px>cF.L+cF.iw)return;$('c-t').value=(px-cF.L)/cF.iw;const x=cF.x0+(px-cF.L)/cF.iw*(cF.x1-cF.x0);if(['value','der'].includes(val('c-op')))$('c-xv').value=+x.toFixed(4);calc()});
+
+/* ---------- Unit kicker on each lab ---------- */
+document.querySelectorAll('#tabs a').forEach(a=>{const k=a.getAttribute('href').slice(1),sec=document.querySelector(`.lab[data-k="${k}"] .lh`),u=a.querySelector('small');if(sec&&u&&!sec.querySelector('.ukick'))sec.insertAdjacentHTML('afterbegin',`<p class="ukick">${u.textContent.replace(/^U/,'Unit ').replace('BC','· BC')}</p>`)});
+
+/* ---------- Teacher tools ---------- */
+const curLab=()=>document.querySelector('.lab:not([hidden])'),say=m=>{const t=$('tt-msg');t.textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>t.textContent='',4000)};
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+function labState(sec){const o={};sec.querySelectorAll('input,select').forEach(el=>{if(el.type==='radio'){if(el.checked)o['@'+el.name]=el.value}else if(el.id)o[el.id]=el.value});return o}
+function applyState(o){Object.entries(o).forEach(([k,v])=>{if(k[0]==='@'){const r=document.querySelector(`input[name="${CSS.escape(k.slice(1))}"][value="${CSS.escape(v)}"]`);if(r)r.checked=true}else{const el=document.getElementById(k);if(el&&el.closest('.lab'))el.value=v}})}
+function figCanvas(sec){const cv=sec.querySelector('.fig canvas');if(!cv)return null;if(sec.dataset.k==='volume'&&G3)G3.place();const out=document.createElement('canvas');out.width=cv.width;out.height=cv.height;const x=out.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,out.width,out.height);x.drawImage(cv,0,0);
+  x.fillStyle='#555';x.font=`${Math.round(out.width/60)}px Georgia, serif`;x.textAlign='right';x.fillText('Z-Math · Calculus Simulation Lab',out.width-12,out.height-10);return out}
+const toBlob=cv=>new Promise(r=>cv.toBlob(r,'image/png'));
+document.getElementById('tools').addEventListener('click',async e=>{const b=e.target.closest('[data-tt]');if(!b)return;const sec=curLab(),k=sec.dataset.k,t=b.dataset.tt;
+  if(t==='present'){const on=!document.body.classList.contains('present');document.body.classList.toggle('present',on);b.textContent=on?'Exit present':'Present';if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});return}
+  if(t==='link'){const qs=new URLSearchParams(location.search);qs.set('s',enc(labState(sec)));const url=location.origin+location.pathname+'?'+qs+'#'+k;try{await navigator.clipboard.writeText(url);say('Link copied. It opens this simulation with the same settings.')}catch(err){$('tt-link').value=url;$('tt-link').hidden=false;$('tt-link').select();say('Copy the link from the box.')}return}
+  if(t==='pic'||t==='dl'){const cv=figCanvas(sec);if(!cv){say('No picture here.');return}const blob=await toBlob(cv);
+    if(t==='pic'){try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);say('Picture copied. Paste it into slides, a doc or an email.')}catch(err){say('This browser blocked copying a picture. Use Download picture instead.')}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`zmath-${k}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say('Picture downloaded.')}return}
+  if(t==='print'){document.body.classList.add('ws');setTimeout(()=>{print();setTimeout(()=>document.body.classList.remove('ws'),400)},60)}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('present')){document.body.classList.remove('present');const b=document.querySelector('[data-tt=present]');if(b)b.textContent='Present'}});
+{const s=new URLSearchParams(location.search).get('s');if(s){try{applyState(dec(s))}catch(e){}}}
+{const qs=new URLSearchParams(location.search);[1,2,3,4].forEach(i=>{const v=qs.get('y'+i);if(v!==null)$('c-y'+i).value=v});const w=qs.get('w');if(w){const p=w.split(',');if(p.length===4)['c-x0','c-x1','c-y0','c-yw'].forEach((id,i)=>$(id).value=p[i])}const op=qs.get('op');if(op)$('c-op').value=op}
+
 route();
 }
 </script>
