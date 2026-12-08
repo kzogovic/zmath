@@ -1,9 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>button,input,select,textarea{color:#111}input,select,textarea{background-color:#fff}:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}section.unit .secnav.sticky{flex-wrap:wrap!important;overflow:visible!important;row-gap:7px}
 section.unit .secnav .jb{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
-section.unit .secnav.sticky.stuck{flex-wrap:nowrap!important;padding:6px 10px;row-gap:0}
-section.unit .secnav.sticky.stuck .jb{flex-basis:auto;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
-section.unit .secnav.sticky.stuck .ocall,section.unit .secnav.sticky.stuck button small{display:none!important}
-section.unit .secnav.sticky.stuck button{white-space:nowrap;flex:none;font-size:15px;padding:3px 9px}
+section.unit .secnav.sticky{position:static!important;box-shadow:none!important}
 @media (max-width:760px){section.unit .secnav .jb{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}}
 .p140-go{display:block;width:100%;margin:14px 0 4px;padding:12px 14px;font:inherit;font-size:19px;font-weight:700;color:#fff;background:#c8102e;border:0;border-radius:12px;cursor:pointer;text-align:center}
 </style><script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="algebra-2";
@@ -207,9 +204,6 @@ details.fold>.grid,details.fold>.cs,details.fold>.quiz,details.fold>.sat,details
 <script src="methods.js?v=1795449000"></script>
 <script src="mcard.js?v=1796500000"></script>
 <script src="sys3.js?v=1795445000"></script>
-<script>/* Keep the sticky "Jump to" bar to one scrollable row once it is stuck under the top bar, so it never covers the content. */
-(function(){function u(){const n=document.querySelector("nav"),nh=n?n.offsetHeight:0;document.querySelectorAll(".secnav.sticky").forEach(b=>{const sec=b.parentElement;if(!sec)return;const st=sec.getBoundingClientRect().top<nh-10&&b.getBoundingClientRect().top<=nh+3;if(b.classList.contains("stuck")!==st){b.classList.toggle("stuck",st);if(st){const c=b.querySelector("button.cur");if(c)c.scrollIntoView({block:"nearest",inline:"center"});}}});}
-addEventListener("scroll",u,{passive:true});addEventListener("resize",u);addEventListener("hashchange",()=>setTimeout(u,100));setTimeout(u,500);})();</script>
 <script src="quadlab.js?v=1796762000"></script>
 <script src="mathfix.js?v=1794835224"></script>
 <script>
@@ -559,7 +553,7 @@ function render(){
   A2PRACTICE.bind(content); if(window.A2PRO) A2PRO.bind(content); if(window.A2S3) A2S3.bind(content); if(window.A2NAV) A2NAV.bindHome(content); A2GEN.bind(content); A2SAT.bind(content); A2RES.bind(content); A2CHEAT.bind(content); A2FORM.bind(content); if(window.A2POLY) A2POLY.bind(content); if(window.A2UP){ A2UP.bind(content); A2UP.mapUnit(content); } if(window.A2EXPLOG) A2EXPLOG.bind(content); if(window.A2DIV) A2DIV.bind(content); if(window.A2FACT) A2FACT.bind(content);
   content.querySelectorAll("[data-hit]").forEach(b=>b.onclick=()=>{ const [u,i]=b.dataset.hit.split("|"); pendingHit=`cs-${u}-${i}`; q.value=""; if(location.hash.slice(1)===u) route(); else location.hash=u; });
   setupSpy();
-  content.querySelectorAll("[data-jump]").forEach(b=>b.onclick=(e)=>{ e.preventDefault(); e.stopPropagation(); const t=document.getElementById(b.dataset.jump); if(!t) return; if(t.tagName==="DETAILS") t.open=true; const sb=content.querySelector(".secnav.sticky"), off=navH()+(sb?sb.offsetHeight:0)+8; window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-off,behavior:"smooth"}); });
+  content.querySelectorAll("[data-jump]").forEach(b=>b.onclick=(e)=>{ e.preventDefault(); e.stopPropagation(); const t=document.getElementById(b.dataset.jump); if(!t) return; if(t.tagName==="DETAILS") t.open=true; const sb=content.querySelector(".secnav.sticky"), off=navH()+(sb&&getComputedStyle(sb).position==="sticky"?sb.offsetHeight:0)+8; setTimeout(()=>window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-off,behavior:"smooth"}),60); });
   content.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{ location.hash=b.dataset.open; });
   lbList = [...content.querySelectorAll("button.thumb")];
   lbList.forEach((b,i)=>b.onclick=()=>openLb(i));
