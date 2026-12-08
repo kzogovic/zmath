@@ -233,6 +233,8 @@ window.ZKIT=id=>{const K={"inf-folder":["_u56","_u57","_u8"],"unit-5":["_u56","_
 <script src="unit4sets.js?v=1796428800"></script>
 <script src="unitsets.js?v=1796688000"></script>
 <script src="finder.js?v=1796428800"></script>
+<script src="simpanel.js?v=1796770000"></script>
+<script src="unit-sims.js?v=1796770000"></script>
 <script src="mathfix.js?v=1796428800"></script>
 <script>
 const UNITS = [
@@ -561,6 +563,7 @@ function render(){
     const panels = [];
     if(window.ZKIT && ZKIT(id)) panels.push({k:"kit", label:"Study guide & handouts", n:"", open:1, body:ZKIT(id)});
     if(/^unit-/.test(id) && !term && window.LABS && LABS[id]) panels.push({k:"lab", label:"Learn &amp; test yourself", n:"NEW", body:LABPANEL(id)});
+    if(/^unit-/.test(id) && !term && window.ZSIMPANEL && ZSIMCOUNT(id)) panels.push({k:"sims", label:"Simulations", n:ZSIMCOUNT(id), body:ZSIMPANEL(id)});
     const reg = items.filter(p=>!p.original), sol = items.filter(p=>p.original && !p.gallery), gal = items.filter(p=>p.gallery).sort((x,y)=>GORDER.indexOf(x.img.split(".")[0])-GORDER.indexOf(y.img.split(".")[0]));
     if(reg.length) panels.push({k:"posters", label:"Posters", n:reg.length, body:`<p class="ptitle">Click a poster to open it full size. A ⚠ Note under a poster explains an error in it and gives the correct answer.</p>${pgrid(reg, id)}`});
     if(gal.length) panels.push({k:"gallery", label:"Distribution gallery", n:gal.length, body:`<p class="ptitle">One poster per probability distribution: what it models, formulas, a graph of its shape and a solved example. Start with the cheat sheet.</p>${pgrid(gal, id)}`});

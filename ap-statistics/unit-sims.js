@@ -202,6 +202,177 @@ function gof(el){
   watch(s1,d1);watch(s2,d2);
 }
 
-const SIMS={phat,diff,clt,ci,pval,tz,chisq,gof};
-document.querySelectorAll('[data-sim]').forEach(el=>{try{SIMS[el.dataset.sim](el)}catch(e){console.error(e)}});
+/* ===================== Simulations for Units 1, 2, 3, 4 and 9 (main book) ===================== */
+const clip=(v,a,b)=>Math.max(a,Math.min(b,v));
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sdv=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+function med(a){const s=[...a].sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2}
+function five(a){const s=[...a].sort((x,y)=>x-y),n=s.length,h=Math.floor(n/2);const lo=s.slice(0,h),hi=s.slice(n%2?h+1:h);return{min:s[0],q1:med(lo),m:med(s),q3:med(hi),max:s[n-1]}}
+const bindV=c=>c.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.i;const v=i&&$q(c,`[data-v="${i}"]`);if(v&&e.target.type==='range')v.textContent=e.target.value});
+function frame(svg){const W=svg.clientWidth,H=svg.clientHeight;return{W,H,c:ink()}}
+function yaxis(p,H,ys,lo,hi,step,c,fmt){let g=`<line x1="${p.l}" x2="${p.l}" y1="${p.t}" y2="${H-p.b}" stroke="${c}" stroke-width="2"/>`;for(let v=Math.ceil(lo/step-1e-9)*step;v<=hi+1e-9;v+=step)g+=`<text x="${p.l-6}" y="${ys(v)+4}" text-anchor="end" font-size="12" fill="${c}">${fmt?fmt(v):+v.toFixed(2)}</text>`;return g}
+
+/* U1-a. Shape, center and spread: mean vs median, boxplot, outliers */
+function shape(el){
+  const c=controls(el,`<label>Population shape <select data-i="sh"><option value="sym">Symmetric (bell-shaped)</option><option value="right">Skewed right</option><option value="left">Skewed left</option><option value="uni">Uniform</option><option value="bi">Bimodal</option></select></label><label>Sample size n = <b data-v="n">40</b><input type="range" min="10" max="200" step="5" value="40" data-i="n"></label><label>Outlier <select data-i="o"><option value="0">none</option><option value="hi">add one high outlier</option><option value="lo">add one low outlier</option></select></label><button class="main" data-b="new">New sample</button>`);
+  bindV(c);const svg=svgFig(el,300),o=out(el);let data=[];
+  const G={sym:()=>50+10*randn(),right:()=>22-14*Math.log(Math.random()),left:()=>78+14*Math.log(Math.random()),uni:()=>10+80*Math.random(),bi:()=>Math.random()<.5?32+6*randn():68+6*randn()};
+  function make(){const g=G[$q(c,'[data-i=sh]').value],n=+$q(c,'[data-i=n]').value;data=[];for(let i=0;i<n;i++)data.push(Math.round(clip(g(),0,100)));const ov=$q(c,'[data-i=o]').value;
+    if(ov!=='0'){const F=five(data),iqr=F.q3-F.q1;data.push(Math.round(ov==='hi'?Math.min(118,F.q3+3*iqr):Math.max(-18,F.q1-3*iqr)))}draw()}
+  function draw(){const {W,H,c:cc}=frame(svg);if(!W||!data.length)return;const p={l:14,r:14,t:12,b:40},lo=-20,hi=120,xs=v=>p.l+(v-lo)/(hi-lo)*(W-p.l-p.r);
+    const F=five(data),iqr=F.q3-F.q1,lf=F.q1-1.5*iqr,uf=F.q3+1.5*iqr,m=mean(data),s=sdv(data);
+    const cnt={};let g='';const r=Math.max(2.2,Math.min(5,(W-40)/140*1.1));const by=H-p.b-62;
+    [...data].sort((a,b)=>a-b).forEach(v=>{const k=Math.round(v/2)*2;cnt[k]=(cnt[k]||0)+1;const y=by-(cnt[k]-.5)*r*2.05;if(y<p.t)return;const isO=v<lf||v>uf;g+=`<circle cx="${xs(k)}" cy="${y}" r="${r}" style="fill:${isO?'var(--bad)':'var(--acc)'}" opacity=".85"/>`});
+    const bt=H-p.b-48,bb=H-p.b-14,bm=(bt+bb)/2,nonO=data.filter(v=>v>=lf&&v<=uf),wl=Math.min(...nonO),wh=Math.max(...nonO);
+    g+=`<line x1="${xs(wl)}" x2="${xs(F.q1)}" y1="${bm}" y2="${bm}" stroke="${cc}" stroke-width="2"/><line x1="${xs(F.q3)}" x2="${xs(wh)}" y1="${bm}" y2="${bm}" stroke="${cc}" stroke-width="2"/>`;
+    g+=`<line x1="${xs(wl)}" x2="${xs(wl)}" y1="${bm-7}" y2="${bm+7}" stroke="${cc}" stroke-width="2"/><line x1="${xs(wh)}" x2="${xs(wh)}" y1="${bm-7}" y2="${bm+7}" stroke="${cc}" stroke-width="2"/>`;
+    g+=`<rect x="${xs(F.q1)}" y="${bt}" width="${Math.max(1,xs(F.q3)-xs(F.q1))}" height="${bb-bt}" fill="none" stroke="${cc}" stroke-width="2"/><line x1="${xs(F.m)}" x2="${xs(F.m)}" y1="${bt}" y2="${bb}" stroke="#1f6fd1" stroke-width="3"/>`;
+    data.filter(v=>v<lf||v>uf).forEach(v=>g+=`<text x="${xs(v)}" y="${bm+5}" text-anchor="middle" font-size="16" style="fill:var(--bad)">✱</text>`);
+    g+=`<line x1="${xs(m)}" x2="${xs(m)}" y1="${p.t}" y2="${by}" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 4"/><text x="${xs(m)+5}" y="${p.t+12}" font-size="13" font-weight="700" style="fill:var(--bad)">mean ${f(m,1)}</text>`;
+    g+=`<line x1="${xs(F.m)}" x2="${xs(F.m)}" y1="${p.t+18}" y2="${by}" stroke="#1f6fd1" stroke-width="2.5"/><text x="${xs(F.m)+5}" y="${p.t+30}" font-size="13" font-weight="700" fill="#1f6fd1">median ${f(F.m,1)}</text>`;
+    g+=axis(W,H,p,xs,lo,hi,20,'value',cc,v=>v.toFixed(0));svg.innerHTML=g;
+    const d=m-F.m,sh=Math.abs(d)<0.12*s?'about equal, so the distribution is roughly <b>symmetric</b>':d>0?'mean &gt; median: the mean is pulled toward the long <b>right</b> tail (skewed right)':'mean &lt; median: the mean is pulled toward the long <b>left</b> tail (skewed left)';
+    const no=data.length-nonO.length;
+    o.innerHTML=`n = ${data.length}. <b style="color:var(--bad)">Mean = ${f(m,1)}</b>, <b style="color:#1f6fd1">median = ${f(F.m,1)}</b>: ${sh}.<br>SD = ${f(s,2)} · Five-number summary: ${F.min}, ${f(F.q1,1)}, ${f(F.m,1)}, ${f(F.q3,1)}, ${F.max} · IQR = ${f(iqr,1)}.<br>Outlier fences: Q1 − 1.5·IQR = ${f(lf,1)} and Q3 + 1.5·IQR = ${f(uf,1)} → <b>${no} outlier${no===1?'':'s'}</b> (red ✱).<br><i>Try:</i> add an outlier and watch the mean and SD move while the median and IQR barely change: the median and IQR are <b>resistant</b>.`}
+  c.addEventListener('click',e=>{if(e.target.dataset.b==='new')make()});c.addEventListener('change',make);c.addEventListener('input',e=>{if(e.target.type==='range')make()});watch(svg,draw);make();
+}
+
+/* U1-b. Normal distribution: areas, z-scores and the empirical rule */
+function normal(el){
+  const c=controls(el,`<label>Mean μ = <b data-v="mu">70</b><input type="range" min="0" max="100" step="1" value="70" data-i="mu"></label><label>SD σ = <b data-v="sd">8</b><input type="range" min="1" max="20" step="0.5" value="8" data-i="sd"></label><label>Find the area <select data-i="r"><option value="lt">less than a</option><option value="gt">greater than a</option><option value="bt" selected>between a and b</option></select></label><label>a = <b data-v="a">62</b><input type="range" min="38" max="102" step="0.5" value="62" data-i="a"></label><label>b = <b data-v="b">86</b><input type="range" min="38" max="102" step="0.5" value="86" data-i="b"></label><label style="min-width:auto;flex:0"><span><input type="checkbox" data-i="er"> empirical rule</span></label>`);
+  bindV(c);const svg=svgFig(el,280),o=out(el);
+  const V=k=>+$q(c,`[data-i=${k}]`).value;
+  function ranges(){const mu=V('mu'),sd=V('sd');['a','b'].forEach(k=>{const r=$q(c,`[data-i=${k}]`);r.min=mu-4*sd;r.max=mu+4*sd;r.step=sd/20;if(+r.value<mu-4*sd||+r.value>mu+4*sd)r.value=k==='a'?mu-sd:mu+2*sd;$q(c,`[data-v=${k}]`).textContent=(+r.value).toFixed(1)})}
+  function draw(){const {W,H,c:cc}=frame(svg);if(!W)return;const mu=V('mu'),sd=V('sd'),rg=$q(c,'[data-i=r]').value;let a=V('a'),b=V('b');if(rg==='bt'&&a>b)[a,b]=[b,a];
+    const p={l:14,r:14,t:16,b:40},lo=mu-4*sd,hi=mu+4*sd,xs=v=>p.l+(v-lo)/(hi-lo)*(W-p.l-p.r),pk=npdf(0)/sd,ys=d=>H-p.b-d/pk*(H-p.t-p.b-20),pdf=x=>npdf((x-mu)/sd)/sd;
+    const L=rg==='gt'?a:rg==='lt'?lo:a,R=rg==='lt'?a:rg==='gt'?hi:b;let g='';
+    if($q(c,'[data-i=er]').checked){const band=[[3,'.08','99.7%'],[2,'.12','95%'],[1,'.18','68%']];band.forEach(([k,op,t],i)=>{g+=`<rect x="${xs(mu-k*sd)}" y="${p.t}" width="${xs(mu+k*sd)-xs(mu-k*sd)}" height="${H-p.b-p.t}" fill="#7b3fb5" opacity="${op}"/><text x="${xs(mu)}" y="${p.t+14+i*15}" text-anchor="middle" font-size="12" font-weight="700" fill="#7b3fb5">μ ± ${k}σ: ${t}</text>`})}
+    let d=`M${xs(L)} ${H-p.b}`;for(let i=0;i<=120;i++){const x=L+(R-L)*i/120;d+=`L${xs(x).toFixed(1)} ${ys(pdf(x)).toFixed(1)}`}d+=`L${xs(R)} ${H-p.b}Z`;g+=`<path d="${d}" style="fill:var(--acc)" opacity=".45"/>`;
+    let cu='';for(let i=0;i<=240;i++){const x=lo+(hi-lo)*i/240;cu+=(i?'L':'M')+xs(x).toFixed(1)+' '+ys(pdf(x)).toFixed(1)}g+=`<path d="${cu}" fill="none" stroke="${cc}" stroke-width="2.2"/>`;
+    [a,...(rg==='bt'?[b]:[])].forEach(v=>g+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${p.t+40}" y2="${H-p.b}" stroke="var(--bad)" stroke-width="2"/><text x="${xs(v)}" y="${p.t+36}" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--bad)">${f(v,1)}</text>`);
+    g+=axis(W,H,p,xs,lo,hi,sd,'value (ticks every σ)',cc,v=>(+v).toFixed(sd%1?1:0));svg.innerHTML=g;
+    const z=v=>(v-mu)/sd,P=rg==='lt'?ncdf(z(a)):rg==='gt'?1-ncdf(z(a)):ncdf(z(b))-ncdf(z(a));
+    const calc=rg==='lt'?`normalcdf(−1E99, ${f(a,1)}, ${mu}, ${sd})`:rg==='gt'?`normalcdf(${f(a,1)}, 1E99, ${mu}, ${sd})`:`normalcdf(${f(a,1)}, ${f(b,1)}, ${mu}, ${sd})`;
+    o.innerHTML=`z-score${rg==='bt'?'s':''}: z = (x − μ)/σ → ${[a,...(rg==='bt'?[b]:[])].map(v=>`(${f(v,1)} − ${mu})/${sd} = <b>${f(z(v),2)}</b>`).join(' and ')}.<br><b>Area = ${f(P,4)}</b> (shaded) = ${calc}. About ${f(P*100,1)}% of values fall in this region.<br><i>Try:</i> turn on the empirical rule and set a = μ − σ, b = μ + σ: the area is about 0.68.`}
+  c.addEventListener('input',e=>{if(['mu','sd'].includes(e.target.dataset.i))ranges();draw()});c.addEventListener('change',draw);watch(svg,draw);ranges();draw();
+}
+
+/* U2. Scatterplots, correlation, LSRL and residuals; click to add a point */
+function regress(el){
+  const c=controls(el,`<label>Correlation in the population ρ ≈ <b data-v="r">0.70</b><input type="range" min="-0.99" max="0.99" step="0.01" value="0.70" data-i="r"></label><label>Number of points n = <b data-v="n">30</b><input type="range" min="8" max="100" step="1" value="30" data-i="n"></label><button class="main" data-b="new">New data</button><button class="main clr" data-b="clr" style="background:transparent;color:inherit;border-color:var(--line)">Remove my points</button>`);
+  bindV(c);const hint=document.createElement('div');hint.className='sout';hint.innerHTML='<i>Click (or tap) anywhere on the scatterplot to add a point, then watch r, the slope and the residual plot change. A point far from the others in the x-direction is <b>influential</b>.</i>';el.appendChild(hint);
+  const svg=svgFig(el,300),svg2=svgFig(el,150),o=out(el);let pts=[],mine=[];
+  function make(){const r=+$q(c,'[data-i=r]').value,n=+$q(c,'[data-i=n]').value;pts=[];for(let i=0;i<n;i++){const x=1+8*Math.random(),zx=(x-5)/2.31;pts.push([x,clip(50+11*(r*zx+Math.sqrt(1-r*r)*randn()),2,98)])}mine=[];draw()}
+  function fit(P){const n=P.length,xb=mean(P.map(p=>p[0])),yb=mean(P.map(p=>p[1]));let sxx=0,syy=0,sxy=0;P.forEach(([x,y])=>{sxx+=(x-xb)**2;syy+=(y-yb)**2;sxy+=(x-xb)*(y-yb)});const b=sxy/sxx,a=yb-b*xb,r=sxy/Math.sqrt(sxx*syy);const sse=P.reduce((s,[x,y])=>s+(y-a-b*x)**2,0);return{a,b,r,s:Math.sqrt(sse/(n-2)),xb,yb}}
+  const p={l:40,r:14,t:12,b:36},X0=0,X1=10,Y0=0,Y1=100;
+  function draw(){const {W,H,c:cc}=frame(svg);if(!W||!pts.length)return;const all=pts.concat(mine),F=fit(all),xs=v=>p.l+(v-X0)/(X1-X0)*(W-p.l-p.r),ys=v=>H-p.b-(v-Y0)/(Y1-Y0)*(H-p.t-p.b);let g='';
+    for(let v=0;v<=100;v+=20)g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${cc}" opacity=".1"/>`;
+    g+=yaxis(p,H,ys,0,100,20,cc,v=>v.toFixed(0))+axis(W,H,p,xs,0,10,1,'x (explanatory)',cc,v=>v.toFixed(0));
+    pts.forEach(([x,y])=>g+=`<circle cx="${xs(x)}" cy="${ys(y)}" r="4.5" style="fill:var(--acc)" opacity=".8"/>`);
+    mine.forEach(([x,y])=>g+=`<circle cx="${xs(x)}" cy="${ys(y)}" r="7" fill="#e07b00" stroke="#fff" stroke-width="1.5"/>`);
+    if(mine.length){const F0=fit(pts);g+=`<line x1="${xs(0)}" y1="${ys(F0.a)}" x2="${xs(10)}" y2="${ys(F0.a+10*F0.b)}" stroke="${cc}" stroke-width="1.5" stroke-dasharray="6 5" opacity=".6"/>`}
+    g+=`<line x1="${xs(0)}" y1="${ys(F.a)}" x2="${xs(10)}" y2="${ys(F.a+10*F.b)}" stroke="var(--bad)" stroke-width="3"/><circle cx="${xs(F.xb)}" cy="${ys(F.yb)}" r="5" fill="none" stroke="var(--bad)" stroke-width="2"/>`;
+    svg.innerHTML=g;
+    const R=svg2,W2=R.clientWidth,H2=R.clientHeight;if(W2){const res=all.map(([x,y])=>y-F.a-F.b*x),mx=Math.max(5,...res.map(Math.abs))*1.1,q={l:40,r:14,t:10,b:30},xs2=v=>q.l+v/10*(W2-q.l-q.r),ys2=v=>q.t+(1-(v+mx)/(2*mx))*(H2-q.t-q.b);
+      let h=`<line x1="${q.l}" x2="${W2-q.r}" y1="${ys2(0)}" y2="${ys2(0)}" stroke="${cc}" stroke-width="2"/><text x="${q.l+4}" y="${q.t+12}" font-size="12" font-weight="700" fill="${cc}">Residual plot (residual = y − ŷ)</text>`;
+      all.forEach(([x,y],i)=>h+=`<circle cx="${xs2(x)}" cy="${ys2(y-F.a-F.b*x)}" r="${i>=pts.length?6:4}" style="fill:${i>=pts.length?'#e07b00':'var(--acc)'}" opacity=".85"/>`);
+      for(let v=0;v<=10;v+=2)h+=`<text x="${xs2(v)}" y="${H2-q.b+16}" text-anchor="middle" font-size="12" fill="${cc}">${v}</text>`;R.innerHTML=h}
+    const F0=fit(pts),sgn=F.b<0?'−':'+';
+    o.innerHTML=`<b style="color:var(--bad)">LSRL: ŷ = ${f(F.a,2)} ${sgn} ${f(Math.abs(F.b),3)}x</b> · r = <b>${f(F.r,3)}</b> · r² = <b>${f(F.r*F.r,3)}</b> · s = ${f(F.s,2)}.<br>Slope: for each 1-unit increase in x, the predicted y ${F.b>=0?'increases':'decreases'} by about ${f(Math.abs(F.b),2)}. r² = ${f(F.r*F.r*100,1)}% of the variation in y is accounted for by the linear model. The line always passes through (x̄, ȳ) = (${f(F.xb,2)}, ${f(F.yb,2)}) (red circle).`+
+      (mine.length?`<br><span style="color:#e07b00"><b>With your ${mine.length} point${mine.length>1?'s':''}</b></span>: r changed from ${f(F0.r,3)} to ${f(F.r,3)} and the slope from ${f(F0.b,3)} to ${f(F.b,3)} (dashed line = without your points).`:'')}
+  svg.addEventListener('click',e=>{const b=svg.getBoundingClientRect(),W=b.width,H=b.height;const x=X0+(e.clientX-b.left-p.l)/(W-p.l-p.r)*(X1-X0),y=Y0+(H-p.b-(e.clientY-b.top))/(H-p.t-p.b)*(Y1-Y0);if(x<0||x>10||y<0||y>100)return;mine.push([x,y]);draw()});
+  c.addEventListener('click',e=>{if(e.target.dataset.b==='new')make();if(e.target.dataset.b==='clr'){mine=[];draw()}});c.addEventListener('change',e=>{if(e.target.type==='range')make()});
+  watch(svg,draw);watch(svg2,draw);make();
+}
+
+/* U3-a. Sampling methods: SRS, stratified, cluster, systematic */
+function sampling(el){
+  const c=controls(el,`<label>Sampling method <select data-i="m"><option value="srs">Simple random sample (SRS)</option><option value="strat">Stratified by street (2 houses per street)</option><option value="clus">Cluster: 2 whole streets</option><option value="sys">Systematic: every 5th house</option></select></label>`+STEPS());
+  const lab=document.createElement('div');lab.className='sout';lab.innerHTML='<i>Population: 100 houses on 10 streets (rows). Houses on the same street are similar (darker = larger value), streets are very different. Each sample has n = 20 houses; the statistic is the sample mean.</i>';el.insertBefore(lab,c.nextSibling);
+  const grid=svgFig(el,210),svg=svgFig(el,230),o=out(el);
+  const pop=[];for(let r=0;r<10;r++)for(let k=0;k<10;k++)pop.push(Math.round(20+6*r+3*randn()));const mu=mean(pop);
+  const R={srs:[],strat:[],clus:[],sys:[]};let lastS=[];
+  const SH=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const take={srs:()=>SH([...Array(100).keys()]).slice(0,20),strat:()=>[...Array(10).keys()].flatMap(r=>SH([...Array(10).keys()]).slice(0,2).map(k=>r*10+k)),clus:()=>SH([...Array(10).keys()]).slice(0,2).flatMap(r=>[...Array(10).keys()].map(k=>r*10+k)),sys:()=>{const s=Math.floor(Math.random()*5);return [...Array(20).keys()].map(i=>s+5*i)}};
+  const M=()=>$q(c,'[data-i=m]').value;
+  function dgrid(){const {W,H,c:cc}=frame(grid);if(!W)return;const cw=(W-60)/10,ch=(H-10)/10;let g='';const sel=new Set(lastS);
+    for(let r=0;r<10;r++){g+=`<text x="4" y="${5+ch*(r+.65)}" font-size="11" fill="${cc}">St. ${r+1}</text>`;for(let k=0;k<10;k++){const i=r*10+k,v=pop[i],t=(v-15)/70;g+=`<rect x="${50+k*cw+1}" y="${5+r*ch+1}" width="${cw-2}" height="${ch-2}" rx="3" fill="rgb(${Math.round(235-150*t)},${Math.round(240-130*t)},${Math.round(250-90*t)})" ${sel.has(i)?'stroke="var(--bad)" stroke-width="3"':''}/>`}}grid.innerHTML=g}
+  function draw(){const v=R[M()];hist(svg,v,18,82,64,null,'sample mean (n = 20)',{step:10,fmt:x=>x.toFixed(0),empty:'Press +1, +10, +100 or +1,000 to take samples with this method.'});
+    const rows=Object.entries({srs:'SRS',strat:'Stratified',clus:'Cluster',sys:'Systematic'}).map(([k,n])=>{const a=R[k];return `<tr${k===M()?' style="font-weight:800"':''}><td>${n}</td><td>${a.length}</td><td>${a.length?f(mean(a),2):'–'}</td><td>${a.length>1?f(sdv(a),2):'–'}</td></tr>`}).join('');
+    o.innerHTML=`Population mean μ = <b>${f(mu,2)}</b>.${R[M()].length?` Last sample mean = <b>${f(R[M()][R[M()].length-1],2)}</b> (red outlines on the map).`:''}<table class="stbl" style="border-collapse:collapse;margin:6px 0"><tr><th>Method</th><th>samples</th><th>mean of x̄</th><th>SD of x̄</th></tr>${rows}</table><i>Compare:</i> all four methods are unbiased (centered at μ), but stratifying by street gives the smallest SD (each stratum is similar inside), and sampling whole streets as clusters gives the largest. Take samples with every method to see it.`;dgrid()}
+  stepper(c,k=>{const m=M();for(let i=0;i<k;i++){const s=take[m]();R[m].push(mean(s.map(j=>pop[j])));lastS=s}},()=>{R[M()]=[];lastS=[]},draw);
+  c.addEventListener('change',()=>{lastS=[];draw()});watch(svg,draw);watch(grid,dgrid);draw();
+}
+
+/* U3-b. Random assignment balances a lurking variable */
+function assign(el){
+  const c=controls(el,`<label>Number of subjects = <b data-v="n">20</b><input type="range" min="10" max="80" step="2" value="20" data-i="n"></label>`+STEPS('random assignments'));
+  bindV(c);const lab=document.createElement('div');lab.className='sout';lab.innerHTML='<i>Each subject has a fitness score we did not control (a possible confounding variable). Randomly assign half to the treatment and half to the control group, then compare the mean fitness of the two groups.</i>';el.insertBefore(lab,c.nextSibling);
+  const top=svgFig(el,120),svg=svgFig(el,230),o=out(el);let fit=[],diffs=[],lastT=null;
+  function pop(){const n=+$q(c,'[data-i=n]').value;fit=[];for(let i=0;i<n;i++)fit.push(Math.round(clip(50+15*randn(),10,95)));diffs=[];lastT=null}
+  function one(){const n=fit.length,idx=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}const T=new Set(idx.slice(0,n/2));let a=0,b=0;fit.forEach((v,i)=>T.has(i)?a+=v:b+=v);lastT=T;return (a-b)/(n/2)}
+  function dtop(){const {W,H,c:cc}=frame(top);if(!W)return;const n=fit.length,cols=Math.min(n,20),rows=Math.ceil(n/cols),cw=(W-20)/cols,ch=(H-10)/rows;let g='';
+    fit.forEach((v,i)=>{const x=10+(i%cols+.5)*cw,y=5+(Math.floor(i/cols)+.5)*ch,t=lastT?lastT.has(i):null;g+=`<circle cx="${x}" cy="${y}" r="${Math.min(cw,ch)*.42}" fill="${t===null?'#ddd':t?'var(--acc)':'#e07b00'}" opacity=".9"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${Math.min(12,cw*.4)}" font-weight="700" fill="${t===null?cc:'#fff'}">${v}</text>`});top.innerHTML=g}
+  function draw(){hist(svg,diffs,-24,24,48,null,'mean fitness (treatment) − mean fitness (control)',{step:6,fmt:x=>x.toFixed(0),empty:'Press a button to randomly assign the subjects.'});dtop();
+    if(!diffs.length){o.innerHTML='<span style="color:var(--acc)">●</span> treatment · <span style="color:#e07b00">●</span> control';return}const k=diffs.filter(d=>Math.abs(d)<=5).length;
+    o.innerHTML=`<span style="color:var(--acc)">●</span> treatment · <span style="color:#e07b00">●</span> control. Last assignment: difference = <b>${f(diffs[diffs.length-1],2)}</b>.<br>${diffs.length} random assignments: mean difference = <b>${f(mean(diffs),2)}</b> (close to 0), and <b>${f(k/diffs.length*100,1)}%</b> are within ±5 points.<br><i>Try:</i> increase the number of subjects: the differences get smaller. Random assignment creates groups that are <b>roughly equivalent</b>, so a big difference in the response can be blamed on the treatment.`}
+  stepper(c,k=>{for(let i=0;i<k;i++)diffs.push(one())},()=>{diffs=[];lastT=null},draw);
+  c.addEventListener('input',e=>{if(e.target.dataset.i==='n'){pop();draw()}});pop();watch(svg,draw);watch(top,dtop);draw();
+}
+
+/* U4-a. Law of large numbers */
+function lln(el){
+  const c=controls(el,`<label>P(success) = <b data-v="p">0.50</b><input type="range" min="0.05" max="0.95" step="0.01" value="0.50" data-i="p"></label>`+STEPS('trials'));
+  bindV(c);const svg=svgFig(el,280),o=out(el);let cum=[],succ=0,lastk=[];
+  function draw(){const {W,H,c:cc}=frame(svg);if(!W)return;const pp=+$q(c,'[data-i=p]').value,p={l:40,r:14,t:12,b:40},n=cum.length,N=Math.max(10,n),xs=v=>p.l+v/N*(W-p.l-p.r),ys=v=>H-p.b-v*(H-p.t-p.b);let g='';
+    for(let v=0;v<=1;v+=.25)g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="${cc}" opacity=".1"/>`;
+    g+=yaxis(p,H,ys,0,1,.25,cc,v=>v.toFixed(2))+axis(W,H,p,xs,0,N,(()=>{const r=N/5,m=Math.pow(10,Math.floor(Math.log10(r))),q=r/m;return Math.max(1,(q<1.5?1:q<3.5?2:q<7.5?5:10)*m)})(),'number of trials',cc,v=>Math.round(v).toLocaleString());
+    g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${ys(pp)}" y2="${ys(pp)}" stroke="var(--bad)" stroke-width="2" stroke-dasharray="7 5"/><text x="${W-p.r-4}" y="${ys(pp)-6}" text-anchor="end" font-size="13" font-weight="700" style="fill:var(--bad)">p = ${pp.toFixed(2)}</text>`;
+    if(n){const st=Math.max(1,Math.floor(n/700));let d='';for(let i=0;i<n;i+=st)d+=(d?'L':'M')+xs(i+1).toFixed(1)+' '+ys(cum[i]).toFixed(1);d+='L'+xs(n).toFixed(1)+' '+ys(cum[n-1]).toFixed(1);g+=`<path d="${d}" fill="none" style="stroke:var(--acc)" stroke-width="2.5"/>`}
+    else g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="15" fill="${cc}" opacity=".6">Press +1, +10, +100 or +1,000.</text>`;
+    svg.innerHTML=g;o.innerHTML=n?`${n.toLocaleString()} trials, ${succ.toLocaleString()} successes → proportion of successes = <b>${f(succ/n,4)}</b> (true p = ${pp.toFixed(2)}, off by ${f(Math.abs(succ/n-pp),4)}). Last outcomes: ${lastk.map(x=>x?'<b style="color:var(--acc)">S</b>':'F').join(' ')}.<br>The <b>law of large numbers</b>: in the short run the proportion jumps around, but as the number of trials grows it settles down close to p. It does <i>not</i> mean that a run of failures makes a success “due”.`:''}
+  stepper(c,k=>{const pp=+$q(c,'[data-i=p]').value;for(let i=0;i<k;i++){const s=Math.random()<pp;succ+=s;cum.push(succ/(cum.length+1));lastk.push(s);if(lastk.length>15)lastk.shift()}},()=>{cum=[];succ=0;lastk=[]},draw);
+  c.addEventListener('input',e=>{if(e.target.dataset.i==='p'){cum=[];succ=0;lastk=[];draw()}});watch(svg,draw);draw();
+}
+
+/* U4-b. Binomial distribution: simulation vs exact probabilities */
+function binomsim(el){
+  const c=controls(el,`<label>Number of trials n = <b data-v="n">10</b><input type="range" min="1" max="50" step="1" value="10" data-i="n"></label><label>P(success) p = <b data-v="p">0.30</b><input type="range" min="0.01" max="0.99" step="0.01" value="0.30" data-i="p"></label><label>Find P(X ≤ k), k = <b data-v="k">3</b><input type="range" min="0" max="10" step="1" value="3" data-i="k"></label>`+STEPS('simulated values of X'));
+  bindV(c);const svg=svgFig(el,280),o=out(el);let xs=[];
+  const lc=(n,k)=>lgamma(n+1)-lgamma(k+1)-lgamma(n-k+1),pmf=(n,p,k)=>Math.exp(lc(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p));
+  function draw(){const {W,H,c:cc}=frame(svg);if(!W)return;const n=+$q(c,'[data-i=n]').value,pp=+$q(c,'[data-i=p]').value,K=+$q(c,'[data-i=k]').value,p={l:40,r:14,t:16,b:40},X=v=>p.l+(v+.5)/(n+1)*(W-p.l-p.r),bw=(W-p.l-p.r)/(n+1);
+    const ex=[...Array(n+1).keys()].map(k=>pmf(n,pp,k)),cnt=new Array(n+1).fill(0);xs.forEach(v=>cnt[v]++);const N=xs.length||1,rel=cnt.map(v=>v/N),mx=Math.max(...ex,...rel)*1.1,ys=v=>H-p.b-v/mx*(H-p.t-p.b);let g='';
+    g+=yaxis(p,H,ys,0,mx,mx>.3?.1:mx>.12?.05:.02,cc,v=>v.toFixed(2));
+    ex.forEach((e,k)=>{if(xs.length)g+=`<rect x="${X(k)-bw*.38}" y="${ys(rel[k])}" width="${bw*.76}" height="${H-p.b-ys(rel[k])}" style="fill:${k<=K?'var(--acc)':'#9aa5b6'}" opacity=".75"/>`;g+=`<line x1="${X(k)-bw*.42}" x2="${X(k)+bw*.42}" y1="${ys(e)}" y2="${ys(e)}" stroke="var(--bad)" stroke-width="3"/>`;if(n<=30||k%5===0)g+=`<text x="${X(k)}" y="${H-p.b+16}" text-anchor="middle" font-size="12" fill="${cc}">${k}</text>`});
+    g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${H-p.b}" y2="${H-p.b}" stroke="${cc}" stroke-width="2"/><text x="${(W+p.l)/2}" y="${H-3}" text-anchor="middle" font-size="13" font-weight="700" fill="${cc}">X = number of successes</text>`;
+    if(!xs.length)g+=`<text x="${W/2}" y="${p.t+20}" text-anchor="middle" font-size="14" fill="${cc}" opacity=".7">Red marks = exact binomial probabilities. Press + to simulate.</text>`;svg.innerHTML=g;
+    const cdf=ex.slice(0,K+1).reduce((a,b)=>a+b,0),sim=xs.filter(v=>v<=K).length/N,mu=n*pp,sd=Math.sqrt(n*pp*(1-pp));
+    o.innerHTML=`<b>Exact:</b> mean μ<sub>X</sub> = np = ${f(mu,2)}, SD σ<sub>X</sub> = √(np(1 − p)) = ${f(sd,3)}. P(X ≤ ${K}) = binomcdf(${n}, ${pp}, ${K}) = <b>${f(cdf,4)}</b>.`+(xs.length?`<br><b>Simulated</b> (${xs.length.toLocaleString()} values, bars): mean = ${f(mean(xs),2)}${xs.length>1?`, SD = ${f(sdv(xs),3)}`:''}, proportion with X ≤ ${K} = <b>${f(sim,4)}</b> (green bars). With more simulations the bars match the red marks.`:'')+`<br>BINS check: Binary outcomes, Independent trials, fixed Number of trials, same probability of Success.`}
+  stepper(c,k=>{const n=+$q(c,'[data-i=n]').value,pp=+$q(c,'[data-i=p]').value;for(let i=0;i<k;i++)xs.push(binom(n,pp))},()=>{xs=[]},draw);
+  c.addEventListener('input',e=>{const i=e.target.dataset.i;if(i==='n'){const kr=$q(c,'[data-i=k]');kr.max=e.target.value;if(+kr.value>+kr.max){kr.value=kr.max;$q(c,'[data-v=k]').textContent=kr.value}}if(i==='n'||i==='p')xs=[];draw()});watch(svg,draw);draw();
+}
+
+/* U9. Sampling distribution of the slope b and t intervals for β */
+function slope(el){
+  const c=controls(el,`<label>True slope β = <b data-v="be">1.5</b><input type="range" min="-3" max="3" step="0.1" value="1.5" data-i="be"></label><label>SD of residuals σ = <b data-v="sg">4</b><input type="range" min="1" max="10" step="0.5" value="4" data-i="sg"></label><label>Sample size n = <b data-v="n">15</b><input type="range" min="5" max="60" step="1" value="15" data-i="n"></label>`+STEPS());
+  bindV(c);const top=svgFig(el,240),svg=svgFig(el,220),o=out(el);let bs=[],cap=0,lastS=null;
+  const V=k=>+$q(c,`[data-i=${k}]`).value;
+  function sample(){const be=V('be'),sg=V('sg'),n=V('n'),P=[];for(let i=0;i<n;i++){const x=10*Math.random();P.push([x,20+be*x+sg*randn()])}const xb=mean(P.map(p=>p[0])),yb=mean(P.map(p=>p[1]));let sxx=0,sxy=0;P.forEach(([x,y])=>{sxx+=(x-xb)**2;sxy+=(x-xb)*(y-yb)});const b=sxy/sxx,a=yb-b*xb,s=Math.sqrt(P.reduce((t,[x,y])=>t+(y-a-b*x)**2,0)/(n-2)),se=s/Math.sqrt(sxx),ts=inv(.975,n-2);return{P,a,b,se,lo:b-ts*se,hi:b+ts*se,ts}}
+  function dtop(){const {W,H,c:cc}=frame(top);if(!W)return;const be=V('be'),sg=V('sg'),p={l:40,r:14,t:12,b:36},y0=Math.min(20,20+10*be)-3*sg,y1=Math.max(20,20+10*be)+3*sg,xs=v=>p.l+v/10*(W-p.l-p.r),ys=v=>H-p.b-(v-y0)/(y1-y0)*(H-p.t-p.b);let g='';
+    const st=Math.max(2,Math.round((y1-y0)/5/5)*5);g+=yaxis(p,H,ys,y0,y1,st,cc,v=>v.toFixed(0))+axis(W,H,p,xs,0,10,1,'x',cc,v=>v.toFixed(0));
+    g+=`<line x1="${xs(0)}" y1="${ys(20)}" x2="${xs(10)}" y2="${ys(20+10*be)}" stroke="${cc}" stroke-width="2" stroke-dasharray="7 5"/><text x="${xs(10)-4}" y="${ys(20+10*be)-6}" text-anchor="end" font-size="12" font-weight="700" fill="${cc}">true line μ_y = 20 + ${be}x</text>`;
+    if(lastS){lastS.P.forEach(([x,y])=>{if(y>=y0&&y<=y1)g+=`<circle cx="${xs(x)}" cy="${ys(y)}" r="4" style="fill:var(--acc)" opacity=".8"/>`});g+=`<line x1="${xs(0)}" y1="${ys(lastS.a)}" x2="${xs(10)}" y2="${ys(lastS.a+10*lastS.b)}" stroke="var(--bad)" stroke-width="3"/>`}
+    else g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="15" fill="${cc}" opacity=".6">Press + to take samples from this population.</text>`;top.innerHTML=g}
+  function draw(){const be=V('be'),sg=V('sg'),n=V('n'),sdb=sg/(Math.sqrt(n-1)*Math.sqrt(100/12));
+    hist(svg,bs,be-4*sdb,be+4*sdb,40,bs.length?(x=>npdf((x-be)/sdb)/sdb):null,'sample slope b',{step:+(sdb).toPrecision(1),fmt:v=>(+v).toFixed(2),empty:'The slopes b of your samples will pile up here.',shade:(xs,ys,H,p)=>`<line x1="${xs(be)}" x2="${xs(be)}" y1="${p.t}" y2="${H-p.b}" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 4"/>`});dtop();
+    o.innerHTML=bs.length?`Last sample: <b style="color:var(--bad)">b = ${f(lastS.b,3)}</b>, SE<sub>b</sub> = ${f(lastS.se,3)}, 95% interval b ± t*·SE<sub>b</sub> = (${f(lastS.lo,3)}, ${f(lastS.hi,3)}) with t* = ${f(lastS.ts,3)} (df = n − 2 = ${n-2}) → ${lastS.lo<=be&&be<=lastS.hi?'<b style="color:var(--ok)">captures β</b>':'<b style="color:var(--bad)">misses β</b>'}.<br>${bs.length.toLocaleString()} samples: mean of b = <b>${f(mean(bs),3)}</b> (≈ β = ${be}: b is unbiased)${bs.length>1?`, SD of b = <b>${f(sdv(bs),3)}</b> (formula ≈ σ/(σ<sub>x</sub>√n) = ${f(sg/(Math.sqrt(100/12)*Math.sqrt(n)),3)})`:''}. <b>${f(cap/bs.length*100,1)}%</b> of the 95% intervals captured β.<br><i>Try:</i> raise n or lower σ and the slopes vary less.`:''}
+  stepper(c,k=>{const be=V('be');for(let i=0;i<k;i++){const s=sample();bs.push(s.b);if(s.lo<=be&&be<=s.hi)cap++;lastS=s}},()=>{bs=[];cap=0;lastS=null},draw);
+  c.addEventListener('input',e=>{if(e.target.type==='range'){bs=[];cap=0;lastS=null;draw()}});watch(svg,draw);watch(top,dtop);draw();
+}
+
+const SIMS={phat,diff,clt,ci,pval,tz,chisq,gof,shape,normal,regress,sampling,assign,lln,binomsim,slope};
+function initSims(){document.querySelectorAll('[data-sim]:not([data-sim-on])').forEach(el=>{el.setAttribute('data-sim-on','1');try{SIMS[el.dataset.sim](el)}catch(e){console.error(e)}})}
+initSims();
+new MutationObserver(()=>{if(document.querySelector('[data-sim]:not([data-sim-on])'))initSims()}).observe(document.documentElement,{childList:true,subtree:true});
+window.ZSIMS=SIMS;
 })();
