@@ -203,6 +203,7 @@ details.fold>.grid,details.fold>.cs,details.fold>.quiz,details.fold>.sat,details
 <script src="methods.js?v=1795449000"></script>
 <script src="mcard.js?v=1796500000"></script>
 <script src="sys3.js?v=1795445000"></script>
+<script src="quadlab.js?v=1796760000"></script>
 <script src="mathfix.js?v=1794835224"></script>
 <script>
 const UNITS = [
@@ -451,6 +452,7 @@ function subsections(id,items){
   if(window.A2PRO&&A2PRO.sheet(id)) out.push(["cheatx","Key Formulas & Rules","one page",A2PRO.sheet(id)]);
   if(window.A2S3&&(id==="systems"||id==="unit-13"||id==="unit-1")) out.push(["lab3","3 × 3 Lab: Gauss, Matrices, Sarrus & 3D Graphs","solve · graph · Sarrus · practice",A2S3.html()]);
   if(A2CHEAT.has(id)) out.push(["cheat","Cheat Sheet",A2CHEAT.count(id)+" topics",A2CHEAT.html(id)]);
+  if(window.A2QLAB&&A2QLAB.has(id)){ out.push(["lesson","Lesson PDF: Quadratic Functions & Their Graphs","9 pages",A2QLAB.pdfHtml()]); out.push(["qlab","Graph Explorer & Problem Generator","drag · change · new problems",A2QLAB.html(id)]); }
   if(window.A2EXPLOG&&A2EXPLOG.has(id)) out.push(["graphs","Graphs & Worked Examples",A2EXPLOG.count(id)+" examples",A2EXPLOG.html(id)]);
   if(sum.length) out.push(["summary","Unit Summary",sum.length+" pages",grid(sum)]);
   if(rest.length) out.push(["posters","Posters: Solved Examples",rest.length+" posters",grid(rest)]);
