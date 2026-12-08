@@ -264,8 +264,7 @@ const isCalcQ=(y,q)=>{ const n=parseInt(y); return n>=2011?q<=2:q<=3; };
 function relBtns(x){ const k=ZC.relKey, L=((window.ZREL.links||{})[k]||{})[x.y]||{}, A=(h,t,c)=>`<a class="rl-b${c?" "+c:""}" href="${h}" target="_blank" rel="noopener">${t}</a>`;
   if((k==="ab"||k==="bc")&&OFFY.includes(x.y)){ const yy=x.y.slice(2), base="https://apcentral.collegeboard.org/media/pdf/ap"+yy;
     let s=A(`${base}-frq-calculus-${k}.pdf`,"Question")+A(`${base}-sg-calculus-${k}.pdf`,"Scoring guidelines");
-    s+= x.y==="2026"?`<span class="rl-b off">Student samples: not yet released</span>`:A(`${base}-apc-calculus-${k}-q${x.q}.pdf`,`Student samples Q${x.q}`,"smp");
-    if(L.Questions) s+=A(L.Questions,"Archive copy","arc"); return s; }
+    s+= x.y==="2026"?`<span class="rl-b off">Student samples: not yet released</span>`:A(`${base}-apc-calculus-${k}-q${x.q}.pdf`,`Student samples Q${x.q}`,"smp"); return s; }
   const nm={"Questions":"Question","Scoring guidelines":"Scoring guidelines","Student samples":"Student samples"};
   return Object.entries(L).filter(([t])=>!/^Q\d/.test(t)||t.startsWith("Q"+x.q+" ")).map(([t,h])=>A(h,(nm[t]||t),t==="Student samples"?"smp":"")).join("")||`<span class="rl-b off">Links coming</span>`; }
 function relRow(x,cur){ const uu=x.u.map(n=>`<span class="rl-u${n===cur?" on":""}" title="${(ZC.units.find(v=>v.num===n)||{}).name||""}">${n}</span>`).join(""),

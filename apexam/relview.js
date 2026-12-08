@@ -17,6 +17,7 @@ const css=`.zrv{position:fixed;inset:0;z-index:1000;background:rgba(17,24,39,.6)
 .zrv-score{font:700 15px system-ui;background:#eef2ff;border-radius:10px;padding:8px 12px;margin:10px 0}
 .zrv-body .tb,.zrv-body .fq-tb{border-collapse:collapse;margin:6px 0}.zrv-body .tb td,.zrv-body .tb th{border:1px solid #d6d1c4;padding:4px 8px;text-align:center}.zrv-body .tb th{background:#f1efe9}
 .zrv-body .zplot{max-width:420px;margin:8px auto;border:1px solid #e5e7eb;border-radius:10px;padding:6px}.zrv-body .zplot .cap{text-align:center;font-size:.85rem;color:#555}
+.rlx{display:grid;gap:6px;margin:4px 0}.rlx-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid #eee;padding:5px 0}.rlx-r>b{min-width:7.5em}
 .zrv-btn{font:600 14px system-ui;border-radius:999px;padding:6px 14px;border:1.5px solid #111;background:#111;color:#fff;cursor:pointer;margin:4px 6px 4px 0}.zrv-btn.l{background:#fff;color:#111}
 .rl-b.zm{border-color:#b45309;color:#b45309;background:#fff;cursor:pointer;font-family:inherit}.rl-b.zm:hover{background:#b45309;color:#fff}`;
 const st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
@@ -35,7 +36,7 @@ function openPDF(url,label){
   `<button class="rl">Reload</button><a href="${esc(url)}" target="_blank" rel="noopener">Open original ↗</a>`);
  d.querySelector(".rl").onclick=()=>{ const f=d.querySelector("iframe"); f.src=gv(url)+"&r="+Date.now(); }; }
 document.addEventListener("click",e=>{ const a=e.target.closest("a.rl-b"); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return; const h=a.getAttribute("href")||""; if(!/^https?:/.test(h)) return;
- e.preventDefault(); const row=a.closest("tr"); const ex=row?row.querySelector(".rl-ex"):null; openPDF(h,(ex?ex.textContent.replace(/(No calculator|Calculator)$/,"").trim()+" · ":"")+a.textContent.trim()); },true);
+ e.preventDefault(); const row=a.closest("tr"); const ex=row?row.querySelector(".rl-ex"):null; openPDF(h,a.dataset.lab?a.dataset.lab:(ex?ex.textContent.replace(/(No calculator|Calculator)$/,"").trim()+" · ":"")+a.textContent.trim()); },true);
 
 /* ---------- 2) Z-Math versions ---------- */
 const isCalcQ=(y,q)=>{ const n=parseInt(y); return n>=2011?q<=2:q<=3; };
