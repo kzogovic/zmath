@@ -547,9 +547,11 @@ window.APF={
 /* ---- node course map for the main folders ---- */
 (function(){
 let last=null; const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* sub-folders shown under a folder in the course map */
+const SUBF={newfrq:[{tag:"New · folder",t:"Five Datasets, Whole Course",n:"20 FRQs",u:"five-datasets/",c:"#b8650f"}]};
 const GC={"Start here":"#0f7c7a","Units":"#1d2b44","Inference":"#3d4fb5","Practice & resources":"#8a1c1c","Beyond AP":"#5f6670"};
 function mapHTML(){ const {all,cur,ub,groups,cols}=last, by=Object.fromEntries(all.map(t=>[t.id,t]));
-  return `<div class="cm">${groups.map(([g,ids])=>`<div class="cm-s" style="--c:${GC[g]||"#111"}"><div class="cm-h">${esc(g)}</div>${ids.filter(id=>by[id]).map(id=>{ const t=by[id], u=ub[id]; return `<i class="cm-v" aria-hidden="true"></i><button type="button" class="cm-n${id===cur?" on":""}" data-apcm="${id}" style="--k:${cols[id]||GC[g]||"#111"}">${u&&/^Chapter/.test(u.chapter)?`<span class="cm-c">${esc(u.chapter.replace("Chapter","Unit"))}</span>`:""}<b>${esc(id==="all"?"All units":(u&&/^unit-/.test(id)?u.name.replace(/^Unit \d+:\s*/,""):t.short))}</b>${t.count?`<span class="cm-k">${t.count}</span>`:""}</button>`; }).join("")}</div>`).join("")}</div>`; }
+  return `<div class="cm">${groups.map(([g,ids])=>`<div class="cm-s" style="--c:${GC[g]||"#111"}"><div class="cm-h">${esc(g)}</div>${ids.filter(id=>by[id]).map(id=>{ const t=by[id], u=ub[id]; return `<i class="cm-v" aria-hidden="true"></i><button type="button" class="cm-n${id===cur?" on":""}" data-apcm="${id}" style="--k:${cols[id]||GC[g]||"#111"}">${u&&/^Chapter/.test(u.chapter)?`<span class="cm-c">${esc(u.chapter.replace("Chapter","Unit"))}</span>`:""}<b>${esc(id==="all"?"All units":(u&&/^unit-/.test(id)?u.name.replace(/^Unit \d+:\s*/,""):t.short))}</b>${t.count?`<span class="cm-k">${t.count}</span>`:""}</button>${(SUBF[id]||[]).map(f=>`<a class="cm-n cm-sub" href="${f.u}" style="--k:${f.c||cols[id]||GC[g]||"#111"}"><span class="cm-c">${esc(f.tag)}</span><b>${esc(f.t)}</b>${f.n?`<span class="cm-k">${esc(f.n)}</span>`:""}</a>`).join("")}`; }).join("")}</div>`).join("")}</div>`; }
 function go(id){ if(id==="all"){ if(location.hash&&location.hash!=="#") location.hash=""; else if(window.route) window.route(); } else location.hash=id; }
 function close(){ const o=document.getElementById("apcmo"); if(o){ o.classList.remove("open"); document.body.style.overflow=""; } }
 function render(tabs,all,cur,ub,groups,cols){ last={all,cur,ub,groups,cols};
@@ -578,6 +580,8 @@ const css=`nav .wrap{display:block!important;padding:8px 16px!important}
 .cm-n b{grid-column:1;font-size:16px;line-height:1.15;color:#111}
 .cm-c{grid-column:1;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--k)}
 .cm-k{grid-column:2;grid-row:1 / span 2;font-size:12.5px;background:color-mix(in srgb,var(--k) 12%,#fff);color:var(--k);border-radius:999px;padding:1px 8px;font-weight:600}
+.cm-sub{margin:6px 0 0 18px;text-decoration:none;color:inherit;position:relative;border-left-width:5px}.cm-sub:before{content:"";position:absolute;left:-13px;top:-8px;width:10px;height:calc(50% + 8px);border-left:2px solid color-mix(in srgb,var(--c) 45%,#c8d2df);border-bottom:2px solid color-mix(in srgb,var(--c) 45%,#c8d2df);border-bottom-left-radius:6px}
+.cm-sub b{font-size:15px}
 .cm-n.on{background:var(--k);border-color:var(--k)}.cm-n.on b,.cm-n.on .cm-c{color:#fff}.cm-n.on .cm-k{background:#fff}
 #apcmo{position:fixed;inset:0;z-index:40;background:rgba(17,17,17,.45);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
 #apcmo.open{display:flex}
