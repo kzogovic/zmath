@@ -140,6 +140,9 @@ table.info{border-collapse:collapse;font-size:15.5px;width:100%;margin-top:8px}t
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chip{background:#f1f5f4;border:1px solid #cfe3df;border-radius:999px;padding:2px 11px;font-size:15px}
 .chal{border:2px dashed #0f7a6c;border-radius:12px;padding:10px 14px;background:#f6fbfa}.chal h4{margin:0 0 4px}
 @media (max-width:860px){.ucwrap{grid-template-columns:1fr}}
+.tf{border:1.5px solid #ddd;border-left:6px solid #0f7a6c;border-radius:10px;padding:10px 14px;margin:10px 0;break-inside:avoid}.tf h4{margin:0 0 4px;font-size:19px}.tfg{font-size:12px;text-transform:uppercase;letter-spacing:.15em;color:#0f7a6c}
+.tff{font-size:18px;font-weight:600;background:#f3faf8;border-radius:8px;padding:6px 10px;margin:4px 0}.tfu,.tfe{font-size:16.5px;margin:3px 0}.tfh{text-align:center}
+@media print{body.pr-one .sheet:not(.prt){display:none!important}body.pr-one .card{display:none!important}.tf{border-left-width:4px}}
 </style>
 </head>
 <body>
@@ -150,8 +153,10 @@ table.info{border-collapse:collapse;font-size:15.5px;width:100%;margin-top:8px}t
 <footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Practice the way you will be tested, and the test becomes one more practice.</footer>
 <script src="core.js?v=2"></script>
 <script src="families.js?v=4"></script>
-<script src="tools.js?v=2"></script>
-<script src="app.js?v=4"></script>
+<script src="tools.js?v=3"></script>
+<script src="original.js?v=1"></script>
+<script src="trig.js?v=1"></script>
+<script src="app.js?v=5"></script>
 <script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="doral-precalc";
  function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
  function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }

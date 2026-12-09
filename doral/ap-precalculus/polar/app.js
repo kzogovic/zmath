@@ -123,6 +123,43 @@ function W4(){
   return {t:"Polar Functions Quiz",s:"12 questions · show your work · calculator allowed on graph questions",h};
 }
 
+/* ================= 0. Polar coordinates (3.12) ================= */
+function W5(){
+  const aS=k=>{ // k = multiple of π/12 (may be negative)
+    if(k===0) return "0"; const s=k<0?M:"", n=Math.abs(k), g=gcd(n,12), a=n/g, b=12/g; return `${s}${a===1?"":a}π${b===1?"":"/"+b}`; };
+  const UK=[0,2,3,4,6,8,9,10,12,14,15,16,18,20,21,22]; // UC order in π/12 units
+  // A. plot points
+  const pts=[]; const used=new Set();
+  while(pts.length<8){ const r=pick([1,2,3,4,5])*(pts.length%3===2?-1:1), k=pick([2,3,4,6,8,9,10,14,15,16,20,21,22])*(pts.length===5?-1:1); const key=r+"|"+k; if(used.has(key)) continue; used.add(key); pts.push([r,k]); }
+  const L="ABCDEFGH";
+  const keyPts=pts.map(([r,k],i)=>[r,k*PI/12,L[i]]);
+  const grid=polarGrid({size:400,R:5,rings:5,step:15,labels:true,key:[]});
+  const ptsSvg=(()=>{ const S=400,c=S/2,sc=(c-28)/5; return keyPts.map(([r,t,l])=>{ const x=c+r*Math.cos(t)*sc,y=c-r*Math.sin(t)*sc; return `<g class="kshow"><circle cx="${x}" cy="${y}" r="5" fill="#c23a52"/><text x="${x+7}" y="${y-6}" font-size="14" font-weight="700" fill="#c23a52">${l}</text></g>`; }).join(""); })();
+  const gridK=grid.replace("</svg>",ptsSvg+"</svg>");
+  let h=`<h3 class="sec">A. Plot and label each point</h3><div class="uc"><div>${pts.map(([r,k],i)=>`<div class="q"><b>${L[i]}</b> = (${num(r)}, ${aS(k)})${r<0?' <span class="a">(negative r: opposite ray)</span>':k<0?' <span class="a">(negative θ: turn clockwise)</span>':""}</div>`).join("")}<p class="sub">Negative r: go to the opposite ray. Negative θ: turn clockwise.</p></div><div>${gridK}</div></div>`;
+  // B. other names
+  h+=`<h3 class="sec">B. Give two other polar names for each point: one with r &gt; 0 and one with r &lt; 0, both with −2π ≤ θ ≤ 2π</h3>`;
+  for(let i=0;i<3;i++){ const r=R(2,6), k=pick([2,3,4,8,9,10,14,15,16,20,21,22]);
+    const k2=k-24, k3=k+12>24?k-12:k+12, k3b=k3>24?k3-24:k3; h+=`<div class="q"><b>${i+1}.</b> (${r}, ${aS(k)}) &nbsp; r &gt; 0: ${bl(`(${r}, ${aS(k2)})`,9)} &nbsp; r &lt; 0: ${bl(`(${M}${r}, ${aS(k3b)}) or (${M}${r}, ${aS(k3b-24)})`,15)}</div>`; }
+  // C. polar -> rectangular
+  h+=`<h3 class="sec">C. Convert to rectangular coordinates (exact values)</h3>`;
+  for(let i=0;i<4;i++){ const j=R(1,15), r=pick([2,3,4,5,6,8])*(i===3?-1:1); const x=P.ex(0,r,P.UC[j][1]), y=P.ex(0,r,P.UC[j][2]);
+    h+=`<div class="q"><b>${i+1}.</b> (${num(r)}, ${P.UC[j][0]}) &nbsp;→&nbsp; ${bl(`(${x}, ${y})`,10)} <span class="a" style="font-size:14px">x = r cos θ, y = r sin θ</span></div>`; }
+  // D. rectangular -> polar
+  h+=`<h3 class="sec">D. Convert to polar coordinates with r &gt; 0 and 0 ≤ θ &lt; 2π</h3>`;
+  for(let i=0;i<4;i++){ const j=R(1,15), r=pick([2,3,4,5,6,8]); const x=P.ex(0,r,P.UC[j][1]), y=P.ex(0,r,P.UC[j][2]);
+    h+=`<div class="q"><b>${i+1}.</b> (${x}, ${y}) &nbsp;→&nbsp; ${bl(`(${r}, ${P.UC[j][0]})`,8)} <span class="a" style="font-size:14px">r = √(x² + y²) = ${r}; quadrant gives θ</span></div>`; }
+  // E. equations
+  const a=R(2,6), b=R(2,6), c=pick([1,2,3]), m=pick([[2,"π/3","√3"],[1,"π/4","1"],[3,"π/6","√3/3"],[4,"2π/3",M+"√3"]]);
+  const RP=[[`x = ${a}`,`r cos θ = ${a}, so r = ${a} sec θ`],[`y = ${b}`,`r sin θ = ${b}, so r = ${b} csc θ`],[`x² + y² = ${a*a}`,`r² = ${a*a}, so r = ${a}`],[`x² + y² = ${2*b}x`,`r² = ${2*b}r cos θ, so r = ${2*b} cos θ`],[`x² + y² = ${2*a}y`,`r² = ${2*a}r sin θ, so r = ${2*a} sin θ`],[`y = ${m[2]}x`,`tan θ = ${m[2]}, so θ = ${m[1]}`]];
+  const PR=[[`r = ${b}`,`x² + y² = ${b*b}`],[`r = ${2*a} cos θ`,`r² = ${2*a}r cos θ ⇒ x² + y² = ${2*a}x (circle, center (${a}, 0), radius ${a})`],[`r = ${2*b} sin θ`,`x² + y² = ${2*b}y (circle, center (0, ${b}), radius ${b})`],[`θ = ${m[1]}`,`y = ${m[2]}x`],[`r sin θ = ${c}`,`y = ${c}`],[`r = ${a} sec θ`,`r cos θ = ${a} ⇒ x = ${a}`]];
+  const shuf=A=>{ for(let i=A.length-1;i>0;i--){ const j=R(0,i); [A[i],A[j]]=[A[j],A[i]]; } return A; };
+  h+=`<h3 class="sec">E. Convert each equation</h3><p class="sub" style="margin:0">Use x = r cos θ, y = r sin θ, x² + y² = r², tan θ = y/x.</p>`;
+  shuf(RP).slice(0,3).forEach(([q,an],i)=>h+=`<div class="q"><b>${i+1}.</b> Rectangular → polar: <b>${q}</b> ${bl(an,16)}</div>`);
+  shuf(PR).slice(0,3).forEach(([q,an],i)=>h+=`<div class="q"><b>${i+4}.</b> Polar → rectangular: <b>${q}</b> ${bl(an,16)}</div>`);
+  return {t:"Polar Coordinates",s:"Topic 3.12 · plotting points, other names for a point, and converting points and equations",h};
+}
+
 /* ================= 5. Study deck ================= */
 const DECK=[
  ["x and y from (r, θ)","x = r cos θ, y = r sin θ"],["r and θ from (x, y)","r² = x² + y², tan θ = y/x (check the quadrant)"],
@@ -145,14 +182,16 @@ function deckGraphs(){ const out=[]; for(let i=0;i<10;i++){ const k=pick(["roseI
 
 /* ================= page ================= */
 const FAMT=[["rose","Rose Curves"],["lim","Limaçons"],["circ","Circles"],["lem","Lemniscates"],["sp","Spirals"],["more","More Curves"]];
-const TOOLT=[["pg","Points ↔ Graph"],["rate","Rate of Change"],["uc","Unit Circle"],["pt","Point (r, θ)"]];
-const TABS=[["graphs","1 · Graphs of Polar Equations",W1],["name","2 · Name That Curve",W2],["plot","3 · Plotting & Rates",W3],["quiz","4 · Quiz",W4],["deck","Study Deck",null],["guide","Study Guide",null]];
+const TOOLT=[["pg","Points ↔ Graph"],["rate","Rate of Change"],["uc","Unit Circle"],["tf","Trig Formulas"],["pt","Point (r, θ)"]];
+const TABS=[["orig","★ Class Handouts",null],["coords","Polar Coordinates",W5],["graphs","1 · Graphs of Polar Equations",W1],["name","2 · Name That Curve",W2],["plot","3 · Plotting & Rates",W3],["quiz","4 · Quiz",W4],["deck","Study Deck",null],["guide","Study Guide",null]];
 function render(){
-  const [t,sd]=(location.hash.slice(1)||"graphs").split("/");
-  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===t||(!FAMT.some(f=>f[0]===t)&&!TOOLT.some(f=>f[0]===t)&&!TABS.some(x=>x[0]===t)&&a.dataset.t==="graphs")));
+  const [t,sd]=(location.hash.slice(1)||"orig").split("/");
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===t||(!FAMT.some(f=>f[0]===t)&&!TOOLT.some(f=>f[0]===t)&&!TABS.some(x=>x[0]===t)&&a.dataset.t==="orig")));
   const main=$("#main");
   if(FAMT.some(f=>f[0]===t)||t==="pt"){ window.PFAM.render(main,t,sd); return; }
+  if(t==="tf"){ window.PFAM.stopPlays(); window.PTRIG.render(main); return; }
   if(TOOLT.some(f=>f[0]===t)){ window.PTOOLS.render(main,t); return; }
+  if(t==="orig"||!t){ window.PORIG.render(main); return; }
   const tab=TABS.find(x=>x[0]===t)||TABS[0];
   if(tab[0]==="guide"){ main.innerHTML=`<div class="card"><h3>Study guide</h3><p>The full polar study guide (families, symmetry tests, rates of change, calculator setup, common mistakes and a quick check) is in the Z-AP Precalculus book.</p><a class="pill dark" href="../../../ap-precalculus/polar/#guide">Open the study guide →</a> <a class="pill" href="../../../ap-precalculus/polar/#generate">Unlimited practice generator →</a></div>`; return; }
   if(tab[0]==="deck") return renderDeck(main,+sd||VERS.A);
