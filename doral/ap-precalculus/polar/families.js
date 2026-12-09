@@ -292,5 +292,5 @@ document.addEventListener("click",e=>{ const t=e.target;
   if(t.id==="exPrS") printEx(false); if(t.id==="exPrK") printEx(true);
   if(t.id==="qcR") $("#qcA").style.display=""; if(t.id==="qcN") qc();
   const g=t.closest(".gc"); if(g){ const q=st.fam.gallery[+g.dataset.g][1]; render($("#main"),st.key,Object.entries(q).map(([k,v])=>k+"="+encodeURIComponent(v)).join(",")); scrollTo({top:$(".ex").getBoundingClientRect().top+scrollY-90,behavior:"smooth"}); } });
-window.PFAM={FAM,render,keys:["rose","lim","circ","lem","sp","more","pt"]};
+window.PFAM={FAM,render,keys:["rose","lim","circ","lem","sp","more","pt"],gridSVG,pathG,sliderHTML,angRaw,fmt,stopPlays,togglePlay};
 })();

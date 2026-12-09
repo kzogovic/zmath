@@ -124,6 +124,12 @@ table.info{border-collapse:collapse;font-size:15.5px;width:100%;margin-top:8px}t
 @media (max-width:820px){.ex{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.nl{width:auto}}
 .play{border:1.5px solid #0f7a6c;background:#fff;color:#0f7a6c;border-radius:50%;width:28px;height:28px;font-size:12px;cursor:pointer;padding:0;flex:none}.play.on{background:#0f7a6c;color:#fff}
 .navrow a[data-t=more],.navrow a[data-t=pt]{border-color:#0f7a6c;color:#0f7a6c}
+.navrow a.tl{border-color:#b45309;color:#b45309}
+.ex2{display:grid;grid-template-columns:420px 1fr;gap:16px;align-items:start}.ex2 h4{margin:4px 0}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle}.sw.g{background:#1f8a3a}.sw.r{background:#c23a52}.sw.b{background:#1f4fd1}.sw.o{background:#d97706}
+.rules2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rules2 h4{margin:4px 0}.rules2 ul{margin:0;padding-left:20px;font-size:16.5px}
+.clickgrid{cursor:crosshair}.pgt{max-height:420px;display:block;overflow:auto}.pgt tr.cur td{background:#fff3d6;font-weight:700}
+@media (max-width:820px){.ex2,.rules2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -133,8 +139,9 @@ table.info{border-collapse:collapse;font-size:15.5px;width:100%;margin-top:8px}t
 <main id="main"></main>
 <footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Practice the way you will be tested, and the test becomes one more practice.</footer>
 <script src="core.js?v=2"></script>
-<script src="families.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="families.js?v=4"></script>
+<script src="tools.js?v=1"></script>
+<script src="app.js?v=4"></script>
 <script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="doral-precalc";
  function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
  function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
