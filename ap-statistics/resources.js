@@ -121,7 +121,7 @@ RESOURCES.newfrq = {
     {title:"Study guides", items:[
       {t:"Study Guides for Every FRQ Topic", by:"Mrs. Zogovic · 22 topics", u:"study/", p:"study", d:"Definitions, step-by-step methods, solved examples with graphs, posters, study cards, and Easy · Medium · Advanced practice with new problems every time."}
     ]},
-    {title:"Five Datasets, Whole Course · FRQs 1–20", note:"New (12/9/26) · All five units", tone:"red", fold:"closed", items:[
+    {title:"Five Datasets, Whole Course · FRQs 1–20", note:"New (12/9/26) · All five units", tone:"red", items:[
       {t:"Five Datasets, Whole Course: 20 New-Style FRQs", by:"5 school datasets · 4 FRQs each · every topic in all five units", u:"five-datasets/", p:"page", d:"Read each data card (graphs, summary tables and a CSV), then answer its four FRQs, one of each new exam type. Every part has a full-credit answer, steps and tips, and what earns each point. Includes a topic map."},
       {t:"Topic map: which FRQ covers which topic", by:"Every topic in Units 1–5, linked to its FRQs", u:"five-datasets/#coverage", p:"map", d:"Click an FRQ number to jump straight to it."}
     ]},
