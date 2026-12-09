@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Curves: Handouts, Study Guide &amp; Generator · Z-AP Precalculus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#111;--teal:#0f7a6c;--grn:#1f8a3a;--red:#c23a52;--line:#cfcfcf}
+body{margin:0;font-family:'EB Garamond',Georgia,serif;color:var(--ink);background:#fff;line-height:1.5;font-size:18px}
+a{color:var(--teal)}
+.top{max-width:1000px;margin:0 auto;padding:12px 16px 0}
+.pill{color:#111;font-weight:600;text-decoration:none;border:1.5px solid #111;border-radius:999px;padding:4px 14px;display:inline-block;margin:4px 6px 0 0;background:#fff;font:inherit;font-size:16px;cursor:pointer}
+.pill.dark{background:#111;color:#fff}
+.pill.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.pill:disabled{opacity:.4;cursor:default}
+header{padding:22px 20px 10px;text-align:center}
+header .wrap{max-width:860px;margin:0 auto;border-top:3px double #111;border-bottom:3px double #111;padding:18px 10px 14px}
+.kicker{text-transform:uppercase;letter-spacing:.3em;font-size:13px;margin:0 0 8px}
+h1{font-weight:800;font-size:clamp(34px,6vw,54px);margin:0 0 6px;line-height:1.05}
+header p{margin:0 auto;font-style:italic;color:#333;max-width:640px}
+nav.tabs{max-width:1000px;margin:14px auto 0;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav.tabs a{font-weight:600;text-decoration:none;color:#111;border:1.5px solid #111;border-radius:999px;padding:6px 18px}
+nav.tabs a.on{background:#111;color:#fff}
+main{max-width:1000px;margin:0 auto;padding:10px 14px 60px}
+section.tab{display:none}section.tab.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0 8px;padding:10px 12px;border:1.5px solid #111;border-radius:12px;background:#fafafa}
+.bar b{margin-right:auto;font-size:19px}
+.sheet{border:1px solid #ddd;border-radius:6px;padding:26px 30px;margin:0 0 30px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.sheet h2{text-align:center;margin:0 0 4px;font-size:26px}
+.namerow{display:flex;gap:18px;justify-content:flex-end;font-size:16px;margin-bottom:10px}
+.namerow span{border-bottom:1px solid #111;min-width:150px;display:inline-block}
+.namerow span.s{min-width:60px}
+h3.sec{margin:22px 0 4px;font-size:19px;border-top:2.5px solid #111;padding-top:10px}
+h3.sec i{font-weight:400}
+.disc{font-size:16.5px;margin:2px 0 8px}
+.disc ol{margin:4px 0;padding-left:22px}
+.prob{display:grid;grid-template-columns:1fr 252px;gap:14px;align-items:start;padding:10px 0;border-bottom:1px dashed #ddd;break-inside:avoid}
+.prob .n{font-weight:700;margin-right:6px}
+.fl{margin:3px 0}
+.bl{display:inline-block;border-bottom:1px solid #111;min-width:9em;padding:0 4px;vertical-align:bottom;min-height:1.35em}
+.a{visibility:hidden;color:var(--teal);font-style:italic;font-weight:600}
+.key .a{visibility:visible}
+.lines{border-bottom:1px solid #111;min-height:1.5em;margin:2px 0 0}
+.lines.tall{min-height:3em}
+.kshow{display:none}.key .kshow{display:inline}
+.key .ksvg{display:inline}
+svg{display:block;max-width:100%;height:auto}
+.org{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid #111}
+.org .col{border-right:1px solid #111;display:flex;flex-direction:column}
+.org .col:last-child{border-right:0}
+.org .hd{background:#222;color:#fff;text-align:center;font-weight:800;letter-spacing:.06em;padding:5px 2px;font-size:17px}
+.org .fm{text-align:center;font-size:14.5px;padding:5px 4px;border-bottom:1px solid #111;min-height:62px;background:#f4f4f4}
+.org .cell{display:flex;align-items:center;gap:2px;border-bottom:1px solid #999;padding:4px;flex:1}
+.org .cell:last-child{border-bottom:0}
+.org .cell .lb{font-size:14px;width:38%;text-align:center;line-height:1.25}
+.org .cell svg{width:62%}
+.uc{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+table.tv{border-collapse:collapse;font-size:15px}
+table.tv th,table.tv td{border:1.5px solid #111;padding:3px 7px;text-align:center;height:34px}
+table.tv td.r{min-width:150px;text-align:right}
+.qs{margin-top:16px}
+.qs .q{margin:8px 0}
+/* study guide */
+.g h2{font-size:25px;margin:30px 0 6px;border-bottom:2.5px solid #111;padding-bottom:4px}
+.g table{border-collapse:collapse;width:100%;font-size:16.5px;margin:8px 0}
+.g th,.g td{border:1px solid #bbb;padding:6px 8px;vertical-align:top;text-align:left}
+.g th{background:#f2f2f2}
+.g td svg{width:110px}
+.box{border:2px solid var(--teal);border-radius:10px;padding:10px 14px;margin:12px 0;background:#f3faf8}
+.box.warn{border-color:var(--red);background:#fdf4f6}
+.box h4{margin:0 0 4px}
+details{border:1px solid #ccc;border-radius:8px;padding:6px 12px;margin:6px 0}
+summary{cursor:pointer;font-weight:600}
+/* generator */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;border:1.5px solid #111;border-radius:12px;padding:14px 16px;margin:16px 0}
+.opts label{display:inline-flex;gap:5px;align-items:center;margin:2px 12px 2px 0;font-size:16.5px}
+.opts h4{margin:0 0 6px}
+.gp{display:grid;grid-template-columns:1fr 252px;gap:14px;padding:12px 0;border-bottom:1px dashed #ccc;break-inside:avoid}
+.gp.nog{grid-template-columns:1fr}
+.gp .tag{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:#666}
+.gp .ans{display:none;margin-top:8px;padding:8px 12px;border-left:4px solid var(--teal);background:#f3faf8}
+.showans .gp .ans{display:block}
+.gp .work{min-height:70px}
+.showans .gp .work{display:none}
+.sub{color:#555;font-size:15.5px}
+footer{max-width:860px;margin:10px auto 0;padding:16px;text-align:center;border-top:3px double #111;font-style:italic;font-size:16px}
+@media (max-width:720px){.prob,.gp{grid-template-columns:1fr}.org{grid-template-columns:1fr 1fr}.uc{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.sheet{padding:16px 12px}}
+@media print{
+ @page{margin:.5in}
+ body{font-size:14.5px}
+ .noprint,.top,header,nav.tabs,footer,.bar,.opts{display:none!important}
+ section.tab{display:none!important}
+ section.tab.pr{display:block!important}
+ .sheet{display:none;border:0;box-shadow:none;padding:0;margin:0}
+ .sheet.pr{display:block}
+ body:not(.printing) .sheet{display:block}
+ body:not(.printing) section.tab.on{display:block!important}
+ .org .hd,.org .fm,.g th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .gp .work{min-height:110px}
+}
+</style>
+</head>
+<body>
+<div class="top"><a class="pill" href="../">← Z-AP Precalculus</a><a class="pill" href="../../">Z-Math: all courses</a></div>
+<header><div class="wrap"><p class="kicker">AP Precalculus · Unit 3 · Topics 3.12–3.15</p><h1>Polar Curves</h1><p>Three printable handouts with answer keys, a study guide, and a generator that writes new polar problems with keys every time you click.</p></div></header>
+<nav class="tabs"><a href="#handouts" data-t="handouts">Handouts</a><a href="#guide" data-t="guide">Study Guide</a><a href="#generate" data-t="generate">Generate Problems</a></nav>
+<main>
+<section class="tab" id="t-handouts"></section>
+<section class="tab" id="t-guide"></section>
+<section class="tab" id="t-generate"></section>
+</main>
+<footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Every graph on this page is drawn from its equation, and every answer is computed.</footer>
+
+<script>
+(function(){
+"use strict";
+const PI=Math.PI, $=s=>document.querySelector(s);
+const M="−"; // typographic minus
+const sgn=(v)=>v<0?M:"+";
+const num=v=>(v<0?M:"")+Math.abs(v);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+
+/* ---------- drawing ---------- */
+function path(f,t0,t1,n,X,Y){
+  let d="",pen=false;
+  for(let i=0;i<=n;i++){ const t=t0+(t1-t0)*i/n, r=f(t);
+    if(!isFinite(r)){pen=false;continue;}
+    const x=X(r*Math.cos(t)), y=Y(r*Math.sin(t));
+    if(Math.abs(x)>1e4||Math.abs(y)>1e4){pen=false;continue;}
+    d+=(pen?"L":"M")+x.toFixed(1)+" "+y.toFixed(1); pen=true; }
+  return d;
+}
+function curvesSVG(curves,X,Y){
+  return curves.map(c=>`<path class="${c.cls||""}" d="${path(c.f,c.t0??0,c.t1??2*PI,c.n||1400,X,Y)}" fill="none" stroke="${c.col||"#111"}" stroke-width="${c.w||1.8}" ${c.dash?`stroke-dasharray="${c.dash}"`:""} stroke-linejoin="round" stroke-linecap="round"/>`).join("");
+}
+/* graphing-calculator style window */
+function calcWin(o){
+  const W=o.w||240,H=o.h||160,ym=o.ymax,xm=ym*W/H,sx=W/(2*xm),sy=H/(2*ym);
+  const X=x=>W/2+x*sx,Y=y=>H/2-y*sy, st=o.tick||(ym>8?2:1); let t="";
+  for(let k=st;k<=xm;k+=st){ t+=`<path d="M${X(k)} ${H/2-3}V${H/2+3}M${X(-k)} ${H/2-3}V${H/2+3}"/>`; }
+  for(let k=st;k<=ym;k+=st){ t+=`<path d="M${W/2-3} ${Y(k)}H${W/2+3}M${W/2-3} ${Y(-k)}H${W/2+3}"/>`; }
+  const id="c"+Math.random().toString(36).slice(2,8);
+  return `<svg viewBox="-3 -3 ${W+6} ${H+6}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath></defs>
+  <g stroke="#111" stroke-width="1"><path d="M0 ${H/2}H${W}M${W/2} 0V${H}"/>${t}</g>
+  <g clip-path="url(#${id})">${curvesSVG(o.curves||[],X,Y)}${o.key?`<g class="kshow">${curvesSVG(o.key,X,Y)}</g>`:""}</g>
+  <rect width="${W}" height="${H}" fill="none" stroke="#111" stroke-width="3"/></svg>`;
+}
+/* polar grid */
+function polarGrid(o){
+  const S=o.size||200,R=o.R||5,rings=o.rings||R,c=S/2,pad=o.labels?28:6,sc=(c-pad)/R;
+  const X=x=>c+x*sc,Y=y=>c-y*sc; let g="";
+  for(let k=1;k<=rings;k++) g+=`<circle cx="${c}" cy="${c}" r="${k*R/rings*sc}" fill="none" stroke="#999" stroke-width="${k===rings?1.3:.7}"/>`;
+  const step=o.step||30;
+  for(let a=0;a<360;a+=step){ const t=a*PI/180; g+=`<path d="M${c} ${c}L${X(R*Math.cos(t))} ${Y(R*Math.sin(t))}" stroke="#aaa" stroke-width=".6"/>`; }
+  g+=`<path d="M${X(-R*1.08)} ${c}H${X(R*1.08)}M${c} ${Y(-R*1.08)}V${Y(R*1.08)}" stroke="#111" stroke-width="1.1"/>`;
+  if(o.labels){ const L=["0","π/6","π/3","π/2","2π/3","5π/6","π","7π/6","4π/3","3π/2","5π/3","11π/6"];
+    L.forEach((s,i)=>{ const t=i*PI/6, x=X((R+.62)*Math.cos(t)), y=Y((R+.62)*Math.sin(t)); g+=`<text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#333">${s}</text>`; });
+    for(let k=1;k<=R;k++) g+=`<text x="${X(k)+2}" y="${c+11}" font-size="9" fill="#555">${k}</text>`; }
+  const pts=o.pts?o.pts.map(([r,t])=>`<circle cx="${X(r*Math.cos(t))}" cy="${Y(r*Math.sin(t))}" r="2.6" fill="#1d4e89"/>`).join(""):"";
+  return `<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg">${g}${curvesSVG(o.curves||[],X,Y)}${o.key?`<g class="kshow">${curvesSVG(o.key,X,Y)}${o.keyPts?o.keyPts.map(([r,t])=>`<circle cx="${X(r*Math.cos(t))}" cy="${Y(r*Math.sin(t))}" r="2.6" fill="#1d4e89"/>`).join(""):""}</g>`:""}${pts}</svg>`;
+}
+/* curve builders */
+const F={
+  rose:(A,B,fn)=>({f:t=>A*(fn==="sin"?Math.sin(B*t):Math.cos(B*t)),t0:0,t1:2*PI,n:2400}),
+  lim:(a,b,fn)=>({f:t=>a+b*(fn==="sin"?Math.sin(t):Math.cos(t)),t0:0,t1:2*PI}),
+  circ:(a,fn)=>({f:t=>a*(fn==="sin"?Math.sin(t):fn==="cos"?Math.cos(t):1),t0:0,t1:fn?PI:2*PI}),
+  lem:(a,fn,s)=>({f:t=>{const v=fn==="sin"?Math.sin(2*t):Math.cos(2*t);return v<0?(v>-.004?0:NaN):s*a*Math.sqrt(Math.max(v,0));},t0:0,t1:2*PI,n:3000}),
+  sp:(a,t0,t1,b)=>({f:t=>a*t+(b||0),t0,t1,n:1500}),
+  hsp:(a,t0,t1)=>({f:t=>a/t,t0,t1,n:2000})
+};
+const lemBoth=(a,fn,extra)=>[Object.assign(F.lem(a,fn,1),extra||{}),Object.assign(F.lem(a,fn,-1),extra||{})];
+const G=x=>Object.assign(x,{col:"#1f8a3a",w:3});
+
+/* ---------- small html helpers ---------- */
+const bl=(a,w)=>`<span class="bl" style="min-width:${w||9}em"><span class="a">${a}</span></span>`;
+const fl=(lab,a,w)=>`<div class="fl">${lab} ${bl(a,w)}</div>`;
+const bar=(id,title)=>`<div class="bar noprint"><b>${title}</b><button class="pill" data-key="${id}">Show answer key</button><button class="pill dark" data-print="${id}" data-k="0">Print student copy</button><button class="pill teal" data-print="${id}" data-k="1">Print answer key</button></div>`;
+const nameRow=`<div class="namerow">Name <span></span> Date <span class="s"></span> Period <span class="s"></span></div>`;
+
+/* ================= HANDOUT 1 ================= */
+function handout1(){
+  const P=(n,fields,g)=>`<div class="prob"><div><span class="n">${n}.</span>${fields}</div><div>${g}</div></div>`;
+  const disc=(items)=>`<div class="disc"><b>Discuss with your group:</b><ol type="a">${items.map(([q,a])=>`<li>${q}<div class="lines"><span class="a">${a}</span></div></li>`).join("")}</ol></div>`;
+  let h=`<div class="sheet" id="h1">${nameRow}<h2>Graphs of Polar Equations</h2><p class="sub" style="text-align:center;margin:0">Use your graphing calculator in <b>polar</b> and <b>radian</b> mode. For each graph, find the symmetry, the general equation and a specific equation that matches it.</p>`;
+  h+=`<h3 class="sec">Rose curves: <i>r = A sin(Bθ) or r = A cos(Bθ)</i></h3>`+disc([
+    ["How does <i>A</i> affect the graph?","|A| is the length of every petal: the largest value of |r|."],
+    ["How does <i>B</i> affect the graph?","B odd: B petals. B even: 2B petals."],
+    ["What is the effect of sine vs. cosine?","cos: a petal lies on the polar axis (x-axis symmetry). sin: the rose is rotated (y-axis symmetry). B even: all three symmetries."]]);
+  h+=P(1,fl("Symmetry:","about the y-axis (θ = π/2)",14)+fl("General equation:","r = A sin(Bθ)",11)+fl("Length of petals:","3",5)+fl("Number of petals:","7",5)+`<div class="fl">A = ${bl("3",3)} &nbsp; B = ${bl("7",3)}</div>`+fl("SPECIFIC EQUATION:","r = 3 sin(7θ)",11),
+    calcWin({ymax:3.6,curves:[F.rose(3,7,"sin")]}));
+  h+=P(2,fl("Symmetry:","x-axis, y-axis and the pole",14)+fl("General equation:","r = A cos(Bθ)",11)+fl("Length of petals:","5",5)+fl("Number of petals:","8",5)+`<div class="fl">A = ${bl("5",3)} &nbsp; B = ${bl("4",3)}</div>`+fl("SPECIFIC EQUATION:","r = 5 cos(4θ)",11),
+    calcWin({ymax:5.6,curves:[F.rose(5,4,"cos")]}));
+  h+=`<h3 class="sec">Limaçons: <i>r = a ± b sin θ or r = a ± b cos θ</i></h3>`+disc([
+    ["What happens if a &gt; b, a &lt; b, or a = b?","a &lt; b: inner loop. a = b: cardioid (passes through the pole). 1 &lt; a/b &lt; 2: dimpled. a/b ≥ 2: convex."],
+    ["What is the effect of sine vs. cosine?","cos: symmetric about the x-axis (opens left/right). sin: symmetric about the y-axis (opens up/down)."]]);
+  h+=P(3,fl("Symmetry:","x-axis (polar axis)",14)+fl("General equation:","r = a − b cos θ",11)+`<div class="fl" style="margin-left:2em">1 &lt; a/b &lt; 2 &nbsp;(dimpled)</div>`+fl("SPECIFIC EQUATION:","r = 3 − 2 cos θ",11),
+    calcWin({ymax:5.6,curves:[F.lim(3,-2,"cos")]}));
+  h+=P(4,fl("Symmetry:","y-axis (θ = π/2)",14)+fl("General equation:","r = a + b sin θ",11)+`<div class="fl" style="margin-left:2em">a/b = 1</div>`+fl("SPECIFIC EQUATION:","r = 3 + 3 sin θ",11)+`<p class="sub">When a = b, the limaçon is called a <b>cardioid</b> (from the Greek <i>kardia</i>, “heart”).</p>`,
+    calcWin({ymax:6.6,curves:[F.lim(3,3,"sin")]}));
+  h+=P(5,fl("Symmetry:","y-axis (θ = π/2)",14)+fl("General equation:","r = a − b sin θ",11)+`<div class="fl" style="margin-left:2em">a/b &lt; 1 &nbsp;(inner loop)</div>`+fl("SPECIFIC EQUATION:","r = 2 − 4 sin θ",11)+`<p style="margin:6px 0 0">Change θ to 2θ, then to 3θ. How does the graph change? Sketch both new graphs on top of the graph at the right.</p><div class="lines tall"><span class="a">2θ: two large loops, each with a small loop inside (4 loops). 3θ: three large and three small loops. nθ gives n of each.</span></div>`,
+    calcWin({ymax:6.6,curves:[F.lim(2,-4,"sin")],key:[{f:t=>2-4*Math.sin(2*t),col:"#1f8a3a",dash:"5 3"},{f:t=>2-4*Math.sin(3*t),col:"#c23a52",dash:"2 2"}]}));
+  h+=P(6,fl("Symmetry:","x-axis (polar axis)",14)+fl("General equation:","r = a + b cos θ",11)+`<div class="fl" style="margin-left:2em">a/b ≥ 2 &nbsp;(convex)</div>`+fl("SPECIFIC EQUATION:","r = 5 + cos θ",11),
+    calcWin({ymax:6.3,curves:[F.lim(5,1,"cos")]}));
+  h+=`<h3 class="sec">Circles: <i>r = a or r = a sin θ or r = a cos θ</i></h3>`+disc([
+    ["What is the effect of adding the sine or cosine?","The circle moves so it passes through the pole; its diameter |a| lies on the y-axis (sin) or the x-axis (cos)."],
+    ["Are the last two equations rose curves?","Yes: B = 1 is odd, so r = a cos(1θ) has one “petal”, which is the circle."]]);
+  h+=P(7,fl("Symmetry:","x-axis, y-axis and the pole",14)+`<div class="fl">What is the radius for any angle of rotation? ${bl("always a (here 3)",8)}</div>`+fl("General equation:","r = a",8)+fl("SPECIFIC EQUATION:","r = 3",8),
+    calcWin({ymax:4.6,curves:[F.circ(3)]}));
+  h+=P(8,fl("Symmetry:","x-axis (polar axis)",14)+fl("General equation:","r = a cos θ",10)+fl("SPECIFIC EQUATION:","r = 4 cos θ",10),
+    calcWin({ymax:4.6,curves:[F.circ(4,"cos")]}));
+  h+=P(9,fl("Symmetry:","y-axis (θ = π/2)",14)+fl("General equation:","r = a sin θ",10)+fl("SPECIFIC EQUATION:","r = 2 sin θ",10),
+    calcWin({ymax:4.6,curves:[F.circ(2,"sin")]}));
+  h+=`<h3 class="sec">Lemniscates: <i>r² = a² sin(2θ) or r² = a² cos(2θ)</i></h3>`+disc([
+    ["What is the domain needed to sketch both loops once?","cos: where cos 2θ ≥ 0, e.g. −π/4 ≤ θ ≤ π/4 and 3π/4 ≤ θ ≤ 5π/4. sin: 0 ≤ θ ≤ π/2 and π ≤ θ ≤ 3π/2."],
+    ["How would you graph these on your calculator?","Solve for r: r1 = a√(cos 2θ) and r2 = −a√(cos 2θ), θ from 0 to 2π."]]);
+  h+=P(10,fl("General equation:","r² = a² cos(2θ)",11)+fl("Length of each loop:","3",4)+`<div class="fl">a = ${bl("3 (a² = 9)",5)}</div>`+fl("SPECIFIC EQUATION:","r² = 9 cos(2θ), so r = ±3√(cos 2θ)",17),
+    calcWin({ymax:3.1,curves:lemBoth(3,"cos")}));
+  h+=P(11,fl("General equation:","r² = a² sin(2θ)",11)+fl("Length of each loop:","3",4)+`<div class="fl">a = ${bl("3 (a² = 9)",5)}</div>`+fl("SPECIFIC EQUATION:","r² = 9 sin(2θ), so r = ±3√(sin 2θ)",17),
+    calcWin({ymax:3.1,curves:lemBoth(3,"sin")}));
+  h+=`<h3 class="sec">Spirals: <i>r = aθ or r = a/θ</i></h3>`;
+  h+=P(12,`Graph both forms with a = 0.5, 1, 2, 4 and 8.`+fl("Which form is graphed at the right?","r = aθ, with a = 0.5",12)+`<div class="fl">How do the two forms differ?</div><div class="lines tall"><span class="a">r = aθ: r grows, coils spread out evenly (2πa apart). r = a/θ: r shrinks, the curve winds in toward the pole; as θ → 0⁺ it approaches the line y = a.</span></div><div class="fl">Is there symmetry in a spiral? If so, what is it?</div><div class="lines tall"><span class="a">For θ ≥ 0 only: no. For all real θ, both are symmetric about the y-axis: (r, θ) → (−r, −θ).</span></div>`,
+    calcWin({ymax:7.2,curves:[F.sp(.5,0,4*PI)]}));
+  return bar("h1","Handout 1 · Graphs of Polar Equations")+h+`</div>`;
+}
+
+/* ================= HANDOUT 2: organizer ================= */
+function handout2(){
+  const cell=(lab,curves)=>`<div class="cell"><div class="lb">${lab}</div>${polarGrid({size:150,R:Math.max(...curves.map(c=>c.R||5)),rings:6,step:30,key:curves.map(G)})}</div>`;
+  const col=(hd,fm,cells)=>`<div class="hd">${hd}</div><div class="fm">${fm}</div>`+cells.join("");
+  const sc=(c,R)=>Object.assign(c,{R});
+  const ann="<br>";
+  let h=`<div class="sheet" id="h2">${nameRow}<h2>Classic Polar Curves: Graphic Organizer</h2><p class="sub" style="text-align:center;margin:0 0 10px">Sketch each curve on its polar grid. Then label one key feature (petal length, loop, dimple, cusp or the pole).</p><div class="org">`;
+  h+=`<div class="col">`+col("CIRCLES","r = a cos θ or r = a sin θ",[
+     cell("r = a cos θ"+ann+"a &gt; 0",[sc(F.circ(4,"cos"),5)]),cell("r = a cos θ"+ann+"a &lt; 0",[sc(F.circ(-4,"cos"),5)]),
+     cell("r = a sin θ"+ann+"a &gt; 0",[sc(F.circ(4,"sin"),5)]),cell("r = a sin θ"+ann+"a &lt; 0",[sc(F.circ(-4,"sin"),5)])])+`</div>`;
+  h+=`<div class="col">`+col("LIMAÇONS","r = a ± b cos θ or r = a ± b sin θ<br>(a &gt; 0, b &gt; 0)",[
+     cell("<b>Inner loop</b>"+ann+"a/b &lt; 1",[sc(F.lim(2,3,"cos"),5)]),cell("<b>Cardioid</b>"+ann+"a/b = 1",[sc(F.lim(2.5,-2.5,"sin"),5)]),
+     cell("<b>Dimpled</b>"+ann+"1 &lt; a/b &lt; 2",[sc(F.lim(3,-2,"cos"),5)]),cell("<b>Convex</b>"+ann+"a/b ≥ 2",[sc(F.lim(4,1,"sin"),5)])])+`</div>`;
+  h+=`<div class="col">`+col("ROSES","r = a cos nθ or r = a sin nθ (n ≥ 2)<br>n petals if n odd, 2n if n even",[
+     cell("<b>3 petals</b>"+ann+"r = a cos 3θ",[sc(F.rose(4.5,3,"cos"),5)]),cell("<b>4 petals</b>"+ann+"r = a sin 2θ",[sc(F.rose(4.5,2,"sin"),5)]),
+     cell("<b>5 petals</b>"+ann+"r = a sin 5θ",[sc(F.rose(4.5,5,"sin"),5)]),cell("<b>8 petals</b>"+ann+"r = a cos 4θ",[sc(F.rose(4.5,4,"cos"),5)])])+`</div>`;
+  const lc=(lab,fn)=>`<div class="cell"><div class="lb">${lab}</div>${polarGrid({size:150,R:5,rings:6,step:30,key:lemBoth(4.5,fn).map(G)})}</div>`;
+  h+=`<div class="col"><div class="hd">LEMNISCATES</div><div class="fm">r² = a² cos 2θ or r² = a² sin 2θ</div>${lc("r² = a² cos 2θ","cos")}${lc("r² = a² sin 2θ","sin")}
+     <div class="hd">SPIRALS</div><div class="fm" style="min-height:0">r = aθ + b</div>${cell("θ &gt; 0",[sc(F.sp(.4,0,3.2*PI),5)])}${cell("θ &lt; 0",[sc(F.sp(.4,-3.2*PI,0),5)])}</div>`;
+  return bar("h2","Handout 2 · Classic Polar Curves organizer")+h+`</div></div>`;
+}
+
+/* ================= HANDOUT 3: point plotting ================= */
+function handout3(){
+  const f=t=>2+2*Math.cos(t), r2=v=>(Math.round(v*100)/100).toFixed(2).replace(/\.?0+$/,"");
+  const lab=k=>{ if(k===0) return "0"; const g=gcd(k,12),n=k/g,d=12/g; return `${n===1?"":n}π${d===1?"":"/"+d}`; };
+  const fr=s=>{ const m=s.match(/^(\d*)π\/(\d+)$/); return m?`<span style="display:inline-flex;flex-direction:column;line-height:1.05;vertical-align:middle;text-align:center"><span style="border-bottom:1px solid">${m[1]}π</span><span>${m[2]}</span></span>`:s; };
+  const given=new Set([1,2,3,5,7,9,10,11,13,17]);
+  const row=k=>{ const t=k*PI/12, v=f(t), ex=Math.abs(v-Math.round(v))<1e-9; const txt=given.has(k)?`2 + 2cos(${lab(k)}) ≈ ${r2(v)}`:`<span class="a">${ex?Math.round(v):"≈ "+r2(v)}</span>`;
+    return `<td class="r">${txt}</td><td>${fr(lab(k))}</td>`; };
+  let rows=""; for(let i=0;i<12;i++) rows+=`<tr>${row(i)}${row(i+12)}</tr>`;
+  const pts=[]; for(let k=0;k<24;k++) pts.push([f(k*PI/12),k*PI/12]);
+  let h=`<div class="sheet" id="h3">${nameRow}<h2>Polar Function Graphs and Rates of Change</h2><p class="sub" style="text-align:center;margin:0 0 6px">Topics 3.14–3.15</p>
+  <p>Graph the polar equation <b>r(θ) = 2 + 2 cos θ</b> for 0 ≤ θ ≤ 2π by plotting points. Some values of r are given. Fill in the rest using the unit circle and symmetry, plot every point, then connect the points lightly in order. The grid uses angle steps of π/12.</p>
+  <div class="uc"><table class="tv"><tr><th colspan="2">≈ First half revolution<br>(counterclockwise)</th><th colspan="2">≈ Second half revolution<br>(counterclockwise)</th></tr><tr><th>r</th><th>θ</th><th>r</th><th>θ</th></tr>${rows}</table>
+  <div>${polarGrid({size:360,R:5,rings:5,step:15,labels:true,key:[G(F.lim(2,2,"cos"))],keyPts:pts})}</div></div>
+  <div class="qs"><div class="q"><b>1.</b> What is the name of this curve, and what symmetry does it have? ${bl("cardioid (a = b = 2); symmetric about the x-axis",20)}</div>
+  <div class="q"><b>2.</b> On which interval of θ is r decreasing? Increasing? ${bl("decreasing on (0, π); increasing on (π, 2π)",18)}</div>
+  <div class="q"><b>3.</b> Find the average rate of change of r with respect to θ on [0, π/2]. ${bl("(2 − 4)/(π/2) = −4/π ≈ −1.27",14)}</div>
+  <div class="q"><b>4.</b> Find the average rate of change of r with respect to θ on [π, 3π/2]. ${bl("(2 − 0)/(π/2) = 4/π ≈ 1.27",14)}</div>
+  <div class="q"><b>5.</b> On (0, π), is the point moving toward or away from the pole? Explain. ${bl("toward: r is positive and decreasing, so the distance |r| shrinks",22)}</div>
+  <div class="q"><b>6.</b> What is the greatest distance from the pole, and where does it happen? ${bl("4, at θ = 0 (the point (4, 0))",14)}</div></div>`;
+  return bar("h3","Handout 3 · Plotting r = 2 + 2 cos θ (3.14–3.15)")+h+`</div>`;
+}
+
+/* ================= STUDY GUIDE ================= */
+function guide(){
+  const mini=(curves,R)=>polarGrid({size:120,R:R||5,rings:5,step:30,curves:curves.map(G)});
+  return `<div class="bar noprint"><b>Study Guide · Polar Curves</b><button class="pill teal" data-print="guide">Print study guide</button><a class="pill" href="#generate">Practice problems →</a></div>
+<div class="sheet g" id="guide">
+<h2 style="border:0;text-align:center;margin-top:0">Study Guide: Polar Coordinates and Polar Curves</h2>
+<p class="sub" style="text-align:center">AP Precalculus Topics 3.12 (polar coordinates), 3.13 (polar graphs), 3.14 (polar function graphs), 3.15 (rates of change in polar functions)</p>
+
+<h2>1. Polar coordinates</h2>
+<p>A point (r, θ) is found by turning θ from the positive x-axis (the <b>polar axis</b>) and moving a signed distance r. If r &lt; 0, move |r| in the <i>opposite</i> direction, so (−r, θ) is the same point as (r, θ + π). Every point has infinitely many polar names.</p>
+<table><tr><th>Polar → rectangular</th><th>Rectangular → polar</th></tr><tr><td>x = r cos θ<br>y = r sin θ</td><td>r² = x² + y²<br>tan θ = y/x (check the quadrant!)</td></tr></table>
+
+<h2>2. The five families</h2>
+<table><tr><th>Family</th><th>Equation</th><th>What controls the shape</th><th>Trace once</th><th>Example</th></tr>
+<tr><td><b>Circle</b></td><td>r = a<br>r = a cos θ<br>r = a sin θ</td><td>r = a: center pole, radius |a|.<br>a cos θ / a sin θ: passes through the pole; diameter |a| on the x-axis / y-axis. a &lt; 0 flips it to the other side.</td><td>0 ≤ θ ≤ π</td><td>${mini([F.circ(4,"cos")])}r = 4 cos θ</td></tr>
+<tr><td><b>Limaçon</b></td><td>r = a ± b cos θ<br>r = a ± b sin θ</td><td>a/b &lt; 1: inner loop<br>a/b = 1: cardioid<br>1 &lt; a/b &lt; 2: dimpled<br>a/b ≥ 2: convex<br>Max |r| = a + b.</td><td>0 ≤ θ ≤ 2π</td><td>${mini([F.lim(1,2,"sin")],3)}r = 1 + 2 sin θ</td></tr>
+<tr><td><b>Rose</b></td><td>r = A cos(Bθ)<br>r = A sin(Bθ)</td><td>Petal length |A|.<br>B odd: B petals; B even: 2B petals.<br>cos: a petal on the polar axis. sin: first petal centered at θ = π/(2B).</td><td>B odd: 0 ≤ θ ≤ π<br>B even: 0 ≤ θ ≤ 2π</td><td>${mini([F.rose(4.5,3,"sin")])}r = 4.5 sin 3θ</td></tr>
+<tr><td><b>Lemniscate</b></td><td>r² = a² cos 2θ<br>r² = a² sin 2θ</td><td>Two loops of length |a| (not a²!).<br>cos: loops on the x-axis. sin: loops in Quadrants I and III.</td><td>Only where the right side ≥ 0</td><td>${mini(lemBoth(4.5,"cos"))}r² = 20.25 cos 2θ</td></tr>
+<tr><td><b>Spiral</b></td><td>r = aθ (+ b)<br>r = a/θ</td><td>r = aθ: coils 2π|a| apart, growing outward.<br>r = a/θ: winds in toward the pole; approaches y = a as θ → 0⁺.</td><td>θ ≥ 0 (or θ ≤ 0)</td><td>${mini([F.sp(.4,0,3.2*PI)])}r = 0.4θ</td></tr></table>
+
+<h2>3. Symmetry tests</h2>
+<table><tr><th>Symmetric about…</th><th>Replace…</th><th>Quick rule</th></tr>
+<tr><td>the x-axis (polar axis)</td><td>θ with −θ</td><td>Only cos θ terms ⇒ x-axis symmetry</td></tr>
+<tr><td>the y-axis (θ = π/2)</td><td>θ with π − θ</td><td>Only sin θ terms ⇒ y-axis symmetry (sine roses, sine limaçons)</td></tr>
+<tr><td>the pole</td><td>r with −r (or θ with θ + π)</td><td>Even-B roses, lemniscates, r = a</td></tr></table>
+<p class="sub">Passing a test proves the symmetry; failing one does not prove the graph is not symmetric. Check the graph.</p>
+
+<h2>4. Graphing by hand (Topic 3.14)</h2>
+<ol><li>Make a table: θ = 0, π/6, π/4, π/3, π/2, … (or steps of π/12).</li><li>Find r exactly from the unit circle; use symmetry to fill in the second half.</li><li>Plot each point; for negative r, plot on the opposite ray.</li><li>Connect in order of θ. Mark where r = 0 (the curve passes through the pole) and where |r| is largest.</li></ol>
+
+<h2>5. Rates of change (Topic 3.15)</h2>
+<p>Average rate of change of r on [θ₁, θ₂] = <b>(r(θ₂) − r(θ₁)) / (θ₂ − θ₁)</b>: the change in signed distance per radian.</p>
+<table><tr><th></th><th>r increasing</th><th>r decreasing</th></tr><tr><th>r &gt; 0</th><td>moving <b>away</b> from the pole</td><td>moving <b>toward</b> the pole</td></tr><tr><th>r &lt; 0</th><td>moving <b>toward</b> the pole</td><td>moving <b>away</b> from the pole</td></tr></table>
+<p>The distance from the pole is |r|. It is greatest where |r| has its maximum, and the curve touches the pole wherever r = 0.</p>
+
+<h2>6. Calculator setup</h2>
+<p>MODE: <b>POLAR</b>, <b>RADIAN</b>. WINDOW: θmin = 0, θmax = 2π, θstep = π/48 or smaller. Use ZOOM → ZSquare so circles look round. For a lemniscate, enter r₁ = a√(cos 2θ) and r₂ = −a√(cos 2θ). To see r = a/θ, start θmin slightly above 0.</p>
+
+<div class="box warn"><h4>Common mistakes</h4><ul style="margin:4px 0">
+<li>Petal length is A, not B; the number of petals comes from B.</li>
+<li>For r² = 9 cos 2θ, a = 3 (the loop length), not 9.</li>
+<li>Sine roses and sine limaçons ARE symmetric: about the y-axis.</li>
+<li>Cosine limaçons are symmetric about the x-axis; sine limaçons about the y-axis. Don’t swap them.</li>
+<li>Classify limaçons with the ratio a/b, using positive a and b.</li>
+<li>A rose with odd B retraces itself after θ = π; don’t count petals twice.</li>
+<li>Calculator in degree mode gives wrong graphs. Use radians.</li></ul></div>
+
+<h2>7. Quick check</h2>
+${[["How many petals does r = 6 sin(4θ) have, and how long is each?","8 petals (B = 4 is even), each of length 6."],
+["Classify r = 4 − 3 cos θ.","a/b = 4/3, between 1 and 2: a dimpled limaçon, symmetric about the x-axis, farthest point (−7, 0)."],
+["Write r = 6 sin θ in rectangular form.","r² = 6r sin θ ⇒ x² + y² = 6y ⇒ x² + (y − 3)² = 9: circle with center (0, 3), radius 3."],
+["For which θ in [0, 2π] does r² = 16 sin 2θ have points?","0 ≤ θ ≤ π/2 and π ≤ θ ≤ 3π/2. Loops of length 4."],
+["r = 1 + 2 cos θ. Find the average rate of change of r on [π/2, π] and describe the motion.","r goes from 1 to −1: AROC = −2/(π/2) = −4/π. r passes through 0 at θ = 2π/3, so the point moves toward the pole, then away (inner loop)."],
+["Convert (−4, π/3) to rectangular coordinates.","x = −4 cos(π/3) = −2, y = −4 sin(π/3) = −2√3: (−2, −2√3)."]].map(([q,a],i)=>`<details><summary>${i+1}. ${q}</summary><p style="margin:6px 0">${a}</p></details>`).join("")}
+</div>`;
+}
+
+/* ================= GENERATOR ================= */
+let seed=1; const rnd=()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+const R=(a,b)=>a+Math.floor(rnd()*(b-a+1)), pick=a=>a[Math.floor(rnd()*a.length)];
+const UC=[["0",[1,1,1],[0,1,1]],["π/6",[1,2,3],[1,2,1]],["π/4",[1,2,2],[1,2,2]],["π/3",[1,2,1],[1,2,3]],["π/2",[0,1,1],[1,1,1]],["2π/3",[-1,2,1],[1,2,3]],["3π/4",[-1,2,2],[1,2,2]],["5π/6",[-1,2,3],[1,2,1]],["π",[-1,1,1],[0,1,1]],["7π/6",[-1,2,3],[-1,2,1]],["5π/4",[-1,2,2],[-1,2,2]],["4π/3",[-1,2,1],[-1,2,3]],["3π/2",[0,1,1],[-1,1,1]],["5π/3",[1,2,1],[-1,2,3]],["7π/4",[1,2,2],[-1,2,2]],["11π/6",[1,2,3],[-1,2,1]]];
+const UCV=[0,1/6,1/4,1/3,1/2,2/3,3/4,5/6,1,7/6,5/4,4/3,3/2,5/3,7/4,11/6].map(x=>x*PI);
+const fr=(n,d)=>{ if(d<0){n=-n;d=-d;} const g=gcd(n,d); n/=g; d/=g; return (n<0?M:"")+(d===1?Math.abs(n):Math.abs(n)+"/"+d); };
+const radc=(n,d,r)=>{ const g=gcd(n,d); n/=g; d/=g; return (n<0?M:"")+(Math.abs(n)===1?"":Math.abs(n))+"√"+r+(d===1?"":"/"+d); };
+/* exact a + b·c, c = [num, den, radicand] */
+const ex=(a,b,c)=>{ const [cn,cd,cr]=c; if(cr===1) return fr(a*cd+b*cn,cd); const n=b*cn; if(n===0) return num(a); if(a===0) return radc(n,cd,cr); return `${num(a)} ${n<0?M:"+"} ${radc(Math.abs(n),cd,cr)}`; };
+const dv=(a,b,c)=>a+b*c[0]/c[1]*Math.sqrt(c[2]);
+const d2=v=>{ const s=(Math.round(v*100)/100).toFixed(2); return s.replace("-",M); };
+const piMul=k=>{ // k·π as text, k rational number like 0.5,1,2,1.5
+  const n=Math.round(k*2); if(n%2===0){ const m=n/2; return m===0?"0":m===1?"π":m===-1?M+"π":num(m)+"π"; } return (n===1?"":num(n))+"π/2"; };
+const limEq=(a,b,fn)=>`r = ${a} ${b<0?M:"+"} ${Math.abs(b)===1?"":Math.abs(b)+" "}${fn} θ`;
+const roseEq=(A,B,fn)=>`r = ${A} ${fn}(${B}θ)`;
+const limType=(a,b)=>{ b=Math.abs(b); return a<b?"limaçon with an inner loop":a===b?"cardioid":a<2*b?"dimpled limaçon":"convex limaçon"; };
+const roseSym=(B,fn)=>B%2===0?"x-axis, y-axis and the pole":fn==="cos"?"the x-axis (polar axis)":"the y-axis (θ = π/2)";
+
+const GEN={
+ roseFeat:{name:"Rose curves: features",f(){ const A=R(2,9),B=R(2,7),fn=pick(["sin","cos"]),P=B%2?B:2*B;
+   return {q:`For <b>${roseEq(A,B,fn)}</b>, find the number of petals, the length of each petal, and the symmetry.`,
+     a:`<b>${P} petals</b> (B = ${B} is ${B%2?"odd":"even"}), each of <b>length ${A}</b>. Symmetric about ${roseSym(B,fn)}.${fn==="cos"?" A petal lies on the polar axis.":` First petal centered at θ = π/${2*B}.`}`}; }},
+ roseId:{name:"Rose curves: equation from a graph",g:1,f(){ const A=R(2,6),B=R(2,5),fn=pick(["sin","cos"]);
+   return {q:`The graph shows a rose curve. Each tick mark is 1 unit. Write an equation for the graph.`,g:calcWin({ymax:A+.6,curves:[F.rose(A,B,fn)]}),
+     a:`<b>${roseEq(A,B,fn)}</b>. Petal length ${A} = A; ${B%2?B:2*B} petals ⇒ B = ${B}${B%2?"":" (even B doubles the petals)"}; ${fn==="cos"?"a petal on the polar axis ⇒ cosine":"no petal on the polar axis ⇒ sine"}.`}; }},
+ limClass:{name:"Limaçons: classify",f(){ let a=R(1,8),b=R(1,6); if(rnd()<.25) b=a; const s=pick([1,-1]),fn=pick(["sin","cos"]);
+   const far=fn==="cos"?(s>0?`(${a+b}, 0)`:`(${M}${a+b}, 0)`):(s>0?`(0, ${a+b})`:`(0, ${M}${a+b})`);
+   return {q:`Classify <b>${limEq(a,s*b,fn)}</b>. Give its symmetry and the point (in rectangular coordinates) farthest from the pole.`,
+     a:`a/b = ${a===b?"1":fr(a,b)}${a/b<1?" &lt; 1":a===b?"":a/b<2?", between 1 and 2":" ≥ 2"}: <b>${limType(a,b)}</b>. Symmetric about ${fn==="cos"?"the x-axis":"the y-axis"}. Farthest point ${far}, distance ${a+b}.${a<=b?" The curve passes through the pole.":""}`}; }},
+ limId:{name:"Limaçons: equation from a graph",g:1,f(){ let a=R(1,5),b=R(1,4); if(rnd()<.3) b=a; const s=pick([1,-1]),fn=pick(["sin","cos"]);
+   const ym=Math.max(3,a+b+.6);
+   return {q:`The graph shows a limaçon. Each tick mark is 1 unit. Write an equation for the graph.`,g:calcWin({ymax:ym,curves:[F.lim(a,s*b,fn)]}),
+     a:`<b>${limEq(a,s*b,fn)}</b>. It is a ${limType(a,b)}, symmetric about the ${fn==="cos"?"x":"y"}-axis. Read r on the axis of symmetry: ${a+b} on one side and ${Math.abs(a-b)} on the other ⇒ a = ${a}, b = ${b}.`}; }},
+ circle:{name:"Circles: rectangular form",f(){ const a=pick([-1,1])*R(2,10),fn=pick(["sin","cos"]), h=a/2;
+   const c=fn==="cos"?`(${fr(a,2)}, 0)`:`(0, ${fr(a,2)})`, v=fn==="cos"?"x":"y", o=fn==="cos"?"y":"x";
+   const sh=`(${v} ${h<0?"+":M} ${fr(Math.abs(a),2)})²`;
+   return {q:`Describe the graph of <b>r = ${num(a)} ${fn} θ</b> and write it in rectangular form.`,
+     a:`Multiply by r: r² = ${num(a)}r ${fn} θ ⇒ <b>x² + y² = ${num(a)}${v}</b> ⇒ ${fn==="cos"?sh+" + y²":"x² + "+sh} = ${fr(a*a,4)}. Circle through the pole, center ${c}, radius ${fr(Math.abs(a),2)}.`}; }},
+ lem:{name:"Lemniscates",f(){ const a=R(2,7),fn=pick(["sin","cos"]);
+   const dom=fn==="cos"?"0 ≤ θ ≤ π/4, 3π/4 ≤ θ ≤ 5π/4, 7π/4 ≤ θ ≤ 2π":"0 ≤ θ ≤ π/2 and π ≤ θ ≤ 3π/2";
+   return {q:`For <b>r² = ${a*a} ${fn}(2θ)</b>, find a, the length of each loop, and every θ in [0, 2π] where the graph has points.`,
+     a:`a² = ${a*a} ⇒ <b>a = ${a}</b>; each loop has <b>length ${a}</b>. Points exist where ${fn} 2θ ≥ 0: <b>${dom}</b>. Loops ${fn==="cos"?"lie along the x-axis":"lie in Quadrants I and III"}.`}; }},
+ table:{name:"Point plotting: exact values",f(){ const a=R(1,4),b=pick([1,-1])*R(1,4),fn=pick(["sin","cos"]); const idx=[];
+   while(idx.length<4){ const i=R(0,15); if(!idx.includes(i)) idx.push(i); } idx.sort((x,y)=>x-y);
+   const row=idx.map(i=>{ const c=fn==="cos"?UC[i][1]:UC[i][2]; return [UC[i][0],ex(a,b,c),dv(a,b,c)]; });
+   return {q:`Complete the table for <b>${limEq(a,b,fn)}</b>. Give exact values, then decimals to 2 places.<table class="tv" style="margin-top:6px"><tr><th>θ</th>${row.map(r=>`<td>${r[0]}</td>`).join("")}</tr><tr><th>r</th>${row.map(()=>"<td style='min-width:90px'></td>").join("")}</tr></table>`,
+     a:row.map(r=>`θ = ${r[0]}: r = ${r[1]}${/√|\//.test(r[1])?` ≈ ${d2(r[2])}`:""}`).join("; ")+`.${row.some(r=>r[2]<-1e-9)?" Negative r: plot on the opposite ray.":""}`}; }},
+ aroc:{name:"Rates of change (3.15)",f(){ const a=R(1,5),b=pick([1,-1])*R(1,5),fn=pick(["sin","cos"]),q=R(0,3);
+   const T=fn==="sin"?[0,1,0,-1,0]:[1,0,-1,0,1], L=["0","π/2","π","3π/2","2π"]; const r1=a+b*T[q],r2=a+b*T[q+1],d=r2-r1;
+   let mv; if(r1*r2<0) mv="r changes sign, so the point first moves toward the pole, reaches it, then moves away"; else { const pos=r1+r2>0; mv=(d>0)===pos?"|r| grows, so the point moves <b>away from</b> the pole":"|r| shrinks, so the point moves <b>toward</b> the pole"; }
+   return {q:`For <b>${limEq(a,b,fn)}</b>, find the average rate of change of r with respect to θ on [${L[q]}, ${L[q+1]}]. Is the point moving toward or away from the pole?`,
+     a:`r(${L[q]}) = ${num(r1)}, r(${L[q+1]}) = ${num(r2)}. AROC = (${num(r2)} − ${r1<0?"("+num(r1)+")":r1})/(π/2) = <b>${d===0?"0":fr(2*d,1)+"/π"}</b>${d!==0?` ≈ ${d2(2*d/PI)}`:""}. ${mv}.`}; }},
+ p2r:{name:"Polar ↔ rectangular",f(){ const i=R(1,15),r=pick([1,-1,1])*R(2,8); const x=ex(0,r,UC[i][1]),y=ex(0,r,UC[i][2]);
+   if(rnd()<.5) return {q:`Convert the polar point <b>(${num(r)}, ${UC[i][0]})</b> to rectangular coordinates.`,a:`x = ${num(r)} cos(${UC[i][0]}) = ${x}, y = ${num(r)} sin(${UC[i][0]}) = ${y}. <b>(${x}, ${y})</b>`};
+   const rr=Math.abs(r), j=r>0?i:(i+8)%16, x2=ex(0,rr,UC[j][1]),y2=ex(0,rr,UC[j][2]);
+   return {q:`Convert the rectangular point <b>(${x2}, ${y2})</b> to polar coordinates with r &gt; 0 and 0 ≤ θ &lt; 2π.`,a:`r = √(x² + y²) = ${rr}. The point is ${j===0||j===8||j===4||j===12?"on an axis":"in Quadrant "+["I","II","III","IV"][Math.floor(j/4)]}, so θ = ${UC[j][0]}. <b>(${rr}, ${UC[j][0]})</b>`}; }},
+ spiral:{name:"Spirals",f(){ const a=pick([.5,1,1.5,2,3]);
+   return {q:`Consider <b>r = ${a}θ</b> for θ ≥ 0. Where does the graph cross the positive x-axis for 0 &lt; θ ≤ 6π, and how far apart are the coils?`,g:calcWin({ymax:Math.min(6*PI*a,20)*0.55+.5,tick:a>=1.5?4:2,curves:[F.sp(a,0,6*PI)]}),
+     a:`On the positive x-axis θ = 2π, 4π, 6π ⇒ x = <b>${piMul(2*a)}, ${piMul(4*a)}, ${piMul(6*a)}</b>. Coils are 2π(${a}) = <b>${piMul(2*a)}</b> ≈ ${d2(2*PI*a)} apart.`}; }}
+};
+
+function genHTML(st){
+  seed=st.seed; const keys=st.types.length?st.types:Object.keys(GEN); const out=[];
+  for(let i=0;i<st.n;i++){ const k=keys[i%keys.length]; out.push([k,GEN[k].f()]); }
+  // shuffle order deterministically
+  for(let i=out.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [out[i],out[j]]=[out[j],out[i]]; }
+  return out.map(([k,p],i)=>{ const g=p.g&&st.graphs?p.g:p.g?p.g:"";
+    return `<div class="gp${g?"":" nog"}"><div><div class="tag">${GEN[k].name}</div><b>${i+1}.</b> ${p.q}<div class="work"></div><div class="ans"><b>Answer.</b> ${p.a}</div></div>${g?`<div>${g}</div>`:""}</div>`; }).join("");
+}
+function generator(){
+  const ck=Object.entries(GEN).map(([k,v])=>`<label><input type="checkbox" value="${k}" checked> ${v.name}</label>`).join("");
+  return `<div class="opts noprint"><div><h4>Problem types</h4>${ck}<div style="margin-top:6px"><button class="pill" id="gAll">All</button><button class="pill" id="gNone">None</button></div></div>
+  <div><h4>Settings</h4><label>Number of problems <input type="number" id="gN" min="1" max="40" value="10" style="width:4em;font:inherit"></label><br><label><input type="checkbox" id="gNames" checked> Name / date line</label>
+  <p class="sub">Every set has a code in its link, so the same set (and its key) can be reopened or shared.</p>
+  <button class="pill dark" id="gNew">⟳ Generate new set</button></div></div>
+  <div class="bar noprint"><b id="gTitle">Polar practice</b><button class="pill" id="gShow">Show answers</button><button class="pill dark" data-print="gen" data-k="0">Print worksheet</button><button class="pill teal" data-print="gen" data-k="1">Print answer key</button><button class="pill" id="gCopy">Copy link</button></div>
+  <div class="sheet" id="gen"><div id="gNameRow">${nameRow}</div><h2 id="gH">Polar Curves Practice</h2><p class="sub" style="text-align:center;margin:0" id="gSub"></p><div id="gOut"></div></div>`;
+}
+function readGenState(){
+  const m=location.hash.match(/^#generate\/(\d+)(?:\/(\d+))?(?:\/([a-zA-Z,]+))?/);
+  return m?{seed:+m[1],n:+(m[2]||10),types:(m[3]||"").split(",").filter(k=>GEN[k])}:null;
+}
+function runGen(st){
+  $("#gOut").innerHTML=genHTML(st);
+  $("#gSub").textContent=`Set ${st.seed} · ${st.n} problems`;
+  $("#gTitle").textContent=`Set ${st.seed} · ${st.n} problems`;
+  document.querySelectorAll('.opts input[type=checkbox][value]').forEach(c=>c.checked=!st.types.length||st.types.includes(c.value));
+  $("#gN").value=st.n;
+}
+function newGen(){
+  const types=[...document.querySelectorAll('.opts input[type=checkbox][value]:checked')].map(c=>c.value);
+  if(!types.length){ alert("Pick at least one problem type."); return; }
+  const n=Math.max(1,Math.min(40,+$("#gN").value||10)), s=Math.floor(Math.random()*900000)+100000;
+  const all=types.length===Object.keys(GEN).length;
+  history.replaceState(null,"",`#generate/${s}/${n}${all?"":"/"+types.join(",")}`);
+  runGen({seed:s,n,types:all?[]:types});
+}
+
+/* ================= page wiring ================= */
+$("#t-handouts").innerHTML=`<p class="noprint" style="margin:16px 0 0">Print the <b>student copy</b> for class, or the <b>answer key</b> for yourself. “Show answer key” fills in the answers on screen. Want more practice? Use <a href="#generate">Generate Problems</a>.</p>`+handout1()+handout2()+handout3();
+$("#t-guide").innerHTML=guide();
+$("#t-generate").innerHTML=generator();
+
+function show(t){ document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+t)); document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===t)); }
+function route(){ const h=location.hash.slice(1)||"handouts", t=h.split("/")[0]; show(["handouts","guide","generate"].includes(t)?t:"handouts");
+  if(t==="generate"){ const st=readGenState(); if(st) runGen(st); else if(!$("#gOut").innerHTML) { seed=Date.now(); newGen(); } } }
+addEventListener("hashchange",route); route();
+
+document.addEventListener("click",e=>{
+  const k=e.target.closest("[data-key]"); if(k){ const s=document.getElementById(k.dataset.key); s.classList.toggle("key"); k.textContent=s.classList.contains("key")?"Hide answer key":"Show answer key"; }
+  const p=e.target.closest("[data-print]"); if(p){ const id=p.dataset.print, s=document.getElementById(id), keyOn=p.dataset.k==="1";
+    const wasKey=s.classList.contains("key"), wasAns=s.classList.contains("showans");
+    if(id==="gen") s.classList.toggle("showans",keyOn); else if(p.dataset.k) s.classList.toggle("key",keyOn);
+    const h=$("#gH"); const oldH=h&&h.textContent; if(id==="gen"&&keyOn) h.textContent="Polar Curves Practice: Answer Key";
+    document.body.classList.add("printing"); s.classList.add("pr"); s.closest("section").classList.add("pr");
+    const done=()=>{ document.body.classList.remove("printing"); s.classList.remove("pr"); s.closest("section").classList.remove("pr"); s.classList.toggle("key",wasKey); s.classList.toggle("showans",wasAns); if(h) h.textContent=oldH; removeEventListener("afterprint",done); };
+    addEventListener("afterprint",done); window.print(); setTimeout(()=>{ if(document.body.classList.contains("printing")) done(); },1500); }
+  if(e.target.id==="gNew") newGen();
+  if(e.target.id==="gAll"||e.target.id==="gNone") document.querySelectorAll('.opts input[type=checkbox][value]').forEach(c=>c.checked=e.target.id==="gAll");
+  if(e.target.id==="gShow"){ const s=$("#gen"); s.classList.toggle("showans"); e.target.textContent=s.classList.contains("showans")?"Hide answers":"Show answers"; }
+  if(e.target.id==="gCopy"){ try{ navigator.clipboard.writeText(location.href); e.target.textContent="Link copied"; setTimeout(()=>e.target.textContent="Copy link",1500); }catch(_){ prompt("Copy this link:",location.href); } }
+});
+document.addEventListener("change",e=>{ if(e.target.id==="gNames") $("#gNameRow").style.display=e.target.checked?"":"none"; });
+})();
+</script>
+</body>
+</html>
