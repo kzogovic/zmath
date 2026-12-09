@@ -144,11 +144,14 @@ const DECK=[
 function deckGraphs(){ const out=[]; for(let i=0;i<10;i++){ const k=pick(["roseId","limId","roseId","limId"]); const p=GEN[k].f(); out.push([p.g,p.a.match(/<b>(.*?)<\/b>/)[1]]); } return out; }
 
 /* ================= page ================= */
+const FAMT=[["rose","Rose Curves"],["lim","Limaçons"],["circ","Circles"],["lem","Lemniscates"],["sp","Spirals"]];
 const TABS=[["graphs","1 · Graphs of Polar Equations",W1],["name","2 · Name That Curve",W2],["plot","3 · Plotting & Rates",W3],["quiz","4 · Quiz",W4],["deck","Study Deck",null],["guide","Study Guide",null]];
 function render(){
-  const [t,sd]=(location.hash.slice(1)||"graphs").split("/"); const tab=TABS.find(x=>x[0]===t)||TABS[0];
-  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===tab[0]));
+  const [t,sd]=(location.hash.slice(1)||"graphs").split("/");
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===t||(!FAMT.some(f=>f[0]===t)&&!TABS.some(x=>x[0]===t)&&a.dataset.t==="graphs")));
   const main=$("#main");
+  if(FAMT.some(f=>f[0]===t)){ window.PFAM.render(main,t,sd); return; }
+  const tab=TABS.find(x=>x[0]===t)||TABS[0];
   if(tab[0]==="guide"){ main.innerHTML=`<div class="card"><h3>Study guide</h3><p>The full polar study guide (families, symmetry tests, rates of change, calculator setup, common mistakes and a quick check) is in the Z-AP Precalculus book.</p><a class="pill dark" href="../../../ap-precalculus/polar/#guide">Open the study guide →</a> <a class="pill" href="../../../ap-precalculus/polar/#generate">Unlimited practice generator →</a></div>`; return; }
   if(tab[0]==="deck") return renderDeck(main,+sd||VERS.A);
   const seed=+sd||VERS.A; P.setSeed(seed); const w=tab[2]();
@@ -169,7 +172,7 @@ function showCard(){ const c=$("#fc"); if(!c) return; const [a,b]=deck[di]; c.in
 document.addEventListener("click",e=>{
   const t=e.target;
   if(t.id==="nv"){ const s=Math.floor(Math.random()*900000)+100000; location.hash=`#${(location.hash.slice(1)||"graphs").split("/")[0]}/${s}`; }
-  if(t.id==="sk"){ const s=$("#sh"); s.classList.toggle("key"); t.textContent=s.classList.contains("key")?"Hide answer key":"Show answer key"; }
+  if(t.id==="sk"){ const s=$("#sh"); s.classList.toggle("key"); const g=!!s.querySelector(".gal"); t.textContent=s.classList.contains("key")?(g?"Hide equations":"Hide answer key"):(g?"Show equations":"Show answer key"); }
   if(t.dataset&&t.dataset.k!==undefined&&t.closest(".bar")){ const s=$("#sh"), was=s.classList.contains("key"); s.classList.toggle("key",t.dataset.k==="1"); window.print(); s.classList.toggle("key",was); }
   if(t.id==="fc"||t.closest&&t.closest("#fc")){ flip=!flip; showCard(); }
   if(t.id==="dn"){ di=(di+1)%deck.length; flip=false; showCard(); }
@@ -179,6 +182,6 @@ document.addEventListener("click",e=>{
   if(t.id==="dpr") window.print();
 });
 document.addEventListener("keydown",e=>{ if(!$("#fc")) return; if(e.key==="ArrowRight") $("#dn").click(); else if(e.key==="ArrowLeft") $("#dp").click(); else if(e.key===" "){ e.preventDefault(); flip=!flip; showCard(); } });
-$("#tabs").innerHTML=TABS.map(([k,n])=>`<a href="#${k}" data-t="${k}">${n}</a>`).join("");
+$("#tabs").innerHTML=`<div class="navrow"><span class="nl">Curves</span>${FAMT.map(([k,n])=>`<a href="#${k}" data-t="${k}">${n}</a>`).join("")}</div><div class="navrow"><span class="nl">Handouts</span>${TABS.map(([k,n])=>`<a href="#${k}" data-t="${k}">${n}</a>`).join("")}</div>`;
 addEventListener("hashchange",render); render();
 })();
