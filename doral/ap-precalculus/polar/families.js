@@ -14,9 +14,9 @@ const kStr=(n,d)=>{ const g=gcd(n,d); n/=g; d/=g; return d===1?(n===1?"θ":`${n}
 const co=v=>v===1?"":v===-1?M:fmt(v)+" ";
 
 /* ---------- numeric symmetry test ---------- */
-function symmetry(f,t0,t1){
+function symmetry(g,t0,t1){
   const N=Math.min(9000,Math.max(1500,Math.round(500*(t1-t0)/PI))), pts=[]; let Rm=0;
-  for(let i=0;i<=N;i++){ const t=t0+(t1-t0)*i/N, r=f(t); if(!isFinite(r)) continue; const x=r*Math.cos(t),y=r*Math.sin(t); pts.push([x,y]); Rm=Math.max(Rm,Math.hypot(x,y)); }
+  for(let i=0;i<=N;i++){ const [r,t]=g(t0+(t1-t0)*i/N); if(!isFinite(r)) continue; const x=r*Math.cos(t),y=r*Math.sin(t); if(Math.hypot(x,y)>60) continue; pts.push([x,y]); Rm=Math.max(Rm,Math.hypot(x,y)); }
   if(!pts.length||Rm===0) return "—";
   const tol=.03*Rm, B=new Map(), key=(i,j)=>i+","+j;
   pts.forEach(([x,y])=>{ const k=key(Math.floor(x/tol),Math.floor(y/tol)); (B.get(k)||B.set(k,[]).get(k)).push([x,y]); });
@@ -93,56 +93,114 @@ const FAM={
   info:p=>{ const a=p.a||.25; if(p.form==="a/θ") return [["As θ → 0⁺","approaches y = "+fmt(a)],["As θ → ∞","r → 0 (winds into the pole)"]];
     const b=p.form==="aθ + b"?p.b:0; return [["Coil spacing","2π|a| ≈ "+d2(2*PI*Math.abs(a))],["Crosses positive x-axis (θ > 0)",[1,2,3].map(m=>"x = "+d2(2*PI*m*a+b)).join(", ")+(a<0?" (negative r: those land on the negative x-axis)":"")],["At θ = 0","r = "+fmt(b)]]; },
   gallery:[["★ r = 0.5θ · Handout 1 #12",{form:"aθ",a:.5,b:0,dir:"θ > 0",turns:2}],["★ r = θ · try a = 1",{form:"aθ",a:1,b:0,dir:"θ > 0",turns:2}],["★ r = 2θ · try a = 2",{form:"aθ",a:2,b:0,dir:"θ > 0",turns:2}],["★ r = 1/θ · other form",{form:"a/θ",a:1,b:0,dir:"θ > 0",turns:4}],["★ r = 2/θ",{form:"a/θ",a:2,b:0,dir:"θ > 0",turns:4}],["★ θ > 0 · organizer",{form:"aθ",a:.4,b:0,dir:"θ > 0",turns:2}],["★ θ < 0 · organizer",{form:"aθ",a:.4,b:0,dir:"θ < 0",turns:2}],["r = 0.5θ + 2",{form:"aθ + b",a:.5,b:2,dir:"θ > 0",turns:2}],["r = 0.3θ, all θ",{form:"aθ",a:.3,b:0,dir:"both",turns:2}]],
-  gen:["spiral"]}
+  gen:["spiral"]},
+ more:{title:"More Polar Curves",aka:"lines, conics and other spirals",forms:"θ = c · r = a sec θ · r = a csc θ · r = ed/(1 ± e cos θ) · r = ae<sup>bθ</sup> · r² = a²θ · r² = a²/θ",
+  intro:`The other classic polar graphs. Pick a type, then move the sliders (or press ▶ to let a slider move on its own).`,
+  rules:["<b>θ = c</b>: a line through the pole at angle c (r can be any number).","<b>r = a sec θ</b> is the vertical line x = a; <b>r = a csc θ</b> is the horizontal line y = a (multiply both sides by cos θ or sin θ).","<b>Conics</b> r = ed/(1 ± e cos θ) or (1 ± e sin θ): the pole is a focus. e &lt; 1 ellipse, e = 1 parabola, e &gt; 1 hyperbola.","<b>Logarithmic spiral</b> r = ae<sup>bθ</sup>: each full turn multiplies r by e<sup>2πb</sup>; b = 0 gives a circle.","<b>Fermat’s spiral</b> r² = a²θ has two arms (r = ±a√θ); the <b>lituus</b> r² = a²/θ winds into the pole."],
+  params:[{k:"mode",opts:["θ = c","a sec θ","a csc θ","conic","log spiral","Fermat","lituus"],v:"conic"},
+   {k:"a",lab:"a (d for conics)",min:-6,max:6,step:.5,v:2,modes:["a sec θ","a csc θ","conic","log spiral","Fermat","lituus"]},
+   {k:"c",lab:"c = (this) · π/12",min:0,max:11,step:1,v:2,modes:["θ = c"]},
+   {k:"e",lab:"e · eccentricity",min:.05,max:2,step:.05,v:.6,modes:["conic"]},
+   {k:"s",opts:["+","−"],v:"+",modes:["conic"]},{k:"fn",opts:["cos","sin"],v:"cos",modes:["conic"]},
+   {k:"b",lab:"b · growth",min:-.5,max:.5,step:.02,v:.14,modes:["log spiral"]}],
+  pt:p=>{ const a=p.a||.5;
+   switch(p.mode){
+    case "θ = c": { const c=p.c*PI/12; return s=>[s,c]; }
+    case "a sec θ": return s=>[a/Math.cos(s),s];
+    case "a csc θ": return s=>[a/Math.sin(s),s];
+    case "conic": { const sg=p.s==="−"?-1:1; return s=>{ const den=1+sg*p.e*trig(p.fn,s); return [Math.abs(den)<1e-4?NaN:p.e*a/den,s]; }; }
+    case "log spiral": return s=>[Math.abs(a)*Math.exp(p.b*s),s];
+    case "Fermat": return s=>[Math.sign(s)*Math.abs(a)*Math.sqrt(Math.abs(s)),Math.abs(s)];
+    default: return s=>[Math.abs(a)/Math.sqrt(s),s]; } },
+  f:p=>{ const g=FAM.more.pt(p); return s=>g(s)[0]; },
+  range:p=>{ const a=Math.abs(p.a||.5); switch(p.mode){ case "θ = c": return [-5,5]; case "a sec θ": return [-1.45,1.45]; case "a csc θ": return [.12,PI-.12]; case "conic": return [0,2*PI];
+    case "log spiral": { if(Math.abs(p.b)<1e-9) return [0,2*PI]; const top=Math.log(6/a)/p.b; return p.b>0?[top-6*PI,top]:[top,top+6*PI]; } case "Fermat": return [-4*PI,4*PI]; default: return [.03,8*PI]; } },
+  R:p=>{ const a=Math.abs(p.a||.5); switch(p.mode){ case "θ = c": return 5; case "a sec θ": case "a csc θ": return Math.max(3,2*a); case "conic": return p.e<.97?Math.min(12,p.e*a/(1-p.e)):Math.min(12,Math.max(3,3*p.e*a)); case "log spiral": return Math.abs(p.b)<1e-9?a:6; case "Fermat": return a*Math.sqrt(4*PI); default: return Math.min(8,a*2.5); } },
+  eq:p=>{ const a=p.a||.5; switch(p.mode){ case "θ = c": return `θ = ${angRaw(p.c*PI/12)}`; case "a sec θ": return `r = ${co(a)}sec θ`; case "a csc θ": return `r = ${co(a)}csc θ`;
+    case "conic": return `r = ${fmt(p.e*a)} / (1 ${p.s} ${co(p.e)}${p.fn} θ)`; case "log spiral": return `r = ${fmt(Math.abs(a))}e<sup>${fmt(p.b)}θ</sup>`; case "Fermat": return `r² = ${fmt(a*a)}θ`; default: return `r² = ${fmt(a*a)}/θ`; } },
+  info:p=>{ const a=p.a||.5; switch(p.mode){
+    case "θ = c": { const c=p.c*PI/12; return [["Graph","line through the pole"],["Rectangular",p.c===0?"y = 0":p.c===6?"x = 0":`y = tan(${angRaw(c)})·x ≈ ${fmt(+Math.tan(c).toFixed(3))}x`]]; }
+    case "a sec θ": return [["Graph",`vertical line x = ${fmt(a)}`],["Why","r = a/cos θ ⇒ r cos θ = a ⇒ x = a"]];
+    case "a csc θ": return [["Graph",`horizontal line y = ${fmt(a)}`],["Why","r = a/sin θ ⇒ r sin θ = a ⇒ y = a"]];
+    case "conic": { const ty=p.e<.999?"ellipse":p.e<1.001?"parabola":"hyperbola", sg=p.s==="−"?-1:1, ax=p.fn==="cos"?"x":"y", dd=sg*a;
+      const A1=p.fn==="cos"?["0","π"]:["π/2","3π/2"], r1=p.e*a/(1+sg*p.e), r2=Math.abs(1-sg*p.e)<1e-9?null:p.e*a/(1-sg*p.e);
+      return [["Type",ty+` (e = ${fmt(p.e)})`],["Focus","the pole"],["Directrix",`${ax} = ${fmt(dd)}`],[`r at θ = ${A1[0]}`,fmt(+r1.toFixed(3))],[`r at θ = ${A1[1]}`,r2===null?"undefined (the parabola opens this way)":fmt(+r2.toFixed(3))]]; }
+    case "log spiral": return [["Growth",Math.abs(p.b)<1e-9?"b = 0: a circle":p.b>0?"r grows as θ increases":"r shrinks as θ increases"],["One full turn multiplies r by",`e<sup>2πb</sup> ≈ ${fmt(+Math.exp(2*PI*p.b).toFixed(3))}`]];
+    case "Fermat": return [["Arms","r = a√θ and r = −a√θ"],["Distance after θ","|a|√θ (grows slower than r = aθ)"]];
+    default: return [["As θ → ∞","r → 0 (winds into the pole)"],["As θ → 0⁺","r → ∞, approaching the polar axis"]]; } },
+  gallery:[["θ = π/4",{mode:"θ = c",a:2,c:3,e:.6,s:"+",fn:"cos",b:.14}],["r = 3 sec θ (x = 3)",{mode:"a sec θ",a:3,c:2,e:.6,s:"+",fn:"cos",b:.14}],["r = −2 csc θ (y = −2)",{mode:"a csc θ",a:-2,c:2,e:.6,s:"+",fn:"cos",b:.14}],["ellipse, e = 0.5",{mode:"conic",a:4,c:2,e:.5,s:"+",fn:"cos",b:.14}],["parabola, e = 1",{mode:"conic",a:2,c:2,e:1,s:"+",fn:"cos",b:.14}],["hyperbola, e = 1.5",{mode:"conic",a:2,c:2,e:1.5,s:"+",fn:"cos",b:.14}],["ellipse, sin, e = 0.6",{mode:"conic",a:3,c:2,e:.6,s:"−",fn:"sin",b:.14}],["log spiral, b = 0.14",{mode:"log spiral",a:.5,c:2,e:.6,s:"+",fn:"cos",b:.14}],["log spiral, b = −0.2",{mode:"log spiral",a:5,c:2,e:.6,s:"+",fn:"cos",b:-.2}],["Fermat’s spiral",{mode:"Fermat",a:1.5,c:2,e:.6,s:"+",fn:"cos",b:.14}],["lituus",{mode:"lituus",a:2,c:2,e:.6,s:"+",fn:"cos",b:.14}]],
+  gen:["p2r"]}
 };
 function parseAng(s){ if(s==="0") return 0; const m=s.match(/^(\d*)π(?:\/(\d+))?$/); return m?(+(m[1]||1))/(+(m[2]||1)):9; }
 
-/* ---------- drawing ---------- */
-function gridSVG(Rv,S,curves,extra){
+
+/* ---------- drawing (curves as s ↦ [r, θ]) ---------- */
+const gOf=(fam,p)=>fam.pt?fam.pt(p):(f=>s=>[f(s),s])(fam.f(p));
+function pathG(g,s0,s1,X,Y,n){
+  n=n||Math.min(8000,Math.max(1200,Math.round(400*Math.abs(s1-s0)/PI))); let d="",pen=false,px=0,py=0;
+  for(let i=0;i<=n;i++){ const [r,t]=g(s0+(s1-s0)*i/n); if(!isFinite(r)){pen=false;continue;}
+    const x=X(r*Math.cos(t)),y=Y(r*Math.sin(t)); if(Math.abs(x)>4000||Math.abs(y)>4000){pen=false;continue;}
+    if(pen&&Math.hypot(x-px,y-py)>300) pen=false;
+    d+=(pen?"L":"M")+x.toFixed(1)+" "+y.toFixed(1); pen=true; px=x; py=y; }
+  return d;
+}
+function gridSVG(Rv,S,curves){
   const R0=Math.max(1,Math.ceil(Rv-1e-9)), step=R0>10?2:1, c=S/2, pad=S>300?30:8, sc=(c-pad)/R0, X=x=>c+x*sc, Y=y=>c-y*sc; let g="";
   for(let k=step;k<=R0;k+=step) g+=`<circle cx="${c}" cy="${c}" r="${k*sc}" fill="none" stroke="#aaa" stroke-width="${k===R0?1.2:.6}"/>`;
   for(let a=0;a<360;a+=15){ const t=a*PI/180; g+=`<path d="M${c} ${c}L${X(R0*Math.cos(t))} ${Y(R0*Math.sin(t))}" stroke="#ccc" stroke-width="${a%30?.4:.7}"/>`; }
   g+=`<path d="M${X(-R0*1.06)} ${c}H${X(R0*1.06)}M${c} ${Y(-R0*1.06)}V${Y(R0*1.06)}" stroke="#111" stroke-width="1.1"/>`;
-  if(S>300){ ["0","π/6","π/3","π/2","2π/3","5π/6","π","7π/6","4π/3","3π/2","5π/3","11π/6"].forEach((s,i)=>{ const t=i*PI/6; g+=`<text x="${X((R0+R0*.12)*Math.cos(t))}" y="${Y((R0+R0*.12)*Math.sin(t))+4}" font-size="12" text-anchor="middle" fill="#333">${s}</text>`; });
+  if(S>300){ ["0","π/6","π/3","π/2","2π/3","5π/6","π","7π/6","4π/3","3π/2","5π/3","11π/6"].forEach((s,i)=>{ const t=i*PI/6; g+=`<text x="${X(R0*1.12*Math.cos(t))}" y="${Y(R0*1.12*Math.sin(t))+4}" font-size="12" text-anchor="middle" fill="#333">${s}</text>`; });
     for(let k=step;k<=R0;k+=step) g+=`<text x="${X(k)+2}" y="${c+12}" font-size="10" fill="#666">${k}</text>`; }
   const id="g"+Math.random().toString(36).slice(2,7);
-  return {X,Y,svg:`<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}"><circle cx="${c}" cy="${c}" r="${R0*sc+2}"/></clipPath></defs>${g}<g clip-path="url(#${id})">${curves(X,Y)}${extra?extra(X,Y):""}</g></svg>`};
+  return {X,Y,sc,svg:`<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}"><circle cx="${c}" cy="${c}" r="${R0*sc+2}"/></clipPath></defs>${g}<g clip-path="url(#${id})">${curves(X,Y)}</g></svg>`};
 }
-const pathD=(f,t0,t1,X,Y,n)=>P.path(f,t0,t1,n||Math.min(8000,Math.max(1200,Math.round(400*(t1-t0)/PI))),X,Y);
-const thumb=(fam,p)=>{ const f=fam.f(p),[t0,t1]=fam.range(p); return gridSVG(fam.R(p),170,(X,Y)=>`<path d="${pathD(f,t0,t1,X,Y)}" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>`).svg; };
+const thumb=(fam,p)=>{ const g=gOf(fam,p),[t0,t1]=fam.range(p); return gridSVG(fam.R(p),170,(X,Y)=>`<path d="${pathG(g,t0,t1,X,Y)}" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>`).svg; };
+const NR='<div class="namerow">Name <span></span> Date <span class="s"></span> Period <span class="s"></span></div>';
+const sliderHTML=(k,lab,min,max,step,v,id)=>`<div class="ctl"${id?"":` data-wrap="${k}"`}><span class="cl">${lab}</span><button class="play" data-play="${id||"par_"+k}" title="Move this slider by itself">▶</button><input type="range" ${id?`id="${id}"`:`id="par_${k}" data-par="${k}"`} min="${min}" max="${max}" step="${step}" value="${v}"><b id="v_${id||k}">${fmt(+v)}</b></div>`;
 
-/* ---------- page ---------- */
+/* ---------- play: move any slider by itself ---------- */
+const plays=new Map();
+function togglePlay(btn){ const id=btn.dataset.play, inp=document.getElementById(id); if(!inp) return;
+  if(plays.has(id)){ clearInterval(plays.get(id)); plays.delete(id); btn.textContent="▶"; btn.classList.remove("on"); return; }
+  const mn=+inp.min,mx=+inp.max,stp=+inp.step||1, n=(mx-mn)/stp, inc=n>200?Math.ceil(n/150)*stp:stp, ms=n<30?400:n>200?40:90; let dir=1;
+  btn.textContent="■"; btn.classList.add("on");
+  plays.set(id,setInterval(()=>{ const el=document.getElementById(id); if(!el){ clearInterval(plays.get(id)); plays.delete(id); return; }
+    let v=+el.value+dir*inc; if(v>mx){ v=mx; dir=-1; } if(v<mn){ v=mn; dir=1; } el.value=v; el.dispatchEvent(new Event("input",{bubbles:true})); },ms)); }
+function stopPlays(){ plays.forEach(t=>clearInterval(t)); plays.clear(); }
+
+/* ---------- curve family page ---------- */
 let st=null;
 function render(main,key,sd){
-  if(st&&st.anim) cancelAnimationFrame(st.anim);
+  if(st&&st.anim) cancelAnimationFrame(st.anim); stopPlays();
+  if(key==="pt") return renderPoint(main,sd);
   const fam=FAM[key]; const p={}; fam.params.forEach(q=>p[q.k]=q.v);
   if(sd) sd.split(",").forEach(kv=>{ const [k,v]=kv.split("="); if(k in p) p[k]=typeof p[k]==="number"?+v:decodeURIComponent(v); });
   st={key,fam,p,pins:[],anim:null,theta:null};
-  const ctl=fam.params.map(q=>q.opts?`<div class="ctl"><span class="cl">${q.k==="fn"?"function":q.k==="s"?"sign":q.k}</span>${q.opts.map(o=>`<button class="pill sm${p[q.k]===o?" dark":""}" data-opt="${q.k}" data-v="${o}">${o}</button>`).join("")}</div>`
-    :`<div class="ctl"><span class="cl">${q.lab}</span><input type="range" data-par="${q.k}" min="${q.min}" max="${q.max}" step="${q.step}" value="${p[q.k]}"><b id="v_${q.k}">${fmt(p[q.k])}</b></div>`).join("");
+  const ctl=fam.params.map(q=>{ const md=q.modes?` data-modes="${q.modes.join("|")}"`:"";
+    return q.opts?`<div class="ctl"${md}><span class="cl">${q.k==="fn"?"function":q.k==="s"?"sign":q.k==="mode"?"type":q.k}</span>${q.opts.map(o=>`<button class="pill sm${p[q.k]===o?" dark":""}" data-opt="${q.k}" data-v="${o}">${o}</button>`).join("")}</div>`
+      :sliderHTML(q.k,q.lab,q.min,q.max,q.step,p[q.k]).replace('<div class="ctl"',`<div class="ctl"${md}`); }).join("");
   main.innerHTML=`<div class="card fam"><h2>${fam.title} <span class="aka">${fam.aka}</span></h2><p class="forms">${fam.forms}</p><p>${fam.intro}</p><ul>${fam.rules.map(r=>`<li>${r}</li>`).join("")}</ul></div>
   <div class="bar noprint"><b>Explorer</b><span><button class="pill teal" id="exTrace">▶ Trace</button><button class="pill" id="exPin">Pin to compare</button><button class="pill" id="exClear">Clear pins</button><button class="pill" id="exTab">Table of values</button><button class="pill dark" id="exPrS">Print graph worksheet</button><button class="pill teal" id="exPrK">Print its key</button></span></div>
-  <div class="ex noprint"><div><div id="exG"></div><div class="ctl"><span class="cl">θ</span><input type="range" id="exTh" min="0" max="1000" value="0"><b id="exThv">—</b></div><p class="sub" id="exMove"></p></div>
-   <div><div class="eqbig" id="exEq"></div>${ctl}<table class="info" id="exInfo"></table><p class="sub" id="exPins"></p></div></div>
+  <div class="ex noprint"><div><div id="exG"></div>${sliderHTML("th","θ (move the point)",0,1000,1,0,"exTh")}<p class="sub" id="exMove"></p></div>
+   <div><div class="eqbig" id="exEq"></div>${ctl}<p class="sub">▶ next to a slider moves it by itself; press ■ to stop. Watch how the graph changes.</p><table class="info" id="exInfo"></table><p class="sub" id="exPins"></p></div></div>
   <div id="exTable" class="noprint" style="display:none"></div>
-  <div class="bar noprint"><b>Gallery · ${fam.gallery.length} graphs <span class="sub">★ = from your handouts · click a graph to explore it</span></b><span><button class="pill" id="sk">Hide equations</button><button class="pill dark" data-k="0">Print student copy</button><button class="pill teal" data-k="1">Print answer key</button></span></div>
-  <div class="sheet key" id="sh">${`${'<div class="namerow">Name <span></span> Date <span class="s"></span> Period <span class="s"></span></div>'}<h2>${fam.title}: Gallery</h2><p class="sub" style="text-align:center;margin:0 0 8px">Write an equation for each graph. Each ring is 1 unit; rays every π/12.</p>`}
-   <div class="gal">${fam.gallery.map(([lab,q],i)=>`<div class="gc" data-g="${i}"><div class="gl"><b>${i+1}.</b> <span class="a">${lab.replace(/^★ /,"★ ")}</span></div>${thumb(fam,q)}<div class="fl">${`<span class="bl" style="min-width:9em"><span class="a">${fam.eq(q)}</span></span>`}</div></div>`).join("")}</div></div>
+  <div class="bar noprint"><b>Gallery · ${fam.gallery.length} graphs <span class="sub">${fam.gallery.some(g=>g[0][0]==="★")?"★ = from your handouts · ":""}click a graph to explore it</span></b><span><button class="pill" id="sk">Hide equations</button><button class="pill dark" data-k="0">Print student copy</button><button class="pill teal" data-k="1">Print answer key</button></span></div>
+  <div class="sheet key" id="sh">${NR}<h2>${fam.title}: Gallery</h2><p class="sub" style="text-align:center;margin:0 0 8px">Write an equation for each graph. Each ring is 1 unit; rays every π/12.</p>
+   <div class="gal">${fam.gallery.map(([lab,q],i)=>`<div class="gc" data-g="${i}"><div class="gl"><b>${i+1}.</b> <span class="a">${lab}</span></div>${thumb(fam,q)}<div class="fl"><span class="bl" style="min-width:9em"><span class="a">${fam.eq(q)}</span></span></div></div>`).join("")}</div></div>
   <div class="card noprint qc"><h3>Quick check</h3><div id="qcQ"></div><div id="qcA" style="display:none"></div><button class="pill teal" id="qcR">Reveal answer</button><button class="pill" id="qcN">Next question</button>
-   <a class="pill dark" target="_blank" href="../../../ap-precalculus/polar/#generate/${Math.floor(Math.random()*900000)+100000}/10/${fam.gen.join(",")}">Print a ${fam.title.toLowerCase()} practice set →</a></div>
+   <a class="pill dark" target="_blank" href="../../../ap-precalculus/polar/#generate/${Math.floor(Math.random()*900000)+100000}/10/${fam.gen.join(",")}">Print a practice set →</a></div>
   <div class="sheet exsheet" id="exSheet"></div>`;
-  draw(); qc();
+  vis(); draw(); qc();
 }
+function vis(){ document.querySelectorAll("[data-modes]").forEach(d=>d.style.display=d.dataset.modes.split("|").includes(st.p.mode)?"":"none"); }
 function enc(){ return Object.entries(st.p).map(([k,v])=>k+"="+encodeURIComponent(v)).join(","); }
 function draw(){
-  const {fam,p}=st, f=fam.f(p), [t0,t1]=fam.range(p);
-  const pins=st.pins;
+  const {fam,p}=st, g=gOf(fam,p), [t0,t1]=fam.range(p), pins=st.pins;
   const Rv=Math.max(fam.R(p),...pins.map(q=>fam.R(q)));
-  const G=gridSVG(Rv,460,(X,Y)=>pins.map(q=>{ const [a,b]=fam.range(q); return `<path d="${pathD(fam.f(q),a,b,X,Y)}" fill="none" stroke="#999" stroke-width="1.6" stroke-dasharray="5 4"/>`; }).join("")+
-    `<path id="exFull" d="${pathD(f,t0,t1,X,Y)}" fill="none" stroke="#1f8a3a" stroke-width="3" stroke-linejoin="round"/><path id="exTr" d="" fill="none" stroke="#c23a52" stroke-width="3.4" stroke-linejoin="round"/><path id="exRay" d="" stroke="#1d4e89" stroke-width="1.4"/><circle id="exDot" r="0" fill="#c23a52"/>`);
-  st.X=G.X; st.Y=G.Y; $("#exG").innerHTML=G.svg;
-  $("#exEq").innerHTML=fam.eq(p);
-  $("#exInfo").innerHTML=fam.info(p).concat([["Symmetry",symmetry(f,t0,t1)]]).map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join("");
+  const G=gridSVG(Rv,460,(X,Y)=>pins.map(q=>{ const [a,b]=fam.range(q); return `<path d="${pathG(gOf(fam,q),a,b,X,Y)}" fill="none" stroke="#999" stroke-width="1.6" stroke-dasharray="5 4"/>`; }).join("")+
+    `<path d="${pathG(g,t0,t1,X,Y)}" fill="none" stroke="#1f8a3a" stroke-width="3" stroke-linejoin="round"/><path id="exTr" d="" fill="none" stroke="#c23a52" stroke-width="3.4" stroke-linejoin="round"/><path id="exRay" d="" stroke="#1d4e89" stroke-width="1.4"/><circle id="exDot" r="0" fill="#c23a52"/>`);
+  st.X=G.X; st.Y=G.Y; $("#exG").innerHTML=G.svg; $("#exEq").innerHTML=fam.eq(p);
+  $("#exInfo").innerHTML=fam.info(p).concat([["Symmetry",symmetry(g,t0,t1)]]).map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join("");
   $("#exPins").innerHTML=pins.length?"Pinned (gray, dashed): "+pins.map(q=>fam.eq(q)).join(" · "):"";
   history.replaceState(null,"",`#${st.key}/${enc()}`);
   if($("#exTable").style.display!=="none") table();
@@ -150,43 +208,83 @@ function draw(){
 }
 function setTheta(fr){
   if(!document.getElementById("exG")){ if(st&&st.anim){ cancelAnimationFrame(st.anim); st.anim=null; } return; }
-  const {fam,p}=st, f=fam.f(p), [t0,t1]=fam.range(p); if(fr==null){ $("#exThv").textContent="—"; $("#exMove").textContent="Drag θ or press Trace to watch the curve being drawn."; return; }
-  const t=t0+(t1-t0)*fr, r=f(t), X=st.X, Y=st.Y; st.theta=fr; $("#exTh").value=Math.round(fr*1000);
-  $("#exTr").setAttribute("d",pathD(f,t0,t,X,Y,Math.max(60,Math.round(1200*fr*(t1-t0)/(2*PI)))));
-  if(isFinite(r)){ const x=X(r*Math.cos(t)),y=Y(r*Math.sin(t)); $("#exDot").setAttribute("cx",x); $("#exDot").setAttribute("cy",y); $("#exDot").setAttribute("r",6); $("#exRay").setAttribute("d",`M${X(0)} ${Y(0)}L${x} ${y}`); }
+  const {fam,p}=st, g=gOf(fam,p), [t0,t1]=fam.range(p);
+  if(fr==null){ $("#v_exTh").textContent="—"; $("#exMove").textContent="Drag θ (or press ▶ next to it, or Trace) to move the point along the curve."; return; }
+  const s=t0+(t1-t0)*fr, [r,t]=g(s), X=st.X, Y=st.Y; st.theta=fr; $("#exTh").value=Math.round(fr*1000);
+  $("#exTr").setAttribute("d",pathG(g,t0,s,X,Y,Math.max(60,Math.round(1200*fr*Math.abs(t1-t0)/(2*PI)))));
+  if(isFinite(r)&&Math.abs(r)<60){ const x=X(r*Math.cos(t)),y=Y(r*Math.sin(t)); $("#exDot").setAttribute("cx",x); $("#exDot").setAttribute("cy",y); $("#exDot").setAttribute("r",6); $("#exRay").setAttribute("d",`M${X(0)} ${Y(0)}L${x} ${y}`); }
   else { $("#exDot").setAttribute("r",0); $("#exRay").setAttribute("d",""); }
-  const dr=(f(t+1e-4)-f(t-1e-4))/2e-4;
-  const ar=angRaw(t); $("#exThv").textContent=`θ ${ar?"= "+ar+(ar==="0"?"":" ≈ "+t.toFixed(2).replace("-",M)):"≈ "+t.toFixed(2).replace("-",M)} · r ${isFinite(r)?"= "+fmt(+r.toFixed(3)):"undefined"}`;
-  $("#exMove").innerHTML=!isFinite(r)?"No point here: the right side is negative.":Math.abs(r)<1e-6?"<b>At the pole</b> (r = 0).":`r is ${r>0?"positive":"negative"} and ${Math.abs(dr)<1e-6?"at a turning point":dr>0?"increasing":"decreasing"}${Math.abs(dr)<1e-6?"":`, so the point is moving <b>${(dr>0)===(r>0)?"away from":"toward"}</b> the pole`}. dr/dθ ≈ ${fmt(+dr.toFixed(2))}.${r<0?" Negative r: the point is on the opposite ray.":""}`;
+  const ar=angRaw(t); $("#v_exTh").textContent=`θ ${ar?"= "+ar+(ar==="0"?"":" ≈ "+t.toFixed(2).replace("-",M)):"≈ "+t.toFixed(2).replace("-",M)} · r ${isFinite(r)?"= "+fmt(+r.toFixed(3)):"undefined"}`;
+  if(fam.pt&&p.mode==="θ = c"){ $("#exMove").innerHTML=`On the line θ = ${angRaw(t)}, r can be any number: here r = ${fmt(+r.toFixed(2))}.`; return; }
+  const [r1]=g(s+1e-4),[r0]=g(s-1e-4), dr=(r1-r0)/(2e-4)*(t1>t0?1:1);
+  $("#exMove").innerHTML=!isFinite(r)?"No point here: r is undefined (for r², the right side is negative).":Math.abs(r)<1e-6?"<b>At the pole</b> (r = 0).":`r is ${r>0?"positive":"negative"} and ${Math.abs(dr)<1e-6?"at a turning point":dr>0?"increasing":"decreasing"}${Math.abs(dr)<1e-6?"":`, so the point is moving <b>${(dr>0)===(r>0)?"away from":"toward"}</b> the pole`}. dr/dθ ≈ ${fmt(+dr.toFixed(2))}.${r<0?" Negative r: the point is on the opposite ray.":""}`;
 }
 function trace(){
   if(st.anim){ cancelAnimationFrame(st.anim); st.anim=null; $("#exTrace").textContent="▶ Trace"; return; }
-  const [t0,t1]=st.fam.range(st.p), dur=Math.min(14000,3500*(t1-t0)/(2*PI)); let start=null; $("#exTrace").textContent="■ Stop";
+  const [t0,t1]=st.fam.range(st.p), dur=Math.min(14000,Math.max(3000,3500*Math.abs(t1-t0)/(2*PI))); let start=null; $("#exTrace").textContent="■ Stop";
   const step=ts=>{ if(!document.getElementById("exG")){ st.anim=null; return; } if(start===null) start=ts; const fr=Math.min(1,(ts-start)/dur); setTheta(fr); if(fr<1) st.anim=requestAnimationFrame(step); else { st.anim=null; $("#exTrace").textContent="▶ Trace"; } };
   st.anim=requestAnimationFrame(step);
 }
-function rows(){ const {fam,p}=st, f=fam.f(p), [t0,t1]=fam.range(p), end=Math.min(t1,t0+2*PI), out=[];
-  for(let k=0;;k++){ const t=t0+k*PI/12; if(t>end+1e-9) break; const r=f(t); out.push([angRaw(t)||t.toFixed(2),isFinite(r)?(Math.abs(r)<1e-9?"0":Math.abs(r-Math.round(r))<1e-9?num(Math.round(r)):"≈ "+d2(r)):"none"]); } return out; }
-function table(){ const R=rows(), half=Math.ceil(R.length/2);
-  let h=`<table class="tv"><tr><th>θ</th><th>r</th><th>θ</th><th>r</th></tr>`; for(let i=0;i<half;i++){ const b=R[i+half]; h+=`<tr><td>${R[i][0]}</td><td>${R[i][1]}</td><td>${b?b[0]:""}</td><td>${b?b[1]:""}</td></tr>`; }
-  $("#exTable").innerHTML=`<div class="card"><h3>Table of values for ${st.fam.eq(st.p)} (steps of π/12)</h3>${h}</table></div>`; }
+function rows(){ const {fam,p}=st, g=gOf(fam,p), [t0,t1]=fam.range(p), out=[];
+  if(fam.pt&&p.mode==="θ = c") return out;
+  const a0=Math.ceil(t0/(PI/12)-1e-9), end=Math.min(t1,a0*PI/12+2*PI);
+  for(let k=a0;;k++){ const s=k*PI/12; if(s>end+1e-9) break; const [r,t]=g(s); out.push([angRaw(t)||t.toFixed(2),isFinite(r)&&Math.abs(r)<1e6?(Math.abs(r)<1e-9?"0":Math.abs(r-Math.round(r))<1e-9?num(Math.round(r)):"≈ "+d2(r)):"undefined"]); } return out; }
+function tbl(R,key){ const half=Math.ceil(R.length/2); let h=`<table class="tv"><tr><th>θ</th><th>r</th><th>θ</th><th>r</th></tr>`;
+  for(let i=0;i<half;i++){ const b=R[i+half]; h+=`<tr><td>${R[i][0]}</td><td class="r">${key?`<span class="a">${R[i][1]}</span>`:R[i][1]}</td><td>${b?b[0]:""}</td><td class="r">${b?(key?`<span class="a">${b[1]}</span>`:b[1]):""}</td></tr>`; } return h+"</table>"; }
+function table(){ const R=rows(); $("#exTable").innerHTML=`<div class="card"><h3>Table of values for ${st.fam.eq(st.p)} (steps of π/12)</h3>${R.length?tbl(R,false):"<p>A line θ = c has the same θ for every point, so a table in θ does not apply: r can be any number.</p>"}</div>`; }
 function printEx(key){
-  const {fam,p}=st, f=fam.f(p), [t0,t1]=fam.range(p), R=rows(), half=Math.ceil(R.length/2);
-  let tb=`<table class="tv"><tr><th>θ</th><th>r</th><th>θ</th><th>r</th></tr>`; for(let i=0;i<half;i++){ const b=R[i+half]; tb+=`<tr><td>${R[i][0]}</td><td class="r"><span class="a">${R[i][1]}</span></td><td>${b?b[0]:""}</td><td class="r">${b?`<span class="a">${b[1]}</span>`:""}</td></tr>`; }
-  const G=gridSVG(fam.R(p),380,(X,Y)=>`<g class="kshow"><path d="${pathD(f,t0,t1,X,Y)}" fill="none" stroke="#1f8a3a" stroke-width="3"/></g>`);
-  const info=fam.info(p).concat([["Symmetry",symmetry(f,t0,t1)]]);
-  $("#exSheet").innerHTML=`<div class="namerow">Name <span></span> Date <span class="s"></span> Period <span class="s"></span></div><h2>Graph ${fam.eq(p)}</h2><p class="sub" style="text-align:center">Fill in the table (steps of π/12), plot the points, connect them in order, then answer the questions.</p>
-   <div class="uc">${tb}</table><div>${G.svg}</div></div><div class="qs">${info.map(([a,b],i)=>`<div class="q"><b>${i+1}.</b> ${a}: <span class="bl" style="min-width:14em"><span class="a">${b}</span></span></div>`).join("")}</div>`;
+  const {fam,p}=st, g=gOf(fam,p), [t0,t1]=fam.range(p), R=rows();
+  const G=gridSVG(fam.R(p),380,(X,Y)=>`<g class="kshow"><path d="${pathG(g,t0,t1,X,Y)}" fill="none" stroke="#1f8a3a" stroke-width="3"/></g>`);
+  const info=fam.info(p).concat([["Symmetry",symmetry(g,t0,t1)]]);
+  $("#exSheet").innerHTML=`${NR}<h2>Graph ${fam.eq(p)}</h2><p class="sub" style="text-align:center">Fill in the table (steps of π/12), plot the points, connect them in order, then answer the questions.</p>
+   <div class="uc">${R.length?tbl(R,true):"<div></div>"}<div>${G.svg}</div></div><div class="qs">${info.map(([a,b],i)=>`<div class="q"><b>${i+1}.</b> ${a}: <span class="bl" style="min-width:14em"><span class="a">${b}</span></span></div>`).join("")}</div>`;
   const s=$("#exSheet"); s.classList.toggle("key",key); document.body.classList.add("pr-ex"); window.print(); document.body.classList.remove("pr-ex");
 }
 function qc(){ P.setSeed(Math.floor(Math.random()*1e6)+1); const k=st.fam.gen[Math.floor(Math.random()*st.fam.gen.length)], q=GEN[k].f();
   $("#qcQ").innerHTML=`<div class="gp${q.g?"":" nog"}"><div><div class="tag">${GEN[k].name}</div>${q.q}</div>${q.g?`<div>${q.g}</div>`:""}</div>`; $("#qcA").innerHTML=`<div class="ans" style="display:block"><b>Answer.</b> ${q.a}</div>`; $("#qcA").style.display="none"; }
 
-document.addEventListener("input",e=>{ if(!st||!document.getElementById("exG")) return; const k=e.target.dataset.par;
+/* ---------- Point (r, θ) tool ---------- */
+let pst=null;
+function renderPoint(main,sd){
+  pst={r:3,k:8}; if(sd) sd.split(",").forEach(kv=>{ const [k,v]=kv.split("="); if(k in pst) pst[k]=+v; });
+  main.innerHTML=`<div class="card fam"><h2>Point (r, θ) <span class="aka">Topic 3.12 · polar coordinates</span></h2><p class="forms">x = r cos θ, &nbsp; y = r sin θ, &nbsp; r² = x² + y²</p>
+   <p>Move r and θ and watch the point. Turn θ from the polar axis (counterclockwise if θ &gt; 0), then go a signed distance r. If r &lt; 0, the point is on the <b>opposite</b> ray.</p></div>
+   <div class="ex"><div id="ptG"></div><div><div class="eqbig" id="ptEq"></div>
+    ${sliderHTML("r","r · signed distance",-6,6,.25,pst.r,"ptR")}${sliderHTML("k","θ (steps of π/24)",-48,48,1,pst.k,"ptK")}
+    <p class="sub">▶ moves a slider by itself. θ runs from −2π to 2π.</p><table class="info" id="ptInfo"></table>
+    <div class="ctl"><span class="cl">Jump to</span>${[["(4, π/3)",4,8],["(−3, π/4)",-3,6],["(2, 7π/6)",2,28],["(5, −π/2)",5,-12],["(−2, −2π/3)",-2,-16]].map(([l,r,k])=>`<button class="pill sm" data-jr="${r}" data-jk="${k}">${l}</button>`).join("")}</div></div></div>`;
+  drawPoint();
+}
+function drawPoint(){
+  const {r,k}=pst, t=k*PI/24, x=r*Math.cos(t), y=r*Math.sin(t);
+  const G=gridSVG(6,460,(X,Y)=>{ const arcR=.9, n=Math.max(2,Math.round(Math.abs(t)*30)); let a=""; for(let i=0;i<=n;i++){ const u=t*i/n; a+=(i?"L":"M")+X(arcR*(1+u/(4*PI))*Math.cos(u)).toFixed(1)+" "+Y(arcR*(1+u/(4*PI))*Math.sin(u)).toFixed(1); }
+    return `<path d="M${X(0)} ${Y(0)}L${X(7*Math.cos(t))} ${Y(7*Math.sin(t))}" stroke="#1d4e89" stroke-width="1.3" stroke-dasharray="${r<0?"5 4":"0"}"/>`+(r<0?`<path d="M${X(0)} ${Y(0)}L${X(7*Math.cos(t+PI))} ${Y(7*Math.sin(t+PI))}" stroke="#c23a52" stroke-width="1.3"/>`:"")+
+      `<path d="${a}" fill="none" stroke="#b45309" stroke-width="2"/><path d="M${X(0)} ${Y(0)}L${X(x)} ${Y(y)}" stroke="#c23a52" stroke-width="3"/><path d="M${X(x)} ${Y(y)}L${X(x)} ${Y(0)}" stroke="#888" stroke-dasharray="3 3"/><circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="#c23a52"/>`; });
+  $("#ptG").innerHTML=G.svg;
+  const ang=angRaw(t)||t.toFixed(2), deg=Math.round(k*7.5*100)/100;
+  // exact x, y when r is a whole number and θ is on the unit circle table
+  let ex=null; const j=P.UCV.findIndex(v=>Math.abs(((t%(2*PI))+2*PI)%(2*PI)-v)<1e-9);
+  if(j>=0&&Math.abs(r-Math.round(r))<1e-9){ ex=[P.ex(0,Math.round(r),P.UC[j][1]),P.ex(0,Math.round(r),P.UC[j][2])]; }
+  const sx=v=>fmt(+v.toFixed(3));
+  const q=Math.abs(x)<1e-9||Math.abs(y)<1e-9?(Math.abs(r)<1e-9?"the pole":"on an axis"):"Quadrant "+(x>0?(y>0?"I":"IV"):(y>0?"II":"III"));
+  const nm=(rr,tt)=>`(${fmt(rr)}, ${angRaw(tt)||tt.toFixed(2)})`;
+  $("#ptEq").innerHTML=`(r, θ) = (${fmt(r)}, ${ang})`;
+  $("#ptInfo").innerHTML=[["θ in degrees",deg+"°"],["x = r cos θ",ex?`${ex[0]}${/√/.test(ex[0])?" ≈ "+sx(x):""}`:"≈ "+sx(x)],["y = r sin θ",ex?`${ex[1]}${/√/.test(ex[1])?" ≈ "+sx(y):""}`:"≈ "+sx(y)],["Distance from the pole","|r| = "+fmt(Math.abs(r))],["Location",q+(r<0?" (r < 0: opposite ray)":"")],["Other names for this point",[nm(r,t+2*PI),nm(r,t-2*PI),nm(-r,t+PI),nm(-r,t-PI)].join(", ")]].map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join("");
+  $("#v_ptR").textContent=fmt(r); $("#v_ptK").textContent=ang;
+  history.replaceState(null,"",`#pt/r=${r},k=${k}`);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("input",e=>{
+  if(e.target.id==="ptR"||e.target.id==="ptK"){ if(e.target.id==="ptR") pst.r=+e.target.value; else pst.k=+e.target.value; drawPoint(); return; }
+  if(!st||!document.getElementById("exG")) return; const k=e.target.dataset.par;
   if(k){ st.p[k]=+e.target.value; $("#v_"+k).textContent=fmt(st.p[k]); draw(); }
   if(e.target.id==="exTh"){ if(st.anim){ cancelAnimationFrame(st.anim); st.anim=null; $("#exTrace").textContent="▶ Trace"; } setTheta(+e.target.value/1000); } });
-document.addEventListener("click",e=>{ if(!st||!document.getElementById("exG")) return; const t=e.target;
-  if(t.dataset.opt){ st.p[t.dataset.opt]=t.dataset.v; document.querySelectorAll(`[data-opt="${t.dataset.opt}"]`).forEach(b=>b.classList.toggle("dark",b===t)); draw(); }
+document.addEventListener("click",e=>{ const t=e.target;
+  if(t.dataset&&t.dataset.play){ togglePlay(t); return; }
+  if(t.dataset&&t.dataset.jr!==undefined){ pst.r=+t.dataset.jr; pst.k=+t.dataset.jk; $("#ptR").value=pst.r; $("#ptK").value=pst.k; drawPoint(); return; }
+  if(!st||!document.getElementById("exG")) return;
+  if(t.dataset.opt){ st.p[t.dataset.opt]=t.dataset.v; document.querySelectorAll(`[data-opt="${t.dataset.opt}"]`).forEach(b=>b.classList.toggle("dark",b===t)); vis(); draw(); }
   if(t.id==="exTrace") trace();
   if(t.id==="exPin"){ st.pins.push(Object.assign({},st.p)); draw(); }
   if(t.id==="exClear"){ st.pins=[]; draw(); }
@@ -194,5 +292,5 @@ document.addEventListener("click",e=>{ if(!st||!document.getElementById("exG")) 
   if(t.id==="exPrS") printEx(false); if(t.id==="exPrK") printEx(true);
   if(t.id==="qcR") $("#qcA").style.display=""; if(t.id==="qcN") qc();
   const g=t.closest(".gc"); if(g){ const q=st.fam.gallery[+g.dataset.g][1]; render($("#main"),st.key,Object.entries(q).map(([k,v])=>k+"="+encodeURIComponent(v)).join(",")); scrollTo({top:$(".ex").getBoundingClientRect().top+scrollY-90,behavior:"smooth"}); } });
-window.PFAM={FAM,render,keys:["rose","lim","circ","lem","sp"]};
+window.PFAM={FAM,render,keys:["rose","lim","circ","lem","sp","more","pt"]};
 })();

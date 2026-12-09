@@ -144,7 +144,7 @@ const DECK=[
 function deckGraphs(){ const out=[]; for(let i=0;i<10;i++){ const k=pick(["roseId","limId","roseId","limId"]); const p=GEN[k].f(); out.push([p.g,p.a.match(/<b>(.*?)<\/b>/)[1]]); } return out; }
 
 /* ================= page ================= */
-const FAMT=[["rose","Rose Curves"],["lim","Limaçons"],["circ","Circles"],["lem","Lemniscates"],["sp","Spirals"]];
+const FAMT=[["rose","Rose Curves"],["lim","Limaçons"],["circ","Circles"],["lem","Lemniscates"],["sp","Spirals"],["more","More Curves"],["pt","Point (r, θ)"]];
 const TABS=[["graphs","1 · Graphs of Polar Equations",W1],["name","2 · Name That Curve",W2],["plot","3 · Plotting & Rates",W3],["quiz","4 · Quiz",W4],["deck","Study Deck",null],["guide","Study Guide",null]];
 function render(){
   const [t,sd]=(location.hash.slice(1)||"graphs").split("/");
