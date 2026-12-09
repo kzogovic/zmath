@@ -130,6 +130,16 @@ table.info{border-collapse:collapse;font-size:15.5px;width:100%;margin-top:8px}t
 .rules2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rules2 h4{margin:4px 0}.rules2 ul{margin:0;padding-left:20px;font-size:16.5px}
 .clickgrid{cursor:crosshair}.pgt{max-height:420px;display:block;overflow:auto}.pgt tr.cur td{background:#fff3d6;font-weight:700}
 @media (max-width:820px){.ex2,.rules2{grid-template-columns:1fr}}
+.ucwrap{display:grid;grid-template-columns:minmax(300px,540px) 1fr;gap:20px;align-items:start;margin:10px 0}
+.ucleft svg{border:1.5px solid #ddd;border-radius:18px;background:#fff;user-select:none;-webkit-user-select:none}
+.ucbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.ucbtns .cl{font-size:15px;color:#444}
+.cards4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vc{border:1.5px solid #ddd;border-top:6px solid #999;border-radius:12px;padding:10px 14px;background:#fff;min-height:104px}
+.vc span{display:block;font-size:14px;color:#555;letter-spacing:.05em}.vc b{display:block;font-size:30px;line-height:1.2}.vc i{font-size:14px;color:#666}
+.vc.th{border-top-color:#d97706}.vc.th b{color:#b45309}.vc.co{border-top-color:#1f4fd1}.vc.co b{color:#1f4fd1}.vc.si{border-top-color:#c23a52}.vc.si b{color:#c23a52}.vc.ta{border-top-color:#1f8a3a}.vc.ta b{color:#1f8a3a}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chip{background:#f1f5f4;border:1px solid #cfe3df;border-radius:999px;padding:2px 11px;font-size:15px}
+.chal{border:2px dashed #0f7a6c;border-radius:12px;padding:10px 14px;background:#f6fbfa}.chal h4{margin:0 0 4px}
+@media (max-width:860px){.ucwrap{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -140,7 +150,7 @@ table.info{border-collapse:collapse;font-size:15.5px;width:100%;margin-top:8px}t
 <footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Practice the way you will be tested, and the test becomes one more practice.</footer>
 <script src="core.js?v=2"></script>
 <script src="families.js?v=4"></script>
-<script src="tools.js?v=1"></script>
+<script src="tools.js?v=2"></script>
 <script src="app.js?v=4"></script>
 <script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="doral-precalc";
  function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }

@@ -141,7 +141,6 @@ function drawRate(){
 
 /* ============ 3. Unit circle ============ */
 const TAN=["0","√3/3","1","√3","undefined","−√3","−1","−√3/3","0","√3/3","1","√3","undefined","−√3","−1","−√3/3"];
-let uc=null;
 function ucSVG(t,S,opts){
   const c=S/2, R=S*.36, X=x=>c+x*R, Y=y=>c-y*R; let g=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#111" stroke-width="2"/><path d="M${X(-1.3)} ${c}H${X(1.3)}M${c} ${Y(-1.3)}V${Y(1.3)}" stroke="#111"/>`;
   if(opts.astc) [["S",-1,1],["A",1,1],["T",-1,-1],["C",1,-1]].forEach(([l,x,y])=>g+=`<text x="${X(.55*x)}" y="${Y(.55*y)+8}" font-size="26" font-weight="800" fill="#ddd" text-anchor="middle">${l}</text>`);
@@ -156,51 +155,112 @@ function ucSVG(t,S,opts){
     if(ref>1e-6&&ref<PI/2-1e-6){ const sx=Math.sign(x)||1,sy=Math.sign(y)||1; let b=""; for(let i=0;i<=20;i++){ const u=ref*i/20; b+=(i?"L":"M")+X(sx*.32*Math.cos(u)).toFixed(1)+" "+Y(sy*.32*Math.sin(u)).toFixed(1); } g+=`<path d="${b}" fill="none" stroke="#6a3d9a" stroke-width="2" stroke-dasharray="3 2"/>`; } }
   return `<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
 }
+/* exact values for every multiple of π/12 */
+const C6=["1","(√6 + √2)/4","√3/2","√2/2","1/2","(√6 − √2)/4","0"], T6=["0","2 − √3","√3/3","1","√3","2 + √3","undefined"];
+const neg=s=>s==="0"?"0":s==="undefined"?s:(s[0]===M?s.slice(1):M+s);
+function exact12(k){ k=((k%24)+24)%24; const q=Math.floor(k/6), m=k%6;
+  const c=[C6[m],neg(C6[6-m]),neg(C6[m]),C6[6-m]][q], s=[C6[6-m],C6[m],neg(C6[6-m]),neg(C6[m])][q];
+  const k12=k%12, tn=k12<=6?T6[k12]:neg(T6[12-k12]); return {c:q===0||m?c:c,s,t:tn}; }
+let uc=null;
+const UCS=540, UCR=200, UCc=UCS/2, UX=x=>UCc+x*UCR, UY=y=>UCc-y*UCR;
 function renderUC(main){
-  uc=uc||{k:8,deg:true,coords:true,quiz:null,score:[0,0]};
-  main.innerHTML=`<div class="card fam"><h2>Unit Circle <span class="aka">the tool behind every polar table</span></h2>
-   <p class="forms">(cos θ, sin θ) is the point at angle θ on the circle of radius 1</p>
-   <div class="rules2"><div><h4>Rules</h4><ul>
-    <li><b>Radians ↔ degrees:</b> π = 180°; multiply by 180/π or π/180.</li>
-    <li><b>Special triangles:</b> π/6 → (√3/2, 1/2); π/4 → (√2/2, √2/2); π/3 → (1/2, √3/2).</li>
-    <li><b>Reference angle</b> θ′: QI θ; QII π − θ; QIII θ − π; QIV 2π − θ. Use θ′’s values, then fix the signs.</li>
-    <li><b>Signs (“All Students Take Calculus”):</b> QI all +; QII sin +; QIII tan +; QIV cos +.</li>
-    <li><b>tan θ = sin θ / cos θ</b>; undefined where cos θ = 0 (π/2, 3π/2).</li>
-    <li><b>Coterminal:</b> θ ± 2π lands on the same point.</li></ul></div>
-    <div><h4>Symmetry shortcuts (fill polar tables fast)</h4><ul>
-    <li>cos(−θ) = cos θ, sin(−θ) = −sin θ</li><li>cos(π − θ) = −cos θ, sin(π − θ) = sin θ</li><li>cos(π + θ) = −cos θ, sin(π + θ) = −sin θ</li><li>cos(2π − θ) = cos θ, sin(2π − θ) = −sin θ</li>
-    <li>So r = a + b cos θ has r(2π − θ) = r(θ): fill half the table, mirror the rest (x-axis symmetry).</li></ul></div></div></div>
-  <div class="ex"><div id="ucG"></div><div>
-   ${sliderHTML("uk","θ (steps of π/24)",0,48,1,uc.k,"ucK")}
-   <div class="ctl"><span class="cl">Show</span><label><input type="checkbox" id="ucDeg" ${uc.deg?"checked":""}> degrees</label><label><input type="checkbox" id="ucCo" ${uc.coords?"checked":""}> coordinates</label></div>
-   <table class="info" id="ucInfo"></table>
-   <div class="ctl" style="margin-top:10px"><button class="pill teal" id="ucQuiz">Quiz me</button><button class="pill dark" id="ucPrS">Print blank unit circle</button><button class="pill teal" id="ucPrK">Print its key</button></div><div id="ucQ"></div></div></div>
+  uc=uc||{t:PI/3,snap:"special",tan:false,spin:null,ch:null,score:[0,0]};
+  let st=`<defs><filter id="ucsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity=".35"/></filter>
+   <radialGradient id="ucbg"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f7f6"/></radialGradient></defs>
+   <rect width="${UCS}" height="${UCS}" fill="#fff"/><g id="ucQuad"></g><circle cx="${UCc}" cy="${UCc}" r="${UCR}" fill="url(#ucbg)" stroke="#0f7a6c" stroke-width="3"/>`;
+  [.5,-.5].forEach(v=>{ st+=`<path d="M${UX(v)} ${UY(-1.15)}V${UY(1.15)}M${UX(-1.15)} ${UY(v)}H${UX(1.15)}" stroke="#e6e6e6"/>`; });
+  st+=`<path d="M${UX(-1.25)} ${UCc}H${UX(1.25)}M${UCc} ${UY(-1.25)}V${UY(1.25)}" stroke="#555" stroke-width="1.4"/>`;
+  [[1,0,"1",10,16],[-1,0,"−1",-14,16],[0,1,"1",10,-6],[0,-1,"−1",10,16]].forEach(([x,y,l,dx,dy])=>st+=`<text x="${UX(x)+dx}" y="${UY(y)+dy}" font-size="14" fill="#555">${l}</text>`);
+  for(let k=0;k<24;k++){ const v=k*PI/12, sp=P.UCV.some(u=>Math.abs(u-v)<1e-9); st+=`<circle cx="${UX(Math.cos(v))}" cy="${UY(Math.sin(v))}" r="${sp?4.5:2.5}" fill="${sp?"#0f7a6c":"#9cc9c2"}"/>`;
+    if(sp){ st+=`<text x="${UX(1.13*Math.cos(v))}" y="${UY(1.13*Math.sin(v))+5}" font-size="14" text-anchor="middle" fill="#0f7a6c" class="uclab">${angRaw(v)}</text>`; } }
+  main.innerHTML=`<div class="card fam ucard"><h2>Unit Circle <span class="aka">drag the red point around the circle</span></h2>
+   <p class="forms">the point at angle θ is (cos θ, sin θ) · tan θ = sin θ / cos θ</p></div>
+  <div class="ucwrap"><div class="ucleft"><svg id="ucSvg" viewBox="0 0 ${UCS} ${UCS}" xmlns="http://www.w3.org/2000/svg" style="touch-action:none;cursor:grab">${st}<g id="ucDyn"></g></svg>
+    <div class="ucbtns"><span class="cl">Snap to</span><button class="pill sm" data-ucs="special">special angles</button><button class="pill sm" data-ucs="12">every π/12</button><button class="pill sm" data-ucs="free">any angle</button>
+     <label class="sub"><input type="checkbox" id="ucTan" ${uc.tan?"checked":""}> show tan line</label><button class="pill sm teal" id="ucSpin">▶ Spin</button></div></div>
+   <div class="ucright"><div class="cards4"><div class="vc th"><span>θ</span><b id="ucTh"></b><i id="ucDg"></i></div><div class="vc co"><span>cos θ = x</span><b id="ucC"></b><i id="ucCd"></i></div><div class="vc si"><span>sin θ = y</span><b id="ucS"></b><i id="ucSd"></i></div><div class="vc ta"><span>tan θ = y/x</span><b id="ucT"></b><i id="ucTd"></i></div></div>
+    <div class="chips" id="ucChips"></div>
+    <div class="chal"><h4>Challenge: drag the point</h4><p id="ucChQ">Press <b>New challenge</b>, drag the point to the right spot, then press <b>Check</b>.</p><button class="pill teal" id="ucNew">New challenge</button><button class="pill dark" id="ucChk">Check</button><span class="sub" id="ucScore"></span><p id="ucFb"></p></div></div></div>
+  <div class="card"><h4 style="margin:0 0 4px">Watch the values become waves</h4><p class="sub" style="margin:0">As θ goes from 0 to 2π, the height of the point traces <b style="color:#c23a52">sin θ</b> and its left-right position traces <b style="color:#1f4fd1">cos θ</b>.</p><div id="ucWave"></div></div>
+  <details class="card"><summary>Unit circle rules and symmetry shortcuts</summary><div class="rules2"><div><ul>
+    <li><b>Radians ↔ degrees:</b> π = 180°.</li><li><b>Special triangles:</b> π/6 → (√3/2, 1/2); π/4 → (√2/2, √2/2); π/3 → (1/2, √3/2).</li>
+    <li><b>Reference angle:</b> QI θ; QII π − θ; QIII θ − π; QIV 2π − θ.</li><li><b>Signs (All Students Take Calculus):</b> QI all +; QII sin +; QIII tan +; QIV cos +.</li><li><b>Coterminal:</b> θ ± 2π is the same point.</li></ul></div><div><ul>
+    <li>cos(−θ) = cos θ, sin(−θ) = −sin θ</li><li>cos(π − θ) = −cos θ, sin(π − θ) = sin θ</li><li>cos(π + θ) = −cos θ, sin(π + θ) = −sin θ</li><li>For polar tables: r = a + b cos θ has r(2π − θ) = r(θ); fill half and mirror.</li></ul></div></div>
+    <button class="pill dark" id="ucPrS">Print blank unit circle</button><button class="pill teal" id="ucPrK">Print its key</button></details>
   <div class="sheet exsheet" id="ucSheet">${NR}<h2>The Unit Circle</h2><p class="sub" style="text-align:center">Label each point with its angle (radians and degrees) and its coordinates (cos θ, sin θ).</p>${ucSVG(null,640,{deg:true,coords:true,blank:true})}</div>`;
+  const svg=$("#ucSvg"); let drag=false;
+  const at=e=>{ const p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; const q=p.matrixTransform(svg.getScreenCTM().inverse()); let t=Math.atan2(UCc-q.y,q.x-UCc); if(t<0) t+=2*PI; return t; };
+  svg.addEventListener("pointerdown",e=>{ drag=true; svg.setPointerCapture(e.pointerId); svg.style.cursor="grabbing"; stopSpin(); setUC(at(e)); });
+  svg.addEventListener("pointermove",e=>{ if(drag) setUC(at(e)); });
+  const up=()=>{ drag=false; svg.style.cursor="grab"; }; svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up);
   drawUC();
 }
+function snapUC(t){ if(uc.snap==="free") return t; if(uc.snap==="12") return (Math.round(t/(PI/12))%24)*PI/12;
+  let b=0,bd=9; P.UCV.forEach(v=>{ const d=Math.min(Math.abs(v-t),2*PI-Math.abs(v-t)); if(d<bd){ bd=d; b=v; } }); return b; }
+function setUC(t){ uc.t=snapUC(t); drawUC(); }
+function stopSpin(){ if(uc&&uc.spin){ cancelAnimationFrame(uc.spin); uc.spin=null; const b=$("#ucSpin"); if(b) b.textContent="▶ Spin"; } }
 function drawUC(){
-  const t=uc.k*PI/24, j=P.UCV.findIndex(v=>Math.abs(v-((t%(2*PI))+2*PI)%(2*PI))<1e-9), x=Math.cos(t), y=Math.sin(t);
-  $("#ucG").innerHTML=ucSVG(t,480,{deg:uc.deg,coords:uc.coords,astc:true});
-  const q=Math.abs(x)<1e-9||Math.abs(y)<1e-9?"on an axis":"Quadrant "+(x>0?(y>0?"I":"IV"):(y>0?"II":"III"));
-  const rf_=Math.abs(Math.atan2(Math.abs(y),Math.abs(x))), refS=angRaw(rf_)||rf_.toFixed(3);
-  const cs=j>=0?P.ex(0,1,P.UC[j][1]):"≈ "+x.toFixed(3).replace("-",M), sn=j>=0?P.ex(0,1,P.UC[j][2]):"≈ "+y.toFixed(3).replace("-",M), tn=j>=0?TAN[j]:Math.abs(x)<1e-9?"undefined":"≈ "+(y/x).toFixed(3).replace("-",M);
-  const r22=j>=0?P.ex(2,2,P.UC[j][1]):"≈ "+d2(2+2*x);
-  $("#v_ucK").textContent=`${ang(t)} = ${+(uc.k*7.5).toFixed(1)}°`;
-  $("#ucInfo").innerHTML=[["θ",`${ang(t)} = ${+(uc.k*7.5).toFixed(1)}°`],["Location",q],["Reference angle",q==="on an axis"?"—":refS],["cos θ (blue)",cs],["sin θ (green)",sn],["tan θ",tn],["Coterminal",`${ang(t+2*PI)}, ${t===0?M+"2π":ang(t-2*PI)}`],["Polar use",`r = 2 + 2 cos θ gives r = ${r22}; the point (3, θ) is (${j>=0?P.ex(0,3,P.UC[j][1]):d2(3*x)}, ${j>=0?P.ex(0,3,P.UC[j][2]):d2(3*y)})`]].map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join("");
+  if(!$("#ucDyn")){ stopSpin(); return; }
+  const t=uc.t, x=Math.cos(t), y=Math.sin(t), k=t/(PI/12), isK=Math.abs(k-Math.round(k))<1e-6, E=isK?exact12(Math.round(k)):null;
+  const q=Math.abs(x)<1e-9||Math.abs(y)<1e-9?0:x>0?(y>0?1:4):(y>0?2:3);
+  document.querySelectorAll("[data-ucs]").forEach(b=>b.classList.toggle("dark",b.dataset.ucs===uc.snap));
+  $("#ucQuad").innerHTML=q?`<path d="M${UCc} ${UCc}L${UX(q===1||q===4?1.25:-1.25)} ${UCc}L${UX(q===1||q===4?1.25:-1.25)} ${UY(q<=2?1.25:-1.25)}L${UCc} ${UY(q<=2?1.25:-1.25)}Z" fill="#fff6e0"/>`:"";
+  let g=""; const arcR=.22; let a=`M${UX(arcR)} ${UCc}`; for(let i=1;i<=40;i++){ const u=t*i/40; a+=`L${UX(arcR*Math.cos(u)).toFixed(1)} ${UY(arcR*Math.sin(u)).toFixed(1)}`; }
+  g+=`<path d="M${UCc} ${UCc}${a.slice(1).replace(/^/,"L")}Z" fill="#f5b342" opacity=".28"/><path d="${a}" fill="none" stroke="#d97706" stroke-width="2.5"/>`;
+  const mt=t/2; g+=`<text x="${UX(.32*Math.cos(mt))}" y="${UY(.32*Math.sin(mt))+5}" font-size="17" font-weight="700" fill="#b45309" text-anchor="middle">θ</text>`;
+  g+=`<path d="M${UCc} ${UCc}L${UX(x)} ${UCc}L${UX(x)} ${UY(y)}Z" fill="#6a3d9a" opacity=".07"/>`;
+  if(uc.tan&&Math.abs(x)>1e-6){ const tn=y/x, ty=Math.max(-2.6,Math.min(2.6,tn)), sx=x>0?1:-1;
+    g+=`<path d="M${UX(1)} ${UY(-1.3)}V${UY(1.3)}" stroke="#1f8a3a" stroke-dasharray="4 4" stroke-width="1.2"/><path d="M${UCc} ${UCc}L${UX(sx>0?1:1)} ${UY(ty*(sx>0?1:1))}" stroke="#1f8a3a" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M${UX(1)} ${UCc}V${UY(ty)}" stroke="#1f8a3a" stroke-width="5" stroke-linecap="round"/><text x="${UX(1)+8}" y="${UY(ty/2)+5}" font-size="15" font-weight="700" fill="#1f8a3a">tan</text>`; }
+  g+=`<path d="M${UCc} ${UCc}L${UX(x)} ${UY(y)}" stroke="#222" stroke-width="3"/>`;
+  g+=`<path d="M${UCc} ${UCc}H${UX(x)}" stroke="#1f4fd1" stroke-width="7" stroke-linecap="round"/><path d="M${UX(x)} ${UCc}V${UY(y)}" stroke="#c23a52" stroke-width="7" stroke-linecap="round"/>`;
+  const cS=E?E.c:x.toFixed(3).replace("-",M), sS=E?E.s:y.toFixed(3).replace("-",M);
+  g+=`<text x="${UX(x/2)}" y="${UCc+(y>=0?24:-12)}" font-size="16" font-weight="700" fill="#1f4fd1" text-anchor="middle">cos</text><text x="${UX(x)+(x>=0?10:-10)}" y="${UY(y/2)+5}" font-size="16" font-weight="700" fill="#c23a52" text-anchor="${x>=0?"start":"end"}">sin</text>`;
+  const lx=UX(x*1.0)+(x>=0?16:-16), ly=UY(y)+(y>=0?-18:30), lab=`(${cS}, ${sS})`, w=lab.length*7.6+16;
+  const rx0=Math.max(4,Math.min(UCS-w-4,x>=0?lx:lx-w)); g+=`<rect x="${rx0}" y="${ly-18}" width="${w}" height="26" rx="13" fill="#fff" stroke="#111" stroke-width="1.2" filter="url(#ucsh)"/><text x="${rx0+w/2}" y="${ly}" font-size="15" font-weight="700" text-anchor="middle">${lab}</text>`;
+  g+=`<circle cx="${UX(x)}" cy="${UY(y)}" r="22" fill="#c23a52" opacity=".15"/><circle cx="${UX(x)}" cy="${UY(y)}" r="12" fill="#c23a52" stroke="#fff" stroke-width="3" filter="url(#ucsh)"/>`;
+  $("#ucDyn").innerHTML=g;
+  const deg=+(t*180/PI).toFixed(1), thS=isK?angRaw(Math.round(k)*PI/12):t.toFixed(3);
+  $("#ucTh").textContent=thS; $("#ucDg").textContent=`${deg}°`+(isK?"":" (radians)");
+  $("#ucC").textContent=cS; $("#ucCd").textContent=E&&/√/.test(E.c)?"≈ "+x.toFixed(3).replace("-",M):"";
+  $("#ucS").textContent=sS; $("#ucSd").textContent=E&&/√/.test(E.s)?"≈ "+y.toFixed(3).replace("-",M):"";
+  const tS=E?E.t:Math.abs(x)<1e-9?"undefined":(y/x).toFixed(3).replace("-",M); $("#ucT").textContent=tS; $("#ucTd").textContent=E&&/√/.test(E.t)?"≈ "+(y/x).toFixed(3).replace("-",M):tS==="undefined"?"cos θ = 0":"";
+  const ref=Math.atan2(Math.abs(y),Math.abs(x)), refS=angRaw(ref)||ref.toFixed(3);
+  const sg=v=>Math.abs(v)<1e-9?"0":v>0?"+":M;
+  $("#ucChips").innerHTML=[q?`Quadrant ${["","I","II","III","IV"][q]}`:"On an axis",q?`reference angle ${refS}`:"",`signs: cos ${sg(x)}, sin ${sg(y)}, tan ${Math.abs(x)<1e-9?"undef.":sg(y/x)}`,`coterminal: ${isK?angRaw(Math.round(k)*PI/12+2*PI):(t+2*PI).toFixed(2)}`,`x² + y² = 1`].filter(Boolean).map(s=>`<span class="chip">${s}</span>`).join("");
+  drawWave();
 }
-function ucQuiz(){
-  const j=Math.floor(Math.random()*16), fn=["cos","sin","tan"][Math.floor(Math.random()*3)], ans=fn==="cos"?P.ex(0,1,P.UC[j][1]):fn==="sin"?P.ex(0,1,P.UC[j][2]):TAN[j];
-  const pool=["0","1","−1","1/2","−1/2","√2/2","−√2/2","√3/2","−√3/2","√3","−√3","√3/3","−√3/3","undefined"].filter(v=>v!==ans).sort(()=>Math.random()-.5).slice(0,3);
-  uc.quiz={j,fn,ans,opts:[ans,...pool].sort(()=>Math.random()-.5),pick:null}; showQuiz(); }
-function showQuiz(){ const z=uc.quiz; if(!z) return;
-  $("#ucQ").innerHTML=`<p style="margin:10px 0 4px"><b>${z.fn}(${P.UC[z.j][0]}) = ?</b> <span class="sub">score ${uc.score[0]}/${uc.score[1]}</span></p>${z.opts.map(o=>`<button class="pill${z.pick===o?(o===z.ans?" teal":" dark"):z.pick&&o===z.ans?" teal":""}" data-ucq="${o}">${o}</button>`).join(" ")}${z.pick?`<p>${z.pick===z.ans?"✓ Correct!":"✗ It is "+z.ans+"."} <button class="pill" id="ucQuiz">Next</button></p>`:""}`; }
+function drawWave(){
+  const W=980,H=230,pl=40,pr=14,pt=14,pb=30, X=v=>pl+(W-pl-pr)*v/(2*PI), Y=v=>pt+(H-pt-pb)*(1.15-v)/2.3; let s="";
+  for(let i=0;i<=8;i++){ const x=X(i*PI/4); s+=`<path d="M${x} ${pt}V${H-pb}" stroke="#eee"/><text x="${x}" y="${H-8}" font-size="13" text-anchor="middle" fill="#555">${i?angRaw(i*PI/4):"0"}</text>`; }
+  [1,.5,0,-.5,-1].forEach(v=>s+=`<path d="M${pl} ${Y(v)}H${W-pr}" stroke="${v===0?"#555":"#eee"}"/><text x="${pl-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="#555">${v===0?"0":num(v)}</text>`);
+  let ds="",dc=""; for(let i=0;i<=400;i++){ const v=2*PI*i/400; ds+=(i?"L":"M")+X(v).toFixed(1)+" "+Y(Math.sin(v)).toFixed(1); dc+=(i?"L":"M")+X(v).toFixed(1)+" "+Y(Math.cos(v)).toFixed(1); }
+  const t=uc.t; let dsp="",dcp=""; for(let i=0;i<=200;i++){ const v=t*i/200; dsp+=(i?"L":"M")+X(v).toFixed(1)+" "+Y(Math.sin(v)).toFixed(1); dcp+=(i?"L":"M")+X(v).toFixed(1)+" "+Y(Math.cos(v)).toFixed(1); }
+  s+=`<path d="${dc}" fill="none" stroke="#1f4fd1" stroke-width="1.5" opacity=".3"/><path d="${ds}" fill="none" stroke="#c23a52" stroke-width="1.5" opacity=".3"/><path d="${dcp}" fill="none" stroke="#1f4fd1" stroke-width="3.5"/><path d="${dsp}" fill="none" stroke="#c23a52" stroke-width="3.5"/>`;
+  s+=`<path d="M${X(t)} ${pt}V${H-pb}" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${X(t)}" cy="${Y(Math.cos(t))}" r="7" fill="#1f4fd1" stroke="#fff" stroke-width="2"/><circle cx="${X(t)}" cy="${Y(Math.sin(t))}" r="7" fill="#c23a52" stroke="#fff" stroke-width="2"/>`;
+  s+=`<text x="${W-pr-4}" y="${pt+14}" font-size="14" text-anchor="end"><tspan fill="#c23a52" font-weight="700">— sin θ</tspan>  <tspan fill="#1f4fd1" font-weight="700">— cos θ</tspan></text>`;
+  $("#ucWave").innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+function spinUC(){ if(uc.spin){ stopSpin(); return; } $("#ucSpin").textContent="■ Stop"; const sn=uc.snap; uc.snap="free"; let last=null;
+  const step=ts=>{ if(!$("#ucDyn")){ uc.spin=null; uc.snap=sn; return; } if(last===null) last=ts; uc.t=(uc.t+(ts-last)/1000*PI/4)%(2*PI); last=ts; drawUC(); if(uc.spin!==null) uc.spin=requestAnimationFrame(step); else uc.snap=sn; };
+  uc.spin=requestAnimationFrame(step); uc._sn=sn; }
+function newChallenge(){ const j=Math.floor(Math.random()*16), v=P.UCV[j], ty=Math.floor(Math.random()*3), c=P.ex(0,1,P.UC[j][1]), s=P.ex(0,1,P.UC[j][2]);
+  let txt; if(ty===0) txt=`Drag the point to <b>θ = ${P.UC[j][0]}</b>.`; else if(ty===1) txt=`Drag the point to <b>${Math.round(v*180/PI)}°</b>.`;
+  else txt=`Drag the point to where <b>cos θ = ${c}</b> and <b>sin θ = ${s}</b>.`;
+  uc.ch={v,txt,j}; $("#ucChQ").innerHTML=txt; $("#ucFb").textContent=""; if(uc.snap==="free") { uc.snap="special"; drawUC(); } }
+function checkChallenge(){ const z=uc.ch; if(!z){ newChallenge(); return; } const d=Math.min(Math.abs(uc.t-z.v),2*PI-Math.abs(uc.t-z.v)), ok=d<.02;
+  uc.score[1]++; if(ok) uc.score[0]++; $("#ucScore").textContent=` score ${uc.score[0]}/${uc.score[1]}`;
+  $("#ucFb").innerHTML=ok?`✓ Yes! θ = ${P.UC[z.j][0]} = ${Math.round(z.v*180/PI)}°, point (${P.ex(0,1,P.UC[z.j][1])}, ${P.ex(0,1,P.UC[z.j][2])}).`:`✗ Not yet: you are at ${angRaw(uc.t)||uc.t.toFixed(2)}. ${z.v>uc.t?"Go further counterclockwise.":"Go back (clockwise)."}`;
+  if(ok) uc.ch=null; }
+document.addEventListener("click",e=>{ const t=e.target; if(!$("#ucSvg")) return;
+  if(t.dataset&&t.dataset.ucs){ uc.snap=t.dataset.ucs; uc.t=snapUC(uc.t); drawUC(); }
+  if(t.id==="ucSpin") spinUC(); if(t.id==="ucNew") newChallenge(); if(t.id==="ucChk") checkChallenge(); });
+document.addEventListener("change",e=>{ if(e.target.id==="ucTan"){ uc.tan=e.target.checked; drawUC(); } });
 
 /* ============ wiring ============ */
 function render(main,key){ stopPlays(); if(key==="pg") renderPG(main); else if(key==="rate") renderRate(main); else renderUC(main); }
 document.addEventListener("input",e=>{ const id=e.target.id;
-  if(rs&&["rA","rB","rK","rT1","rT2"].includes(id)&&$("#rP")){ const v=+e.target.value; if(id==="rA") rs.q.a=v; if(id==="rB") rs.q.b=v; if(id==="rK") rs.q.k=v; if(id==="rT1") rs.i1=v; if(id==="rT2") rs.i2=v; drawRate(); }
-  if(id==="ucK"&&uc){ uc.k=+e.target.value; drawUC(); } });
-document.addEventListener("change",e=>{ const id=e.target.id; if(id==="rTan"){ rs.tan=e.target.checked; drawRate(); } if(id==="ucDeg"){ uc.deg=e.target.checked; drawUC(); } if(id==="ucCo"){ uc.coords=e.target.checked; drawUC(); } });
+  if(rs&&["rA","rB","rK","rT1","rT2"].includes(id)&&$("#rP")){ const v=+e.target.value; if(id==="rA") rs.q.a=v; if(id==="rB") rs.q.b=v; if(id==="rK") rs.q.k=v; if(id==="rT1") rs.i1=v; if(id==="rT2") rs.i2=v; drawRate(); } });
+document.addEventListener("change",e=>{ const id=e.target.id; if(id==="rTan"){ rs.tan=e.target.checked; drawRate(); } });
 document.addEventListener("click",e=>{ const t=e.target, d=t.dataset||{};
   if(t.closest&&t.closest("#pgG")){ pgClick(e); return; }
   if(d.pgm){ pg.mode=d.pgm; newPG(); drawPG(); }
@@ -215,8 +275,6 @@ document.addEventListener("click",e=>{ const t=e.target, d=t.dataset||{};
   if(d.pgc!==undefined){ pg.g2.choice=EQS[+d.pgc]; drawPG(); }
   if(d.rfn){ rs.q.fn=d.rfn; drawRate(); }
   if(d.rq!==undefined){ rs.q=Object.assign({},EQS[+d.rq]); $("#rA").value=rs.q.a; $("#rB").value=rs.q.b; $("#rK").value=rs.q.k; drawRate(); }
-  if(t.id==="ucQuiz") ucQuiz();
-  if(d.ucq&&uc.quiz&&!uc.quiz.pick){ uc.quiz.pick=d.ucq; uc.score[1]++; if(d.ucq===uc.quiz.ans) uc.score[0]++; showQuiz(); }
   if(t.id==="ucPrS"||t.id==="ucPrK"){ $("#ucSheet").classList.toggle("key",t.id==="ucPrK"); document.body.classList.add("pr-ex"); window.print(); document.body.classList.remove("pr-ex"); }
 });
 document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.id==="pgIn") $("#pgChk").click(); });
