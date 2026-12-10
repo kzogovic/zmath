@@ -24,54 +24,9 @@ nav.tabs{max-width:1180px;margin:14px auto 0;padding:0 14px;display:flex;gap:7px
 nav.tabs a{font-weight:600;text-decoration:none;color:#111;border:1.5px solid #111;border-radius:999px;padding:5px 14px;font-size:16.5px}
 nav.tabs a.on{background:#111;color:#fff}
 main{max-width:1180px;margin:0 auto;padding:12px 14px 60px}
-h2{font-size:28px;margin:14px 0 2px}
-.lead{margin:0 0 12px;color:#333;font-style:italic}
-.tool{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px;align-items:start}
-.tool.wide{grid-template-columns:1fr}
-@media(max-width:860px){.tool{grid-template-columns:1fr}}
-.fig{border:1.5px solid #111;border-radius:14px;background:#fff;padding:6px;position:sticky;top:8px}
-@media(max-width:860px){.fig{position:static}}
-.fig svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
-.fig .hint{font-size:15px;color:var(--mute);text-align:center;margin:2px 0 4px;font-style:italic}
-.card{border:1.5px solid #111;border-radius:12px;padding:10px 14px;margin:0 0 12px;background:#fff}
-.card h3{margin:0 0 6px;font-size:20px}
-.card.soft{background:var(--paper)}
-.card.note{border-color:var(--teal);background:#f3faf8}
-.card.warn{border-color:var(--sin);background:#fdf4f6}
-.ctl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:4px 0}
-.ctl label{display:inline-flex;gap:5px;align-items:center}
-input[type=text],input[type=number],select{font:inherit;font-size:17px;padding:3px 8px;border:1.5px solid #111;border-radius:8px;background:#fff;max-width:100%}
-input[type=text]{width:9em}
-input.wide{width:min(100%,15em)}
-input[type=range]{width:min(100%,220px);accent-color:var(--teal)}
-.pill{color:#111;font-weight:600;text-decoration:none;border:1.5px solid #111;border-radius:999px;padding:3px 12px;display:inline-block;background:#fff;font:inherit;font-size:16px;cursor:pointer;line-height:1.35}
-.pill.dark{background:#111;color:#fff}
-.pill.teal{background:var(--teal);border-color:var(--teal);color:#fff}
-.pill.sm{font-size:14.5px;padding:2px 10px}
-.pill.ok{background:#e6f4ea;border-color:var(--grn)}
-.pill.bad{background:#fbe9ec;border-color:var(--sin)}
-.big{font-size:22px;font-weight:600}
-.mute{color:var(--mute)}
-.sub{font-size:15.5px;color:var(--mute)}
-table.v{border-collapse:collapse;width:100%;font-size:17px}
-table.v th,table.v td{border-bottom:1px solid #e2e2e2;padding:3px 6px;text-align:left;vertical-align:top}
-table.v th{font-weight:600;color:#333}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{border:1px solid #bbb;border-radius:999px;padding:1px 10px;font-size:16px;background:#fff}
-.chip.on{border-color:var(--teal);background:#e8f5f2;font-weight:600}
-.err{color:var(--sin);font-weight:600}
-.astc{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #111;border-radius:8px;overflow:hidden;font-size:15.5px;text-align:center;max-width:260px}
-.astc div{padding:5px 4px;border:1px solid #ddd}
-.astc div.on{background:#111;color:#fff;font-weight:600}
-.steps{margin:4px 0;padding-left:22px}
-.steps li{margin:3px 0}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:17.5px}
-.kv b{font-weight:600;color:#333}
-.sw{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
-.scroll{overflow-x:auto}
 footer{max-width:900px;margin:0 auto;padding:16px 16px 44px;color:#333;font-size:16px;text-align:center;border-top:3px double #111;font-style:italic}
-code{font-family:inherit;background:#f2f2f2;border-radius:4px;padding:0 4px}
 </style>
+<link rel="stylesheet" href="lab.css?v=2">
 <script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="trig-lab";
  function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
  function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
@@ -95,11 +50,8 @@ code{font-family:inherit;background:#f2f2f2;border-radius:4px;padding:0 4px}
 <div class="top"><a href="../trigonometry/">← Z-Trigonometry</a><a href="../ap-precalculus/">← Z-AP Precalculus</a><a href="../doral/ap-precalculus/polar/">Doral · Polar Functions</a><a href="../">Z-Math: all courses</a></div>
 <header><div class="wrap"><p class="kicker">Trigonometry · AP Precalculus · Z-Math</p><h1>Trig &amp; Polar Lab</h1><p>Twelve hands-on tools. Drag the point, type an angle or an equation, move a slider, and watch the math change. Every answer shows its steps, with exact values wherever they exist.</p></div></header>
 <nav class="tabs" id="tabs"></nav>
-<main id="main"></main>
+<main id="main" class="tlab"></main>
 <footer>Made for Zogovic's Trigonometry and AP Precalculus classes. Predict first, then check with the tool. You can type π as <code>pi</code>, θ as <code>t</code> or <code>x</code>, and √ as <code>sqrt</code>.</footer>
-<script src="core.js?v=1"></script>
-<script src="tools-a.js?v=1"></script>
-<script src="tools-b.js?v=1"></script>
-<script src="tools-c.js?v=1"></script>
+<script src="lab.js?v=2"></script>
 </body>
 </html>

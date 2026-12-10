@@ -73,7 +73,17 @@ TOOLS.push({
 /* =====================================================================
    10 · POLAR GRAPHER
    ===================================================================== */
-const PG = { r1: "4cos(3θ)", r2: "", t0: "0", t1: "π", tr: null, play: false, tab: false, speed: 1 };
+const PG = { r1: "4cos(3θ)", r2: "", t0: "0", t1: "π", tr: null, play: false, tab: false, speed: 1, fam: "rose", trig: "cos", a: 4, b: 2, k: 3 };
+const FAMS = { rose: ["Rose", "r = a·cos(nθ)"], lim: ["Limaçon / cardioid", "r = a + b·cos θ"], circ: ["Circle", "r = a·cos θ"], lem: ["Lemniscate", "r² = a²·cos 2θ"], spir: ["Spiral", "r = aθ"], custom: ["Type my own", ""] };
+function famBuild() { /* sliders → equation + θ-range */
+  const { fam, trig, a, b, k } = PG, A = n(a, 2), B = n(Math.abs(b), 2), sg = b < 0 ? " − " : " + ";
+  if (fam === "rose") return [`${A}${trig}(${k}θ)`, "0", k % 2 ? "π" : "2π"];
+  if (fam === "lim") return [`${A}${sg}${B}${trig} θ`, "0", "2π"];
+  if (fam === "circ") return [`${A}${trig} θ`, "0", "π"];
+  if (fam === "lem") return [`r^2 = ${n(a * a, 3)}${trig}(2θ)`, "0", "2π"];
+  if (fam === "spir") return [`${A}θ`, "0", "4π"];
+  return null;
+}
 const PRESETS = [
   ["3-petal rose", "4cos(3θ)", "0", "π"], ["4-petal rose", "3sin(2θ)", "0", "2π"], ["Cardioid", "2 − 2sin θ", "0", "2π"], ["Inner loop", "1 + 2cos θ", "0", "2π"],
   ["Dimpled", "3 + 2cos θ", "0", "2π"], ["Convex", "4 + cos θ", "0", "2π"], ["Circle", "4sin θ", "0", "π"], ["Lemniscate", "r^2 = 9cos(2θ)", "0", "2π"],
@@ -110,7 +120,14 @@ TOOLS.push({
     main.innerHTML = `<h2>Polar grapher</h2>
 <p class="lead">Type r as a function of θ (use <code>t</code> or <code>θ</code>). Teal means r ≥ 0, pink means r < 0, so the point is plotted on the opposite side. Press <b>Trace</b> to watch the curve being drawn.</p>
 <div class="tool"><div class="fig"><svg id="pgSvg" viewBox="-260 -260 520 520" aria-label="Polar graph"></svg></div>
-<div><div class="card soft">
+<div><div class="card note" id="pgFam"><h3>Build a curve with sliders</h3>
+<div class="ctl">${Object.entries(FAMS).map(([k, v]) => `<button class="pill sm${PG.fam === k ? " dark" : ""}" data-fam="${k}">${v[0]}</button>`).join("")}</div>
+<div class="ctl" id="pgTrigRow"><button class="pill sm" data-trig="cos">cos</button><button class="pill sm" data-trig="sin">sin</button><span class="big" id="pgEq" style="margin-left:6px"></span></div>
+<div class="ctl" id="pgSa"><b style="width:1.2em">a</b><input type="range" id="pgRa" min="-6" max="6" step="0.5"><span id="pgVa" style="min-width:2.5em"></span></div>
+<div class="ctl" id="pgSb"><b style="width:1.2em">b</b><input type="range" id="pgRb" min="-6" max="6" step="0.5"><span id="pgVb" style="min-width:2.5em"></span></div>
+<div class="ctl" id="pgSk"><b style="width:1.2em">n</b><input type="range" id="pgRk" min="1" max="8" step="1"><span id="pgVk" style="min-width:2.5em"></span></div>
+<p class="sub" id="pgFamHint" style="margin:2px 0 0"></p></div>
+<div class="card soft">
 <div class="ctl"><label style="white-space:nowrap"><span class="sw" style="background:#0f7a6c"></span>r₁ =</label><input type="text" id="pg1" class="wide"></div>
 <div class="ctl"><label style="white-space:nowrap"><span class="sw" style="background:#6b3fa0"></span>r₂ =</label><input type="text" id="pg2" class="wide" placeholder="optional second curve"></div>
 <div class="ctl"><label>θ from <input type="text" id="pgA" style="width:5em"></label><label>to <input type="text" id="pgB" style="width:5em"></label><button class="pill dark" id="pgGo">Graph</button></div>
@@ -121,7 +138,26 @@ TOOLS.push({
     $("#pg1").value = PG.r1; $("#pg2").value = PG.r2; $("#pgA").value = PG.t0; $("#pgB").value = PG.t1; $("#pgSp").value = PG.speed;
     const go = () => { PG.r1 = $("#pg1").value; PG.r2 = $("#pg2").value; PG.t0 = $("#pgA").value; PG.t1 = $("#pgB").value; PG.tr = null; draw(); };
     $("#pgGo").onclick = go; ["#pg1", "#pg2", "#pgA", "#pgB"].forEach(id => $(id).onkeydown = e => { if (e.key === "Enter") go(); });
-    $$("[data-pr]", main).forEach(b => b.onclick = () => { const p = PRESETS[+b.dataset.pr]; $("#pg1").value = p[1]; $("#pgA").value = p[2]; $("#pgB").value = p[3]; $("#pg2").value = ""; go(); });
+    $$("[data-pr]", main).forEach(b => b.onclick = () => { const p = PRESETS[+b.dataset.pr]; $("#pg1").value = p[1]; $("#pgA").value = p[2]; $("#pgB").value = p[3]; $("#pg2").value = ""; PG.fam = "custom"; famUI(); go(); });
+    const famUI = () => {
+      $$("[data-fam]", main).forEach(x => x.classList.toggle("dark", x.dataset.fam === PG.fam));
+      $$("[data-trig]", main).forEach(x => x.classList.toggle("dark", x.dataset.trig === PG.trig));
+      const f = PG.fam, show = (id, on) => $(id).style.display = on ? "" : "none";
+      show("#pgTrigRow", f !== "custom" && f !== "spir"); show("#pgSa", f !== "custom"); show("#pgSb", f === "lim"); show("#pgSk", f === "rose");
+      $("#pgRa").value = PG.a; $("#pgRb").value = PG.b; $("#pgRk").value = PG.k;
+      $("#pgVa").textContent = n(PG.a, 2); $("#pgVb").textContent = n(PG.b, 2); $("#pgVk").textContent = PG.k;
+      const e = famBuild(); $("#pgEq").textContent = e ? (e[0].startsWith("r^2") ? e[0].replace("r^2", "r²") : "r = " + e[0]) : "";
+      const hints = { rose: "n odd → n petals; n even → 2n petals. a is the petal length. Try n = 2, 3, 4, 5.", lim: "Watch the shape change as |a/b| crosses 1 (cardioid) and 2 (no dimple). Negative a or b flips it.", circ: "Diameter |a|, passing through the pole. cos: center on the x-axis; sin: center on the y-axis.", lem: "Only exists where the right side is ≥ 0. Loop length is |a|.", spir: "Each turn moves the curve out by 2π|a|.", custom: "Type any equation below, or tap a preset." };
+      $("#pgFamHint").textContent = hints[f];
+    };
+    const famApply = () => { famUI(); const e = famBuild(); if (!e) return; [PG.r1, PG.t0, PG.t1] = e; PG.r2 = $("#pg2").value; $("#pg1").value = PG.r1; $("#pgA").value = PG.t0; $("#pgB").value = PG.t1; PG.tr = null; PG.play = false; $("#pgTr").textContent = "▶ Trace"; draw(); };
+    $$("[data-fam]", main).forEach(b => b.onclick = () => { PG.fam = b.dataset.fam; if (PG.fam === "lim" && PG.b === 0) PG.b = 2; if (PG.a === 0) PG.a = 3; famApply(); });
+    $$("[data-trig]", main).forEach(b => b.onclick = () => { PG.trig = b.dataset.trig; famApply(); });
+    $("#pgRa").oninput = e => { PG.a = +e.target.value; famApply(); };
+    $("#pgRb").oninput = e => { PG.b = +e.target.value; famApply(); };
+    $("#pgRk").oninput = e => { PG.k = +e.target.value; famApply(); };
+    $("#pg1").addEventListener("input", () => { if (PG.fam !== "custom") { PG.fam = "custom"; famUI(); } });
+    famUI();
     $("#pgSp").oninput = e => PG.speed = +e.target.value;
     $("#pgTab").onclick = () => { PG.tab = !PG.tab; draw(); };
     $("#pgS").oninput = e => { PG.play = false; $("#pgTr").textContent = "▶ Trace"; const [a, b] = rng(); PG.tr = a + (b - a) * +e.target.value; draw(); };
@@ -140,6 +176,7 @@ TOOLS.push({
       const S1 = sample(P1), S2 = P2 ? sample(P2) : [];
       let maxR = 0; S1.concat(S2).forEach(([, r]) => { if (isFinite(r) && Math.abs(r) < 1e6) maxR = Math.max(maxR, Math.abs(r)); });
       if (maxR < 1e-9) maxR = 1;
+      const fixed = { rose: 6, circ: 6, lem: 6, lim: 6 }[PG.fam]; if (fixed && maxR <= fixed + 1e-9) maxR = fixed; /* fixed scale so slider changes are visible */
       const step = niceStep(maxR / 4), outer = Math.ceil(maxR / step - 1e-9) * step, sc = 215 / outer;
       let s = polarGrid(sc, outer, step);
       const until = PG.tr === null ? b : PG.tr;
@@ -314,4 +351,10 @@ TOOLS.push({
   }
 });
 
-startLab();
+/* standalone page has #tabs; books embed tools through window.TLAB */
+window.TLAB = {
+  tools: TOOLS.map(t => ({ id: t.id, name: t.name })),
+  stop: stopAll,
+  mount(id, el) { stopAll(); const t = TOOLS.find(x => x.id === id); if (t) t.mount(el); }
+};
+if (document.getElementById("tabs")) startLab();

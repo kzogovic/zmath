@@ -1,0 +1,49 @@
+/* Trig & Polar Lab tool styles, scoped to .tlab so they work inside the books too */
+.tlab{--ink:#111;--mute:#555;--line:#d6d6d6;--teal:#0f7a6c;--sin:#c23a52;--cos:#1f4fd1;--tan:#b45309;--pur:#6b3fa0;--grn:#1f8a3a;--paper:#fafafa;font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.45;color:#111}
+.tlab *{box-sizing:border-box;min-width:0}
+.tlab h2{font-size:28px;margin:14px 0 2px}
+.tlab .lead{margin:0 0 12px;color:#333;font-style:italic}
+.tlab .tool{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px;align-items:start}
+.tlab .tool.wide{grid-template-columns:1fr}
+@media(max-width:860px){.tlab .tool{grid-template-columns:1fr}}
+.tlab .fig{border:1.5px solid #111;border-radius:14px;background:#fff;padding:6px;position:sticky;top:8px}
+@media(max-width:860px){.tlab .fig{position:static}}
+.tlab .fig svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.tlab .fig .hint{font-size:15px;color:var(--mute);text-align:center;margin:2px 0 4px;font-style:italic}
+.tlab .card{border:1.5px solid #111;border-radius:12px;padding:10px 14px;margin:0 0 12px;background:#fff}
+.tlab .card h3{margin:0 0 6px;font-size:20px}
+.tlab .card.soft{background:var(--paper)}
+.tlab .card.note{border-color:var(--teal);background:#f3faf8}
+.tlab .card.warn{border-color:var(--sin);background:#fdf4f6}
+.tlab .ctl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:4px 0}
+.tlab .ctl label{display:inline-flex;gap:5px;align-items:center}
+.tlab input[type=text],.tlab input[type=number],.tlab select{font:inherit;font-size:17px;padding:3px 8px;border:1.5px solid #111;border-radius:8px;background:#fff;max-width:100%}
+.tlab input[type=text]{width:9em}
+.tlab input.wide{width:min(100%,15em)}
+.tlab input[type=range]{width:min(100%,220px);accent-color:var(--teal)}
+.tlab .pill{color:#111;font-weight:600;text-decoration:none;border:1.5px solid #111;border-radius:999px;padding:3px 12px;display:inline-block;background:#fff;font:inherit;font-size:16px;cursor:pointer;line-height:1.35}
+.tlab .pill.dark{background:#111;color:#fff}
+.tlab .pill.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.tlab .pill.sm{font-size:14.5px;padding:2px 10px}
+.tlab .pill.ok{background:#e6f4ea;border-color:var(--grn)}
+.tlab .pill.bad{background:#fbe9ec;border-color:var(--sin)}
+.tlab .big{font-size:22px;font-weight:600}
+.tlab .mute{color:var(--mute)}
+.tlab .sub{font-size:15.5px;color:var(--mute)}
+.tlab table.v{border-collapse:collapse;width:100%;font-size:17px}
+.tlab table.v th,.tlab table.v td{border-bottom:1px solid #e2e2e2;padding:3px 6px;text-align:left;vertical-align:top}
+.tlab table.v th{font-weight:600;color:#333}
+.tlab .chips{display:flex;flex-wrap:wrap;gap:5px}
+.tlab .chip{border:1px solid #bbb;border-radius:999px;padding:1px 10px;font-size:16px;background:#fff}
+.tlab .chip.on{border-color:var(--teal);background:#e8f5f2;font-weight:600}
+.tlab .err{color:var(--sin);font-weight:600}
+.tlab .astc{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #111;border-radius:8px;overflow:hidden;font-size:15.5px;text-align:center;max-width:260px}
+.tlab .astc div{padding:5px 4px;border:1px solid #ddd}
+.tlab .astc div.on{background:#111;color:#fff;font-weight:600}
+.tlab .steps{margin:4px 0;padding-left:22px}
+.tlab .steps li{margin:3px 0}
+.tlab .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:17.5px}
+.tlab .kv b{font-weight:600;color:#333}
+.tlab .sw{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.tlab .scroll{overflow-x:auto}
+.tlab code{font-family:inherit;background:#f2f2f2;border-radius:4px;padding:0 4px}
