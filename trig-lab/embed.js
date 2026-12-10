@@ -14,7 +14,9 @@
     }
   };
   const LBL = { angles: "Angles", unit: "Unit circle", six: "Six trig lines", waves: "Circle → waves", transform: "Transformations", inverse: "Inverse trig", solve: "Solve equations", triangle: "Triangle solver", ppoint: "Polar points", polar: "Polar graphs", complex: "Complex polar form", identity: "Identity checker" };
-  const list = id => (MAP[BOOK] || {})[id] || [];
+  const ALL = ["angles", "unit", "six", "waves", "transform", "inverse", "solve", "triangle", "ppoint", "polar", "complex", "identity"];
+  /* Trigonometry: every unit gets all 12 tools, the ones for that unit first. Precalculus: only Unit 3. */
+  const list = id => { if (BOOK === "trig") { const first = MAP.trig[id] || []; return first.concat(ALL.filter(t => !first.includes(t))); } return (MAP[BOOK] || {})[id] || []; };
   const css = `.zp .tlab .fig{top:64px}.tl-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
 .tl-tabs button{font:600 16.5px 'EB Garamond',Georgia,serif;border:1.5px solid #0f7a6c;color:#0f7a6c;background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}
 .tl-tabs button.on{background:#0f7a6c;color:#fff}.tl-more{font-size:15.5px;margin:2px 0 8px;color:#555;font-style:italic}.tl-more a{color:#0f7a6c;font-weight:600}
