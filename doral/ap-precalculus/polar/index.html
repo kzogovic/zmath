@@ -143,6 +143,14 @@ table.info{border-collapse:collapse;font-size:15.5px;width:100%;margin-top:8px}t
 .tf{border:1.5px solid #ddd;border-left:6px solid #0f7a6c;border-radius:10px;padding:10px 14px;margin:10px 0;break-inside:avoid}.tf h4{margin:0 0 4px;font-size:19px}.tfg{font-size:12px;text-transform:uppercase;letter-spacing:.15em;color:#0f7a6c}
 .tff{font-size:18px;font-weight:600;background:#f3faf8;border-radius:8px;padding:6px 10px;margin:4px 0}.tfu,.tfe{font-size:16.5px;margin:3px 0}.tfh{text-align:center}
 @media print{body.pr-one .sheet:not(.prt){display:none!important}body.pr-one .card{display:none!important}.tf{border-left-width:4px}}
+.simbar{border:2px solid #d97706;border-radius:12px;padding:10px 14px;margin:12px 0;background:#fffaf0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.simt{flex:1 1 100%;font-size:17px}
+.dbar{flex:1 1 100%;display:flex;gap:10px;align-items:center;font-size:14px;color:#555}.dbar>div{flex:1;height:14px;background:#eee;border-radius:7px;overflow:hidden}#rDist{height:100%;width:0;background:#d97706;transition:width .05s}
+.rpr{border-color:#0f7a6c}
+.angstrip{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:10px}.ash{grid-column:1/-1;font-size:16px}
+.angb{border:1.5px solid #ccc;border-radius:10px;background:#fff;padding:4px 2px;cursor:pointer;font:inherit;line-height:1.1}.angb b{display:block;font-size:16px}.angb i{font-size:12px;color:#666}
+.angb.q1{border-color:#9fd0c7}.angb.q2{border-color:#f0c9a5}.angb.q3{border-color:#c9bde3}.angb.q4{border-color:#b9cbef}.angb.ax{background:#f7f7f7}.angb.on{background:#c23a52;color:#fff;border-color:#c23a52}.angb.on i{color:#fde}
+.tri{border:1.5px solid #eee;border-radius:12px;padding:6px 10px;margin:0 0 12px}
+@media (max-width:600px){.angstrip{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -152,11 +160,11 @@ table.info{border-collapse:collapse;font-size:15.5px;width:100%;margin-top:8px}t
 <main id="main"></main>
 <footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Practice the way you will be tested, and the test becomes one more practice.</footer>
 <script src="core.js?v=2"></script>
-<script src="families.js?v=4"></script>
-<script src="tools.js?v=3"></script>
+<script src="families.js?v=6"></script>
+<script src="tools.js?v=5"></script>
 <script src="original.js?v=1"></script>
 <script src="trig.js?v=1"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 <script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="doral-precalc";
  function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
  function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }

@@ -103,18 +103,23 @@ function renderRate(main){
    ${sliderHTML("ra","a",-5,5,.5,rs.q.a,"rA")}${sliderHTML("rb","b",-5,5,.5,rs.q.b,"rB")}${sliderHTML("rk","k",1,5,1,rs.q.k,"rK")}
    ${sliderHTML("r1","θ₁",0,48,1,rs.i1,"rT1")}${sliderHTML("r2","θ₂",0,48,1,rs.i2,"rT2")}
    <label class="sub"><input type="checkbox" id="rTan" ${rs.tan?"checked":""}> show the tangent at θ₁ (instantaneous rate)</label></div>
+  <div class="simbar"><button class="pill teal" id="rSim">▶ Simulate: move the point</button><button class="pill sm" data-rsp="0.5">slow</button><button class="pill sm" data-rsp="1">normal</button><button class="pill sm" data-rsp="2">fast</button>
+   <div class="simt" id="rSimT">Press Simulate: an orange point travels along the curve and along the r-θ graph at the same time.</div><div class="dbar"><span>distance from the pole |r|</span><div><div id="rDist"></div></div></div></div>
   <div class="ex2"><div><h4>Polar graph</h4><div id="rP"></div></div><div><h4>r as a function of θ</h4><div id="rC"></div><p class="sub"><span class="sw g"></span> away from the pole &nbsp; <span class="sw r"></span> toward the pole &nbsp; <span class="sw b"></span> secant (average rate) &nbsp; <span class="sw o"></span> tangent (dr/dθ)</p></div></div>
-  <div class="card"><div class="eqbig" id="rEq"></div><table class="info" id="rInfo"></table><h4 style="margin:12px 0 4px">Where is the point moving toward or away from the pole? (0 ≤ θ ≤ 2π)</h4><table class="info" id="rInt"></table></div>`;
-  drawRate();
+  <div class="card"><div class="eqbig" id="rEq"></div><table class="info" id="rInfo"></table><h4 style="margin:12px 0 4px">Where is the point moving toward or away from the pole? (0 ≤ θ ≤ 2π)</h4><table class="info" id="rInt"></table></div>
+  <div class="card rpr"><h3 style="margin:0">Practice: rates of change</h3><p class="sub" style="margin:2px 0 8px">New question every click. Press <b>Show me</b> to load it into the graphs above and watch the simulation.</p><div id="rPQ"></div>
+   <button class="pill teal" id="rPNew">New question</button><span class="sub" id="rPS"></span></div>`;
+  drawRate(); rpNew();
 }
 function drawRate(){
-  const q=rs.q, f=rf(q), df=drf(q), R=Rof(q), t1=rs.i1*PI/24, t2=rs.i2*PI/24, segs=motion(f,df);
+  const q=rs.q, f=rf(q), df=drf(q), R=Rof(q), t1=rs.i1*PI/24, t2=rs.i2*PI/24, segs=(()=>{ const k=JSON.stringify(q); if(rs._k!==k){ rs._k=k; rs._segs=motion(f,df); } return rs._segs; })();
   document.querySelectorAll("[data-rfn]").forEach(b=>b.classList.toggle("dark",b.dataset.rfn===q.fn));
   ["rA","rB","rK","rT1","rT2"].forEach(id=>{ const v=$("#v_"+id); if(v) v.textContent=id==="rT1"?ang(t1):id==="rT2"?ang(t2):fmt(+$("#"+id).value); });
   const col=c=>c>0?"#1f8a3a":"#c23a52";
   const P1=[f(t1),t1],P2=[f(t2),t2];
   $("#rP").innerHTML=gridSVG(R,420,(X,Y)=>segs.map(s=>`<path d="${pathG(t=>[f(t),t],s.a,s.b,X,Y,300)}" fill="none" stroke="${col(s.c)}" stroke-width="3.2"/>`).join("")+
-    [P1,P2].map(([r,t],i)=>`<path d="M${X(0)} ${Y(0)}L${X(r*Math.cos(t))} ${Y(r*Math.sin(t))}" stroke="#1d4e89" stroke-width="1.3"/><circle cx="${X(r*Math.cos(t))}" cy="${Y(r*Math.sin(t))}" r="7" fill="#1d4e89"/><text x="${X(r*Math.cos(t))+9}" y="${Y(r*Math.sin(t))-8}" font-size="15" font-weight="700" fill="#1d4e89">${i?"θ₂":"θ₁"}</text>`).join("")).svg;
+    [P1,P2].map(([r,t],i)=>`<path d="M${X(0)} ${Y(0)}L${X(r*Math.cos(t))} ${Y(r*Math.sin(t))}" stroke="#1d4e89" stroke-width="1.3"/><circle cx="${X(r*Math.cos(t))}" cy="${Y(r*Math.sin(t))}" r="7" fill="#1d4e89"/><text x="${X(r*Math.cos(t))+9}" y="${Y(r*Math.sin(t))-8}" font-size="15" font-weight="700" fill="#1d4e89">${i?"θ₂":"θ₁"}</text>`).join("")+(rs.sim!=null?(()=>{ const t=rs.sim, r=f(t), x=X(r*Math.cos(t)), y=Y(r*Math.sin(t)); let tr=""; const n=Math.max(2,Math.round(t*40)); for(let i=0;i<=n;i++){ const u=t*i/n, ru=f(u); tr+=(i?"L":"M")+X(ru*Math.cos(u)).toFixed(1)+" "+Y(ru*Math.sin(u)).toFixed(1); }
+    return `<path d="${tr}" fill="none" stroke="#d97706" stroke-width="5" opacity=".55"/><path d="M${X(0)} ${Y(0)}L${x} ${y}" stroke="#d97706" stroke-width="3"/><circle cx="${X(0)}" cy="${Y(0)}" r="${Math.abs(r)*(X(1)-X(0))}" fill="none" stroke="#d97706" stroke-dasharray="3 4"/><circle cx="${x}" cy="${y}" r="10" fill="#d97706" stroke="#fff" stroke-width="3"/>`; })():"")).svg;
   // Cartesian r(θ)
   const W=520,H=320,pl=36,pr=10,pt=12,pb=28, xm=x=>pl+(W-pl-pr)*x/(2*PI), ym=y=>pt+(H-pt-pb)*(R-y)/(2*R);
   let c=segs.map(s=>`<rect x="${xm(s.a)}" y="${pt}" width="${xm(s.b)-xm(s.a)}" height="${H-pt-pb}" fill="${s.c>0?"#e3f3e7":"#f9e3e8"}"/>`).join("");
@@ -126,6 +131,10 @@ function drawRate(){
   const aroc=t2!==t1?(f(t2)-f(t1))/(t2-t1):null;
   c+=`<defs><clipPath id="rcc"><rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}"/></clipPath></defs><g clip-path="url(#rcc)">${aroc!==null?line(t1,f(t1),aroc,"#1f4fd1"):""}${rs.tan?line(t1,f(t1),df(t1),"#d97706","6 4"):""}</g>`;
   c+=[[t1,"θ₁"],[t2,"θ₂"]].map(([t,l])=>`<circle cx="${xm(t)}" cy="${ym(f(t))}" r="6" fill="#1d4e89"/><text x="${xm(t)+7}" y="${ym(f(t))-8}" font-size="13" font-weight="700" fill="#1d4e89">${l}</text>`).join("");
+  if(rs.sim!=null){ const t=rs.sim; c+=`<path d="M${xm(t)} ${pt}V${H-pb}" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/><path d="M${xm(t)} ${ym(0)}V${ym(f(t))}" stroke="#d97706" stroke-width="5"/><circle cx="${xm(t)}" cy="${ym(f(t))}" r="9" fill="#d97706" stroke="#fff" stroke-width="3"/>`;
+    const r=f(t), d=df(t), m=Math.abs(r)<1e-6?"at the pole":Math.abs(d)<1e-6?"turning (r is at a max or min)":(r>0)===(d>0)?"moving AWAY from the pole":"moving TOWARD the pole";
+    $("#rSimT").innerHTML=`θ ≈ ${t.toFixed(2)} (${(t*180/PI).toFixed(0)}°) · r ≈ ${r.toFixed(2).replace("-",M)} · dr/dθ ≈ ${d.toFixed(2).replace("-",M)} → <b style="color:${Math.abs(r)<1e-6||Math.abs(d)<1e-6?"#555":(r>0)===(d>0)?"#1f8a3a":"#c23a52"}">${m}</b>${r<0?" (r < 0: plotted on the opposite ray)":""}`;
+    $("#rDist").style.width=(100*Math.abs(r)/R)+"%"; $("#rDist").style.background=(r>0)===(d>0)?"#1f8a3a":"#c23a52"; }
   $("#rC").innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${c}</svg>`;
   const e1=rStr(q,t1),e2=rStr(q,t2), dT=t2-t1, dTs=angRaw(Math.abs(dT))||Math.abs(dT).toFixed(2);
   const r1=f(t1),r2=f(t2); const mv=aroc===null?"":(r1*r2<0?"r changes sign on this interval: the point passes through the pole.":Math.abs(r2)>Math.abs(r1)?"Overall |r| grew: net movement away from the pole.":Math.abs(r2)<Math.abs(r1)?"Overall |r| shrank: net movement toward the pole.":"Same distance at both ends.");
@@ -138,6 +147,40 @@ function drawRate(){
   const B=x=>{ const n=x/(PI/24), k=Math.round(n); const s=Math.abs(n-k)<.003?(k===0?"0":angRaw(k*PI/24)):null; return s||"≈ "+x.toFixed(2); };
   $("#rInt").innerHTML=`<tr><th>Interval of θ</th><th>r is</th><th>r is</th><th>So the point moves</th></tr>`+segs.map(s=>`<tr style="background:${s.c>0?"#eef8f0":"#fcf0f3"}"><td>(${B(s.a)}, ${B(s.b)})</td><td>${s.rs}</td><td>${s.ds}</td><td><b>${s.c>0?"away from":"toward"}</b> the pole</td></tr>`).join("")+`<tr><th>Greatest distance</th><td colspan="3">|r| = ${fmt(+mx.toFixed(3))} at θ = ${mt.map(B).join(", ")}</td></tr>`;
 }
+
+function simRate(){ if(rs.simA){ cancelAnimationFrame(rs.simA); rs.simA=null; $("#rSim").textContent="▶ Simulate: move the point"; return; }
+  $("#rSim").textContent="■ Stop"; if(rs.sim==null||rs.sim>=2*PI-1e-3) rs.sim=0; let last=null;
+  const step=ts=>{ if(!$("#rP")){ rs.simA=null; return; } if(last===null) last=ts; rs.sim=Math.min(2*PI,rs.sim+(ts-last)/1000*.9*(rs.speed||1)); last=ts; drawRate();
+    if(rs.sim<2*PI) rs.simA=requestAnimationFrame(step); else { rs.simA=null; $("#rSim").textContent="▶ Simulate again"; } };
+  rs.simA=requestAnimationFrame(step); }
+const QA=[[0,6],[6,12],[12,18],[18,24],[0,4],[4,8],[8,12],[2,6],[0,12],[12,24]]; // in π/12 units
+const a12=k=>k===0?"0":angRaw(k*PI/12);
+function rpNew(){
+  const q=EQS[Math.floor(Math.random()*12)], f=rf(q), df=drf(q), ty=Math.floor(Math.random()*4), [a,b]=QA[Math.floor(Math.random()*QA.length)], ta=a*PI/12, tb=b*PI/12;
+  let Q={q,a,b,ty};
+  if(ty===0){ const v=(f(tb)-f(ta))/(tb-ta); Q.txt=`For <b>${eqS(q)}</b>, find the average rate of change of r with respect to θ on [${a12(a)}, ${a12(b)}]. (decimal, 2 places)`; Q.num=v;
+    Q.sol=`r(${a12(a)}) = ${rStr(q,ta)}, r(${a12(b)}) = ${rStr(q,tb)}. AROC = (${d2(f(tb))} − ${d2(f(ta))}) / (${a12(b-a)}) ≈ <b>${d2(v)}</b>.`; }
+  else if(ty===1){ // toward/away on a monotone piece
+    const segs=motion(f,df).filter(s=>s.b-s.a>.3); const sg=segs[Math.floor(Math.random()*segs.length)]; const B=x=>{ const n=x/(PI/24),k=Math.round(n); return Math.abs(n-k)<.003?(k===0?"0":angRaw(k*PI/24)):"≈ "+x.toFixed(2); };
+    Q.a2=sg.a; Q.b2=sg.b; Q.txt=`For <b>${eqS(q)}</b>, on the interval (${B(sg.a)}, ${B(sg.b)}), is the point moving toward or away from the pole?`; Q.opts=["away from the pole","toward the pole"]; Q.ans=sg.c>0?Q.opts[0]:Q.opts[1];
+    Q.sol=`On this interval r is ${sg.rs} and ${sg.ds}. Same signs ⇒ away; opposite ⇒ toward. So <b>${Q.ans}</b>.`; }
+  else if(ty===2){ const r1=f(ta),r2=f(tb), inc=r2>r1; Q.txt=`For <b>${eqS(q)}</b>, what is the sign of the average rate of change of r on [${a12(a)}, ${a12(b)}]?`; Q.opts=["positive","negative","zero"]; Q.ans=Math.abs(r2-r1)<1e-9?"zero":inc?"positive":"negative";
+    Q.sol=`r(${a12(a)}) = ${rStr(q,ta)} and r(${a12(b)}) = ${rStr(q,tb)}, so the average rate is <b>${Q.ans}</b>.`; }
+  else { let mx=-1,mk=0; for(let k=0;k<24;k++){ const v=Math.abs(f(k*PI/12)); if(v>mx+1e-9){ mx=v; mk=k; } } const cand=[mk,(mk+6)%24,(mk+12)%24,(mk+18)%24];
+    Q.txt=`For <b>${eqS(q)}</b>, at which angle is the point farthest from the pole?`; Q.opts=cand.map(a12).sort(); Q.ans=a12(mk); Q.sol=`|r| is largest, ${d2(mx)}, at θ = <b>${a12(mk)}</b>${q.k>1?" (and at other angles too: roses have several petal tips)":""}.`; }
+  rs.pq=Q; rs.pick=null; showRP(); }
+function showRP(){ const Q=rs.pq; if(!Q||!$("#rPQ")) return;
+  $("#rPQ").innerHTML=`<p style="margin:4px 0">${Q.txt}</p>`+(Q.num!==undefined?`<input type="number" step="0.01" id="rPIn" style="font:inherit;width:8em"> <button class="pill teal" id="rPChk">Check</button>`:Q.opts.map(o=>`<button class="pill${rs.pick===o?(o===Q.ans?" teal":" dark"):""}" data-rpo="${o}">${o}</button>`).join(" "))+` <button class="pill" id="rPShow">Show me in the simulation ↑</button><p id="rPF">${rs.pick?(rs.pick===Q.ans||rs.pick==="ok"?"✓ Correct! ":"✗ Not quite. ")+Q.sol:""}</p>`;
+  if(rs.ps) $("#rPS").textContent=` score ${rs.ps[0]}/${rs.ps[1]}`; }
+function rpAnswer(v){ const Q=rs.pq; if(rs.pick) return; rs.ps=rs.ps||[0,0]; rs.ps[1]++; let ok;
+  if(Q.num!==undefined){ ok=Math.abs(v-Q.num)<=.015; rs.pick=ok?"ok":"no"; } else { ok=v===Q.ans; rs.pick=v; } if(ok) rs.ps[0]++; showRP(); }
+function rpShow(){ const Q=rs.pq; rs.q=Object.assign({},Q.q); $("#rA").value=rs.q.a; $("#rB").value=rs.q.b; $("#rK").value=rs.q.k;
+  const a=Q.a2!==undefined?Q.a2:Q.a*PI/12, b=Q.b2!==undefined?Q.b2:Q.b*PI/12; rs.i1=Math.round(a/(PI/24)); rs.i2=Math.min(48,Math.round(b/(PI/24))); $("#rT1").value=rs.i1; $("#rT2").value=rs.i2;
+  rs.sim=null; drawRate(); scrollTo({top:$(".simbar").getBoundingClientRect().top+scrollY-80,behavior:"smooth"}); setTimeout(()=>{ rs.sim=a; if(!rs.simA) simRate(); },700); }
+document.addEventListener("click",e=>{ const t=e.target; if(!$("#rP")) return;
+  if(t.id==="rSim") simRate(); if(t.dataset&&t.dataset.rsp) rs.speed=+t.dataset.rsp;
+  if(t.id==="rPNew") rpNew(); if(t.id==="rPShow") rpShow(); if(t.dataset&&t.dataset.rpo) rpAnswer(t.dataset.rpo);
+  if(t.id==="rPChk"){ const v=parseFloat(($("#rPIn").value||"").replace("−","-")); if(!isNaN(v)) rpAnswer(v); } });
 
 /* ============ 3. Unit circle ============ */
 const TAN=["0","√3/3","1","√3","undefined","−√3","−1","−√3/3","0","√3/3","1","√3","undefined","−√3","−1","−√3/3"];
@@ -177,9 +220,10 @@ function renderUC(main){
    <p class="forms">the point at angle θ is (cos θ, sin θ) · tan θ = sin θ / cos θ</p></div>
   <div class="ucwrap"><div class="ucleft"><svg id="ucSvg" viewBox="0 0 ${UCS} ${UCS}" xmlns="http://www.w3.org/2000/svg" style="touch-action:none;cursor:grab">${st}<g id="ucDyn"></g></svg>
     <div class="ucbtns"><span class="cl">Snap to</span><button class="pill sm" data-ucs="special">special angles</button><button class="pill sm" data-ucs="12">every π/12</button><button class="pill sm" data-ucs="free">any angle</button>
-     <label class="sub"><input type="checkbox" id="ucTan" ${uc.tan?"checked":""}> show tan line</label><button class="pill sm teal" id="ucSpin">▶ Spin</button></div></div>
+     <label class="sub"><input type="checkbox" id="ucTan" ${uc.tan?"checked":""}> show tan line</label><button class="pill sm teal" id="ucSpin">▶ Spin</button></div>
+    <div class="angstrip"><div class="ash"><b>The most important angles</b> · click one, or <button class="pill sm teal" id="ucTour">▶ Tour all 16</button></div>${P.UCV.map((v,j)=>`<button class="angb q${v<PI/2-1e-9?1:v<PI-1e-9?2:v<3*PI/2-1e-9?3:4}${[0,4,8,12].includes(j)?" ax":""}" data-uca="${j}"><b>${P.UC[j][0]}</b><i>${Math.round(v*180/PI)}°</i></button>`).join("")}</div></div>
    <div class="ucright"><div class="cards4"><div class="vc th"><span>θ</span><b id="ucTh"></b><i id="ucDg"></i></div><div class="vc co"><span>cos θ = x</span><b id="ucC"></b><i id="ucCd"></i></div><div class="vc si"><span>sin θ = y</span><b id="ucS"></b><i id="ucSd"></i></div><div class="vc ta"><span>tan θ = y/x</span><b id="ucT"></b><i id="ucTd"></i></div></div>
-    <div class="chips" id="ucChips"></div>
+    <div class="chips" id="ucChips"></div><div class="tri"><div id="ucTri"></div><p class="sub" id="ucTriT" style="margin:2px 0 0"></p></div>
     <div class="chal"><h4>Challenge: drag the point</h4><p id="ucChQ">Press <b>New challenge</b>, drag the point to the right spot, then press <b>Check</b>.</p><button class="pill teal" id="ucNew">New challenge</button><button class="pill dark" id="ucChk">Check</button><span class="sub" id="ucScore"></span><p id="ucFb"></p></div></div></div>
   <div class="card"><h4 style="margin:0 0 4px">Watch the values become waves</h4><p class="sub" style="margin:0">As θ goes from 0 to 2π, the height of the point traces <b style="color:#c23a52">sin θ</b> and its left-right position traces <b style="color:#1f4fd1">cos θ</b>.</p><div id="ucWave"></div></div>
   <details class="card"><summary>Unit circle rules and symmetry shortcuts</summary><div class="rules2"><div><ul>
@@ -190,7 +234,7 @@ function renderUC(main){
   <div class="sheet exsheet" id="ucSheet">${NR}<h2>The Unit Circle</h2><p class="sub" style="text-align:center">Label each point with its angle (radians and degrees) and its coordinates (cos θ, sin θ).</p>${ucSVG(null,640,{deg:true,coords:true,blank:true})}</div>`;
   const svg=$("#ucSvg"); let drag=false;
   const at=e=>{ const p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; const q=p.matrixTransform(svg.getScreenCTM().inverse()); let t=Math.atan2(UCc-q.y,q.x-UCc); if(t<0) t+=2*PI; return t; };
-  svg.addEventListener("pointerdown",e=>{ drag=true; svg.setPointerCapture(e.pointerId); svg.style.cursor="grabbing"; stopSpin(); setUC(at(e)); });
+  svg.addEventListener("pointerdown",e=>{ if(uc.tour){ clearInterval(uc.tour); uc.tour=null; $("#ucTour").textContent="▶ Tour all 16"; } drag=true; svg.setPointerCapture(e.pointerId); svg.style.cursor="grabbing"; stopSpin(); setUC(at(e)); });
   svg.addEventListener("pointermove",e=>{ if(drag) setUC(at(e)); });
   const up=()=>{ drag=false; svg.style.cursor="grab"; }; svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up);
   drawUC();
@@ -220,6 +264,7 @@ function drawUC(){
   g+=`<circle cx="${UX(x)}" cy="${UY(y)}" r="22" fill="#c23a52" opacity=".15"/><circle cx="${UX(x)}" cy="${UY(y)}" r="12" fill="#c23a52" stroke="#fff" stroke-width="3" filter="url(#ucsh)"/>`;
   $("#ucDyn").innerHTML=g;
   const deg=+(t*180/PI).toFixed(1), thS=isK?angRaw(Math.round(k)*PI/12):t.toFixed(3);
+  document.querySelectorAll("[data-uca]").forEach(b=>b.classList.toggle("on",Math.abs(P.UCV[+b.dataset.uca]-t)<1e-6));
   $("#ucTh").textContent=thS; $("#ucDg").textContent=`${deg}°`+(isK?"":" (radians)");
   $("#ucC").textContent=cS; $("#ucCd").textContent=E&&/√/.test(E.c)?"≈ "+x.toFixed(3).replace("-",M):"";
   $("#ucS").textContent=sS; $("#ucSd").textContent=E&&/√/.test(E.s)?"≈ "+y.toFixed(3).replace("-",M):"";
@@ -227,8 +272,22 @@ function drawUC(){
   const ref=Math.atan2(Math.abs(y),Math.abs(x)), refS=angRaw(ref)||ref.toFixed(3);
   const sg=v=>Math.abs(v)<1e-9?"0":v>0?"+":M;
   $("#ucChips").innerHTML=[q?`Quadrant ${["","I","II","III","IV"][q]}`:"On an axis",q?`reference angle ${refS}`:"",`signs: cos ${sg(x)}, sin ${sg(y)}, tan ${Math.abs(x)<1e-9?"undef.":sg(y/x)}`,`coterminal: ${isK?angRaw(Math.round(k)*PI/12+2*PI):(t+2*PI).toFixed(2)}`,`x² + y² = 1`].filter(Boolean).map(s=>`<span class="chip">${s}</span>`).join("");
-  drawWave();
+  drawTri(ref,q); drawWave();
 }
+function drawTri(ref,q){
+  const W=420,H=150; const tri=(ox,A,lab,on)=>{ const L=150, a=ox, b=a+L*Math.cos(A), h=L*Math.sin(A), y0=H-22;
+    return `<g opacity="${on?1:.35}"><path d="M${a} ${y0}L${b} ${y0}L${b} ${y0-h}Z" fill="${on?"#fff6e0":"#f4f4f4"}" stroke="#111" stroke-width="${on?2.2:1.2}"/><path d="M${b-10} ${y0}V${y0-10}H${b}" fill="none" stroke="#111"/>
+     <text x="${(a+b)/2}" y="${y0+16}" font-size="13" text-anchor="middle" fill="#1f4fd1" font-weight="700">${lab[0]}</text><text x="${b+6}" y="${y0-h/2+4}" font-size="13" fill="#c23a52" font-weight="700">${lab[1]}</text><text x="${(a+b)/2-14}" y="${y0-h/2-6}" font-size="13" font-weight="700">1</text><text x="${a+26}" y="${y0-5}" font-size="12" fill="#b45309">${lab[2]}</text></g>`; };
+  const r6=Math.abs(ref-PI/6)<1e-6, r4=Math.abs(ref-PI/4)<1e-6, r3=Math.abs(ref-PI/3)<1e-6;
+  $("#ucTri").innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${tri(6,PI/6,["√3/2","1/2","π/6"],r6)}${tri(150,PI/4,["√2/2","√2/2","π/4"],r4)}${tri(290,PI/3,["1/2","√3/2","π/3"],r3)}</svg>`;
+  $("#ucTriT").innerHTML=q===0?"On an axis: the point is (±1, 0) or (0, ±1).":r6||r4||r3?`Reference angle ${angRaw(ref)}: use the highlighted triangle, then apply the signs of Quadrant ${["","I","II","III","IV"][q]}.`:"Special triangles (hypotenuse 1): legs give |cos| (blue) and |sin| (red).";
+}
+function tweenUC(to){ stopSpin(); const from=uc.t; let d=to-from; if(d>PI) d-=2*PI; if(d<-PI) d+=2*PI; const sn=uc.snap; uc.snap="free"; let st=null;
+  const step=ts=>{ if(!$("#ucDyn")){ uc.snap=sn; return; } if(st===null) st=ts; const f=Math.min(1,(ts-st)/450), e=f<.5?2*f*f:1-2*(1-f)*(1-f); uc.t=((from+d*e)%(2*PI)+2*PI)%(2*PI); drawUC(); if(f<1) requestAnimationFrame(step); else { uc.t=to; uc.snap=sn==="free"?"special":sn; drawUC(); } };
+  requestAnimationFrame(step); }
+function tourUC(){ if(uc.tour){ clearInterval(uc.tour); uc.tour=null; $("#ucTour").textContent="▶ Tour all 16"; return; } let j=0; $("#ucTour").textContent="■ Stop tour";
+  const go=()=>{ if(!$("#ucDyn")){ clearInterval(uc.tour); uc.tour=null; return; } tweenUC(P.UCV[j]); document.querySelectorAll("[data-uca]").forEach(b=>b.classList.toggle("on",+b.dataset.uca===j)); j=(j+1)%16; };
+  go(); uc.tour=setInterval(go,2200); }
 function drawWave(){
   const W=980,H=230,pl=40,pr=14,pt=14,pb=30, X=v=>pl+(W-pl-pr)*v/(2*PI), Y=v=>pt+(H-pt-pb)*(1.15-v)/2.3; let s="";
   for(let i=0;i<=8;i++){ const x=X(i*PI/4); s+=`<path d="M${x} ${pt}V${H-pb}" stroke="#eee"/><text x="${x}" y="${H-8}" font-size="13" text-anchor="middle" fill="#555">${i?angRaw(i*PI/4):"0"}</text>`; }
@@ -253,6 +312,8 @@ function checkChallenge(){ const z=uc.ch; if(!z){ newChallenge(); return; } cons
   if(ok) uc.ch=null; }
 document.addEventListener("click",e=>{ const t=e.target; if(!$("#ucSvg")) return;
   if(t.dataset&&t.dataset.ucs){ uc.snap=t.dataset.ucs; uc.t=snapUC(uc.t); drawUC(); }
+  const ab=t.closest&&t.closest("[data-uca]"); if(ab){ if(uc.tour){ clearInterval(uc.tour); uc.tour=null; $("#ucTour").textContent="▶ Tour all 16"; } tweenUC(P.UCV[+ab.dataset.uca]); }
+  if(t.id==="ucTour") tourUC();
   if(t.id==="ucSpin") spinUC(); if(t.id==="ucNew") newChallenge(); if(t.id==="ucChk") checkChallenge(); });
 document.addEventListener("change",e=>{ if(e.target.id==="ucTan"){ uc.tan=e.target.checked; drawUC(); } });
 

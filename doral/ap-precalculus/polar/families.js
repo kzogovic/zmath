@@ -161,9 +161,10 @@ const sliderHTML=(k,lab,min,max,step,v,id)=>`<div class="ctl"${id?"":` data-wrap
 /* ---------- play: move any slider by itself ---------- */
 const plays=new Map();
 function togglePlay(btn){ const id=btn.dataset.play, inp=document.getElementById(id); if(!inp) return;
-  if(plays.has(id)){ clearInterval(plays.get(id)); plays.delete(id); btn.textContent="▶"; btn.classList.remove("on"); return; }
+  document.querySelectorAll(`[data-play="${id}"]`).forEach(b=>{ if(b.dataset.lab===undefined) b.dataset.lab=b.textContent; });
+  if(plays.has(id)){ clearInterval(plays.get(id)); plays.delete(id); document.querySelectorAll(`[data-play="${id}"]`).forEach(b=>{ b.textContent=b.dataset.lab||"▶"; b.classList.remove("on"); }); return; }
   const mn=+inp.min,mx=+inp.max,stp=+inp.step||1, n=(mx-mn)/stp, inc=n>200?Math.ceil(n/150)*stp:stp, ms=n<30?400:n>200?40:90; let dir=1;
-  btn.textContent="■"; btn.classList.add("on");
+  btn.textContent=btn.classList.contains("play")?"■":"■ Stop"; btn.classList.add("on");
   plays.set(id,setInterval(()=>{ const el=document.getElementById(id); if(!el){ clearInterval(plays.get(id)); plays.delete(id); return; }
     let v=+el.value+dir*inc; if(v>mx){ v=mx; dir=-1; } if(v<mn){ v=mn; dir=1; } el.value=v; el.dispatchEvent(new Event("input",{bubbles:true})); },ms)); }
 function stopPlays(){ plays.forEach(t=>clearInterval(t)); plays.clear(); }
@@ -246,21 +247,34 @@ function qc(){ P.setSeed(Math.floor(Math.random()*1e6)+1); const k=st.fam.gen[Ma
 /* ---------- Point (r, θ) tool ---------- */
 let pst=null;
 function renderPoint(main,sd){
-  pst={r:3,k:8}; if(sd) sd.split(",").forEach(kv=>{ const [k,v]=kv.split("="); if(k in pst) pst[k]=+v; });
-  main.innerHTML=`<div class="card fam"><h2>Point (r, θ) <span class="aka">Topic 3.12 · polar coordinates</span></h2><p class="forms">x = r cos θ, &nbsp; y = r sin θ, &nbsp; r² = x² + y²</p>
-   <p>Move r and θ and watch the point. Turn θ from the polar axis (counterclockwise if θ &gt; 0), then go a signed distance r. If r &lt; 0, the point is on the <b>opposite</b> ray.</p></div>
+  pst={r:3,k:8,trail:[],tr:false,snap:true}; if(sd) sd.split(",").forEach(kv=>{ const [k,v]=kv.split("="); if(k in pst) pst[k]=+v; });
+  main.innerHTML=`<div class="card fam"><h2>Polar Coordinates Circle <span class="aka">Topic 3.12 · drag the point and watch r and θ</span></h2><p class="forms">x = r cos θ, &nbsp; y = r sin θ, &nbsp; r² = x² + y²</p>
+   <p><b>Drag the red point anywhere on the grid</b>, or move the sliders. The <b style="color:#b45309">orange circle</b> is every point with the same r; the <b style="color:#1d4e89">blue ray</b> is every point with the same θ. Turn θ from the polar axis (counterclockwise if θ &gt; 0), then go a signed distance r. If r &lt; 0, the point is on the <b>opposite</b> ray.</p></div>
    <div class="ex"><div id="ptG"></div><div><div class="eqbig" id="ptEq"></div>
     ${sliderHTML("r","r · signed distance",-6,6,.25,pst.r,"ptR")}${sliderHTML("k","θ (steps of π/24)",-48,48,1,pst.k,"ptK")}
-    <p class="sub">▶ moves a slider by itself. θ runs from −2π to 2π.</p><table class="info" id="ptInfo"></table>
+    <div class="ctl"><button class="pill teal" data-play="ptK">▶ change θ only (go around the circle)</button><button class="pill teal" data-play="ptR">▶ change r only (slide along the line)</button></div>
+    <div class="ctl"><label class="sub"><input type="checkbox" id="ptTrail"> leave a trail</label><button class="pill sm" id="ptClr">clear trail</button><label class="sub"><input type="checkbox" id="ptSnap" checked> snap to π/12 and 0.5</label></div>
+    <p class="sub">▶ buttons move a slider by itself (press again to stop). θ runs from −2π to 2π; dragging gives r ≥ 0 and 0 ≤ θ &lt; 2π.</p><table class="info" id="ptInfo"></table>
     <div class="ctl"><span class="cl">Jump to</span>${[["(4, π/3)",4,8],["(−3, π/4)",-3,6],["(2, 7π/6)",2,28],["(5, −π/2)",5,-12],["(−2, −2π/3)",-2,-16]].map(([l,r,k])=>`<button class="pill sm" data-jr="${r}" data-jk="${k}">${l}</button>`).join("")}</div></div></div>`;
+  const box=$("#ptG"); box.style.touchAction="none"; box.style.cursor="grab"; let drag=false;
+  const mv=e=>{ const svg=box.querySelector("svg"); if(!svg) return; const p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; const q=p.matrixTransform(svg.getScreenCTM().inverse());
+    const x=(q.x-230)/pst.sc, y=(230-q.y)/pst.sc; let rr=Math.min(6,Math.hypot(x,y)), th=Math.atan2(y,x); if(th<0) th+=2*PI;
+    let k=th/(PI/24); if(pst.snap){ rr=Math.round(rr*2)/2; k=Math.round(k/2)*2; } else { rr=Math.round(rr*100)/100; k=Math.round(k); } k=k%48;
+    pst.r=rr; pst.k=k; $("#ptR").value=rr; $("#ptK").value=k; drawPoint(); };
+  box.addEventListener("pointerdown",e=>{ drag=true; box.setPointerCapture(e.pointerId); box.style.cursor="grabbing"; mv(e); });
+  box.addEventListener("pointermove",e=>{ if(drag) mv(e); });
+  const up=()=>{ drag=false; box.style.cursor="grab"; }; box.addEventListener("pointerup",up); box.addEventListener("pointercancel",up);
   drawPoint();
 }
 function drawPoint(){
   const {r,k}=pst, t=k*PI/24, x=r*Math.cos(t), y=r*Math.sin(t);
   const G=gridSVG(6,460,(X,Y)=>{ const arcR=.9, n=Math.max(2,Math.round(Math.abs(t)*30)); let a=""; for(let i=0;i<=n;i++){ const u=t*i/n; a+=(i?"L":"M")+X(arcR*(1+u/(4*PI))*Math.cos(u)).toFixed(1)+" "+Y(arcR*(1+u/(4*PI))*Math.sin(u)).toFixed(1); }
-    return `<path d="M${X(0)} ${Y(0)}L${X(7*Math.cos(t))} ${Y(7*Math.sin(t))}" stroke="#1d4e89" stroke-width="1.3" stroke-dasharray="${r<0?"5 4":"0"}"/>`+(r<0?`<path d="M${X(0)} ${Y(0)}L${X(7*Math.cos(t+PI))} ${Y(7*Math.sin(t+PI))}" stroke="#c23a52" stroke-width="1.3"/>`:"")+
+    const ring=Math.abs(r)>1e-9?`<circle cx="${X(0)}" cy="${Y(0)}" r="${Math.abs(r)*(X(1)-X(0))}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="7 5"/><text x="${X(Math.abs(r)*Math.cos(PI/4+.25))}" y="${Y(Math.abs(r)*Math.sin(PI/4+.25))}" font-size="14" font-weight="700" fill="#b45309">|r| = ${fmt(Math.abs(r))}</text>`:"";
+    const trl=pst.trail.length>1?`<path d="${pst.trail.map(([a,b],i)=>(i?"L":"M")+X(a).toFixed(1)+" "+Y(b).toFixed(1)).join("")}" fill="none" stroke="#6a3d9a" stroke-width="2.5" opacity=".7"/>`:"";
+    return ring+trl+`<path d="M${X(0)} ${Y(0)}L${X(7*Math.cos(t))} ${Y(7*Math.sin(t))}" stroke="#1d4e89" stroke-width="${r<0?1.3:2.2}" stroke-dasharray="${r<0?"5 4":"0"}"/>`+(r<0?`<path d="M${X(0)} ${Y(0)}L${X(7*Math.cos(t+PI))} ${Y(7*Math.sin(t+PI))}" stroke="#c23a52" stroke-width="1.3"/>`:"")+
       `<path d="${a}" fill="none" stroke="#b45309" stroke-width="2"/><path d="M${X(0)} ${Y(0)}L${X(x)} ${Y(y)}" stroke="#c23a52" stroke-width="3"/><path d="M${X(x)} ${Y(y)}L${X(x)} ${Y(0)}" stroke="#888" stroke-dasharray="3 3"/><circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="#c23a52"/>`; });
-  $("#ptG").innerHTML=G.svg;
+  if(pst.tr){ const L=pst.trail[pst.trail.length-1]; if(!L||Math.hypot(L[0]-x,L[1]-y)>.03) pst.trail.push([x,y]); }
+  pst.sc=G.sc; $("#ptG").innerHTML=G.svg;
   const ang=angRaw(t)||t.toFixed(2), deg=Math.round(k*7.5*100)/100;
   // exact x, y when r is a whole number and θ is on the unit circle table
   let ex=null; const j=P.UCV.findIndex(v=>Math.abs(((t%(2*PI))+2*PI)%(2*PI)-v)<1e-9);
@@ -275,6 +289,7 @@ function drawPoint(){
 }
 
 /* ---------- events ---------- */
+document.addEventListener("change",e=>{ if(!pst) return; if(e.target.id==="ptTrail"){ pst.tr=e.target.checked; if(!pst.tr) pst.trail=[]; drawPoint(); } if(e.target.id==="ptSnap") pst.snap=e.target.checked; });
 document.addEventListener("input",e=>{
   if(e.target.id==="ptR"||e.target.id==="ptK"){ if(e.target.id==="ptR") pst.r=+e.target.value; else pst.k=+e.target.value; drawPoint(); return; }
   if(!st||!document.getElementById("exG")) return; const k=e.target.dataset.par;
@@ -282,6 +297,7 @@ document.addEventListener("input",e=>{
   if(e.target.id==="exTh"){ if(st.anim){ cancelAnimationFrame(st.anim); st.anim=null; $("#exTrace").textContent="▶ Trace"; } setTheta(+e.target.value/1000); } });
 document.addEventListener("click",e=>{ const t=e.target;
   if(t.dataset&&t.dataset.play){ togglePlay(t); return; }
+  if(t.id==="ptClr"&&pst){ pst.trail=[]; drawPoint(); return; }
   if(t.dataset&&t.dataset.jr!==undefined){ pst.r=+t.dataset.jr; pst.k=+t.dataset.jk; $("#ptR").value=pst.r; $("#ptK").value=pst.k; drawPoint(); return; }
   if(!st||!document.getElementById("exG")) return;
   if(t.dataset.opt){ st.p[t.dataset.opt]=t.dataset.v; document.querySelectorAll(`[data-opt="${t.dataset.opt}"]`).forEach(b=>b.classList.toggle("dark",b===t)); vis(); draw(); }
