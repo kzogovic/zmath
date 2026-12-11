@@ -421,6 +421,7 @@ RESOURCES._u57 = {callout:`Each topic opens with the <b>key formulas and conditi
       {t:"Study guide: Choosing the right procedure", by:"Definitions, step-by-step method, solved examples, study cards", u:"study/#choose", p:"study", d:"Interval or test, proportion or mean, one sample, two samples or paired."}
     ]}]};
 RESOURCES._u8 = {callout:RESOURCES._u56.callout, groups:[{title:"Study lab · Unit 8 · Chi-square", note:"Learn it, see it, test yourself", tone:"red", fold:"closed", items:[
+      {t:"Class notes: Unit 8 chi-square (PDF)", by:"Notes, worked examples, practice with solutions, review and AP Exam guide · 66 pages", u:"study-lab/Unit-8-Chi-Square-Class-Notes.pdf", p:"pdf", d:"Topics 1–4: the χ² statistic and distributions, goodness of fit, expected counts and homogeneity, and independence with choosing the right test. Calculator steps for TI-84, TI-Nspire and Desmos."},
       {t:"Open the whole Unit 8 study lab", by:"Lessons, diagrams, formulas, explorers, generator and self-test on one page", u:"study-lab/unit-8/", p:"page", d:"Start here. Every idea with a formula, a picture, a worked example and practice that changes every time."},
       {t:"Unit 8: Which chi-square test?", by:"Lesson with formulas, diagrams and worked examples", u:"study-lab/unit-8/#map", p:"lesson", d:""},
       {t:"Unit 8: χ² statistic and distribution", by:"Lesson with formulas, diagrams and worked examples", u:"study-lab/unit-8/#chidist", p:"lesson", d:""},
