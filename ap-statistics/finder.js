@@ -548,7 +548,7 @@ window.APF={
 (function(){
 let last=null; const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* sub-folders shown under a folder in the course map */
-const SUBF={newfrq:[{tag:"New · folder",t:"Five Datasets, Whole Course",n:"20 FRQs",u:"five-datasets/",c:"#b8650f"}]};
+const SUBF={newfrq:[{tag:"New · folder",t:"AP Final Review",n:"15 FRQs",u:"ap-final-review/",c:"#24386b"},{tag:"Folder",t:"Five Datasets, Whole Course",n:"20 FRQs",u:"five-datasets/",c:"#b8650f"}]};
 const GC={"Start here":"#0f7c7a","Units":"#1d2b44","Inference":"#3d4fb5","Practice & resources":"#8a1c1c","Beyond AP":"#5f6670"};
 function mapHTML(){ const {all,cur,ub,groups,cols}=last, by=Object.fromEntries(all.map(t=>[t.id,t]));
   return `<div class="cm">${groups.map(([g,ids])=>`<div class="cm-s" style="--c:${GC[g]||"#111"}"><div class="cm-h">${esc(g)}</div>${ids.filter(id=>by[id]).map(id=>{ const t=by[id], u=ub[id]; return `<i class="cm-v" aria-hidden="true"></i><button type="button" class="cm-n${id===cur?" on":""}" data-apcm="${id}" style="--k:${cols[id]||GC[g]||"#111"}">${u&&/^Chapter/.test(u.chapter)?`<span class="cm-c">${esc(u.chapter.replace("Chapter","Unit"))}</span>`:""}<b>${esc(id==="all"?"All units":(u&&/^unit-/.test(id)?u.name.replace(/^Unit \d+:\s*/,""):t.short))}</b>${t.count?`<span class="cm-k">${t.count}</span>`:""}</button>${(SUBF[id]||[]).map(f=>`<a class="cm-n cm-sub" href="${f.u}" style="--k:${f.c||cols[id]||GC[g]||"#111"}"><span class="cm-c">${esc(f.tag)}</span><b>${esc(f.t)}</b>${f.n?`<span class="cm-k">${esc(f.n)}</span>`:""}</a>`).join("")}`; }).join("")}</div>`).join("")}</div>`; }
