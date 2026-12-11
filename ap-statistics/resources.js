@@ -341,6 +341,7 @@ function resSection(id, term){
 
 // Units 5–7 class materials, shown in the Unit 5, 6, 7 tabs and the Inference Folder
 RESOURCES._u56 = {callout:`Each topic opens with the <b>key formulas and conditions</b>, then a <b>simulation</b>, then <b>practice examples with perfect answers</b>. Each folder ends with its class handout and the study guide pages for that topic.`, groups:[{title:"Study lab · Units 5 + 6 · Proportions", note:"Learn it, see it, test yourself", tone:"red", fold:"closed", items:[
+      {t:"Class notes: Proportions unit (PDF)", by:"Notes, worked examples, practice with solutions, review and AP Exam guide · 73 pages", u:"study-lab/Proportions-Unit-Class-Notes.pdf", p:"pdf", d:"Topics 1–4: sampling distributions of p̂ and p̂₁ − p̂₂, confidence intervals, significance tests with errors and power, and two proportions. Calculator steps for TI-84, TI-Nspire and Desmos."},
       {t:"Open the whole Unit 5 study lab", by:"Lessons, diagrams, formulas, explorers, generator and self-test on one page", u:"study-lab/unit-5/", p:"page", d:"Start here. Every idea with a formula, a picture, a worked example and practice that changes every time."},
       {t:"Unit 5: Which tool do I use?", by:"Lesson with formulas, diagrams and worked examples", u:"study-lab/unit-5/#map", p:"lesson", d:""},
       {t:"Unit 5: Parameters, statistics, variability", by:"Parameters, statistics and sampling variability", u:"study-lab/unit-5/#params", p:"lesson", d:""},
