@@ -298,7 +298,7 @@ RESOURCES.newfrq = {
       {t:"FRQ 30: Exercise and Memory: A Complete Study", by:"Hard · Investigative question, p₁ − p₂ vs. p̂₁ − p̂₂, Extraneous variable", u:"frqs-probability-2/#frq-30", p:"hard", d:"Investigative question, p₁ − p₂ vs. p̂₁ − p̂₂, Extraneous variable, Confounding, Randomization simulation, Interpreting SD, Causation, Generalizing, Conditional probability."},
       {t:"FRQ 30 · Simulation", by:"Run the simulation for this FRQ", u:"frqs-probability-2/#sim-30", p:"sim", d:"Re-randomize the 120 students."}
     ]},
-    {title:"Up to Unit 4 · Additional practice with simulations", note:"FRQs 1 & 3 were on the test (12/2/26) · FRQs 2 & 4 are for extra credit", tone:"blue", fold:"closed", items:[
+    {title:"Up to Unit 4 · Additional practice with simulations", note:"FRQs 1 & 3 were on the test (12/2/26) · FRQs 2 & 4 are for extra credit · New: Midterm review FRQs 1–4 (12/11/26)", tone:"blue", fold:"closed", items:[
       {t:"FRQ 1: Collect the Cards", by:"Simulation and probability", u:"quiz2-frqs/#frq-1", p:"frq", d:"Investigative question, designing a simulation with random numbers, estimating and interpreting a probability, the multiplication rule, law of large numbers. Full solutions."},
       {t:"FRQ 2: Part-Time Jobs by Grade", by:"Two-way tables and probability rules", u:"quiz2-frqs/#frq-2", p:"frq", d:"Probability from a two-way table, conditional probability, independence, the addition rule, two students without replacement, variable types. Full solutions."},
       {t:"FRQ 3: Airline Overbooking", by:"Units 1–4", u:"quiz2-frqs/#frq-3", p:"frq", d:"Investigative question, stratified random sample, z-score, binomial mean and SD, independence condition, binomial probabilities, backwards binomial problem, slope and causation. Full solutions."},
@@ -308,7 +308,16 @@ RESOURCES.newfrq = {
       {t:"Airline Overbooking Simulation", by:"Interactive · for FRQ 3", u:"quiz2-frqs/airline-simulation/", p:"simulation", d:"Fly flights with 160 tickets for 150 seats, the stratified sample, the z-score, groups breaking independence, and how many tickets meet the 5% policy."},
       {t:"Phone Warranty Simulation", by:"Interactive · for FRQ 4", u:"quiz2-frqs/warranty-simulation/", p:"simulation", d:"Run months of 10 warranties against the $1,200 line, see outliers and resistance, the $60 long-run average, the binomial and the backwards problem, and random assignment."},
       {t:"Printable FRQs 1–4: full solutions (PDF)", by:"Each question page, then perfect answers, steps, reasons and common mistakes", u:"quiz2-frqs/FRQs-1-4-Full-Solutions.pdf", p:"pdf", d:"Also as pairs on the page: FRQs 1 and 3, FRQs 2 and 4."},
-      {t:"Printable FRQs 1–4: short solutions (PDF)", by:"Question on the front, solution on the back", u:"quiz2-frqs/FRQs-1-4-Short-Solutions.pdf", p:"pdf", d:"8 pages: print double-sided for 4 sheets."}
+      {t:"Printable FRQs 1–4: short solutions (PDF)", by:"Question on the front, solution on the back", u:"quiz2-frqs/FRQs-1-4-Short-Solutions.pdf", p:"pdf", d:"8 pages: print double-sided for 4 sheets."},
+      {t:"Midterm review: all 4 FRQs on one page", by:"New-style FRQs · solutions, scoring and a simulation for each", u:"midterm-frqs/", p:"page", d:"Study design, describing data, probability and sampling distributions, and regression. Show/Hide solution for every part, Back buttons, print with or without solutions."},
+      {t:"Midterm FRQ 1: Headphones and Reading Scores", by:"Type 1 · Collect data", u:"midterm-frqs/#frq-1", p:"frq", d:"Investigative question, Observational study vs. experiment, Explanatory and response variables, Confounding, Completely randomized design, Control, Scope of inference, Parameter vs. statistic."},
+      {t:"Midterm FRQ 1 · Simulation", by:"Interactive · for Midterm FRQ 1", u:"midterm-frqs/#sim-1", p:"simulation", d:"Does random assignment balance strong readers?."},
+      {t:"Midterm FRQ 2: Help Desk Response Times", by:"Type 2 · Analyze data", u:"midterm-frqs/#frq-2", p:"frq", d:"Describing a distribution, 1.5 × IQR rule, Choosing center and variability, Comparing distributions, z-score, Parameter vs. statistic, Simulation."},
+      {t:"Midterm FRQ 2 · Simulation", by:"Interactive · for Midterm FRQ 2", u:"midterm-frqs/#sim-2", p:"simulation", d:"One random request to each desk."},
+      {t:"Midterm FRQ 3: Filling Coffee Pods", by:"Type 4 · Mixed", u:"midterm-frqs/#frq-3", p:"frq", d:"Binomial conditions, “At least one”, Normal probability, Sampling distribution of x̄, Shape of x̄, Central limit theorem, Using probability as evidence, Parameter vs. statistic, Interpreting σx̄."},
+      {t:"Midterm FRQ 3 · Simulation", by:"Interactive · for Midterm FRQ 3", u:"midterm-frqs/#sim-3", p:"simulation", d:"Samples of 16 pods."},
+      {t:"Midterm FRQ 4: Swim Training and 100-Meter Times", by:"Type 2 · Analyze data", u:"midterm-frqs/#frq-4", p:"frq", d:"Regression equation, Slope, Residual, Correlation from r², Interpreting r², Interpreting s, Association vs. causation, Extrapolation, Parameter vs. statistic."},
+      {t:"Midterm FRQ 4 · Simulation", by:"Interactive · for Midterm FRQ 4", u:"midterm-frqs/#sim-4", p:"simulation", d:"How large a slope could chance produce?."}
     ]}
   ]
 };
