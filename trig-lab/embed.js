@@ -14,6 +14,9 @@
     }
   };
   const LBL = { angles: "Angles", unit: "Unit circle", six: "Six trig lines", waves: "Circle → waves", transform: "Transformations", inverse: "Inverse trig", solve: "Solve equations", triangle: "Triangle solver", ppoint: "Polar points", polar: "Polar graphs", complex: "Complex polar form", identity: "Identity checker" };
+  /* Conic Sections Lab tools (../conics-lab/lab.js) shown in these units */
+  const CMAP = { pc: { u4: "circle,parabola,ellipse,hyperbola,general,ecc,cone,system,all", u3: "ecc,cone,all" }, trig: { u10: "ecc,cone,all", review: "all,circle,parabola,ellipse,hyperbola,ecc,system" } };
+  const cl = id => window.CLAB && (CMAP[BOOK] || {})[id];
   const ALL = ["angles", "unit", "six", "waves", "transform", "inverse", "solve", "triangle", "ppoint", "polar", "complex", "identity"];
   /* Trigonometry: every unit gets all 12 tools, the ones for that unit first. Precalculus: only Unit 3. */
   const list = id => { if (BOOK === "trig") { const first = MAP.trig[id] || []; return first.concat(ALL.filter(t => !first.includes(t))); } return (MAP[BOOK] || {})[id] || []; };
@@ -23,10 +26,14 @@
 .tlab .tl-main>h2{font-size:24px;margin:8px 0 2px}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   window.ZLAB = {
-    has: id => !!(window.TLAB && list(id).length),
-    html: id => `<div class="tlab" data-tlab="${id}"><div class="tl-tabs">${list(id).map((t, i) => `<button type="button" data-tl="${t}"${i ? "" : ' class="on"'}>${LBL[t]}</button>`).join("")}</div>
-<p class="tl-more">Drag the points, move the sliders and type your own values: the graph, the angle and every value update as you go. All 12 tools are also on one page: <a href="../trig-lab/" target="_blank" rel="noopener">Trig &amp; Polar Lab ↗</a></p><div class="tl-main"></div></div>`,
+    has: id => !!((window.TLAB && list(id).length) || cl(id)),
+    html: id => (window.TLAB && list(id).length ? tl(id) : "") + (cl(id) ? `<h3 class="cl-h" style="margin:18px 0 6px;font-size:22px;color:#6b3fa0">Conic sections: type the numbers, watch the shape</h3>` + CLAB.html(cl(id)) : "")
+  };
+  const tl = id => `<div class="tlab" data-tlab="${id}"><div class="tl-tabs">${list(id).map((t, i) => `<button type="button" data-tl="${t}"${i ? "" : ' class="on"'}>${LBL[t]}</button>`).join("")}</div>
+<p class="tl-more">Drag the points, move the sliders and type your own values: the graph, the angle and every value update as you go. All 12 tools are also on one page: <a href="../trig-lab/" target="_blank" rel="noopener">Trig &amp; Polar Lab ↗</a></p><div class="tl-main"></div></div>`;
+  Object.assign(window.ZLAB, {
     bind(root) {
+      if (window.CLAB) CLAB.scan();
       if (!window.TLAB) return;
       TLAB.stop();
       root.querySelectorAll("[data-tlab]").forEach(box => {
@@ -37,5 +44,5 @@
         show(list(box.dataset.tlab)[0]);
       });
     }
-  };
+  });
 })();

@@ -151,7 +151,7 @@ details.fold>.grid,details.fold>.cs,details.fold>.quiz,details.fold>.sat,details
 </style>
 </head>
 <body>
-<div data-zmath-link style="max-width:1180px;margin:0 auto;padding:12px 16px 0"><a href="../" style="color:#111;font-weight:600;text-decoration:none;border:1.5px solid #111;border-radius:999px;padding:4px 14px;display:inline-block;font-size:16px">← Z-Math: all courses</a><a href="../frontiers/#from-algebra-2" style="color:#fff;background:#6b3fa0;font-weight:600;text-decoration:none;border:1.5px solid #6b3fa0;border-radius:999px;padding:4px 14px;display:inline-block;font-size:16px;margin:6px 0 0 6px">Where this math leads: AI, game theory &amp; more →</a></div>
+<div data-zmath-link style="max-width:1180px;margin:0 auto;padding:12px 16px 0"><a href="../" style="color:#111;font-weight:600;text-decoration:none;border:1.5px solid #111;border-radius:999px;padding:4px 14px;display:inline-block;font-size:16px">← Z-Math: all courses</a><a href="../conics-lab/#all" style="color:#6b3fa0;background:#fff;font-weight:600;text-decoration:none;border:1.5px solid #6b3fa0;border-radius:999px;padding:4px 14px;display:inline-block;font-size:16px;margin:6px 0 0 6px">Conic Sections Lab: circles, parabolas, ellipses, hyperbolas &amp; nonlinear systems →</a><a href="../frontiers/#from-algebra-2" style="color:#fff;background:#6b3fa0;font-weight:600;text-decoration:none;border:1.5px solid #6b3fa0;border-radius:999px;padding:4px 14px;display:inline-block;font-size:16px;margin:6px 0 0 6px">Where this math leads: AI, game theory &amp; more →</a></div>
 <header><div class="wrap">
   <p class="kicker">Algebra 2 Honors · Zogovic</p>
   <h1>Z-Algebra 2</h1>
@@ -205,6 +205,7 @@ details.fold>.grid,details.fold>.cs,details.fold>.quiz,details.fold>.sat,details
 <script src="mcard.js?v=1796500000"></script>
 <script src="sys3.js?v=1795445000"></script>
 <script src="quadlab.js?v=1796762000"></script>
+<script src="../conics-lab/lab.js?v=1"></script>
 <script src="mathfix.js?v=1794835224"></script>
 <script>
 const UNITS = [
@@ -450,6 +451,8 @@ function subsections(id,items){
   const grid=a=>`<div class="grid">${a.map(card).join("")}</div>`;
   if(window.A2FACT&&A2FACT.flowHas(id)) out.push(["flow",A2FACT.flowTitle(id),A2FACT.flowCount(id),A2FACT.flowHtml(id)]);
   if(window.A2METH&&A2METH.has(id)) out.push(["methods","Step-by-Step Methods: Graphing, Substitution, Elimination & more","type each step · practice",A2METH.lab()]);
+  if(window.CLAB&&id==="unit-11") out.unshift(["clab","Conic Sections Lab: Interactive Graphs","type a, b, h, k, p, e · watch the shape · intersection points",CLAB.html("circle,parabola,ellipse,hyperbola,general,ecc,cone,system,all")]);
+  if(window.CLAB&&id==="systems") out.push(["clab","Nonlinear Systems Lab: Interactive Graphs","pick two curves · type the numbers · see every intersection",CLAB.html("system,circle,parabola,ellipse,hyperbola","Pick two curves and type their numbers: the graph marks every intersection point and shows the substitution or elimination.")]);
   if(window.A2PRO&&A2PRO.sheet(id)) out.push(["cheatx","Key Formulas & Rules","one page",A2PRO.sheet(id)]);
   if(window.A2S3&&(id==="systems"||id==="unit-13"||id==="unit-1")) out.push(["lab3","3 × 3 Lab: Gauss, Matrices, Sarrus & 3D Graphs","solve · graph · Sarrus · practice",A2S3.html()]);
   if(A2CHEAT.has(id)) out.push(["cheat","Cheat Sheet",A2CHEAT.count(id)+" topics",A2CHEAT.html(id)]);

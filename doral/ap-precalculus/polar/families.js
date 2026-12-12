@@ -182,7 +182,7 @@ function render(main,key,sd){
       :sliderHTML(q.k,q.lab,q.min,q.max,q.step,p[q.k]).replace('<div class="ctl"',`<div class="ctl"${md}`); }).join("");
   main.innerHTML=`<div class="card fam"><h2>${fam.title} <span class="aka">${fam.aka}</span></h2><p class="forms">${fam.forms}</p><p>${fam.intro}</p><ul>${fam.rules.map(r=>`<li>${r}</li>`).join("")}</ul></div>
   <div class="bar noprint"><b>Explorer</b><span><button class="pill teal" id="exTrace">▶ Trace</button><button class="pill" id="exPin">Pin to compare</button><button class="pill" id="exClear">Clear pins</button><button class="pill" id="exTab">Table of values</button><button class="pill dark" id="exPrS">Print graph worksheet</button><button class="pill teal" id="exPrK">Print its key</button></span></div>
-  <div class="ex noprint"><div><div id="exG"></div>${sliderHTML("th","θ (move the point)",0,1000,1,0,"exTh")}<p class="sub" id="exMove"></p></div>
+  <div class="ex noprint"><div><div id="exRect"></div><div id="exG"></div>${sliderHTML("th","θ (move the point)",0,1000,1,0,"exTh")}<p class="sub" id="exMove"></p></div>
    <div><div class="eqbig" id="exEq"></div>${ctl}<p class="sub">▶ next to a slider moves it by itself; press ■ to stop. Watch how the graph changes.</p><table class="info" id="exInfo"></table><p class="sub" id="exPins"></p></div></div>
   <div id="exTable" class="noprint" style="display:none"></div>
   <div class="bar noprint"><b>Gallery · ${fam.gallery.length} graphs <span class="sub">${fam.gallery.some(g=>g[0][0]==="★")?"★ = from your handouts · ":""}click a graph to explore it</span></b><span><button class="pill" id="sk">Hide equations</button><button class="pill dark" data-k="0">Print student copy</button><button class="pill teal" data-k="1">Print answer key</button></span></div>
@@ -201,6 +201,7 @@ function draw(){
   const G=gridSVG(Rv,460,(X,Y)=>pins.map(q=>{ const [a,b]=fam.range(q); return `<path d="${pathG(gOf(fam,q),a,b,X,Y)}" fill="none" stroke="#999" stroke-width="1.6" stroke-dasharray="5 4"/>`; }).join("")+
     `<path d="${pathG(g,t0,t1,X,Y)}" fill="none" stroke="#1f8a3a" stroke-width="3" stroke-linejoin="round"/><path id="exTr" d="" fill="none" stroke="#c23a52" stroke-width="3.4" stroke-linejoin="round"/><path id="exRay" d="" stroke="#1d4e89" stroke-width="1.4"/><circle id="exDot" r="0" fill="#c23a52"/>`);
   st.X=G.X; st.Y=G.Y; $("#exG").innerHTML=G.svg; $("#exEq").innerHTML=fam.eq(p);
+  rectGraph();
   $("#exInfo").innerHTML=fam.info(p).concat([["Symmetry",symmetry(g,t0,t1)]]).map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join("");
   $("#exPins").innerHTML=pins.length?"Pinned (gray, dashed): "+pins.map(q=>fam.eq(q)).join(" · "):"";
   history.replaceState(null,"",`#${st.key}/${enc()}`);
@@ -210,6 +211,7 @@ function draw(){
 function setTheta(fr){
   if(!document.getElementById("exG")){ if(st&&st.anim){ cancelAnimationFrame(st.anim); st.anim=null; } return; }
   const {fam,p}=st, g=gOf(fam,p), [t0,t1]=fam.range(p);
+  rectTheta(null,fr==null?null:st.fam.range(st.p)[0]+(st.fam.range(st.p)[1]-st.fam.range(st.p)[0])*fr);
   if(fr==null){ $("#v_exTh").textContent="—"; $("#exMove").textContent="Drag θ (or press ▶ next to it, or Trace) to move the point along the curve."; return; }
   const s=t0+(t1-t0)*fr, [r,t]=g(s), X=st.X, Y=st.Y; st.theta=fr; $("#exTh").value=Math.round(fr*1000);
   $("#exTr").setAttribute("d",pathG(g,t0,s,X,Y,Math.max(60,Math.round(1200*fr*Math.abs(t1-t0)/(2*PI)))));
@@ -244,6 +246,32 @@ function printEx(key){
 function qc(){ P.setSeed(Math.floor(Math.random()*1e6)+1); const k=st.fam.gen[Math.floor(Math.random()*st.fam.gen.length)], q=GEN[k].f();
   $("#qcQ").innerHTML=`<div class="gp${q.g?"":" nog"}"><div><div class="tag">${GEN[k].name}</div>${q.q}</div>${q.g?`<div>${q.g}</div>`:""}</div>`; $("#qcA").innerHTML=`<div class="ans" style="display:block"><b>Answer.</b> ${q.a}</div>`; $("#qcA").style.display="none"; }
 
+/* ---------- rectangular graph of r against θ, on top of the polar graph ---------- */
+function rectGraph(){
+  const box=$("#exRect"); if(!box) return; const {fam,p}=st;
+  if(fam.pt&&p.mode==="θ = c"){ box.innerHTML=""; st.RX=null; return; }
+  const g=gOf(fam,p), [t0,t1]=fam.range(p), W=460, H=190, L=34, R=10, T=16, B=24, n=1200, pts=[];
+  let mx=0; for(let i=0;i<=n;i++){ const s=t0+(t1-t0)*i/n, [r]=g(s); pts.push([s,r]); if(isFinite(r)&&Math.abs(r)<1e3) mx=Math.max(mx,Math.abs(r)); }
+  const Rm=Math.max(1,Math.ceil(Math.min(mx,60)-1e-9)), X=s=>L+(s-t0)/(t1-t0||1)*(W-L-R), Y=r=>T+(Rm-r)/(2*Rm)*(H-T-B);
+  st.RX=X; st.RY=Y; st.RR=Rm;
+  let gr=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="#fff" stroke="#ccc"/>`;
+  /* shade where r < 0 */
+  let a=null; pts.forEach(([s,r],i)=>{ const neg=isFinite(r)&&r<-1e-9; if(neg&&a===null) a=s; if((!neg||i===n)&&a!==null){ gr+=`<rect x="${X(a)}" y="${Y(0)}" width="${Math.max(0,X(s)-X(a))}" height="${Y(-Rm)-Y(0)}" fill="#fdecef"/>`; a=null; } });
+  const q=Math.PI/2, k0=Math.ceil(t0/q-1e-9), k1=Math.floor(t1/q+1e-9), every=k1-k0>10?2:1;
+  for(let k=k0;k<=k1;k++){ const x=X(k*q); gr+=`<path d="M${x} ${T}V${H-B}" stroke="${k%4===0?"#d6d6d6":"#eee"}"/>`; if((k-k0)%every===0) gr+=`<text x="${x}" y="${H-7}" font-size="12" text-anchor="middle" fill="#444">${k===0?"0":angRaw(k*q)}</text>`; }
+  const st2=Rm>8?Math.ceil(Rm/4):1; for(let r=-Math.floor(Rm/st2)*st2;r<=Rm;r+=st2){ gr+=`<path d="M${L} ${Y(r)}H${W-R}" stroke="${r===0?"#111":"#eee"}" stroke-width="${r===0?1.2:1}"/>`; if(r%(2*st2)===0||Rm<=4) gr+=`<text x="${L-5}" y="${Y(r)+4}" font-size="11" text-anchor="end" fill="#555">${fmt(r)}</text>`; }
+  let d="",pen=false; pts.forEach(([s,r])=>{ if(!isFinite(r)||Math.abs(r)>Rm*1.6){ pen=false; return; } d+=(pen?"L":"M")+X(s).toFixed(1)+" "+Y(r).toFixed(1); pen=true; });
+  gr+=`<defs><clipPath id="exRC"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}"/></clipPath></defs><g clip-path="url(#exRC)"><path d="${d}" fill="none" stroke="#1f8a3a" stroke-width="2.6"/><path id="exRTr" d="" fill="none" stroke="#c23a52" stroke-width="3.2"/><path id="exRBar" d="" stroke="#c23a52" stroke-width="3"/><path id="exRV" d="" stroke="#1d4e89" stroke-width="1.2" stroke-dasharray="4 3"/><circle id="exRDot" r="0" fill="#c23a52"/></g>`;
+  gr+=`<text x="${L+4}" y="${T-4}" font-size="12" font-style="italic" fill="#333">r</text><text x="${W-R-2}" y="${Y(0)-5}" font-size="12" font-style="italic" fill="#333" text-anchor="end">θ</text>`;
+  box.innerHTML=`<div class="sub" style="margin:0 0 2px">Rectangular graph of the same equation: <b>θ across, r up</b>. <span style="background:#fdecef;padding:0 4px">Pink</span> = r &lt; 0 (the point goes to the opposite ray). The <span style="color:#c23a52;font-weight:700">red bar</span> is the same r as the red point below.</div><svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="border:1.5px solid #ddd;border-radius:12px;background:#fff;margin-bottom:8px">${gr}</svg>`;
+}
+function rectTheta(s0,s){ if(!st.RX||!document.getElementById("exRTr")) return; const {fam,p}=st, g=gOf(fam,p), [t0]=fam.range(p), X=st.RX, Y=st.RY, Rm=st.RR;
+  if(s==null){ ["exRTr","exRBar","exRV"].forEach(i=>$("#"+i).setAttribute("d","")); $("#exRDot").setAttribute("r",0); return; }
+  let d="",pen=false; const n=Math.max(40,Math.round(600*Math.abs(s-t0)/(2*PI))); for(let i=0;i<=n;i++){ const u=t0+(s-t0)*i/n, [r]=g(u); if(!isFinite(r)||Math.abs(r)>Rm*1.6){ pen=false; continue; } d+=(pen?"L":"M")+X(u).toFixed(1)+" "+Y(r).toFixed(1); pen=true; }
+  const [r]=g(s); $("#exRTr").setAttribute("d",d); $("#exRV").setAttribute("d",`M${X(s)} 0V400`);
+  if(isFinite(r)&&Math.abs(r)<=Rm*1.6){ $("#exRBar").setAttribute("d",`M${X(s)} ${Y(0)}V${Y(r)}`); $("#exRDot").setAttribute("cx",X(s)); $("#exRDot").setAttribute("cy",Y(r)); $("#exRDot").setAttribute("r",5.5); } else { $("#exRBar").setAttribute("d",""); $("#exRDot").setAttribute("r",0); }
+}
+
 /* ---------- Point (r, θ) tool ---------- */
 let pst=null;
 function renderPoint(main,sd){
@@ -272,7 +300,7 @@ function drawPoint(){
     const ring=Math.abs(r)>1e-9?`<circle cx="${X(0)}" cy="${Y(0)}" r="${Math.abs(r)*(X(1)-X(0))}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="7 5"/><text x="${X(Math.abs(r)*Math.cos(PI/4+.25))}" y="${Y(Math.abs(r)*Math.sin(PI/4+.25))}" font-size="14" font-weight="700" fill="#b45309">|r| = ${fmt(Math.abs(r))}</text>`:"";
     const trl=pst.trail.length>1?`<path d="${pst.trail.map(([a,b],i)=>(i?"L":"M")+X(a).toFixed(1)+" "+Y(b).toFixed(1)).join("")}" fill="none" stroke="#6a3d9a" stroke-width="2.5" opacity=".7"/>`:"";
     return ring+trl+`<path d="M${X(0)} ${Y(0)}L${X(7*Math.cos(t))} ${Y(7*Math.sin(t))}" stroke="#1d4e89" stroke-width="${r<0?1.3:2.2}" stroke-dasharray="${r<0?"5 4":"0"}"/>`+(r<0?`<path d="M${X(0)} ${Y(0)}L${X(7*Math.cos(t+PI))} ${Y(7*Math.sin(t+PI))}" stroke="#c23a52" stroke-width="1.3"/>`:"")+
-      `<path d="${a}" fill="none" stroke="#b45309" stroke-width="2"/><path d="M${X(0)} ${Y(0)}L${X(x)} ${Y(y)}" stroke="#c23a52" stroke-width="3"/><path d="M${X(x)} ${Y(y)}L${X(x)} ${Y(0)}" stroke="#888" stroke-dasharray="3 3"/><circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="#c23a52"/>`; });
+      (Math.abs(x)>1e-9&&Math.abs(y)>1e-9?`<rect x="${Math.min(X(0),X(x))}" y="${Math.min(Y(0),Y(y))}" width="${Math.abs(X(x)-X(0))}" height="${Math.abs(Y(y)-Y(0))}" fill="rgba(31,79,209,.08)" stroke="#1f4fd1" stroke-width="1.6" stroke-dasharray="6 4"/>`:"")+`<path d="M${X(0)} ${Y(0)}L${X(x)} ${Y(0)}" stroke="#1f4fd1" stroke-width="4" opacity=".75"/><path d="M${X(x)} ${Y(0)}L${X(x)} ${Y(y)}" stroke="#1f8a3a" stroke-width="4" opacity=".75"/><text x="${(X(0)+X(x))/2}" y="${Y(0)+(y>=0?17:-8)}" font-size="13" font-weight="700" fill="#1f4fd1" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">x = ${fmt(+x.toFixed(2))}</text><text x="${X(x)+(x>=0?6:-6)}" y="${(Y(0)+Y(y))/2+4}" font-size="13" font-weight="700" fill="#1f8a3a" text-anchor="${x>=0?"start":"end"}" paint-order="stroke" stroke="#fff" stroke-width="3">y = ${fmt(+y.toFixed(2))}</text>`+`<path d="${a}" fill="none" stroke="#b45309" stroke-width="2"/><path d="M${X(0)} ${Y(0)}L${X(x)} ${Y(y)}" stroke="#c23a52" stroke-width="3"/><path d="M${X(x)} ${Y(y)}L${X(x)} ${Y(0)}" stroke="#888" stroke-dasharray="3 3"/><circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="#c23a52"/>`; });
   if(pst.tr){ const L=pst.trail[pst.trail.length-1]; if(!L||Math.hypot(L[0]-x,L[1]-y)>.03) pst.trail.push([x,y]); }
   pst.sc=G.sc; $("#ptG").innerHTML=G.svg;
   const ang=angRaw(t)||t.toFixed(2), deg=Math.round(k*7.5*100)/100;

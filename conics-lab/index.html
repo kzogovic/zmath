@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conic Sections Lab · Z-Math</title>
+<meta name="description" content="Interactive conic sections: circles, parabolas, ellipses and hyperbolas. Type h, k, a, b, c, p or the eccentricity and watch the graph, foci and directrix change. General form classifier, eccentricity in polar form, slicing a double cone, and systems of nonlinear equations with every intersection point.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'EB Garamond',Georgia,serif;color:#111;background:#fff;line-height:1.45;font-size:18px}
+.top{max-width:1180px;margin:0 auto;padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:6px}
+.top a{color:#111;font-weight:600;text-decoration:none;border:1.5px solid #111;border-radius:999px;padding:4px 14px;display:inline-block;font-size:16px}
+header{padding:20px 20px 8px;text-align:center}
+header .wrap{max-width:900px;margin:0 auto;border-top:3px double #111;border-bottom:3px double #111;padding:16px 10px 12px}
+.kicker{text-transform:uppercase;letter-spacing:.3em;font-size:13px;margin:0 0 8px}
+h1{font-weight:800;font-size:clamp(34px,6vw,56px);margin:0 0 6px;line-height:1.05}
+header p{margin:0 auto;font-style:italic;color:#333;max-width:720px}
+nav.tabs{max-width:1180px;margin:14px auto 0;padding:0 14px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+nav.tabs a{font-weight:600;text-decoration:none;color:#6b3fa0;border:1.5px solid #6b3fa0;border-radius:999px;padding:5px 15px;font-size:17px}
+nav.tabs a.on{background:#6b3fa0;color:#fff}
+main{max-width:1180px;margin:0 auto;padding:8px 14px 60px}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 44px;color:#333;font-size:16px;text-align:center;border-top:3px double #111;font-style:italic}
+</style>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="conics-lab";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ once("zmVisit-"+K+"-all","zmath-visits"); once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</head>
+<body>
+<div class="top"><a href="../algebra-2/#unit-11">← Z-Algebra 2 · Conics</a><a href="../ap-precalculus/">Z-AP Precalculus</a><a href="../trigonometry/">Z-Trigonometry</a><a href="../doral/ap-precalculus/polar/">Doral · Polar Functions</a><a href="../trig-lab/">Trig &amp; Polar Lab</a><a href="../">Z-Math: all courses</a></div>
+<header><div class="wrap"><p class="kicker">Z-Math · Algebra 2 · Precalculus · Calculus</p><h1>Conic Sections Lab</h1><p>Type the numbers, move the sliders, drag the points. See how every value changes the circle, parabola, ellipse or hyperbola, where the foci and directrix go, and where two curves intersect.</p></div></header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Change one number, watch what moves, and the formula starts to make sense.</footer>
+<script src="lab.js?v=1"></script>
+<script>
+(function(){
+  var keys=CLAB.TOOLS, nav=document.getElementById("tabs"), main=document.getElementById("main");
+  nav.innerHTML=keys.map(function(k){ return '<a href="#'+k+'" data-t="'+k+'">'+CLAB.LBL[k]+'</a>'; }).join("");
+  function go(k){ if(keys.indexOf(k)<0) k="all"; nav.querySelectorAll("a").forEach(function(a){ a.classList.toggle("on",a.dataset.t===k); }); CLAB.mount(k,main); }
+  CLAB.go=function(k){ location.hash=k; };
+  function route(){ go((location.hash||"#all").slice(1).split("/")[0]); }
+  addEventListener("hashchange",function(){ route(); scrollTo({top:nav.getBoundingClientRect().top+scrollY-8,behavior:"smooth"}); });
+  route();
+})();
+</script>
+</body>
+</html>
