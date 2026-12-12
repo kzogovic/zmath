@@ -101,8 +101,10 @@ function home(){
  <div class="zcard"><b>How to use each assessment</b><ol class="zlist"><li><b>Assessment</b>: print it or work it on paper, timed, with no notes.</li><li><b>Solutions</b>: check every part step by step. Open one step at a time if you are stuck.</li><li><b>Study guide</b>: the ideas, equations and common mistakes behind the problems${C.book?`, with links into ${C.bookName}`:""}.</li><li><b>Practice</b>: new problems of the same type; type your answers and get them checked.</li><li><b>Multiple choice</b> and <b>Study deck</b>: quick review before the real test.</li></ol></div>
  ${UN.map(n=>`<h3 class="dh">Unit ${n}: ${UNAMES[n]} <span style="font:600 12px system-ui;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:2px 8px;vertical-align:middle">review · test/quiz prep</span></h3>${unitBlock(n)}`).join("")}
  <p class="zhint" style="margin-top:18px">Names in the problems are made up. All numbers and stories are new; the answers were computed, not copied.</p>`; }
+function labFor(n){ const Z=window.ZL; if(!Z||!Z.COURSE.physics) return ""; const PC=Z.COURSE.physics, D=PC.doral[C.name], pool=D?(C.name==="AP Physics 2"?PC.p2:PC.em):(C.name==="AP Physics 1"?PC.mech:PC.mech.filter(k=>k!=="ph_fluid")), first=((D?D[n]:PC.units[n])||[]).filter(k=>pool.includes(k)); if(!first.length&&D) return "";
+ return `<h3 class="dh">Interactive graphs</h3><div class="zcard">${Z.html(first.concat(pool.filter(k=>!first.includes(k))),first.length||pool.length,D?"physics-2":"physics")}</div>`; }
 function unitList(n){ const L=A.filter(a=>a.unitn===n);
- M.innerHTML=`<h2 class="zt2">Unit ${n}: ${UNAMES[n]}</h2><p class="zsub">Review and test/quiz prep for this unit.</p>${unitBlock(n)}
+ M.innerHTML=`<h2 class="zt2">Unit ${n}: ${UNAMES[n]}</h2><p class="zsub">Review and test/quiz prep for this unit.</p>${unitBlock(n)}${labFor(n)}
  ${C.book?`<div class="zcard">Go deeper in ${C.bookName}: <a href="${C.book}${C.deep?`#u${n}/topics`:""}" target="_blank" rel="noopener">${C.deep?`Unit ${n} topics, practice, quiz and free response`:"open the book"} ↗</a></div>`:""}`; }
 
 function meta(a){ return `<div class="dmeta"><span>${E(a.kind)}</span><span>${E(a.unit)}</span><span>Review · test/quiz prep</span><span>${E(a.format)}</span></div>`; }

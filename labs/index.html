@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Labs · College Math & Physics · Z-Math</title>
+<meta name="description" content="Interactive graphs and simulations for Linear Algebra, Multivariable Calculus, Partial Differential Equations, Discrete Math and Physics. Type the numbers, move the sliders, drag the points.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'EB Garamond',Georgia,serif;color:#111;background:#fff;line-height:1.45;font-size:18px}
+.top{max-width:1180px;margin:0 auto;padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:6px}
+.top a{color:#111;font-weight:600;text-decoration:none;border:1.5px solid #111;border-radius:999px;padding:4px 14px;display:inline-block;font-size:16px}
+header{padding:20px 20px 8px;text-align:center}
+header .wrap{max-width:900px;margin:0 auto;border-top:3px double #111;border-bottom:3px double #111;padding:16px 10px 12px}
+.kicker{text-transform:uppercase;letter-spacing:.3em;font-size:13px;margin:0 0 8px}
+h1{font-weight:800;font-size:clamp(34px,6vw,54px);margin:0 0 6px;line-height:1.05}
+header p{margin:0 auto;font-style:italic;color:#333;max-width:720px}
+nav{max-width:1180px;margin:12px auto 0;padding:0 14px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+nav.courses a{font-weight:700;text-decoration:none;color:#111;border:1.5px solid #111;border-radius:999px;padding:5px 16px;font-size:17.5px}
+nav.courses a.on{background:#111;color:#fff}
+nav.tools a{font-weight:600;text-decoration:none;color:#0f7a6c;border:1.5px solid #0f7a6c;border-radius:999px;padding:4px 13px;font-size:16px}
+nav.tools a.on{background:#0f7a6c;color:#fff}
+main{max-width:1180px;margin:0 auto;padding:6px 14px 60px}
+footer{max-width:900px;margin:0 auto;padding:16px 16px 44px;color:#333;font-size:16px;text-align:center;border-top:3px double #111;font-style:italic}
+</style>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="labs";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ once("zmVisit-"+K+"-all","zmath-visits"); once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</head>
+<body>
+<div class="top"><a href="../">← Z-Math: all courses</a><a href="../linear-algebra/">Z-Linear Algebra</a><a href="../multivariable-calculus/">Z-Multivariable Calculus</a><a href="../pde/">Z-PDE</a><a href="../discrete-math/">Z-Discrete Math</a><a href="../ap-physics-1/">Z-Physics 1</a><a href="../ap-physics-c-mechanics/">Z-Physics C: Mechanics</a><a href="../conics-lab/">Conic Sections Lab</a><a href="../trig-lab/">Trig &amp; Polar Lab</a></div>
+<header><div class="wrap"><p class="kicker">Z-Math · College Math · Physics</p><h1>Interactive Labs</h1><p>Type the numbers, move the sliders, drag the points and press play. Every graph, vector and number updates as you go.</p></div></header>
+<nav class="courses" id="courses"></nav>
+<nav class="tools" id="tools"></nav>
+<main id="main"></main>
+<footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>See it move, then write it down.</footer>
+<script src="core.js?v=1"></script>
+<script src="linalg.js?v=1"></script>
+<script src="multi.js?v=1"></script>
+<script src="pde.js?v=1"></script>
+<script src="discrete.js?v=1"></script>
+<script src="physics.js?v=1"></script>
+<script>
+(function(){
+  var CO=[["linear-algebra","Linear Algebra",ZL.COURSE["linear-algebra"].all],["multivariable-calculus","Multivariable Calculus",ZL.COURSE["multivariable-calculus"].all],["pde","Partial Differential Equations",ZL.COURSE.pde.all],["discrete-math","Discrete Math",ZL.COURSE["discrete-math"].all],["physics","Physics: Mechanics",ZL.COURSE.physics.mech],["physics-2","Physics 2 & E&M",["ph_efield","ph_circuit","ph_wave","ph_optics","ph_bfield","ph_fluid"]]];
+  var cn=document.getElementById("courses"), tn=document.getElementById("tools"), main=document.getElementById("main");
+  cn.innerHTML=CO.map(function(c){ return '<a href="#'+c[0]+'" data-c="'+c[0]+'">'+c[1]+'</a>'; }).join("");
+  function route(){ var h=(location.hash||"#linear-algebra").slice(1).split("/"), c=CO.filter(function(x){return x[0]===h[0];})[0]||CO[0], t=c[2].indexOf(h[1])>=0?h[1]:c[2][0];
+    cn.querySelectorAll("a").forEach(function(a){ a.classList.toggle("on",a.dataset.c===c[0]); });
+    tn.innerHTML=c[2].map(function(k){ return '<a href="#'+c[0]+'/'+k+'"'+(k===t?' class="on"':'')+'>'+ZL.LBL[k]+'</a>'; }).join("");
+    ZL.mount(t,main); }
+  addEventListener("hashchange",route); route();
+})();
+</script>
+</body>
+</html>
