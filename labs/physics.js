@@ -301,5 +301,7 @@ ZL.add("ph_bfield", { lab: "Magnetic force", title: "Charged Particle in a Magne
 
 ZL.COURSE.physics = { all: ALL, mech: ALL.slice(0, 12), p2: ["ph_efield", "ph_circuit", "ph_bfield", "ph_optics", "ph_wave", "ph_fluid"], em: ["ph_efield", "ph_circuit", "ph_bfield"],
   doral: { "AP Physics 2": { 10: ["ph_efield"], 11: ["ph_circuit"], 12: ["ph_bfield"], 13: ["ph_optics"], 14: ["ph_wave"] }, "AP Physics C: E&M": { 8: ["ph_efield"], 9: ["ph_efield"], 10: ["ph_efield"], 11: ["ph_circuit"], 12: ["ph_bfield"], 13: ["ph_bfield"] } },
+  unitsP2: { 9: [], 10: ["ph_efield"], 11: ["ph_circuit"], 12: ["ph_bfield"], 13: ["ph_optics"], 14: ["ph_wave"], 15: [] },
+  unitsEM: { 8: ["ph_efield"], 9: ["ph_efield"], 10: ["ph_efield"], 11: ["ph_circuit"], 12: ["ph_bfield"], 13: ["ph_bfield"] },
   units: { 1: ["ph_kin", "ph_proj"], 2: ["ph_incline", "ph_atwood", "ph_circ"], 3: ["ph_energy", "ph_spring", "ph_circ"], 4: ["ph_coll"], 5: ["ph_torque"], 6: ["ph_roll", "ph_torque"], 7: ["ph_spring", "ph_pend"], 8: ["ph_fluid"] } };
 })();

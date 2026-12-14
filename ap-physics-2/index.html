@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z-AP Physics 2 · Z-Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+</head><body><div id="app"></div>
+<footer class="zq" style="max-width:860px;margin:28px auto 0;padding:16px 16px 44px;text-align:center;border-top:3px double currentColor;font-style:italic;font-size:16px;line-height:1.5">
+  <b style="font-style:normal">Created and maintained by Zogovic.</b><br>
+  Electricity, light and the atom all follow a few rules. Learn the rules, then make the predictions.
+</footer>
+
+<script src="../labs/core.js?v=1"></script>
+<script src="../labs/physics.js?v=2"></script>
+<script src="../physics/core.js?v=2"></script>
+<script src="../physics/em.js"></script>
+<script src="../physics/frq-em.js"></script>
+<script src="../physics/em-course.js"></script>
+<script>ZP.book("p2");</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-physics-2";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ function once(flag,k){ try{ if(!sessionStorage.getItem(flag)){ sessionStorage.setItem(flag,"1"); hit(k); } }catch(e){ hit(k); } }
+ if(K!=="hub") once("zmVisit-"+K+"-all","zmath-visits"); if(K!=="hub") once("zmVisit-"+K,"book-"+K+"-visits");
+ var acc=0,last=Date.now(),act=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){ addEventListener(e,function(){act=Date.now();},{passive:true}); });
+ setInterval(function(){ var n=Date.now(); if(document.visibilityState==="visible"&&n-act<120000) acc+=(n-last)/1000; last=n;
+   if(acc>=60){ acc-=60; setTimeout(function(){ hit("zmath-minutes"); if(K!=="hub") hit("book-"+K+"-minutes"); },Math.random()*8000); } },10000);
+})();</script>
+</body></html>
