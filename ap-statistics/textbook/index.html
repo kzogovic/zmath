@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Textbook · Z-AP Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f4f1ea;font-family:'EB Garamond',Georgia,serif;color:#111;font-size:18px;line-height:1.5}
+.top{max-width:980px;margin:0 auto;padding:14px 16px 0;display:flex;gap:8px;flex-wrap:wrap}.top a{color:#111;font-weight:600;text-decoration:none;border:1.5px solid #111;border-radius:999px;padding:4px 14px;font-size:16px;background:#fff}
+header{text-align:center;padding:26px 16px 8px}header h1{margin:0;font-size:clamp(30px,5vw,48px);font-weight:800}header p{margin:6px auto 0;max-width:640px;font-style:italic;color:#333}
+main{max-width:980px;margin:0 auto;padding:10px 12px 40px}footer{text-align:center;font-style:italic;padding:16px 16px 40px;border-top:3px double #111;max-width:860px;margin:0 auto}</style>
+</head><body>
+<div class="top"><a href="../">← Z-AP Statistics</a><a href="../../">Z-Math: all courses</a><a href="../study-lab/unit-7/">Unit 7 study lab</a></div>
+<header><h1>Z-AP Statistics · Textbook</h1><p>Book pages with definitions, key formulas, figures, worked examples and practice you can check. Starting with Unit 7: comparing two means.</p></header>
+<main id="tb"></main>
+<footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Statistics turns noise into knowledge: ask a good question, collect good data, and let the evidence speak.</footer>
+<script src="../../textbook/book.js?v=2"></script>
+<script src="../../textbook/stats.js?v=1"></script>
+<script>(function(){ var m=document.getElementById("tb"); m.innerHTML=Object.keys(ZTB.U["ap-statistics"]).filter(function(k){return /^u\d/.test(k);}).map(function(k){ return ZTB.html(k); }).join(""); ZTB.bind(m); })();</script>
+<script>(function(){ var NS="https://abacus.jasoncameron.dev/hit/kzogovic.github.io/", K="ap-statistics";
+ function hit(k){ try{ fetch(NS+k).catch(function(){}); }catch(e){} }
+ try{ if(!sessionStorage.getItem("zmVisit-"+K+"-tb")){ sessionStorage.setItem("zmVisit-"+K+"-tb","1"); hit("zmath-visits"); } }catch(e){}
+})();</script>
+</body></html>

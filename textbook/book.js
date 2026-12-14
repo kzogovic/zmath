@@ -71,6 +71,7 @@ const nums = s => (String(s).replace(/[−–]/g, "-").match(/-?\d*\.?\d+(?:\/\d
 ZTB.check = (user, ans, kind) => {
   if (!String(user).trim()) return null; kind = kind || "num"; const u = clean(user), a = clean(ans);
   if (u === a) return true;
+  if (kind === "approx") { const [v, tol] = String(ans).split("~").map(Number); try { const x = evalExpr(u, {}); return Math.abs(x - v) <= (tol || 0.01) + 1e-12; } catch (e) { return false; } }
   if (kind === "num") { try { const x = evalExpr(u, {}), y = evalExpr(a, {}); return Math.abs(x - y) < 1e-6 * Math.max(1, Math.abs(y)); } catch (e) { return false; } }
   if (kind === "set") { if (/no|none|∅/.test(a)) return /no|none|∅/.test(u); const ev = t => t.split(/,|;|or|and/).map(p => p.trim().replace(/^[a-z]=/, "")).filter(Boolean).map(p => { try { return evalExpr(p, {}); } catch (e) { return NaN; } }).sort((p, q) => p - q);
     const A = ev(u), Bv = ev(a); return A.length === Bv.length && A.every((v, k) => Math.abs(v - Bv[k]) < 1e-4 * Math.max(1, Math.abs(Bv[k]))); }
@@ -91,7 +92,7 @@ function page0(book, u, L, idx, total) {
   const figs = (L.figs || []).map((f, i) => `<figure class="tb-fig">${f.svg}<figcaption><b>Figure ${n}${L.figs.length > 1 ? String.fromCharCode(97 + i) : ""}.</b> ${f.cap}</figcaption></figure>`).join("");
   const exs = (L.ex || []).map((e, i) => `<div class="tb-ex"><div class="tb-exh"><span>Example ${i + 1}</span> ${e.t || ""}</div><div class="tb-q">${e.q}</div><div class="tb-sol"><div class="tb-solh">Solution</div><table class="tb-steps">${e.steps.map(([m, r]) => `<tr><td class="m">${m}</td><td class="r">${r || ""}</td></tr>`).join("")}</table>${e.ans ? `<div class="tb-ans">${e.ans}</div>` : ""}${e.check ? `<div class="tb-chk"><b>Check.</b> ${e.check}</div>` : ""}</div></div>`).join("");
   const esc = t => String(t).replace(/<(?!\/?(sup|sub|span|b|i|br)\b)/g, "&lt;");
-  const pr = (L.prac || []).map(([q, a, k], i) => `<li><span class="tb-pq">${esc(q)}</span><span class="tb-pin"><input type="text" data-a="${String(a).replace(/"/g, "&quot;")}" data-k="${k || "num"}" aria-label="answer ${i + 1}" autocomplete="off" spellcheck="false"><b class="tb-mk"></b></span><span class="tb-key">${esc(String(a).split("|")[0])}</span></li>`).join("");
+  const pr = (L.prac || []).map(([q, a, k], i) => `<li><span class="tb-pq">${esc(q)}</span><span class="tb-pin"><input type="text" data-a="${String(a).replace(/"/g, "&quot;")}" data-k="${k || "num"}" aria-label="answer ${i + 1}" autocomplete="off" spellcheck="false"><b class="tb-mk"></b></span><span class="tb-key">${esc(k === "approx" ? "≈ " + String(a).split("~")[0] : String(a).split("|")[0])}</span></li>`).join("");
   return `<article class="tb-page" id="${id}">
   <div class="tb-run"><span>${ZTB.U[book].bookName || "Z-Math"}</span><span>Unit ${U.live ? U.live.num : U.num} · ${U.title}</span></div>
   <header class="tb-head"><div class="tb-n">${n}</div><div><h2>${L.t}</h2>${L.goal ? `<p class="tb-goal"><b>Goal.</b> ${L.goal}</p>` : ""}</div></header>
@@ -102,7 +103,7 @@ function page0(book, u, L, idx, total) {
   </div></div><div class="tb-foot"><span>Lesson ${n}</span><span>page ${idx + 1} of ${total}</span></div></article>`; }
 
 ZTB.unit = (book, u, data) => { ZTB.U[book] = ZTB.U[book] || {}; ZTB.U[book][u] = data; };
-ZTB.book = () => { const m = location.pathname.match(/\/(algebra-1|algebra-2|geometry|ap-precalculus|trigonometry|ap-calculus-ab|ap-calculus-bc|linear-algebra|multivariable-calculus|pde|discrete-math)\//); return m ? m[1] : ""; };
+ZTB.book = () => { const m = location.pathname.match(/\/(algebra-1|algebra-2|geometry|ap-precalculus|trigonometry|ap-calculus-ab|ap-calculus-bc|linear-algebra|multivariable-calculus|pde|discrete-math|ap-statistics)\//); return m ? m[1] : ""; };
 ZTB.has = id => { const b = ZTB.book(); return !!(ZTB.U[b] && ZTB.U[b][id] && ZTB.U[b][id].lessons.length); };
 ZTB.html = (id, u) => { const b = ZTB.book(), U = ZTB.U[b][id], Ls = U.lessons; if (u && u.num != null) U.live = { num: u.num };
   return `<div class="tb-wrap" data-tbu="${id}"><div class="tb-toc noprint"><b>Lessons in this unit</b>${Ls.map((L, i) => `<button type="button" data-tbl="${i}"${i ? "" : ' class="on"'}><span>${U.live ? U.live.num + "." + (i + 1) : L.n}</span> ${L.t}</button>`).join("")}</div><div class="tb-stage">${page(b, id, Ls[0], 0, Ls.length)}</div><div class="tb-nav noprint"><button type="button" class="tb-b" data-tbn="-1">← Previous lesson</button><button type="button" class="tb-b" data-tbn="1">Next lesson →</button></div></div>`; };
@@ -121,7 +122,7 @@ const CSS = `.tb-wrap{margin:6px 0 10px}.tb-toc{display:flex;flex-wrap:wrap;gap:
 .tb-page{background:#fffdf8;border:1px solid #d9d0bd;box-shadow:0 2px 0 #e9e1cf,0 6px 18px rgba(60,40,10,.12);border-radius:3px;max-width:880px;margin:0 auto;padding:26px 38px 18px;font-family:'EB Garamond',Georgia,serif;color:#1d1a16;font-size:18px;line-height:1.55}
 .tb-run{display:flex;justify-content:space-between;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a50;border-bottom:1px solid #d9d0bd;padding-bottom:6px;margin-bottom:14px}
 .tb-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}.tb-n{flex:none;background:#7a1f1f;color:#fff;font:800 26px 'EB Garamond',Georgia,serif;padding:6px 14px;border-radius:2px}.tb-page .tb-head h2{margin:0!important;font:700 31px/1.1 'EB Garamond',Georgia,serif!important;color:#1d1a16!important;border:none!important;padding:0!important;background:none!important}.tb-goal{margin:6px 0 0;color:#4a4236;font-size:17px}
-.tb-body{display:grid;grid-template-columns:170px 1fr;gap:22px}.tb-side{font-size:15.5px}.tb-voc{border-top:3px solid #7a1f1f;padding-top:6px;margin-bottom:14px}.tb-voc b{display:block;font-variant:small-caps;font-size:17px;color:#7a1f1f;margin-bottom:4px}.tb-voc span{display:block;padding:2px 0;border-bottom:1px dotted #cfc4ab}.tb-rec{border-top-color:#1d4e89}.tb-rec b{color:#1d4e89}
+.tb-body{display:grid;grid-template-columns:170px 1fr;gap:22px}.tb-body>*{min-width:0}.tb-tab{display:block;overflow-x:auto;max-width:100%}.tb-steps{max-width:100%}.tb-fig svg{max-width:100%;height:auto}.tb-side{font-size:15.5px}.tb-voc{border-top:3px solid #7a1f1f;padding-top:6px;margin-bottom:14px}.tb-voc b{display:block;font-variant:small-caps;font-size:17px;color:#7a1f1f;margin-bottom:4px}.tb-voc span{display:block;padding:2px 0;border-bottom:1px dotted #cfc4ab}.tb-rec{border-top-color:#1d4e89}.tb-rec b{color:#1d4e89}
 .tb-intro{margin:0 0 12px}.tb-main p{margin:8px 0}
 .tb-def{border-left:4px solid #b08d57;background:#fbf6ea;padding:8px 12px;margin:10px 0}.tb-tag{font:700 11.5px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a6d3b;display:block;margin-bottom:2px}
 .tb-prop{border:1.6px solid var(--c);margin:12px 0;border-radius:2px}.tb-ph{background:var(--c);color:#fff;padding:5px 12px;font-weight:700}.tb-ph span{font:700 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-right:6px;opacity:.9}
@@ -132,7 +133,7 @@ const CSS = `.tb-wrap{margin:6px 0 10px}.tb-toc{display:flex;flex-wrap:wrap;gap:
 .tb-page .tb-h3{font-family:'EB Garamond',Georgia,serif!important;font-size:22px;margin:22px 0 6px;border-bottom:2px solid #7a1f1f;color:#7a1f1f;font-variant:small-caps;letter-spacing:.03em}
 .tb-ex{margin:12px 0 16px}.tb-exh{font-weight:700;font-size:18.5px}.tb-exh span{background:#1d1a16;color:#fff;font:700 12.5px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;margin-right:6px;vertical-align:2px}.tb-q{margin:4px 0}
 .tb-sol{border-left:2px solid #cfc4ab;padding-left:14px;margin-left:4px}.tb-solh{font:700 12px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#2a6f4a;margin:6px 0 2px}
-.tb-steps{border-collapse:collapse;width:100%}.tb-steps td{padding:3px 8px;vertical-align:top;border-bottom:1px dotted #e0d6c0}.tb-steps td.m{white-space:nowrap;font-size:18.5px}.tb-steps td.r{color:#5b5246;font-size:16px;font-style:italic;width:48%}
+.tb-steps{border-collapse:collapse;width:100%}.tb-steps td{padding:3px 8px;vertical-align:top;border-bottom:1px dotted #e0d6c0}.tb-steps td.m{white-space:normal;font-size:18.5px}.tb-steps td.r{color:#5b5246;font-size:16px;font-style:italic;width:48%}
 .tb-ans{margin:6px 0 0;font-weight:700;color:#7a1f1f}.tb-chk{font-size:16px;color:#3c4a3a}
 .tb-warn{background:#fdf1ef;border:1.5px solid #d9826f;padding:8px 14px;margin:14px 0}.tb-warn b{color:#9b2226;font-variant:small-caps;font-size:18px}.tb-warn ul{margin:2px 0;padding-left:20px}
 .tb-pnote{font-size:15.5px;color:#5b5246}.tb-prac{columns:2;column-gap:28px;padding-left:24px}.tb-prac li{break-inside:avoid;margin:0 0 10px}.tb-pq{display:block}.tb-pin{display:inline-flex;gap:6px;align-items:center}
