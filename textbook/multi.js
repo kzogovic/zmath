@@ -1,0 +1,39 @@
+/* Z-Multivariable Calculus textbook pages (started with Unit 5: polar double integrals) */
+(function () {
+const B = "multivariable-calculus", F = ZTB.F, f = ZTB.fr;
+ZTB.U[B] = ZTB.U[B] || {}; ZTB.U[B].bookName = "Z-Multivariable Calculus";
+const disk = (r0, r1, a0, a1, extra) => { /* polar region picture */ const S = 300, c = 150, k = 40; let g = `<rect width="${S}" height="${S}" fill="#fffdf8"/>`;
+  for (let r = 1; r <= 3; r++) g += `<circle cx="${c}" cy="${c}" r="${r * k}" fill="none" stroke="#e7e2d6"/>`; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g += `<path d="M${c} ${c}L${c + 3.4 * k * Math.cos(a)} ${c - 3.4 * k * Math.sin(a)}" stroke="#eee6d6"/>`; }
+  g += `<path d="M10 ${c}H${S - 10}M${c} 10V${S - 10}" stroke="#333" stroke-width="1.3"/>`;
+  let d = ""; const n = 80; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; d += (i ? "L" : "M") + (c + r1 * k * Math.cos(a)).toFixed(1) + " " + (c - r1 * k * Math.sin(a)).toFixed(1); } for (let i = n; i >= 0; i--) { const a = a0 + (a1 - a0) * i / n; d += "L" + (c + r0 * k * Math.cos(a)).toFixed(1) + " " + (c - r0 * k * Math.sin(a)).toFixed(1); }
+  g += `<path d="${d}Z" fill="rgba(29,78,137,.22)" stroke="#1d4e89" stroke-width="2"/>` + (extra || "");
+  return `<svg viewBox="0 0 ${S} ${S}" class="tb-svg" style="max-width:${S}px">${g}</svg>`; };
+const cardioid = () => { const S = 300, c = 110, k = 70; let d = ""; for (let i = 0; i <= 200; i++) { const t = 2 * Math.PI * i / 200, r = 1 + Math.cos(t); d += (i ? "L" : "M") + (c + r * k * Math.cos(t)).toFixed(1) + " " + (150 - r * k * Math.sin(t)).toFixed(1); }
+  return `<svg viewBox="0 0 ${S} ${S}" class="tb-svg" style="max-width:${S}px"><rect width="${S}" height="${S}" fill="#fffdf8"/><path d="M10 150H${S - 10}M${c} 10V${S - 10}" stroke="#333" stroke-width="1.3"/><path d="${d}Z" fill="rgba(155,34,38,.18)" stroke="#9b2226" stroke-width="2.2"/><text x="${c + 140}" y="140" font-size="13" text-anchor="end" fill="#9b2226">r = 1 + cos θ</text></svg>`; };
+const polarBox = () => { const S = 320, c = 40, k = 95; const r1 = 1.6, r2 = 2.2, a1 = .45, a2 = .75; const P = (r, a) => `${(c + r * k * Math.cos(a)).toFixed(1)} ${(280 - r * k * Math.sin(a)).toFixed(1)}`;
+  let g = `<rect width="${S}" height="${S}" fill="#fffdf8"/><path d="M${c} 280H${S - 10}M${c} 280V10" stroke="#333" stroke-width="1.3"/><path d="M${P(r1, a1)}L${P(r2, a1)}A${r2 * k} ${r2 * k} 0 0 0 ${P(r2, a2)}L${P(r1, a2)}A${r1 * k} ${r1 * k} 0 0 1 ${P(r1, a1)}Z" fill="rgba(29,78,137,.25)" stroke="#1d4e89" stroke-width="2"/>`;
+  g += `<path d="M${c} 280L${P(r2 + .3, a1)}M${c} 280L${P(r2 + .3, a2)}" stroke="#999" stroke-dasharray="4 4"/><text x="${(c + (r2 + .12) * k * Math.cos((a1 + a2) / 2)).toFixed(1)}" y="${(280 - (r2 + .12) * k * Math.sin((a1 + a2) / 2)).toFixed(1)}" font-size="14" fill="#9b2226" font-weight="700">r Δθ</text><text x="${(c + (r1 + r2) / 2 * k * Math.cos(a1) + 6).toFixed(1)}" y="${(280 - (r1 + r2) / 2 * k * Math.sin(a1) + 16).toFixed(1)}" font-size="14" fill="#2a6f4a" font-weight="700">Δr</text><text x="${c + 52}" y="262" font-size="14" fill="#555">Δθ</text>`;
+  return `<svg viewBox="0 0 ${S} 300" class="tb-svg" style="max-width:${S}px">${g}</svg>`; };
+
+ZTB.unit(B, "u5", { num: 5, title: "Multiple Integrals", lessons: [
+ { n: "5.4", t: "Double Integrals in Polar Coordinates", goal: "Evaluate ∬ f dA over disks, sectors, rings and polar curves by switching to r and θ.",
+   vocab: ["polar rectangle", "Jacobian", "area element", "annulus", "sector"],
+   recall: "<span>x = r cos θ</span><span>y = r sin θ</span><span>x² + y² = r²</span><span>tan θ = y/x</span>",
+   intro: "Rectangles fit squares; circles do not. When a region or an integrand is built from x² + y², describing it with a radius r and an angle θ turns a hard iterated integral into two easy single integrals.",
+   defs: [["A polar rectangle", "is a region a ≤ r ≤ b, α ≤ θ ≤ β. Disks, rings (annuli) and pie slices (sectors) are all polar rectangles."]],
+   props: [{ k: "Theorem", name: "Change to polar coordinates", words: "If R is the polar region α ≤ θ ≤ β, h₁(θ) ≤ r ≤ h₂(θ), then the area element dA becomes r dr dθ.", sym: "∬<sub>R</sub> f(x, y) dA = ∫<sub>α</sub><sup>β</sup> ∫<sub>h₁(θ)</sub><sup>h₂(θ)</sup> f(r cos θ, r sin θ) <b>r</b> dr dθ", ex: "Area of a disk of radius a:<br>∫₀^{2π} ∫₀^{a} r dr dθ = πa²" },
+     { k: "Formula", name: "Area inside a polar curve", words: "For a region bounded by r = g(θ), integrate r first from 0 to g(θ).", sym: "A = ½ ∫<sub>α</sub><sup>β</sup> g(θ)² dθ", ex: "r = 2: ½ ∫₀^{2π} 4 dθ = 4π" }],
+   figs: [{ svg: polarBox(), cap: "A small polar box is almost a rectangle with sides Δr and r Δθ, so its area is about r Δr Δθ. That extra factor r is the Jacobian." }],
+   why: "Boxes far from the origin are wider than boxes near it: the arc length r Δθ grows with r. Forgetting the factor r would treat every polar box as the same size, which is why “never forget the r” is the rule everyone repeats.",
+   ex: [{ t: "A cone-shaped integrand", q: "Evaluate ∬<sub>D</sub> √(x² + y²) dA, where D is the disk x² + y² ≤ 9.", steps: [["√(x² + y²) = r; D: 0 ≤ r ≤ 3, 0 ≤ θ ≤ 2π", "translate integrand and region"], ["∫₀^{2π} ∫₀³ r · r dr dθ", "integrand times the Jacobian r"], ["= 2π · [r³/3]₀³ = 2π · 9", "the θ-integral is just 2π"]], ans: "= 18π", check: "This is the volume of a cylinder minus a cone: π·9·3 − ⅓π·9·3 = 27π − 9π = 18π ✓" },
+     { t: "Volume under a paraboloid", q: "Find the volume under z = 4 − x² − y² and above the xy-plane.", steps: [["z ≥ 0 when r ≤ 2", "the shadow is the disk of radius 2"], ["V = ∫₀^{2π} ∫₀² (4 − r²) r dr dθ", ""], ["= 2π [2r² − r⁴/4]₀² = 2π(8 − 4)", ""]], ans: "V = 8π" },
+     { t: "A quarter disk", q: "Evaluate ∬<sub>Q</sub> e^{x² + y²} dA, Q: x² + y² ≤ 1, x ≥ 0, y ≥ 0.", steps: [["0 ≤ r ≤ 1, 0 ≤ θ ≤ π/2", "first quadrant only"], ["∫₀^{π/2} dθ · ∫₀¹ e^{r²} r dr", "the integral splits into a product"], ["= (π/2) · [½e^{r²}]₀¹ = (π/2) · (e − 1)/2", "u = r², du = 2r dr"]], ans: "= π(e − 1)/4 ≈ 1.35" },
+     { t: "A ring", q: "Evaluate ∬<sub>A</sub> x² dA over the annulus 1 ≤ x² + y² ≤ 4.", steps: [["x² = r² cos² θ", ""], ["∫₀^{2π} cos² θ dθ · ∫₁² r² · r dr", ""], ["= π · [r⁴/4]₁² = π · 15/4", "∫₀^{2π} cos² θ dθ = π"]], ans: "= 15π/4" },
+     { t: "Area of a cardioid", q: "Find the area inside r = 1 + cos θ.", steps: [["A = ½ ∫₀^{2π} (1 + cos θ)² dθ", ""], ["= ½ ∫₀^{2π} (1 + 2cos θ + cos² θ) dθ", ""], ["= ½ (2π + 0 + π)", "cos θ integrates to 0; cos² θ to π"]], ans: "A = 3π/2" },
+     { t: "Rewrite an iterated integral", q: `Evaluate ∫₀³ ∫₀^{√(9 − x²)} ${f("1", "1 + x² + y²")} dy dx.`, steps: [["y from 0 to √(9 − x²), x from 0 to 3", "this is the quarter disk of radius 3"], ["∫₀^{π/2} ∫₀³ r/(1 + r²) dr dθ", ""], ["= (π/2) · ½ ln(1 + r²) |₀³", ""]], ans: "= (π/4) ln 10 ≈ 1.81" }],
+   warn: ["Never forget the r in r dr dθ.", "Match θ to the region: a full disk is 0 to 2π, a half disk 0 to π (upper) or −π/2 to π/2 (right), a quarter disk 0 to π/2.", "In a ring, r starts at the inner radius, not at 0.", "Check sizes: ∬ 1 dA must give the area; odd integrands like x or y over a symmetric disk give 0."],
+   figs2: null,
+   prac: [["∬ 1 dA over x² + y² ≤ 4 (as a multiple of π, e.g. 4π)", "4π", "num"], ["∬ (x² + y²)² dA over the unit disk", "π/3", "num"], ["Volume under z = 9 − x² − y² above z = 0", "81π/2", "num"], ["Area inside r = 2 sin θ", "π", "num"], ["∬ 1/(x² + y²) dA over 1 ≤ r ≤ e", "2π", "num"], ["∬ y dA over x² + y² ≤ 4, y ≥ 0", "16/3", "num"], ["∬ x dA over the full disk x² + y² ≤ 5", "0", "num"], ["∬ 2 dA over the sector 0 ≤ r ≤ 3, 0 ≤ θ ≤ π/3", "3π", "num"]] }
+]});
+ZTB.U[B].u5.lessons[0].figs.push({ svg: `<div class="tb-figrow">${disk(0, 3, 0, 2 * Math.PI)}${disk(1, 2, 0, 2 * Math.PI)}${disk(0, 3, 0, Math.PI / 2)}${cardioid()}</div>`, cap: "Regions in the examples: a full disk, a ring, a quarter disk and a cardioid. Each is easy to describe with r and θ." });
+})();
