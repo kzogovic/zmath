@@ -357,6 +357,7 @@ RESOURCES._u56 = {callout:`Each topic opens with the <b>key formulas and conditi
       {t:"Open the whole Unit 6 study lab", by:"Lessons, diagrams, formulas, explorers, generator and self-test on one page", u:"study-lab/unit-6/", p:"page", d:"Start here. Every idea with a formula, a picture, a worked example and practice that changes every time."},
       {t:"Unit 6: Which procedure?", by:"Lesson with formulas, diagrams and worked examples", u:"study-lab/unit-6/#map", p:"lesson", d:""},
       {t:"Unit 6: Confidence intervals", by:"Lesson with formulas, diagrams and worked examples", u:"study-lab/unit-6/#ci", p:"lesson", d:""},
+      {t:"Unit 6: Confidence interval simulation", by:"Draw one sample at a time and watch about 95% of intervals capture p", u:"units-5-6/ci-simulation/", p:"interactive", d:""},
       {t:"Unit 6: One-proportion z interval", by:"Lesson with formulas, diagrams and worked examples", u:"study-lab/unit-6/#oneci", p:"lesson", d:""},
       {t:"Unit 6: Significance tests", by:"Lesson with formulas, diagrams and worked examples", u:"study-lab/unit-6/#test", p:"lesson", d:""},
       {t:"Unit 6: Errors and power", by:"Type I and Type II errors, and power", u:"study-lab/unit-6/#errors", p:"lesson", d:""},
@@ -370,6 +371,7 @@ RESOURCES._u56 = {callout:`Each topic opens with the <b>key formulas and conditi
     ]},{title:"Folder 1 · Units 5 + 6 · Proportions", fold:"open", items:[
       {t:"1 · Sampling distribution of p̂", by:"Key ideas · simulation · 3 practice examples", u:"units-5-6/#t1", p:"topic", d:"Mean and SD of p̂, the 10% and large counts conditions, and probabilities about p̂."},
       {t:"2 · Confidence interval for p", by:"Key ideas · 100-interval simulation · 3 examples", u:"units-5-6/#t2", p:"topic", d:"One-proportion z interval, interpreting the interval and the confidence level, margin of error and sample size."},
+      {t:"2b · Confidence interval simulation", by:"One sample at a time · p̂, SE, ME worked out · 80–99%", u:"units-5-6/ci-simulation/", p:"interactive", d:"What “95% confident” means: build interval after interval from samples of a known p and count how many capture it."},
       {t:"3 · Significance test for p", by:"Key ideas · P-value simulation · 3 examples", u:"units-5-6/#t3", p:"topic", d:"Hypotheses, conditions with p₀, the z statistic, P-values, conclusions, Type I and II errors and power."},
       {t:"4 · Two proportions", by:"Key ideas · simulation · 2 examples", u:"units-5-6/#t4", p:"topic", d:"Sampling distribution of p̂₁ − p̂₂, two-proportion intervals and tests with pooling, and scope of inference."},
       {t:"Class handout: Units 5 + 6 (PDF)", by:"Key ideas and practice problems for all 4 topics, answer key at the end", u:"units-5-6/Units-5-and-6-Proportions-Handout.pdf", p:"pdf", d:"11 pages: print for class."}
