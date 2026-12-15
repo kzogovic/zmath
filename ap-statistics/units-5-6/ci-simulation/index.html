@@ -67,6 +67,8 @@ details div{margin-top:4px}
 .folio{text-align:center;margin-top:30px;color:var(--soft);font-size:15px;letter-spacing:.1em}
 footer{text-align:center;font-style:italic;padding:16px 16px 40px;border-top:3px double #111;max-width:860px;margin:0 auto}
 @media(max-width:560px){body{font-size:18px}p{text-align:left}.eq .n{display:none}.runhead span:first-child{display:none}.page{padding-top:32px}}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;font-size:1.06em}math[display=block]{margin:0}.eq math{font-size:1.12em}.sol math,.exr math,.work math,p math{math-style:normal;math-depth:0}
+.work math{font-size:1em}
 </style></head>
 <body>
 <div class="top"><a href="../#t2">← Units 5 + 6 · Topic 2</a><a href="../../">Z-AP Statistics</a><a href="../../history/">A Short History of Statistics</a></div>
@@ -82,7 +84,7 @@ footer{text-align:center;font-style:italic;padding:16px 16px 40px;border-top:3px
 
 <div class="intro">
 <p class="drop">Suppose we knew the true proportion <i>p</i> of some population. We could then do something no real statistician can: take sample after sample, build a confidence interval from each one, and count how often the interval captures <i>p</i>. Each interval is built in the usual way,</p>
-<div class="eq">p̂ ± z* <span class="rt">√<i>p̂(1 − p̂) / n</i></span><span class="n">(1)</span></div>
+<div class="eq"><math display="block"><mover accent="true"><mi>p</mi><mo stretchy="false">^</mo></mover><mo>±</mo><msup><mi>z</mi><mo>*</mo></msup><msqrt><mfrac><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">^</mo></mover><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mover accent="true"><mi>p</mi><mo stretchy="false">^</mo></mover><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi></mrow></mfrac></msqrt></math><span class="n">(1)</span></div>
 <p>with <i>z*</i> = 1.645, 1.960 or 2.576 for 90%, 95% or 99% confidence (and 1.282 for 80%). The interval changes from sample to sample; <i>p</i> does not. Jerzy Neyman, who introduced the confidence interval in 1937, gave it exactly this meaning: <i>if we repeated the procedure many times, about C% of the intervals would capture p.</i> Below you can watch that happen.</p>
 </div>
 
@@ -130,7 +132,7 @@ footer{text-align:center;font-style:italic;padding:16px 16px 40px;border-top:3px
 <li>Change the level from 95% to 99%. What happens to the width of the intervals, and to the number that miss?
   <details><summary>Answer</summary><div>The intervals become wider (<i>z*</i> grows from 1.960 to 2.576), so fewer miss: about 1 in 100 instead of 5 in 100. Higher confidence costs precision.</div></details></li>
 <li>Increase <i>n</i> from 50 to 400. What happens to the width? By what factor?
-  <details><summary>Answer</summary><div>The intervals become about a third as wide. The standard error has √<i>n</i> in the denominator, and 400 is eight times 50, so the width shrinks by a factor of 1/√8 ≈ 0.35. (Four times the sample size would halve the width.)</div></details></li>
+  <details><summary>Answer</summary><div>The intervals become about a third as wide. The standard error has <math><msqrt><mi>n</mi></msqrt></math> in the denominator, and 400 is eight times 50, so the width shrinks by a factor of <math><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mn>8</mn></msqrt></mrow></mfrac></math> ≈ 0.35. (Four times the sample size would halve the width.)</div></details></li>
 <li>Set <i>p</i> = 0.05 and <i>n</i> = 20, and draw several hundred samples. Why does the capture rate fall well below 95%?
   <details><summary>Answer</summary><div>The large counts condition fails: <i>np</i> = 1, far less than 10. The sampling distribution of <i>p̂</i> is strongly skewed, so the normal-based interval (1) is not trustworthy.</div></details></li>
 </ol>
@@ -179,7 +181,7 @@ footer{text-align:center;font-style:italic;padding:16px 16px 40px;border-top:3px
     if(last){
       $('last').innerHTML=
         `<div class="ln">${last.x} successes in <i>n</i> = ${n}, so <i>p̂</i> = ${last.x}/${n} = ${last.ph.toFixed(3)}</div>`+
-        `<div class="ln"><i>SE</i> = √(${last.ph.toFixed(3)} × ${(1-last.ph).toFixed(3)} / ${n}) = ${last.se.toFixed(4)}</div>`+
+        `<div class="ln"><i>SE</i> = <math><msqrt><mfrac><mrow><mn>${last.ph.toFixed(3)}</mn><mo>×</mo><mn>${(1-last.ph).toFixed(3)}</mn></mrow><mn>${n}</mn></mfrac></msqrt></math> = ${last.se.toFixed(4)}</div>`+
         `<div class="ln"><i>ME</i> = ${Z[conf].toFixed(3)} × ${last.se.toFixed(4)} = ${last.me.toFixed(4)}</div>`+
         `<div class="ln">Interval: (${last.lo.toFixed(3)}, ${last.hi.toFixed(3)}), which `+
         (last.hit?`<b style="color:${C.hit}">captures</b>`:`<b style="color:${C.miss}">misses</b>`)+` <i>p</i> = ${p.toFixed(2)}.</div>`;
