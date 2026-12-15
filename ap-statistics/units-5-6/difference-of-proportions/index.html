@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sampling Distribution of p̂₁ − p̂₂ · Units 5 + 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fffdf8;--rule:#cfc6b4;--soft:#6b6252;--red:#9b2226;--blue:#1d4e89}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1ea;font-family:'EB Garamond',Georgia,serif;color:#111;font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.top{max-width:980px;margin:0 auto;padding:14px 16px 0;display:flex;gap:8px;flex-wrap:wrap}
+.top a{color:#111;font-weight:600;text-decoration:none;border:1.5px solid #111;border-radius:999px;padding:4px 14px;font-size:16px;background:#fff}
+.page{max-width:760px;margin:22px auto 30px;background:var(--paper);border:1px solid #d9d2c3;box-shadow:0 1px 0 #e8e2d4,0 10px 30px rgba(60,45,20,.08);padding:52px clamp(20px,7vw,70px) 46px}
+.runhead{display:flex;justify-content:space-between;font-variant:small-caps;letter-spacing:.08em;font-size:14px;color:var(--soft);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:36px}
+.chap{text-align:center;margin-bottom:30px}
+.chap .num{font-variant:small-caps;letter-spacing:.2em;font-size:16px;color:var(--soft)}
+.chap h1{font-size:clamp(30px,5.4vw,44px);font-weight:600;line-height:1.1;margin:8px 0 14px}
+.chap .rule{width:120px;margin:0 auto;border-top:3px double #111}
+.ced{text-align:center;font-style:italic;color:var(--soft);font-size:16px;margin-top:12px}
+h2{font-size:25px;font-weight:600;margin:38px 0 10px;line-height:1.2}
+h2 .s{font-weight:400;color:var(--soft);margin-right:10px}
+h3{font-size:20px;font-weight:600;font-style:italic;margin:24px 0 6px}
+p{margin:0 0 12px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+p+p{text-indent:1.4em;margin-top:-6px}
+.drop::first-letter{float:left;font-size:4em;line-height:.82;padding:6px 8px 0 0;font-weight:600;color:var(--red)}
+.sc{font-variant:small-caps;letter-spacing:.05em}
+.eq{position:relative;display:flex;justify-content:center;align-items:center;font-size:21px;font-style:italic;margin:12px 0 16px;white-space:nowrap;flex-wrap:wrap}
+.eq .n{position:absolute;right:0;font-style:normal;color:var(--soft);font-size:17px}
+.eq+p,.box+p,figure+p,table+p,ol+p{text-indent:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span{white-space:nowrap;padding:0 3px}.fr>span:first-child{border-bottom:1px solid #111}
+.rt{white-space:nowrap}.rt>i{font-style:inherit;border-top:1px solid #111;padding:2px 2px 0;display:inline-block}
+table.k{width:100%;border-collapse:collapse;font-size:18px;margin:8px 0 4px}
+.k th{text-align:left;font-weight:600;vertical-align:top;padding:7px 12px 7px 0;width:7.5em;border-bottom:1px solid #e4ddcf}
+.k td{padding:7px 0;border-bottom:1px solid #e4ddcf}
+.k tr:first-child th,.k tr:first-child td{border-top:2px solid #111}
+.k tr:last-child th,.k tr:last-child td{border-bottom:2px solid #111}
+.tcap,figcaption{font-size:16px;color:#333;margin:6px 0 0;text-indent:0!important}
+.tcap b,figcaption b{font-variant:small-caps;letter-spacing:.05em}
+.box{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:18px 0;font-size:18px}
+.box p{text-indent:0!important;margin:0 0 6px}.box p:last-child{margin:0}
+.box b.h{font-variant:small-caps;letter-spacing:.06em;font-weight:600}
+.ex{margin:22px 0 8px}
+.ex .q{margin:0 0 8px}
+.ex .q b.h{font-variant:small-caps;letter-spacing:.06em;font-weight:600;margin-right:6px}
+.sol{border-left:3px double #111;padding:2px 0 2px 16px;margin:8px 0 0}
+.sol p{text-indent:0!important;text-align:left}
+.sol ol{margin:4px 0 8px;padding-left:22px}
+.sol li{margin:3px 0}
+.perfect{font-style:italic}
+.perfect b{font-style:normal;font-variant:small-caps;letter-spacing:.05em;font-weight:600}
+.calc{font-family:ui-monospace,Menlo,monospace;font-size:15px;background:#f4efe3;padding:1px 6px;overflow-wrap:anywhere}
+figure{margin:20px 0}
+figure svg{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}
+ul.m{padding-left:22px;margin:6px 0 12px}ul.m li{margin:5px 0}
+ol.exr{padding:0;margin:8px 0 0;list-style:none;counter-reset:ex}
+.exr>li{counter-increment:ex;position:relative;padding-left:30px;margin:0 0 16px}
+.exr>li:before{content:counter(ex) ".";position:absolute;left:0;font-weight:600}
+details{font-size:17px;margin-top:3px}
+summary{cursor:pointer;font-style:italic;color:var(--soft)}
+details div{margin-top:4px}
+.links a{color:var(--blue);text-decoration:none;border-bottom:1px solid #b9c6da}
+.folio{text-align:center;margin-top:32px;color:var(--soft);font-size:15px;letter-spacing:.1em}
+footer{text-align:center;font-style:italic;padding:16px 16px 40px;border-top:3px double #111;max-width:860px;margin:0 auto}
+@media(max-width:560px){body{font-size:18px}p{text-align:left}.eq{font-size:15.5px}.eq .n{display:none}.runhead span:first-child{display:none}.page{padding-top:32px}.k th{width:auto;display:block;padding-bottom:0;border-bottom:0}.k td{display:block}}
+@media print{body{background:#fff}.top,footer{display:none}.page{box-shadow:none;border:0;margin:0;max-width:none;padding:0}details{display:block}details>div{display:block}summary{display:none}}
+</style></head>
+<body>
+<div class="top"><a href="../#t1">← Units 5 + 6 · Topic 1</a><a href="../#t4">Topic 4 · Two proportions</a><a href="../../">Z-AP Statistics</a></div>
+
+<article class="page">
+<div class="runhead"><span>Z-AP Statistics · Units 5 + 6</span><span>Topic 1b</span></div>
+
+<div class="chap">
+  <div class="num">Topic 1b</div>
+  <h1>The Sampling Distribution of <span style="white-space:nowrap">p̂<sub>1</sub> − p̂<sub>2</sub></span></h1>
+  <div class="rule"></div>
+  <div class="ced">Old CED 5.6 · New CED 3.9 · Comes before the interval and test in Topic 4</div>
+</div>
+
+<p class="drop">Many of the most interesting questions in statistics compare two groups. Do more juniors than seniors drink coffee? Does a new medicine leave fewer patients with headaches than a placebo? Each question is about a difference of two population proportions, <i>p</i><sub>1</sub> − <i>p</i><sub>2</sub>, and we estimate it with the difference of two sample proportions, <i>p̂</i><sub>1</sub> − <i>p̂</i><sub>2</sub>.</p>
+<p>Like every statistic, <i>p̂</i><sub>1</sub> − <i>p̂</i><sub>2</sub> changes from one pair of samples to the next. Before we can build an interval or carry out a test for <i>p</i><sub>1</sub> − <i>p</i><sub>2</sub> (Topic 4), we need to know how this statistic behaves: its center, its spread and its shape. That is the subject of this lesson.</p>
+
+<h2><span class="s">§1</span>Center, spread and shape</h2>
+<p>Take an independent random sample of size <i>n</i><sub>1</sub> from population 1 and one of size <i>n</i><sub>2</sub> from population 2, and compute <i>p̂</i><sub>1</sub> − <i>p̂</i><sub>2</sub>. Over all possible pairs of samples:</p>
+<table class="k">
+<tr><th>Center</th><td>The mean is <i>μ</i><sub><i>p̂</i>₁−<i>p̂</i>₂</sub> = <i>p</i><sub>1</sub> − <i>p</i><sub>2</sub>, so <i>p̂</i><sub>1</sub> − <i>p̂</i><sub>2</sub> is an <b>unbiased</b> estimator of <i>p</i><sub>1</sub> − <i>p</i><sub>2</sub>.</td></tr>
+<tr><th>Spread</th><td>The standard deviation is given by equation (1) below. Use it only when each sample is at most 10% of its population (the <b>10% condition</b>).</td></tr>
+<tr><th>Shape</th><td>Approximately <b>normal</b> when all four counts are at least 10: <i>n</i><sub>1</sub><i>p</i><sub>1</sub>, <i>n</i><sub>1</sub>(1 − <i>p</i><sub>1</sub>), <i>n</i><sub>2</sub><i>p</i><sub>2</sub>, <i>n</i><sub>2</sub>(1 − <i>p</i><sub>2</sub>) (the <b>large counts condition</b>).</td></tr>
+<tr><th>Probability</th><td><i>z</i> = (value − mean) / SD, then <span class="calc">normalcdf</span>.</td></tr>
+</table>
+<p class="tcap"><b>Table 1.</b> The sampling distribution of <i>p̂</i><sub>1</sub> − <i>p̂</i><sub>2</sub>.</p>
+
+<div class="eq"><span>σ<sub><i>p̂</i>₁−<i>p̂</i>₂</sub> = <span class="rt">√<i><span class="fr"><span>p₁(1 − p₁)</span><span>n₁</span></span> + <span class="fr"><span>p₂(1 − p₂)</span><span>n₂</span></span></i></span></span><span class="n">(1)</span></div>
+
+<h3>Why the variances add</h3>
+<p>It is tempting to think that the spread of a <i>difference</i> should be smaller than the spread of each part. It is not. Each sample proportion wobbles on its own, and when we subtract, the two wobbles can pile up in the same direction: <i>p̂</i><sub>1</sub> may come out a little high while <i>p̂</i><sub>2</sub> comes out a little low. For independent samples the <b>variances add</b>, whether we add or subtract the statistics:</p>
+<div class="eq"><span>σ²<sub><i>p̂</i>₁−<i>p̂</i>₂</sub> = σ²<sub><i>p̂</i>₁</sub> + σ²<sub><i>p̂</i>₂</sub></span><span class="n">(2)</span></div>
+<p>Taking the square root of (2) gives (1). Notice that we add variances, never standard deviations. This is the same rule you met for the difference of two independent random variables in Unit 4.</p>
+
+<div class="box"><p><b class="h">Same rule, two settings.</b> The conditions above are for <i>two independent random samples</i>. When the two groups come from <i>random assignment</i> in an experiment, the same center, spread and shape are used, and the 10% condition does not apply.</p></div>
+
+<figure>
+<svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" font-family="EB Garamond, Georgia, serif">
+  <path d="M30 170H530" stroke="#111" stroke-width="1.2"/>
+  <path id="curve" d="" fill="none" stroke="#111" stroke-width="1.6"/>
+  <path id="shade" d="" fill="#9b2226" fill-opacity=".28" stroke="none"/>
+  <g id="ticks" font-size="14" fill="#6b6252" text-anchor="middle"></g>
+  <text x="280" y="22" font-size="15" text-anchor="middle" font-style="italic" fill="#111">mean = 0.10, SD ≈ 0.051</text>
+  <text x="128" y="132" font-size="15" text-anchor="middle" font-style="italic" fill="#9b2226">area ≈ 0.025</text>
+</svg>
+<figcaption><b>Figure 1.</b> The sampling distribution of <i>p̂</i><sub>A</sub> − <i>p̂</i><sub>B</sub> in Example 1. The shaded area is the probability that the sample difference is negative, that is, that district B’s sample shows more support than district A’s even though A has more support in the population.</figcaption>
+</figure>
+
+<h2><span class="s">§2</span>Worked examples</h2>
+
+<div class="ex">
+<p class="q"><b class="h">Example 1.</b> In a large city, 40% of the adults in district A and 30% of the adults in district B support a new bus line. A newspaper takes independent random samples of 200 adults from district A and 150 adults from district B. Describe the sampling distribution of <i>p̂</i><sub>A</sub> − <i>p̂</i><sub>B</sub>, and find the probability that the sample from district B shows <i>more</i> support than the sample from district A.</p>
+<div class="sol">
+<p class="perfect"><b>Perfect answer.</b> The sampling distribution of <i>p̂</i><sub>A</sub> − <i>p̂</i><sub>B</sub> is approximately normal with mean 0.10 and standard deviation about 0.051, so P(<i>p̂</i><sub>A</sub> − <i>p̂</i><sub>B</sub> &lt; 0) ≈ 0.025: there is only about a 2.5% chance that the samples point the wrong way.</p>
+<ol>
+<li><b>Center:</b> mean = <i>p</i><sub>A</sub> − <i>p</i><sub>B</sub> = 0.40 − 0.30 = 0.10.</li>
+<li><b>Spread:</b> 200 and 150 are each less than 10% of the adults in a large city district. SD = √(0.40·0.60/200 + 0.30·0.70/150) = √(0.0012 + 0.0014) = √0.0026 ≈ 0.0510.</li>
+<li><b>Shape:</b> 200(0.40) = 80, 200(0.60) = 120, 150(0.30) = 45 and 150(0.70) = 105 are all at least 10, so the shape is approximately normal.</li>
+<li><b>Probability:</b> “B shows more support” means <i>p̂</i><sub>A</sub> − <i>p̂</i><sub>B</sub> &lt; 0. <i>z</i> = (0 − 0.10)/0.0510 ≈ −1.96, so P ≈ 0.025. <span class="calc">normalcdf(−1000, 0, 0.10, 0.0510)</span></li>
+</ol>
+</div></div>
+
+<div class="ex">
+<p class="q"><b class="h">Example 2.</b> In the setting of Example 1, find the probability that the sample difference <i>p̂</i><sub>A</sub> − <i>p̂</i><sub>B</sub> is at least 0.15.</p>
+<div class="sol">
+<p class="perfect"><b>Perfect answer.</b> P(<i>p̂</i><sub>A</sub> − <i>p̂</i><sub>B</sub> ≥ 0.15) ≈ 0.163, so about 16% of pairs of samples would overstate the true difference of 0.10 by at least 5 percentage points.</p>
+<ol>
+<li>The mean, SD and shape are the same as in Example 1.</li>
+<li><i>z</i> = (0.15 − 0.10)/0.0510 ≈ 0.98, so P(<i>Z</i> ≥ 0.98) ≈ 0.163. <span class="calc">normalcdf(0.15, 1000, 0.10, 0.0510)</span></li>
+</ol>
+</div></div>
+
+<div class="ex">
+<p class="q"><b class="h">Example 3.</b> Suppose the newspaper had taken samples four times as large: 800 from district A and 600 from district B. How does the answer to Example 1 change?</p>
+<div class="sol">
+<p class="perfect"><b>Perfect answer.</b> The standard deviation is cut in half, to about 0.0255, so a negative sample difference becomes very unlikely: P(<i>p̂</i><sub>A</sub> − <i>p̂</i><sub>B</sub> &lt; 0) ≈ 0.00004.</p>
+<ol>
+<li>SD = √(0.40·0.60/800 + 0.30·0.70/600) = √0.00065 ≈ 0.0255, half of 0.0510, because every <i>n</i> is four times as large.</li>
+<li><i>z</i> = (0 − 0.10)/0.0255 ≈ −3.92, so P ≈ 0.00004.</li>
+</ol>
+<p>Larger samples do not move the center; they only make the distribution narrower.</p>
+</div></div>
+
+<div class="ex">
+<p class="q"><b class="h">Example 4.</b> A student finds the standard deviation in Example 1 by adding the two standard deviations: √(0.24/200) + √(0.21/150) ≈ 0.0346 + 0.0374 = 0.0721. What went wrong?</p>
+<div class="sol">
+<p class="perfect"><b>Perfect answer.</b> Standard deviations do not add; variances do. The correct value is √(0.0012 + 0.0014) ≈ 0.0510, which is smaller than the student’s 0.0721.</p>
+</div></div>
+
+<div class="ex">
+<p class="q"><b class="h">Example 5 (a bridge to Topic 4).</b> A company claims that the same proportion, 50%, of customers at its two stores are satisfied. Random samples of 100 customers at each store are surveyed, and the difference in sample proportions turns out to be 0.15. If the claim is true, how likely is a difference of 0.15 or more?</p>
+<div class="sol">
+<p class="perfect"><b>Perfect answer.</b> If the claim is true, P(<i>p̂</i><sub>1</sub> − <i>p̂</i><sub>2</sub> ≥ 0.15) ≈ 0.017. A difference this large would happen less than 2% of the time by chance alone, so it gives convincing evidence against the claim.</p>
+<ol>
+<li>If <i>p</i><sub>1</sub> = <i>p</i><sub>2</sub> = 0.50: mean = 0, SD = √(0.25/100 + 0.25/100) ≈ 0.0707. Counts: 50 and 50 in each sample, all at least 10.</li>
+<li><i>z</i> = (0.15 − 0)/0.0707 ≈ 2.12, so P ≈ 0.017.</li>
+</ol>
+<p>This probability is exactly the kind of P-value that the two-proportion test of Topic 4 computes.</p>
+</div></div>
+
+<h2><span class="s">§3</span>Common mistakes</h2>
+<ul class="m">
+<li>Adding standard deviations instead of variances (Example 4).</li>
+<li>Subtracting variances because the statistic is a difference. Variances <i>always</i> add for independent samples.</li>
+<li>Checking only two of the four large counts. All four must be at least 10.</li>
+<li>Using <i>p̂</i>’s in the SD of the <i>sampling distribution</i>. When <i>p</i><sub>1</sub> and <i>p</i><sub>2</sub> are known, use them; sample proportions come in only for the confidence interval of Topic 4.</li>
+<li>Forgetting to say which group is subtracted from which. Always define the order, and keep it the same throughout.</li>
+</ul>
+
+<h2><span class="s">§4</span>Exercises</h2>
+<ol class="exr">
+<li>At a large university, 55% of first-year students and 45% of seniors live on campus. Random samples of 120 first-years and 100 seniors are selected. (a) Describe the sampling distribution of <i>p̂</i><sub>F</sub> − <i>p̂</i><sub>S</sub>. (b) Find the probability that the difference in sample proportions is at least 0.20.
+<details><summary>Answer</summary><div>(a) Mean 0.55 − 0.45 = 0.10. SD = √(0.55·0.45/120 + 0.45·0.55/100) ≈ 0.0674 (both samples are less than 10% of the students). Counts 66, 54, 45, 55 are all at least 10, so the shape is approximately normal. (b) <i>z</i> = (0.20 − 0.10)/0.0674 ≈ 1.48, so P ≈ 0.069.</div></details></li>
+<li>Machine 1 makes 8% defective parts and machine 2 makes 5%. An inspector takes random samples of 500 parts from machine 1 and 400 from machine 2. Find the probability that <i>p̂</i><sub>1</sub> − <i>p̂</i><sub>2</sub> is at least 0.05.
+<details><summary>Answer</summary><div>Mean 0.03; SD = √(0.08·0.92/500 + 0.05·0.95/400) ≈ 0.0163. Counts 40, 460, 20 and 380 are all at least 10. <i>z</i> = (0.05 − 0.03)/0.0163 ≈ 1.23, so P ≈ 0.110.</div></details></li>
+<li>In Exercise 1, what single change to the sample sizes would cut the standard deviation of <i>p̂</i><sub>F</sub> − <i>p̂</i><sub>S</sub> in half?
+<details><summary>Answer</summary><div>Make both samples four times as large (480 first-years and 400 seniors). Each term under the square root is divided by 4, so the SD is divided by 2.</div></details></li>
+<li>A researcher compares two rare side effects: 3% of patients on drug A and 4% on drug B. She plans random samples of 100 patients for each drug. Can she use a normal model for <i>p̂</i><sub>A</sub> − <i>p̂</i><sub>B</sub>? Explain.
+<details><summary>Answer</summary><div>No. The large counts condition fails: 100(0.03) = 3 and 100(0.04) = 4 are less than 10, so the sampling distribution is not approximately normal. She would need much larger samples (at least 334 patients for drug A and 250 for drug B).</div></details></li>
+<li>Explain in your own words why the standard deviation of <i>p̂</i><sub>1</sub> − <i>p̂</i><sub>2</sub> is larger than the standard deviation of either <i>p̂</i><sub>1</sub> or <i>p̂</i><sub>2</sub> on its own.
+<details><summary>Answer</summary><div>The difference carries the random variation of both samples. One proportion can come out high while the other comes out low, so the two sources of variation combine; for independent samples their variances add.</div></details></li>
+</ol>
+
+<h2><span class="s">§5</span>See it, and keep going</h2>
+<p class="links">To watch this distribution build up pair by pair, use the simulation <a href="../#t4">“See it: the sampling distribution of p̂₁ − p̂₂” in Topic 4</a>: set both population proportions, then take +1, +10, +100 and +1,000 pairs of samples, and compare its center and spread with equations (1) and (2). For more practice, the <a href="../../study-lab/unit-5/#diff">Unit 5 study lab, “Differences”</a> generates new problems at every click, and the <a href="../../study-lab/Proportions-Unit-Class-Notes.pdf">Proportions class notes</a> treat the topic in §1.4 (page 9). The interval and test for <i>p</i><sub>1</sub> − <i>p</i><sub>2</sub> follow in <a href="../#t4">Topic 4</a>.</p>
+
+<div class="folio">— Units 5 + 6 · Topic 1b —</div>
+</article>
+
+<footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Statistics turns noise into knowledge: ask a good question, collect good data, and let the evidence speak.</footer>
+<script>
+(function(){ /* Figure 1: N(0.10, 0.0510), shade x < 0 */
+  const mu=0.10, sd=0.0510, x0=-0.08, x1=0.28, L=30, R=530, base=170, top=36;
+  const X=v=>L+(v-x0)/(x1-x0)*(R-L), f=v=>Math.exp(-0.5*((v-mu)/sd)**2), Y=v=>base-(base-top)*f(v);
+  let d='', sh='M'+X(x0)+' '+base;
+  for(let i=0;i<=200;i++){const v=x0+(x1-x0)*i/200; d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(v).toFixed(1); if(v<=0) sh+='L'+X(v).toFixed(1)+' '+Y(v).toFixed(1);}
+  sh+='L'+X(0)+' '+Y(0).toFixed(1)+'L'+X(0)+' '+base+'Z';
+  document.getElementById('curve').setAttribute('d',d); document.getElementById('shade').setAttribute('d',sh);
+  let t=''; [-0.05,0,0.05,0.10,0.15,0.20,0.25].forEach(v=>{t+=`<line x1="${X(v)}" y1="${base}" x2="${X(v)}" y2="${base+5}" stroke="#111"/><text x="${X(v)}" y="${base+21}">${v.toFixed(2).replace('-','−')}</text>`;});
+  document.getElementById('ticks').innerHTML=t;
+})();
+</script>
+</body></html>

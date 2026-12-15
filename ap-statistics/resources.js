@@ -370,6 +370,7 @@ RESOURCES._u56 = {callout:`Each topic opens with the <b>key formulas and conditi
       {t:"Unit 6: Self-test", by:"Mixed problems, graded with solutions", u:"study-lab/unit-6/#test", p:"test", d:""}
     ]},{title:"Folder 1 · Units 5 + 6 · Proportions", fold:"open", items:[
       {t:"1 · Sampling distribution of p̂", by:"Key ideas · simulation · 3 practice examples", u:"units-5-6/#t1", p:"topic", d:"Mean and SD of p̂, the 10% and large counts conditions, and probabilities about p̂."},
+      {t:"1b · Sampling distribution of p̂₁ − p̂₂", by:"Book lesson · why variances add · 5 worked examples · exercises", u:"units-5-6/difference-of-proportions/", p:"topic", d:"Center, spread and shape of the difference of two sample proportions, and probabilities about it: the bridge to Topic 4."},
       {t:"2 · Confidence interval for p", by:"Key ideas · 100-interval simulation · 3 examples", u:"units-5-6/#t2", p:"topic", d:"One-proportion z interval, interpreting the interval and the confidence level, margin of error and sample size."},
       {t:"2b · Confidence interval simulation", by:"One sample at a time · p̂, SE, ME worked out · 80–99%", u:"units-5-6/ci-simulation/", p:"interactive", d:"What “95% confident” means: build interval after interval from samples of a known p and count how many capture it."},
       {t:"3 · Significance test for p", by:"Key ideas · P-value simulation · 3 examples", u:"units-5-6/#t3", p:"topic", d:"Hypotheses, conditions with p₀, the z statistic, P-values, conclusions, Type I and II errors and power."},
