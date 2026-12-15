@@ -1,116 +1,151 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Confidence interval for p · step-by-step simulation · Units 5 + 6</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confidence Interval for p: A Simulation · Units 5 + 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,800;1,400;1,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f8fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--grid:light-dark(#eef1f6,#232a3a);--acc:#1d6b47;--hit:light-dark(#1f8a4c,#4fd08a);--miss:#d9473a;--truth:light-dark(#1d4e89,#7fb0ff);--key:light-dark(#fff8e1,#2e2814);--keyb:light-dark(#f2d98a,#6b5a1e)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-a{color:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
-.hero{background:var(--acc);color:#fff;padding:18px 0 22px}
-.hero .back{color:#fff;font-weight:800;font-size:15px}
-.hero h1{font-size:clamp(28px,4.4vw,42px);margin:6px 0 6px}
-.hero p{margin:0;max-width:75ch}
-.grid{display:grid;grid-template-columns:320px 1fr;gap:18px;margin:18px 0 30px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
-.card h2{font-size:22px;margin:0 0 8px}
-label{display:block;font-weight:800;font-size:15px;margin:12px 0 4px}
-label span{float:right;color:var(--acc);font-variant-numeric:tabular-nums}
-@media(prefers-color-scheme:dark){label span{color:var(--hit)}}
-input[type=range]{width:100%;accent-color:var(--acc);height:28px}
-.seg{display:flex;gap:6px}
-button{font:800 15px Nunito,sans-serif;padding:9px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}
-button:hover{border-color:var(--acc)}
-.seg button{flex:1}
-.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+:root{--paper:#fffdf8;--rule:#cfc6b4;--soft:#6b6252;--hit:#2f6b3a;--miss:#9b2226;--truth:#1d4e89}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1ea;font-family:'EB Garamond',Georgia,serif;color:#111;font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.top{max-width:1040px;margin:0 auto;padding:14px 16px 0;display:flex;gap:8px;flex-wrap:wrap}
+.top a{color:#111;font-weight:600;text-decoration:none;border:1.5px solid #111;border-radius:999px;padding:4px 14px;font-size:16px;background:#fff}
+.page{max-width:1000px;margin:22px auto 30px;background:var(--paper);border:1px solid #d9d2c3;box-shadow:0 1px 0 #e8e2d4,0 10px 30px rgba(60,45,20,.08);padding:48px clamp(20px,5vw,60px) 44px}
+.runhead{display:flex;justify-content:space-between;font-variant:small-caps;letter-spacing:.08em;font-size:14px;color:var(--soft);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:34px}
+.chap{text-align:center;margin-bottom:26px}
+.chap .num{font-variant:small-caps;letter-spacing:.2em;font-size:16px;color:var(--soft)}
+.chap h1{font-size:clamp(30px,5vw,44px);font-weight:600;line-height:1.1;margin:8px 0 14px}
+.chap .rule{width:120px;margin:0 auto;border-top:3px double #111}
+.intro{max-width:720px;margin:0 auto 10px}
+p{margin:0 0 12px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.drop::first-letter{float:left;font-size:3.9em;line-height:.82;padding:6px 8px 0 0;font-weight:600;color:var(--miss)}
+.eq{display:flex;justify-content:center;align-items:center;font-size:21px;font-style:italic;margin:14px 0 6px;position:relative;white-space:nowrap}
+.eq .n{position:absolute;right:0;font-style:normal;color:var(--soft);font-size:17px}
+.rt i{font-style:inherit;border-top:1px solid #111;padding:0 2px}
+.zt{font-size:16px;margin:0 auto;width:auto}
+h2{font-size:24px;font-weight:600;margin:34px 0 10px}
+h2 .s{font-weight:400;color:var(--soft);margin-right:10px}
+.lab{display:grid;grid-template-columns:280px 1fr;gap:34px;margin-top:8px}
+@media(max-width:820px){.lab{grid-template-columns:1fr;gap:18px}}
+.ctl{border-top:2px solid #111;border-bottom:2px solid #111;padding:12px 0 14px}
+.ctl .h{font-variant:small-caps;letter-spacing:.08em;font-size:15px;color:var(--soft);margin:12px 0 2px}
+.ctl .h:first-child{margin-top:0}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline}
+.ctl .row b{font-weight:600;font-variant-numeric:oldstyle-nums tabular-nums}
+input[type=range]{width:100%;accent-color:#111;height:26px}
+.seg{display:flex;border:1px solid #111}
+.seg button{flex:1;border:0;border-right:1px solid #111;border-radius:0}
+.seg button:last-child{border-right:0}
+button{font:600 17px 'EB Garamond',Georgia,serif;background:var(--paper);color:#111;border:1px solid #111;border-radius:2px;padding:7px 10px;cursor:pointer;min-height:40px}
+button:hover{background:#f1ece0}
+.seg button.on{background:#111;color:var(--paper)}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.btns .primary{grid-column:1/-1;background:var(--acc);border-color:var(--acc);color:#fff;min-height:50px;font-size:17px}
-.btns .reset{grid-column:1/-1;color:var(--soft)}
-.key{background:var(--key);border:2px solid var(--keyb);border-radius:14px;padding:10px 12px;margin-top:16px;font-size:15px}
-.formula{font-family:Georgia,"Times New Roman",serif;font-size:19px;text-align:center;margin:2px 0 6px;white-space:nowrap}
-.rt i{font-style:normal;border-top:1.5px solid currentColor;padding:0 2px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.stat{background:var(--bg);border-radius:12px;padding:8px 12px}
-.stat .k{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;font-weight:800}
-.stat .v{font:800 28px "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
-.v.hit{color:var(--hit)}.v.miss{color:var(--miss)}
-.bar{height:12px;background:var(--grid);border-radius:6px;position:relative;margin:6px 0 2px}
-.bar i{display:block;height:100%;width:0;background:var(--hit);border-radius:6px}
-.bar b{position:absolute;top:-4px;width:3px;height:20px;background:var(--ink);border-radius:2px}
-svg{display:block;width:100%;height:auto;margin-top:10px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-top:6px}
-.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
-.last{font-size:16px;line-height:1.8;margin-top:4px}
-.last code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px}
+.btns .primary{grid-column:1/-1;font-size:19px;letter-spacing:.02em;border-width:2px}
+.btns .reset{grid-column:1/-1;font-style:italic;font-weight:400;color:var(--soft);border-color:var(--rule)}
+table.tally{width:100%;border-collapse:collapse;font-size:18px}
+.tally th{font-weight:400;font-variant:small-caps;letter-spacing:.06em;color:var(--soft);text-align:center;border-top:2px solid #111;border-bottom:1px solid #111;padding:4px 6px}
+.tally td{text-align:center;font-size:26px;font-weight:600;padding:2px 6px 4px;border-bottom:2px solid #111;font-variant-numeric:oldstyle-nums tabular-nums}
+.tally .hit{color:var(--hit)}.tally .miss{color:var(--miss)}
+.rate{font-size:17px;margin:8px 0 2px;text-align:center}
+.bar{height:8px;border:1px solid #111;position:relative;margin:4px 0 0}
+.bar i{display:block;height:100%;width:0;background:var(--hit)}
+.bar b{position:absolute;top:-5px;width:2px;height:16px;background:var(--miss)}
+figure{margin:16px 0 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:16px;color:#333;margin-top:4px}
+figcaption b{font-variant:small-caps;letter-spacing:.05em}
+.work{border-left:3px double #111;padding:2px 0 2px 16px;margin:14px 0 0;font-size:18px}
+.work .h{font-variant:small-caps;letter-spacing:.08em;color:var(--soft);font-size:15px}
+.work .ln{white-space:normal}
 .dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
-.dots span{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.dots span.s{background:var(--truth)}
-.talk{margin-top:14px}
-.talk ol{margin:4px 0 0;padding-left:22px}
-.talk li{margin:4px 0}
-footer{text-align:center;color:var(--soft);font-size:15px;padding:10px 14px 40px;font-style:italic}
+.dots span{width:8px;height:8px;border-radius:50%;border:1px solid #8a8170}
+.dots span.s{background:#111;border-color:#111}
+ol.ex{padding:0;margin:8px 0 0;list-style:none;counter-reset:ex;max-width:760px}
+.ex li{counter-increment:ex;position:relative;padding-left:30px;margin:0 0 12px}
+.ex li:before{content:counter(ex) ".";position:absolute;left:0;font-weight:600}
+details{font-size:17px}
+summary{cursor:pointer;font-style:italic;color:var(--soft)}
+details div{margin-top:4px}
+.folio{text-align:center;margin-top:30px;color:var(--soft);font-size:15px;letter-spacing:.1em}
+footer{text-align:center;font-style:italic;padding:16px 16px 40px;border-top:3px double #111;max-width:860px;margin:0 auto}
+@media(max-width:560px){body{font-size:18px}p{text-align:left}.eq .n{display:none}.runhead span:first-child{display:none}.page{padding-top:32px}}
 </style></head>
 <body>
-<header class="hero"><div class="wrap"><a class="back" href="../#t2">← Units 5 + 6 · Topic 2: Confidence interval for p</a><h1>Confidence interval for p: one sample at a time</h1><p>We know the true proportion <b>p</b> (the dashed line). Each random sample gives a p̂ and an interval around it. Green intervals capture p, red ones miss. Over many samples, about C% capture p. That is what “C% confident” means.</p></div></header>
+<div class="top"><a href="../#t2">← Units 5 + 6 · Topic 2</a><a href="../../">Z-AP Statistics</a><a href="../../history/">A Short History of Statistics</a></div>
 
-<main class="wrap"><div class="grid">
-<section class="card">
-  <h2>Settings</h2>
-  <label for="p">True proportion p <span id="pVal">0.40</span></label>
-  <input id="p" type="range" min="0.05" max="0.95" step="0.01" value="0.40">
-  <label for="n">Sample size n <span id="nVal">50</span></label>
-  <input id="n" type="range" min="10" max="500" step="5" value="50">
-  <label>Confidence level</label>
-  <div class="seg" id="conf">
-    <button data-c="0.80">80%</button><button data-c="0.90">90%</button><button data-c="0.95" class="on">95%</button><button data-c="0.99">99%</button>
-  </div>
-  <div class="btns">
-    <button class="primary" id="one">Draw 1 sample</button>
-    <button id="ten">Draw 10</button><button id="hund">Draw 100</button>
-    <button class="reset" id="reset">Reset</button>
-  </div>
-  <div class="key">
-    <div class="formula">p̂ ± z* · <span class="rt">√<i>p̂(1 − p̂) / n</i></span></div>
-    z* = <b id="zVal">1.960</b> for this confidence level. Changing p, n or the level clears the intervals, so each run is a fair comparison.
-  </div>
-  <div class="talk">
-    <b>Try this with the class</b>
-    <ol>
-      <li>Draw 1 sample at a time. Before each, ask: green or red?</li>
-      <li>Draw 100. Where does the “captured” rate end up?</li>
-      <li>Switch to 99%. Are the intervals wider or narrower? Do more or fewer miss?</li>
-      <li>Raise n from 50 to 400. What happens to the width?</li>
-      <li>Set p = 0.05 and n = 20. Why does the capture rate drop below 95%? (Check large counts.)</li>
-    </ol>
-  </div>
-</section>
+<article class="page">
+<div class="runhead"><span>Z-AP Statistics · Units 5 + 6</span><span>Confidence Interval for p</span></div>
 
-<section class="card">
-  <div class="stats">
-    <div class="stat"><div class="k">Samples</div><div class="v" id="total">0</div></div>
-    <div class="stat"><div class="k">Captured p</div><div class="v hit" id="hits">0</div></div>
-    <div class="stat"><div class="k">Missed p</div><div class="v miss" id="misses">0</div></div>
+<div class="chap">
+  <div class="num">A Simulation</div>
+  <h1>What “95% Confident” Means</h1>
+  <div class="rule"></div>
+</div>
+
+<div class="intro">
+<p class="drop">Suppose we knew the true proportion <i>p</i> of some population. We could then do something no real statistician can: take sample after sample, build a confidence interval from each one, and count how often the interval captures <i>p</i>. Each interval is built in the usual way,</p>
+<div class="eq">p̂ ± z* <span class="rt">√<i>p̂(1 − p̂) / n</i></span><span class="n">(1)</span></div>
+<p>with <i>z*</i> = 1.645, 1.960 or 2.576 for 90%, 95% or 99% confidence (and 1.282 for 80%). The interval changes from sample to sample; <i>p</i> does not. Jerzy Neyman, who introduced the confidence interval in 1937, gave it exactly this meaning: <i>if we repeated the procedure many times, about C% of the intervals would capture p.</i> Below you can watch that happen.</p>
+</div>
+
+<h2><span class="s">§1</span>The experiment</h2>
+<div class="lab">
+<div>
+  <div class="ctl">
+    <div class="h">True proportion</div>
+    <div class="row"><i>p</i><b id="pVal">0.40</b></div>
+    <input id="p" type="range" min="0.05" max="0.95" step="0.01" value="0.40" aria-label="True proportion p">
+    <div class="h">Sample size</div>
+    <div class="row"><i>n</i><b id="nVal">50</b></div>
+    <input id="n" type="range" min="10" max="500" step="5" value="50" aria-label="Sample size n">
+    <div class="h">Confidence level</div>
+    <div class="seg" id="conf"><button data-c="0.80">80%</button><button data-c="0.90">90%</button><button data-c="0.95" class="on">95%</button><button data-c="0.99">99%</button></div>
+    <div class="row" style="margin-top:6px;font-size:17px"><span>critical value <i>z*</i></span><b id="zVal">1.960</b></div>
+    <div class="btns">
+      <button class="primary" id="one">Draw one sample</button>
+      <button id="ten">Draw 10</button><button id="hund">Draw 100</button>
+      <button class="reset" id="reset">Begin again</button>
+    </div>
   </div>
-  <div style="font-size:15px"><b id="rate">–</b> of intervals captured p · target <b id="target">95%</b></div>
+  <p style="font-size:16px;color:var(--soft);margin-top:10px;text-align:left">Changing <i>p</i>, <i>n</i> or the level begins the experiment again, so that every count is a fair one.</p>
+</div>
+
+<div>
+  <table class="tally"><tr><th>samples</th><th>captured <i>p</i></th><th>missed <i>p</i></th></tr>
+  <tr><td id="total">0</td><td class="hit" id="hits">0</td><td class="miss" id="misses">0</td></tr></table>
+  <div class="rate"><b id="rate">—</b> of the intervals captured <i>p</i>; the confidence level is <b id="target">95%</b>.</div>
   <div class="bar"><i id="rateBar"></i><b id="targetMark"></b></div>
-  <svg id="chart" viewBox="0 0 800 440" role="img" aria-label="Confidence intervals compared with the true proportion"></svg>
-  <div class="legend"><span><i style="background:var(--truth)"></i>true p</span><span><i style="background:var(--hit)"></i>captures p</span><span><i style="background:var(--miss)"></i>misses p</span><span>● p̂</span><span>newest interval at the top</span></div>
-  <h2 style="margin-top:16px;font-size:20px">Latest sample</h2>
-  <div class="last" id="last">Press <b>Draw 1 sample</b> to start.</div>
-  <div class="dots" id="dots" aria-hidden="true"></div>
-</section>
-</div></main>
+  <figure>
+    <svg id="chart" viewBox="0 0 800 430" role="img" aria-label="Confidence intervals compared with the true proportion" font-family="EB Garamond, Georgia, serif"></svg>
+    <figcaption><b>Figure 1.</b> The last fifty intervals, newest at the top. The dashed line is the true proportion <i>p</i>; dots mark each <i>p̂</i>. Intervals in green capture <i>p</i>; those in red miss it.</figcaption>
+  </figure>
+  <div class="work"><div class="h">The latest sample, worked out</div><div id="last"><i>Draw a sample to begin.</i></div><div class="dots" id="dots" aria-hidden="true"></div></div>
+</div>
+</div>
+
+<h2><span class="s">§2</span>Questions for discussion</h2>
+<ol class="ex">
+<li>Draw one sample at a time. Before each draw, predict: will this interval capture <i>p</i>? Can you ever know in advance?
+  <details><summary>Answer</summary><div>No. About 95% of intervals capture <i>p</i>, but any single interval either does or does not; in real life we never know which. That is why we say “95% confident,” not “95% probability.”</div></details></li>
+<li>Draw 100 samples, then 100 more. Where does the proportion of captured intervals settle?
+  <details><summary>Answer</summary><div>Close to the confidence level, 95%. By the law of large numbers the proportion settles down as the number of samples grows.</div></details></li>
+<li>Change the level from 95% to 99%. What happens to the width of the intervals, and to the number that miss?
+  <details><summary>Answer</summary><div>The intervals become wider (<i>z*</i> grows from 1.960 to 2.576), so fewer miss: about 1 in 100 instead of 5 in 100. Higher confidence costs precision.</div></details></li>
+<li>Increase <i>n</i> from 50 to 400. What happens to the width? By what factor?
+  <details><summary>Answer</summary><div>The intervals become about a third as wide. The standard error has √<i>n</i> in the denominator, and 400 is eight times 50, so the width shrinks by a factor of 1/√8 ≈ 0.35. (Four times the sample size would halve the width.)</div></details></li>
+<li>Set <i>p</i> = 0.05 and <i>n</i> = 20, and draw several hundred samples. Why does the capture rate fall well below 95%?
+  <details><summary>Answer</summary><div>The large counts condition fails: <i>np</i> = 1, far less than 10. The sampling distribution of <i>p̂</i> is strongly skewed, so the normal-based interval (1) is not trustworthy.</div></details></li>
+</ol>
+
+<div class="folio">— Units 5 + 6 —</div>
+</article>
 
 <footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Statistics turns noise into knowledge: ask a good question, collect good data, and let the evidence speak.</footer>
 
 <script>
 (function(){
   const Z={"0.80":1.2816,"0.90":1.6449,"0.95":1.9600,"0.99":2.5758};
-  const MAX=50,W=800,H=440,L=40,R=20,T=28,B=34;
-  const $=id=>document.getElementById(id), svg=$('chart');
+  const C={hit:"#2f6b3a",miss:"#9b2226",truth:"#1d4e89",grid:"#ece6d8",soft:"#6b6252"};
+  const MAX=50,W=800,H=430,L=30,R=20,T=28,B=32;
+  const $=id=>document.getElementById(id),svg=$('chart');
   let p=0.40,n=50,conf="0.95",all=[],hits=0;
   function sample(){
     let x=0;const d=new Array(n);
@@ -122,31 +157,34 @@ footer{text-align:center;color:var(--soft);font-size:15px;padding:10px 14px 40px
   const xs=v=>L+Math.max(0,Math.min(1,v))*(W-L-R);
   function render(last){
     const shown=all.slice(-MAX),rh=(H-T-B)/MAX;let s='';
+    s+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#111" stroke-width="1"/>`;
     for(let t=0;t<=10;t++){const x=xs(t/10);
-      s+=`<line x1="${x}" y1="${T-6}" x2="${x}" y2="${H-B}" style="stroke:var(--grid)"/>`;
-      s+=`<text x="${x}" y="${H-B+20}" font-size="13" text-anchor="middle" style="fill:var(--soft)">${(t/10).toFixed(1)}</text>`;}
+      s+=`<line x1="${x}" y1="${T-6}" x2="${x}" y2="${H-B}" stroke="${C.grid}"/>`;
+      s+=`<line x1="${x}" y1="${H-B}" x2="${x}" y2="${H-B+5}" stroke="#111"/>`;
+      s+=`<text x="${x}" y="${H-B+21}" font-size="15" text-anchor="middle" fill="${C.soft}">${(t/10).toFixed(1)}</text>`;}
     shown.slice().reverse().forEach((r,i)=>{
-      const y=T+i*rh+rh/2,c=r.hit?'var(--hit)':'var(--miss)',w=i===0?4.5:2.8;
-      s+=`<line x1="${xs(r.lo)}" y1="${y}" x2="${xs(r.hi)}" y2="${y}" style="stroke:${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-      s+=`<circle cx="${xs(r.ph)}" cy="${y}" r="${i===0?4.5:2.8}" style="fill:${c}"/>`;});
+      const y=T+i*rh+rh/2,c=r.hit?C.hit:C.miss,w=i===0?4:2.4;
+      s+=`<line x1="${xs(r.lo)}" y1="${y}" x2="${xs(r.hi)}" y2="${y}" stroke="${c}" stroke-width="${w}"/>`;
+      s+=`<circle cx="${xs(r.ph)}" cy="${y}" r="${i===0?4:2.6}" fill="${c}"/>`;});
     const tx=xs(p);
-    s+=`<line x1="${tx}" y1="${T-10}" x2="${tx}" y2="${H-B}" style="stroke:var(--truth)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
-    s+=`<text x="${tx}" y="${T-14}" font-size="14" font-weight="800" text-anchor="middle" style="fill:var(--truth)">p = ${p.toFixed(2)}</text>`;
-    if(!all.length)s+=`<text x="${W/2}" y="${H/2}" font-size="17" text-anchor="middle" style="fill:var(--soft)">No samples yet</text>`;
+    s+=`<line x1="${tx}" y1="${T-8}" x2="${tx}" y2="${H-B}" stroke="${C.truth}" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+    s+=`<text x="${tx}" y="${T-13}" font-size="17" font-style="italic" text-anchor="middle" fill="${C.truth}">p = ${p.toFixed(2)}</text>`;
+    if(!all.length)s+=`<text x="${W/2}" y="${H/2}" font-size="20" font-style="italic" text-anchor="middle" fill="${C.soft}">No samples yet</text>`;
     svg.innerHTML=s;
     const tot=all.length,rate=tot?hits/tot:0;
     $('total').textContent=tot;$('hits').textContent=hits;$('misses').textContent=tot-hits;
-    $('rate').textContent=tot?(rate*100).toFixed(1)+'%':'–';
+    $('rate').textContent=tot?(rate*100).toFixed(1)+'%':'—';
     $('rateBar').style.width=(rate*100)+'%';
     $('target').textContent=Math.round(+conf*100)+'%';$('targetMark').style.left=(+conf*100)+'%';
     if(last){
-      $('last').innerHTML=`Successes: <code>${last.x} of ${n}</code> → p̂ = <code>${last.ph.toFixed(3)}</code><br>`+
-        `SE = √(${last.ph.toFixed(3)} · ${(1-last.ph).toFixed(3)} / ${n}) = <code>${last.se.toFixed(4)}</code><br>`+
-        `ME = ${Z[conf].toFixed(3)} × ${last.se.toFixed(4)} = <code>${last.me.toFixed(4)}</code><br>`+
-        `Interval: <code>(${last.lo.toFixed(3)}, ${last.hi.toFixed(3)})</code> → `+
-        (last.hit?`<b style="color:var(--hit)">captures p = ${p.toFixed(2)}</b>`:`<b style="color:var(--miss)">misses p = ${p.toFixed(2)}</b>`);
+      $('last').innerHTML=
+        `<div class="ln">${last.x} successes in <i>n</i> = ${n}, so <i>p̂</i> = ${last.x}/${n} = ${last.ph.toFixed(3)}</div>`+
+        `<div class="ln"><i>SE</i> = √(${last.ph.toFixed(3)} × ${(1-last.ph).toFixed(3)} / ${n}) = ${last.se.toFixed(4)}</div>`+
+        `<div class="ln"><i>ME</i> = ${Z[conf].toFixed(3)} × ${last.se.toFixed(4)} = ${last.me.toFixed(4)}</div>`+
+        `<div class="ln">Interval: (${last.lo.toFixed(3)}, ${last.hi.toFixed(3)}), which `+
+        (last.hit?`<b style="color:${C.hit}">captures</b>`:`<b style="color:${C.miss}">misses</b>`)+` <i>p</i> = ${p.toFixed(2)}.</div>`;
       $('dots').innerHTML=last.d.map(v=>`<span class="${v?'s':''}"></span>`).join('');
-    }else{$('last').innerHTML='Press <b>Draw 1 sample</b> to start.';$('dots').innerHTML='';}
+    }else{$('last').innerHTML='<i>Draw a sample to begin.</i>';$('dots').innerHTML='';}
   }
   function reset(){all=[];hits=0;render(null);}
   $('p').oninput=e=>{p=+e.target.value;$('pVal').textContent=p.toFixed(2);reset();};
