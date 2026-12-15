@@ -88,6 +88,20 @@ ol.exr{padding:0;margin:8px 0 0;list-style:none;counter-reset:exr}
 .exr>li{counter-increment:exr;position:relative;padding-left:30px;margin:0 0 14px}
 .exr>li:before{content:counter(exr) ".";position:absolute;left:0;font-weight:600}
 @media print{.top,footer{display:none}details>div{display:block}}
+
+.dech{margin:14px 0 4px;font-variant:small-caps;letter-spacing:.06em;color:var(--soft);font-size:16px}
+.dech span{font-variant:normal;letter-spacing:0;font-style:italic;font-size:15px}
+table.dec{width:100%;border-collapse:collapse;font-size:17px;text-align:center;table-layout:fixed}
+.dec th{font-weight:600;color:#111;font-variant:normal;letter-spacing:0;padding:6px;border:0;border-bottom:1px solid #111;line-height:1.25}
+.dec tr:first-child th{border-top:2px solid #111}
+.dec tr th:first-child{text-align:left;width:31%}
+.dec th small{font-weight:400;color:var(--soft);font-size:14px}
+.dec td{padding:8px 6px;border-bottom:1px solid #e4ddcf;border-left:1px solid #e4ddcf;line-height:1.3;cursor:pointer;transition:background .15s}
+.dec tr:last-child td,.dec tr:last-child th{border-bottom:2px solid #111}
+.dec td .v{font-size:1.25em;font-weight:600;font-variant-numeric:tabular-nums}
+.dec .c-a{color:var(--a)}.dec .c-b{color:var(--b)}.dec .c-p,.dec .c-o{color:var(--pw)}
+.dec td.on{outline:2px solid #111;outline-offset:-2px}
+.dec .c-a.on{background:rgba(155,34,38,.12)}.dec .c-b.on{background:rgba(29,78,137,.12)}.dec .c-p.on,.dec .c-o.on{background:rgba(47,107,58,.12)}
 </style></head>
 <body>
 <div class="top"><a href="../#t3">← Units 5 + 6 · Topic 3</a><a href="../../study/#errors">Study guide: errors &amp; power</a><a href="../../">Z-AP Statistics</a></div>
@@ -102,7 +116,7 @@ ol.exr{padding:0;margin:8px 0 0;list-style:none;counter-reset:exr}
 
 <div class="intro">
 <p class="drop">A phone company claims that 20% of its phones crack within a year. A consumer group suspects the true proportion is higher, and will test H<sub>0</sub>: <i>p</i> = 0.20 against H<sub>a</sub>: <i>p</i> &gt; 0.20 using a random sample of phones. Suppose that, in fact, <i>p</i> = 0.26. Will the test find convincing evidence? That depends on luck, on the sample size, and on the significance level α that the group chooses.</p>
-<p>The figure below shows two sampling distributions of <i>p̂</i>. The upper curve is what <i>p̂</i> would look like if H<sub>0</sub> were true; the lower curve is what it looks like when the true proportion is the alternative value. The dashed line is the <b>critical value</b>: the test rejects H<sub>0</sub> whenever <i>p̂</i> falls to its right. <b>Drag the dashed line</b>, or the α slider, and watch the three areas change.</p>
+<p>The figure below shows two sampling distributions of <i>p̂</i>. The upper curve is what <i>p̂</i> would look like if H<sub>0</sub> were true; the lower curve is what it looks like when the true proportion is the alternative value. The dashed line is the <b>critical value</b>: the test rejects H<sub>0</sub> whenever <i>p̂</i> falls to its right. <b>Drag the dashed line</b>, or the α slider, and watch the three areas change. The decision table under the graph changes with it, so the picture and the table can be read side by side.</p>
 <p>After the explorer, §§3–8 tell three stories (a jury trial, these cracking phones, and the approval of a new medicine) with graphs at different values and what each graph shows.</p>
 </div>
 
@@ -142,6 +156,17 @@ ol.exr{padding:0;margin:8px 0 0;list-style:none;counter-reset:exr}
     <div class="key"><span><i style="background:rgba(155,34,38,.45)"></i>α (Type I)</span><span><i style="background:rgba(29,78,137,.35)"></i>β (Type II)</span><span><i style="background:rgba(47,107,58,.45)"></i>power</span><span>- - - critical value (drag it)</span></div>
     <figcaption><b>Figure 1.</b> Upper curve: sampling distribution of <i>p̂</i> if H<sub>0</sub> is true. Lower curve: sampling distribution of <i>p̂</i> at the true proportion. Both use the same critical value.</figcaption>
   </figure>
+  <div class="dech">The decision table, live <span>· tap a cell to light up its area</span></div>
+  <table class="dec" id="dec">
+    <tr><th></th><th>H<sub>0</sub> is true<br><small>(<i>p</i> = <span id="dP0">0.20</span>)</small></th><th>H<sub>a</sub> is true<br><small>(<i>p</i> = <span id="dPa">0.26</span>)</small></th></tr>
+    <tr><th>Reject H<sub>0</sub><br><small><i>p̂</i> &gt; <span id="dC1">0.254</span></small></th>
+      <td class="c-a" data-hl="a"><b>Type I error</b><br><span class="gk">α</span> = <span class="v" id="dA">0.050</span></td>
+      <td class="c-p" data-hl="p"><b>Correct</b><br>power = 1 − <span class="gk">β</span> = <span class="v" id="dPw">0.570</span></td></tr>
+    <tr><th>Fail to reject H<sub>0</sub><br><small><i>p̂</i> ≤ <span id="dC2">0.254</span></small></th>
+      <td class="c-o" data-hl="o"><b>Correct</b><br>1 − <span class="gk">α</span> = <span class="v" id="dOa">0.950</span></td>
+      <td class="c-b" data-hl="b"><b>Type II error</b><br><span class="gk">β</span> = <span class="v" id="dB">0.430</span></td></tr>
+  </table>
+  <p class="tcap">Each column adds to 1: α + (1 − α) = 1 under H<sub>0</sub>, and power + β = 1 under H<sub>a</sub>. Drag the critical value and watch the two red-and-blue cells trade places in size.</p>
 
   <table style="margin-top:16px" id="tbl"><thead><tr><th><span class="gk">α</span></th><th>critical p̂</th><th><span class="gk">β</span></th><th>power</th></tr></thead><tbody></tbody></table>
   <p class="tcap"><b>Table 1.</b> The same test (same <i>p</i><sub>0</sub>, true <i>p</i> and <i>n</i>) at several significance levels. The shaded row is your current α. Read down the table: as α grows, β falls and power rises.</p>
@@ -280,7 +305,7 @@ function invPhi(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469
  if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
  if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
  q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
-let alpha=0.05,p0=0.20,pa=0.26,n=150;
+let alpha=0.05,p0=0.20,pa=0.26,n=150;let hl=null,sticky=null;
 const W=700,H=380,L=28,R=20,Y0=165,Y1=345,HT=120;
 const s0=()=>Math.sqrt(p0*(1-p0)/n), sa=()=>Math.sqrt(pa*(1-pa)/n);
 const crit=a=>p0+invPhi(1-a)*s0();
@@ -301,9 +326,12 @@ function draw(){
   const step=(xmax-xmin)>0.3?0.1:(xmax-xmin)>0.12?0.05:0.02;
   for(let v=Math.ceil(xmin/step)*step;v<=xmax+1e-9;v+=step){const x=X(v);g+=`<line x1="${x}" y1="${Y1}" x2="${x}" y2="${Y1+5}" stroke="#111"/><text x="${x}" y="${Y1+21}" font-size="15" text-anchor="middle" fill="#6b6252">${v.toFixed(2)}</text>`;}
   // areas
-  g+=`<path d="${area(p0,S0,Y0,c,xmax)}" fill="#9b2226" fill-opacity=".45"/>`;
-  g+=`<path d="${area(pa,SA,Y1,xmin,c)}" fill="#1d4e89" fill-opacity=".35"/>`;
-  g+=`<path d="${area(pa,SA,Y1,c,xmax)}" fill="#2f6b3a" fill-opacity=".45"/>`;
+  const op=k=>hl&&hl!==k?0.12:1;
+  g+=`<path d="${area(p0,S0,Y0,xmin,c)}" fill="#2f6b3a" fill-opacity="${hl==='o'?0.35:0}"/>`;
+  g+=`<path d="${area(p0,S0,Y0,c,xmax)}" fill="#9b2226" fill-opacity="${.45*op('a')}"/>`;
+  g+=`<path d="${area(pa,SA,Y1,xmin,c)}" fill="#1d4e89" fill-opacity="${.35*op('b')}"/>`;
+  g+=`<path d="${area(pa,SA,Y1,c,xmax)}" fill="#2f6b3a" fill-opacity="${.45*op('p')}"/>`;
+  if(hl==='o')g+=`<text x="${Math.max(X(c)-14,L+60)}" y="${Y0-12}" font-size="16" fill="#2f6b3a" font-weight="600" text-anchor="end">1 − α = ${f3(1-alpha)}</text>`;
   g+=`<path d="${curve(p0,S0,Y0)}" fill="none" stroke="#111" stroke-width="1.6"/><path d="${curve(pa,SA,Y1)}" fill="none" stroke="#111" stroke-width="1.6"/>`;
   // centers
   g+=`<line x1="${X(p0)}" y1="${Y0}" x2="${X(p0)}" y2="${Y0-HT-4}" stroke="#111" stroke-dasharray="1 3"/><line x1="${X(pa)}" y1="${Y1}" x2="${X(pa)}" y2="${Y1-HT-4}" stroke="#111" stroke-dasharray="1 3"/>`;
@@ -320,6 +348,9 @@ function draw(){
        `<rect x="${cx-46}" y="0" width="92" height="22" fill="#fffdf8" stroke="#111"/><text x="${cx}" y="16" font-size="15" text-anchor="middle">◂ p̂* = ${f3(c)} ▸</text></g>`;
   g+=`<text x="${W-R}" y="${Y0+18}" font-size="14" text-anchor="end" fill="#6b6252" font-style="italic">reject H₀ to the right of p̂*</text>`;
   $('g').innerHTML=g;
+  $('dA').textContent=f3(alpha);$('dOa').textContent=f3(1-alpha);$('dB').textContent=f3(b);$('dPw').textContent=f3(pw);
+  $('dC1').textContent=f3(c);$('dC2').textContent=f3(c);$('dP0').textContent=p0.toFixed(2);$('dPa').textContent=pa.toFixed(2);
+  document.querySelectorAll('#dec td').forEach(td=>td.classList.toggle('on',td.dataset.hl===hl));
   $('aVal').textContent=f3(alpha);$('nA').textContent=f3(alpha);$('nB').textContent=f3(b);$('nP').textContent=f3(pw);$('nC').textContent=f3(c);
   document.querySelectorAll('#aq button').forEach(x=>x.classList.toggle('on',Math.abs(+x.dataset.a-alpha)<1e-9));
   // table
@@ -341,6 +372,11 @@ function toSvgX(ev){const r=svg.getBoundingClientRect();return (ev.clientX-r.lef
 svg.addEventListener('pointerdown',ev=>{const x=toSvgX(ev);if(Math.abs(x-X(crit(alpha)))<40){drag=true;svg.setPointerCapture(ev.pointerId);ev.preventDefault();}});
 svg.addEventListener('pointermove',ev=>{if(!drag)return;const v=XV(toSvgX(ev));setAlpha(1-Phi((v-p0)/s0()));});
 svg.addEventListener('pointerup',()=>{drag=false;});svg.addEventListener('pointercancel',()=>{drag=false;});
+document.querySelectorAll('#dec td').forEach(td=>{
+  td.addEventListener('click',()=>{sticky=sticky===td.dataset.hl?null:td.dataset.hl;hl=sticky;draw();});
+  td.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!sticky){hl=td.dataset.hl;draw();}});
+  td.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hl=sticky;draw();}});
+});
 draw();
 })();
 </script>
