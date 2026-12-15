@@ -112,6 +112,13 @@ table.dec{width:100%;border-collapse:collapse;font-size:16px;text-align:center;t
 .remember{background:#fbf3e4;padding:14px 16px;font-size:16px;line-height:1.45}
 .remember .rh{font-weight:600;font-size:18px;margin-bottom:6px}
 .remember ul{margin:0;padding-left:18px}.remember li{margin:0 0 6px}
+
+.page{max-width:1180px}
+.viz{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
+.viz .decwrap{grid-template-columns:1fr;margin-top:0;gap:12px}
+.viz .dec{font-size:15px}.viz .dec th,.viz .dec td{padding:7px 4px}
+.viz .remember{font-size:15px;padding:10px 12px}
+@media(max-width:900px){.viz{grid-template-columns:1fr}.viz .decwrap{margin-top:14px}}
 </style></head>
 <body>
 <div class="top"><a href="../#t3">← Units 5 + 6 · Topic 3</a><a href="../../study/#errors">Study guide: errors &amp; power</a><a href="../../">Z-AP Statistics</a></div>
@@ -157,6 +164,7 @@ table.dec{width:100%;border-collapse:collapse;font-size:16px;text-align:center;t
     <div><div class="k">power</div><div class="v" id="nP" style="color:var(--pw)">—</div></div>
     <div><div class="k">critical p̂</div><div class="v" id="nC">—</div></div>
   </div>
+<div class="viz">
   <figure>
     <svg id="g" viewBox="0 0 700 430" font-family="EB Garamond, Georgia, serif" role="img" aria-label="Sampling distributions under the null and alternative with the critical value"></svg>
     <div class="key"><span><i style="background:#2f5ea8;height:4px;border:0;vertical-align:4px"></i>H₀ curve</span><span><i style="background:#cf7f22;height:4px;border:0;vertical-align:4px"></i>Hₐ curve</span><span><i style="background:rgba(178,58,46,.85)"></i>α (Type I)</span><span><i style="background:repeating-linear-gradient(45deg,#6d3f9a 0 2px,#efe8f5 2px 6px)"></i>β (Type II)</span><span><i style="background:rgba(47,107,58,.32)"></i>power</span></div>
@@ -186,7 +194,7 @@ table.dec{width:100%;border-collapse:collapse;font-size:16px;text-align:center;t
     <li>Move the critical value right: <span class="gk">α</span> ↓ but <span class="gk">β</span> ↑ (the trade-off).</li>
     <li>Power ↑ with larger <i>n</i>, larger <span class="gk">α</span>, or the true <i>p</i> farther from <i>p</i><sub>0</sub>.</li></ul></div>
 </div>
-
+</div>
   <table style="margin-top:16px" id="tbl"><thead><tr><th><span class="gk">α</span></th><th>critical p̂</th><th><span class="gk">β</span></th><th>power</th></tr></thead><tbody></tbody></table>
   <p class="tcap"><b>Table 1.</b> The same test (same <i>p</i><sub>0</sub>, true <i>p</i> and <i>n</i>) at several significance levels. The shaded row is your current α. Read down the table: as α grows, β falls and power rises.</p>
 </div>
