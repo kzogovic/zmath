@@ -1,193 +1,204 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A Short History of Statistics · Z-AP Statistics</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,800;1,400;1,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f8fb,#11141b);--ink:light-dark(#18202e,#e8edf6);--soft:light-dark(#5a6579,#a4afc2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#dde3ee,#2c3547);--acc:#7a3b2e;--acc2:#1f5a4a;--key:light-dark(#fff8e1,#2e2814);--keyb:light-dark(#f2d98a,#6b5a1e)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-a{color:inherit}
-.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px)}
-.hero{background:var(--acc);color:#fff;padding:18px 0 24px}
-.hero .back{color:#fff;font-weight:800;font-size:15px}
-.hero h1{font-size:clamp(32px,5vw,50px);margin:8px 0 6px}
-.hero p{margin:0;max-width:72ch;font-size:18px}
-.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:8px 0}
-.nav .wrap{display:flex;flex-wrap:wrap;gap:6px}
-.nav a{font:800 14px Nunito,sans-serif;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
-.nav a:hover{border-color:var(--acc)}
-section{scroll-margin-top:64px}
-.intro{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;margin:22px 0}
-.intro p{margin:0 0 10px}.intro p:last-child{margin:0}
-h2.sec{font-size:clamp(28px,3.8vw,36px);margin:34px 0 6px}
-.sub{color:var(--soft);margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.m{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
-.m .yr{font:800 30px "Baloo 2",sans-serif;color:var(--acc);line-height:1}
-.m:nth-child(even) .yr,.m:nth-child(even) .idea{color:var(--acc2)}
-.m h3{font-size:24px}
-.m .life{color:var(--soft);font-size:14px;margin-top:-4px}
-.m .idea{font:800 19px "Baloo 2",sans-serif;color:var(--acc)}
-.m p{margin:0;font-size:16px}
-.f{font-family:Georgia,"Times New Roman",serif;font-size:20px;text-align:center;background:var(--bg);border-radius:10px;padding:8px;margin:4px 0}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em}
-.fr>span{white-space:nowrap}.rt{white-space:nowrap}.rt i{font-style:normal;border-top:1.5px solid currentColor;padding:0 2px}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
-.ap{font-size:14px;font-weight:800;color:var(--soft);border-top:1px dashed var(--line);padding-top:6px;margin-top:auto}
-.ap b{color:var(--ink)}
-.tl{position:relative;margin:10px 0 0;padding-left:26px}
-.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px}
-.ev{position:relative;margin:0 0 14px}
-.ev:before{content:"";position:absolute;left:-23px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--acc)}
-.ev.big:before{background:var(--acc)}
-.ev .y{font:800 18px "Baloo 2",sans-serif;color:var(--acc);margin-right:8px}
-.ev b{font-weight:800}
-table.map{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden}
-.map th,.map td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-.map th{background:var(--key);font:800 15px Nunito,sans-serif}
-.map tr:last-child td{border-bottom:0}
-@media(max-width:640px){.map th:nth-child(3),.map td:nth-child(3){display:none}}
-.story{background:var(--key);border:2px solid var(--keyb);border-radius:16px;padding:14px 18px;margin:14px 0}
-.story h3{font-size:22px;margin-bottom:4px}
-.story p{margin:0}
-.q{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
-.q summary{cursor:pointer;font-weight:800}
-.q div{margin-top:8px;color:var(--soft)}
-footer{text-align:center;color:var(--soft);font-size:15px;padding:30px 14px 40px;font-style:italic}
-#toTop{position:fixed;right:16px;bottom:16px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:800 14px Nunito,sans-serif;padding:10px 14px;opacity:0;pointer-events:none;transition:opacity .2s;cursor:pointer}
-#toTop.show{opacity:1;pointer-events:auto}
+body{margin:0;background:#f4f1ea;font-family:'EB Garamond',Georgia,serif;color:#111;font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.top{max-width:980px;margin:0 auto;padding:14px 16px 0;display:flex;gap:8px;flex-wrap:wrap}
+.top a{color:#111;font-weight:600;text-decoration:none;border:1.5px solid #111;border-radius:999px;padding:4px 14px;font-size:16px;background:#fff}
+.page{max-width:720px;margin:22px auto 30px;background:#fffdf8;border:1px solid #d9d2c3;box-shadow:0 1px 0 #e8e2d4,0 10px 30px rgba(60,45,20,.08);padding:56px clamp(22px,7vw,72px) 48px}
+.runhead{display:flex;justify-content:space-between;font-variant:small-caps;letter-spacing:.08em;font-size:14px;color:#6b6252;border-bottom:1px solid #cfc6b4;padding-bottom:6px;margin-bottom:40px}
+.chap{text-align:center;margin-bottom:34px}
+.chap .num{font-variant:small-caps;letter-spacing:.2em;font-size:16px;color:#6b6252}
+.chap h1{font-size:clamp(34px,6vw,50px);font-weight:600;line-height:1.08;margin:8px 0 14px}
+.chap .rule{width:120px;margin:0 auto;border-top:3px double #111}
+h2{font-size:26px;font-weight:600;margin:42px 0 10px;line-height:1.2}
+h2 .s{font-weight:400;color:#6b6252;margin-right:10px}
+h3{font-size:20px;font-weight:600;font-style:italic;margin:28px 0 4px}
+h3 .yr{font-style:normal;font-variant:small-caps;letter-spacing:.05em;color:#9b2226;margin-right:8px}
+p{margin:0 0 12px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+p+p{text-indent:1.4em;margin-top:-6px}
+.drop::first-letter{float:left;font-size:4.1em;line-height:.82;padding:6px 8px 0 0;font-weight:600;color:#9b2226}
+.sc{font-variant:small-caps;letter-spacing:.04em}
+p.life{font-size:16px;color:#6b6252;margin:0 0 8px;text-indent:0}
+p.life+p{text-indent:0;margin-top:0}
+.eq{position:relative;display:flex;align-items:center;justify-content:center;margin:14px 0 18px;font-size:21px}
+.eq .m{font-style:italic;white-space:nowrap}
+.eq .n{position:absolute;right:0;color:#6b6252;font-size:17px;font-style:normal}
+.eq+p{text-indent:0;margin-top:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span{white-space:nowrap;padding:0 3px}.fr>span:first-child{border-bottom:1px solid #111}
+.hat{position:relative;display:inline-block}.hat:before{content:"ˆ";position:absolute;left:.12em;top:-.42em;font-style:normal}.rt i{font-style:inherit;border-top:1px solid #111;padding:0 2px}
+.note{border-top:1px solid #cfc6b4;border-bottom:1px solid #cfc6b4;padding:10px 0;margin:20px 0;font-size:17px}
+.note p{text-indent:0;margin:0}
+.note b{font-variant:small-caps;letter-spacing:.06em;font-weight:600;margin-right:4px}
+figure{margin:26px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption,.tcap{font-size:16px;color:#333;margin-top:8px;text-indent:0!important}
+figcaption b,.tcap b{font-variant:small-caps;letter-spacing:.05em}
+figure+p,table+p,.note+p{text-indent:0}
+table{width:100%;border-collapse:collapse;font-size:17px;margin:6px 0 4px}
+th{font-weight:600;text-align:left;border-top:2px solid #111;border-bottom:1px solid #111;padding:6px 8px}
+td{padding:5px 8px;vertical-align:top;border-bottom:1px solid #e4ddcf}
+tr:last-child td{border-bottom:2px solid #111}
+.ex{padding:0;margin:10px 0 0;list-style:none;counter-reset:ex}
+.ex li{counter-increment:ex;position:relative;padding-left:30px;margin:0 0 14px}
+.ex li:before{content:counter(ex) ".";position:absolute;left:0;font-weight:600}
+details{margin-top:2px;font-size:17px}
+summary{cursor:pointer;font-style:italic;color:#6b6252}
+details div{margin-top:4px;color:#222}
+.foot{border-top:1px solid #cfc6b4;margin-top:40px;padding-top:10px;font-size:15px;color:#4a4436}
+.foot p{text-indent:0;text-align:left;margin:0}
+.folio{text-align:center;margin-top:34px;color:#6b6252;font-size:15px;letter-spacing:.1em}
+footer{text-align:center;font-style:italic;padding:16px 16px 40px;border-top:3px double #111;max-width:860px;margin:0 auto}
+@media(max-width:560px){body{font-size:18px}p{text-align:left}.eq{font-size:19px}.eq .n{display:none}.page{padding-top:34px}.runhead span:first-child{display:none}}
+@media print{body{background:#fff}.top,footer{display:none}.page{box-shadow:none;border:0;margin:0;max-width:none}}
 </style></head>
 <body>
-<header class="hero"><div class="wrap">
-  <a class="back" href="../">← Z-AP Statistics</a>
+<div class="top"><a href="../">← Z-AP Statistics</a><a href="../../">Z-Math: all courses</a><a href="../textbook/">Textbook</a></div>
+
+<article class="page">
+<div class="runhead"><span>Z-AP Statistics</span><span>A Short History of Statistics</span></div>
+
+<div class="chap">
+  <div class="num">Prelude</div>
   <h1>A Short History of Statistics</h1>
-  <p>Every formula on your AP formula sheet was invented by a real person trying to solve a real problem: gamblers, astronomers, a brewer, a nurse, a farmer's field. Here is who they were and what they gave us.</p>
-</div></header>
-
-<nav class="nav"><div class="wrap">
-  <a href="#eight">Eight minds</a><a href="#timeline">Timeline</a><a href="#stories">Three stories</a><a href="#course">Where it is in AP Stats</a><a href="#check">Quick check</a>
-</div></nav>
-
-<main class="wrap">
-<div class="intro">
-  <p><b>Statistics is young.</b> Geometry is more than 2,000 years old; probability is about 370 years old, and most of the inference you learn this year (t-tests, chi-square, confidence intervals, P-values) was invented between 1900 and 1940, only about 100 years ago.</p>
-  <p>It grew from three roots: <b>games of chance</b> (how likely is this roll?), <b>errors in measurement</b> (astronomers measuring the same star got slightly different answers each night), and <b>counting people</b> (governments wanted to know how many people were born, died, or could pay taxes). The word itself comes from <i>state</i>: "statistics" first meant facts about a state.</p>
+  <div class="rule"></div>
 </div>
 
-<section id="eight">
-<h2 class="sec">Eight minds that built statistics</h2>
-<p class="sub">In order of the year of their big idea.</p>
-<div class="grid">
+<p class="drop">Statistics is a young science. Geometry is more than two thousand years old, but probability is only about three hundred and seventy, and nearly all of the inference in this course (the <i>t</i>-test, the chi-square test, the confidence interval, the P-value) was invented between 1900 and 1940. Every formula on your formula sheet was written by a particular person who was trying to solve a particular problem: a gambler’s dispute, a lost planet, a barrel of beer, a field of wheat.</p>
+<p>The subject grew from three roots. The first was <i>games of chance</i>: how likely is a given throw of the dice? The second was <i>errors of measurement</i>: astronomers who measured the same star on different nights got slightly different answers, and needed to know which to trust. The third was <i>counting people</i>: governments wanted to know how many of their citizens were born, died, or could be taxed. The word itself records this last root. “Statistics” first meant facts about a <i>state</i>.</p>
 
-<article class="m"><div class="yr">1713</div><h3>Jacob Bernoulli</h3><div class="life">1655 – 1705 · Switzerland</div>
-<div class="idea">Law of Large Numbers</div>
-<p>Over many trials, the proportion of successes settles down to the true probability. Published in his book <i>Ars Conjectandi</i> (The Art of Guessing), eight years after he died.</p>
-<div class="f"><span class="fr"><span>S<sub>n</sub></span><span>n</span></span> → p</div>
-<div class="ap"><b>In AP Stats:</b> Unit 4 · why simulations work, and why p̂ gets closer to p as n grows</div></article>
+<h2><span class="s">§1</span>Beginnings</h2>
+<p>In 1654 two French mathematicians, Blaise Pascal and Pierre de Fermat, exchanged letters about an old puzzle: if a game of dice is stopped before it is finished, how should the stakes be divided fairly? To answer it they listed every way the game could have ended and counted the outcomes, and in doing so they began the theory of probability.</p>
+<p>Eight years later, in 1662, a London shopkeeper named John Graunt studied the city’s weekly <i>Bills of Mortality</i>, the parish lists of burials, and noticed regularities that no single record could show: more boys were born than girls, and the number dying of most causes changed little from year to year. His small book was the first to treat data about people as something to be analysed rather than merely recorded.</p>
 
-<article class="m"><div class="yr">1733</div><h3>Abraham de Moivre</h3><div class="life">1667 – 1754 · France, then England</div>
-<div class="idea">The Bell Curve</div>
-<p>Counting heads in many coin tosses is slow, so he found a smooth curve that approximates the counts: the first normal curve. He earned his living tutoring and advising gamblers in London coffee houses.</p>
-<div class="f"><span class="fr"><span>1</span><span class="rt">√<i>2π</i></span></span> e<sup>−x²/2</sup></div>
-<div class="ap"><b>In AP Stats:</b> Unit 1 normal model · Unit 5 the large counts condition (np ≥ 10)</div></article>
+<h2><span class="s">§2</span>Eight minds that built the subject</h2>
+<p>The ideas you use most often this year can be traced to eight people. They are taken here in the order of their great discoveries.</p>
 
-<article class="m"><div class="yr">1809</div><h3>Carl Friedrich Gauss</h3><div class="life">1777 – 1855 · Germany</div>
-<div class="idea">Least Squares</div>
-<p>He used it to find the lost dwarf planet Ceres from a handful of telescope sightings. Adrien-Marie Legendre published the method first, in 1805, and the two argued over who deserved credit.</p>
-<div class="f">min Σ (y<sub>i</sub> − ŷ<sub>i</sub>)²</div>
-<div class="ap"><b>In AP Stats:</b> Unit 2 · the least-squares regression line makes the sum of squared residuals as small as possible</div></article>
+<h3><span class="yr">1713</span>Jacob Bernoulli and the law of large numbers</h3>
+<p class="life">1655–1705 · Basel, Switzerland</p>
+<p>Bernoulli spent twenty years proving something every gambler already believed: that over many trials, the proportion of successes settles down to the true probability. If <i>S<sub>n</sub></i> is the number of successes in <i>n</i> trials,</p>
+<div class="eq"><span class="m"><span class="fr"><span>S<sub>n</sub></span><span>n</span></span> &nbsp;→&nbsp; p &nbsp;as&nbsp; n → ∞.</span><span class="n">(1)</span></div>
+<p>The proof appeared in his book <i>Ars Conjectandi</i>, “The Art of Conjecturing,” published in 1713, eight years after his death. It is the reason a simulation works, and the reason <i>p̂</i> becomes a better estimate of <i>p</i> as the sample grows.</p>
 
-<article class="m"><div class="yr">1810</div><h3>Pierre-Simon Laplace</h3><div class="life">1749 – 1827 · France</div>
-<div class="idea">Central Limit Theorem</div>
-<p>Add up many small, independent errors and the total is approximately normal, whatever shape the errors have. This is why the normal curve shows up everywhere.</p>
-<div class="f"><span class="fr"><span>S<sub>n</sub> − nμ</span><span class="rt">σ√<i>n</i></span></span> → N(0, 1)</div>
-<div class="ap"><b>In AP Stats:</b> Unit 5 · the sampling distribution of x̄ is approximately normal when n ≥ 30</div></article>
+<h3><span class="yr">1733</span>Abraham de Moivre and the bell curve</h3>
+<p class="life">1667–1754 · born in France, worked in London</p>
+<p>De Moivre was a French Protestant who fled to England and never obtained a university post. He earned his living by tutoring and by advising gamblers in the coffee houses of London. Counting the heads in a large number of coin tosses by hand was hopeless, so he looked for a smooth curve that would approximate the counts, and found the first form of the normal curve:</p>
+<div class="eq"><span class="m"><span class="fr"><span>1</span><span class="rt">√<i>2π</i></span></span> e<sup>−x²/2</sup></span><span class="n">(2)</span></div>
+<p>This is the idea behind the “large counts” condition: when <i>np</i> and <i>n</i>(1 − <i>p</i>) are both at least ten, a binomial count is close enough to normal to use the normal model.</p>
 
-<article class="m"><div class="yr">1886</div><h3>Francis Galton</h3><div class="life">1822 – 1911 · England</div>
-<div class="idea">Regression to the Mean</div>
-<p>Very tall parents tend to have tall children, but not as tall as themselves; very short parents have children closer to average. He named the line that shows this a "regression" line, and he also drew the first scatterplots of this kind. (He also founded eugenics, a harmful idea later used to justify discrimination.)</p>
-<div class="f">ŷ − ȳ = <span class="fr"><span>2</span><span>3</span></span>(x − x̄)</div>
-<div class="ap"><b>In AP Stats:</b> Unit 2 · the regression line always passes through (x̄, ȳ), and the slope is b = r·s<sub>y</sub>/s<sub>x</sub></div></article>
+<h3><span class="yr">1809</span>Carl Friedrich Gauss and least squares</h3>
+<p class="life">1777–1855 · Brunswick and Göttingen, Germany</p>
+<p>On the first day of 1801 the dwarf planet Ceres was discovered, observed for a few weeks, and then lost in the glare of the sun. Using only a handful of observations, the young Gauss predicted where it would reappear, and astronomers found it there. His method was to choose the orbit that made the sum of the squared errors as small as possible:</p>
+<div class="eq"><span class="m">minimize &nbsp;Σ (y<sub>i</sub> − ŷ<sub>i</sub>)²</span><span class="n">(3)</span></div>
+<p>Adrien-Marie Legendre had in fact published the method first, in 1805, and the two men disputed the credit for years. Every least-squares regression line in Unit 2 is found this way.</p>
 
-<article class="m"><div class="yr">1900</div><h3>Karl Pearson</h3><div class="life">1857 – 1936 · England</div>
-<div class="idea">Chi-Square Test</div>
-<p>One number that measures how far observed counts are from the counts a model expects. He also gave us the correlation coefficient r and the phrase "standard deviation," and he founded the world's first university statistics department.</p>
-<div class="f">χ² = Σ <span class="fr"><span>(O − E)²</span><span>E</span></span></div>
-<div class="ap"><b>In AP Stats:</b> Unit 8 chi-square tests · Unit 2 correlation r</div></article>
+<h3><span class="yr">1810</span>Pierre-Simon Laplace and the central limit theorem</h3>
+<p class="life">1749–1827 · Paris, France</p>
+<p>Laplace asked why de Moivre’s curve appeared so often in nature. His answer was that whenever a quantity is the sum of many small, independent effects, its distribution is approximately normal, whatever the shape of the individual effects:</p>
+<div class="eq"><span class="m"><span class="fr"><span>S<sub>n</sub> − nμ</span><span class="rt">σ√<i>n</i></span></span> &nbsp;→&nbsp; N(0, 1).</span><span class="n">(4)</span></div>
+<p>This is the central limit theorem, and it is why the sampling distribution of <i>x̄</i> is approximately normal when the sample is large, even when the population is skewed.</p>
 
-<article class="m"><div class="yr">1908</div><h3>William Gosset</h3><div class="life">1876 – 1937 · England, Ireland</div>
-<div class="idea">Student's t</div>
-<p>A chemist at the Guinness brewery in Dublin who had to judge barley and hops from very small samples. Guinness did not let staff publish, so he signed his paper "Student." The t-distribution has been named after a pen name ever since.</p>
-<div class="f">t = <span class="fr"><span>x̄ − μ</span><span class="rt">s / √<i>n</i></span></span></div>
-<div class="ap"><b>In AP Stats:</b> Unit 7 · t intervals and t tests for means, when σ is unknown</div></article>
+<h3><span class="yr">1886</span>Francis Galton and regression to the mean</h3>
+<p class="life">1822–1911 · London, England</p>
+<p>Galton, a cousin of Charles Darwin, collected the heights of 205 families and their 928 grown children. He found that very tall parents tended to have tall children, but children less tall than themselves, and that very short parents had children nearer the average. The children moved about one third of the way back toward the mean:</p>
+<div class="eq"><span class="m">ŷ − ȳ = <span class="fr"><span>2</span><span>3</span></span>(x − x̄)</span><span class="n">(5)</span></div>
+<p>He called this “regression toward mediocrity,” which is why the line of best fit is still called a <i>regression</i> line. Galton also founded eugenics, a movement whose ideas were later used to justify grave injustices; his statistical work and his social views must be judged separately.</p>
 
-<article class="m"><div class="yr">1922</div><h3>Ronald Fisher</h3><div class="life">1890 – 1962 · England</div>
-<div class="idea">Maximum Likelihood</div>
-<p>Choose the parameter value that makes the observed data most likely. Working at a farm research station, he also invented <b>randomized experiments</b>, ANOVA, and the habit of using 0.05 as a cut-off for significance.</p>
-<div class="f">θ̂ = arg max<sub>θ</sub> L(θ)</div>
-<div class="ap"><b>In AP Stats:</b> Unit 3 random assignment, blocking · Units 6–7 P-values and α = 0.05</div></article>
+<h3><span class="yr">1900</span>Karl Pearson and the chi-square test</h3>
+<p class="life">1857–1936 · London, England</p>
+<p>Pearson, Galton’s follower, wanted a single number that would say whether observed counts agreed with the counts a model predicted. He proposed</p>
+<div class="eq"><span class="m">χ² = Σ <span class="fr"><span>(O − E)²</span><span>E</span></span></span><span class="n">(6)</span></div>
+<p>which is the statistic of Unit 8. Pearson also gave us the correlation coefficient <i>r</i> and the phrase “standard deviation,” and in 1911 he founded the world’s first university department of statistics, at University College London.</p>
 
-</div>
-</section>
+<h3><span class="yr">1908</span>William Sealy Gosset and Student’s <i>t</i></h3>
+<p class="life">1876–1937 · Guinness Brewery, Dublin</p>
+<p>Gosset was a chemist who had to judge batches of barley and hops from very small samples. With only four or five measurements, the normal model gave intervals that were too narrow, so he worked out the distribution of</p>
+<div class="eq"><span class="m">t = <span class="fr"><span>x̄ − μ</span><span class="rt">s / √<i>n</i></span></span></span><span class="n">(7)</span></div>
+<p>and found that it has heavier tails than the normal curve. Guinness did not allow its staff to publish, so Gosset signed his paper “Student.” The most widely used test in science has carried a pen name ever since.</p>
 
-<section id="timeline">
-<h2 class="sec">Timeline: from dice to data science</h2>
-<p class="sub">Filled dots are the eight minds above.</p>
-<div class="tl">
-  <div class="ev"><span class="y">1654</span><b>Pascal and Fermat</b> trade letters about how to split the money in an unfinished dice game. Probability theory begins.</div>
-  <div class="ev"><span class="y">1662</span><b>John Graunt</b> studies London's weekly death records (the Bills of Mortality) and makes the first life table: the start of using data about people.</div>
-  <div class="ev big"><span class="y">1713</span><b>Jacob Bernoulli</b>: the law of large numbers.</div>
-  <div class="ev big"><span class="y">1733</span><b>Abraham de Moivre</b>: the normal curve as an approximation to the binomial.</div>
-  <div class="ev"><span class="y">1763</span><b>Thomas Bayes</b>'s essay is published after his death: how to update a probability when new evidence arrives (conditional probability, Unit 4).</div>
-  <div class="ev big"><span class="y">1805–09</span><b>Legendre and Gauss</b>: least squares.</div>
-  <div class="ev big"><span class="y">1810</span><b>Pierre-Simon Laplace</b>: the central limit theorem.</div>
-  <div class="ev"><span class="y">1858</span><b>Florence Nightingale</b> uses her "rose diagram" to show that more soldiers in the Crimean War died of disease in dirty hospitals than of their wounds. Her graph changed army hospitals.</div>
-  <div class="ev big"><span class="y">1886</span><b>Francis Galton</b>: regression to the mean.</div>
-  <div class="ev big"><span class="y">1900</span><b>Karl Pearson</b>: the chi-square test.</div>
-  <div class="ev big"><span class="y">1908</span><b>William Gosset ("Student")</b>: the t-distribution.</div>
-  <div class="ev big"><span class="y">1922–35</span><b>Ronald Fisher</b>: maximum likelihood, randomized experiments, P-values and significance.</div>
-  <div class="ev"><span class="y">1933</span><b>Jerzy Neyman and Egon Pearson</b> (Karl's son) set up hypothesis testing with H₀ and Hₐ, Type I and Type II errors, and power.</div>
-  <div class="ev"><span class="y">1937</span><b>Jerzy Neyman</b> introduces the <b>confidence interval</b> and its meaning: "C% of intervals built this way capture the parameter."</div>
-  <div class="ev"><span class="y">1977</span><b>John Tukey</b>'s <i>Exploratory Data Analysis</i> makes the boxplot and the stemplot famous: look at the data before you test it.</div>
-  <div class="ev"><span class="y">Today</span>Statistics runs polling, medicine, sports analytics and machine learning. Training an AI model is, at heart, Gauss's least squares and Fisher's maximum likelihood on a giant scale.</div>
-</div>
-</section>
+<h3><span class="yr">1922</span>Ronald Fisher and maximum likelihood</h3>
+<p class="life">1890–1962 · Rothamsted Experimental Station, England</p>
+<p>Fisher proposed that a parameter should be estimated by the value that makes the observed data most probable:</p>
+<div class="eq"><span class="m"><span class="hat">θ</span> = <span style="font-style:normal">arg max</span><sub>θ</sub> L(θ)</span><span class="n">(8)</span></div>
+<p>Working on crop experiments at an agricultural research station, he did far more. He insisted that treatments be assigned <i>at random</i>, invented blocking and the analysis of variance, and popularised the use of 0.05 as a threshold for significance. Most of Unit 3, and the logic of every P-value, comes from him.</p>
 
-<section id="stories">
-<h2 class="sec">Three stories to tell in class</h2>
-<div class="story"><h3>The brewer who couldn't use his name</h3><p>Gosset tested barley for Guinness using only a few samples at a time, and the normal model gave intervals that were too narrow for such small n. His fix was a new curve with fatter tails: the t-distribution. Because Guinness would not let employees publish, the most-used test in science carries the name "Student."</p></div>
-<div class="story"><h3>The lady tasting tea</h3><p>A colleague of Fisher's, Muriel Bristol, claimed she could tell whether milk or tea had been poured into the cup first. Fisher designed a test: 8 cups, 4 of each, in random order. If she were only guessing, the chance of getting all 8 right is 1 in 70. This little story is the blueprint for every randomized experiment and P-value in Units 3 and 6.</p></div>
-<div class="story"><h3>A graph that saved lives</h3><p>Florence Nightingale was trained in mathematics. Her diagram of soldiers' deaths by month showed that disease, not battle, was the big killer, and it pushed the British government to clean up military hospitals. She became the first woman elected to the Royal Statistical Society.</p></div>
-</section>
+<figure>
+<svg viewBox="0 0 640 140" xmlns="http://www.w3.org/2000/svg" font-family="EB Garamond, Georgia, serif">
+  <line x1="20" y1="76" x2="620" y2="76" stroke="#111" stroke-width="1.2"/>
+  <g font-size="12" fill="#6b6252" text-anchor="middle" stroke="#111">
+    <line x1="20" y1="72" x2="20" y2="80"/><line x1="140" y1="72" x2="140" y2="80"/><line x1="260" y1="72" x2="260" y2="80"/><line x1="380" y1="72" x2="380" y2="80"/><line x1="500" y1="72" x2="500" y2="80"/><line x1="620" y1="72" x2="620" y2="80"/>
+  </g>
+  <g font-size="12" fill="#6b6252" text-anchor="middle">
+    <text x="20" y="96">1650</text><text x="140" y="96">1720</text><text x="260" y="96">1790</text><text x="380" y="96">1860</text><text x="500" y="96">1930</text><text x="620" y="96">2000</text>
+  </g>
+  <g fill="#9b2226" font-size="13" text-anchor="middle">
+    <circle cx="128" cy="76" r="4"/><text x="118" y="60">Bernoulli</text>
+    <circle cx="162" cy="76" r="4"/><text x="170" y="38">de Moivre</text>
+    <circle cx="292" cy="76" r="4"/><text x="280" y="60">Gauss</text>
+    <circle cx="294" cy="76" r="4"/><text x="304" y="38">Laplace</text>
+    <circle cx="425" cy="76" r="4"/><text x="414" y="60">Galton</text>
+    <circle cx="449" cy="76" r="4"/><text x="446" y="38">K. Pearson</text>
+    <circle cx="462" cy="76" r="4"/><text x="474" y="60">Gosset</text>
+    <circle cx="486" cy="76" r="4"/><text x="520" y="38">Fisher</text>
+  </g>
+  <g fill="#1d4e89" font-size="12" text-anchor="middle" font-style="italic">
+    <circle cx="27" cy="76" r="3" fill="#fffdf8" stroke="#1d4e89" stroke-width="1.5"/><text x="48" y="118">Pascal &amp; Fermat</text>
+    <circle cx="214" cy="76" r="3" fill="#fffdf8" stroke="#1d4e89" stroke-width="1.5"/><text x="214" y="118">Bayes</text>
+    <circle cx="377" cy="76" r="3" fill="#fffdf8" stroke="#1d4e89" stroke-width="1.5"/><text x="372" y="118">Nightingale</text>
+    <circle cx="512" cy="76" r="3" fill="#fffdf8" stroke="#1d4e89" stroke-width="1.5"/><text x="516" y="118">Neyman</text>
+    <circle cx="580" cy="76" r="3" fill="#fffdf8" stroke="#1d4e89" stroke-width="1.5"/><text x="582" y="118">Tukey</text>
+  </g>
+</svg>
+<figcaption><b>Figure 1.</b> The eight discoveries of §2 (solid) and the other milestones of §§1 and 3 (open) on one time line. Notice how the points crowd together after 1880.</figcaption>
+</figure>
 
-<section id="course">
-<h2 class="sec">Where it is in your AP Stats course</h2>
-<table class="map">
-<tr><th>Unit</th><th>Idea you use</th><th>Who it came from</th></tr>
-<tr><td>1 · Exploring one variable</td><td>Normal model, boxplots, standard deviation</td><td>de Moivre, Tukey, Pearson</td></tr>
-<tr><td>2 · Two variables</td><td>Scatterplots, r, least-squares regression</td><td>Galton, Pearson, Gauss and Legendre</td></tr>
-<tr><td>3 · Collecting data</td><td>Random assignment, blocking, experiments</td><td>Fisher</td></tr>
-<tr><td>4 · Probability</td><td>Law of large numbers, conditional probability</td><td>Bernoulli, Pascal and Fermat, Bayes</td></tr>
-<tr><td>5 · Sampling distributions</td><td>Central limit theorem, large counts</td><td>Laplace, de Moivre</td></tr>
-<tr><td>6 · Proportions</td><td>Confidence intervals, tests, Type I/II errors</td><td>Neyman, Egon Pearson, Fisher</td></tr>
-<tr><td>7 · Means</td><td>t intervals and t tests</td><td>Gosset ("Student")</td></tr>
-<tr><td>8 · Chi-square</td><td>Goodness of fit, homogeneity, independence</td><td>Karl Pearson</td></tr>
-<tr><td>9 · Slopes</td><td>t interval and test for the slope</td><td>Gauss, Galton, Gosset, Fisher</td></tr>
+<h2><span class="s">§3</span>The modern age</h2>
+<p>In 1763 an essay by the English minister Thomas Bayes was published after his death. It showed how a probability should be revised when new evidence arrives, the idea behind conditional probability in Unit 4, and it is now the foundation of a whole school of statistics.</p>
+<p>In 1858 Florence Nightingale, who had been taught mathematics as a girl, used her records from the Crimean War to show that far more soldiers had died of disease in filthy hospitals than of their wounds. She drew the figures as a “rose diagram” so that officials who would not read tables could see the truth at a glance, and the army’s hospitals were reformed. That year she became the first woman elected to the Statistical Society of London, today the Royal Statistical Society.</p>
+<p>The vocabulary of Units 6 and 7 was fixed in the 1930s. In 1933 Jerzy Neyman and Egon Pearson, Karl’s son, set out hypothesis testing as a choice between H<sub>0</sub> and H<sub>a</sub>, with its two kinds of mistake, the Type I and Type II errors, and the idea of power. In 1937 Neyman introduced the <i>confidence interval</i> together with its correct interpretation: if the procedure were repeated many times, about C% of the intervals would capture the parameter.</p>
+<p>Finally, in 1977 John Tukey’s <i>Exploratory Data Analysis</i> made the boxplot and the stemplot famous and argued that one should look carefully at the data before testing anything. Today the same ideas run opinion polls, clinical trials and sports analytics, and training a modern artificial-intelligence model is, at bottom, Gauss’s least squares and Fisher’s maximum likelihood carried out on an enormous scale.</p>
+
+<div class="note"><p><b>The lady tasting tea.</b> A colleague of Fisher’s, the biologist Muriel Bristol, said she could tell whether the milk or the tea had been poured into the cup first. Fisher proposed a test: eight cups, four of each kind, presented in random order. If she were only guessing, the chance of naming all eight correctly is 1 in 70. The story, which Fisher told in <i>The Design of Experiments</i> (1935), contains in miniature every element of a randomized experiment and a P-value.</p></div>
+
+<h2><span class="s">§4</span>Where these ideas appear in the course</h2>
+<table>
+<tr><th>Unit</th><th>Idea</th><th>Originator</th></tr>
+<tr><td>1</td><td>The normal model; boxplots; standard deviation</td><td>de Moivre; Tukey; K. Pearson</td></tr>
+<tr><td>2</td><td>Correlation and least-squares regression</td><td>Galton; K. Pearson; Gauss and Legendre</td></tr>
+<tr><td>3</td><td>Random assignment and blocking</td><td>Fisher</td></tr>
+<tr><td>4</td><td>Law of large numbers; conditional probability</td><td>Bernoulli; Pascal and Fermat; Bayes</td></tr>
+<tr><td>5</td><td>Central limit theorem; large counts</td><td>Laplace; de Moivre</td></tr>
+<tr><td>6</td><td>Confidence intervals; tests; Type I and II errors</td><td>Neyman; E. Pearson; Fisher</td></tr>
+<tr><td>7</td><td><i>t</i> intervals and <i>t</i> tests</td><td>Gosset (“Student”)</td></tr>
+<tr><td>8</td><td>Chi-square tests</td><td>K. Pearson</td></tr>
+<tr><td>9</td><td>Inference for the slope</td><td>Gauss; Galton; Gosset; Fisher</td></tr>
 </table>
-</section>
+<p class="tcap"><b>Table 1.</b> The origins of the main ideas in each unit of AP Statistics.</p>
 
-<section id="check">
-<h2 class="sec">Quick check</h2>
-<p class="sub">Tap a question to see the answer.</p>
-<details class="q"><summary>1. Why is the t-test called "Student's" t?</summary><div>William Gosset published under the pen name "Student" because his employer, the Guinness brewery, did not allow staff to publish.</div></details>
-<details class="q"><summary>2. Which idea explains why p̂ gets closer to p as the sample size grows?</summary><div>The law of large numbers (Jacob Bernoulli, 1713).</div></details>
-<details class="q"><summary>3. Galton found that the children of very tall parents were tall, but less tall than their parents. What is this called?</summary><div>Regression to the mean. It is where the word "regression" in "regression line" comes from.</div></details>
-<details class="q"><summary>4. Who invented the confidence interval, and when?</summary><div>Jerzy Neyman, in 1937, less than 100 years ago.</div></details>
-<details class="q"><summary>5. Which person on this page gave us both the chi-square test and the correlation coefficient r?</summary><div>Karl Pearson.</div></details>
-</section>
-</main>
+<h2><span class="s">§5</span>Exercises</h2>
+<ol class="ex">
+<li>Why is the <i>t</i>-distribution called “Student’s” <i>t</i>?
+  <details><summary>Answer</summary><div>Gosset published under the pen name “Student” because his employer, the Guinness brewery, did not allow its staff to publish.</div></details></li>
+<li>Which result explains why <i>p̂</i> tends to get closer to <i>p</i> as the sample size increases? Who proved it?
+  <details><summary>Answer</summary><div>The law of large numbers, equation (1), proved by Jacob Bernoulli and published in 1713.</div></details></li>
+<li>Using equation (5), a parent is 6 inches taller than the average parent. About how much taller than average would you predict the child to be? What is this effect called?
+  <details><summary>Answer</summary><div>About ⅔ × 6 = 4 inches taller than average. The child is predicted to be closer to the mean than the parent: regression to the mean.</div></details></li>
+<li>Explain in one sentence why Laplace’s theorem, equation (4), lets us use a normal model for <i>x̄</i> even when the population is skewed.
+  <details><summary>Answer</summary><div>A sample mean is built from a sum of many independent values, and by the central limit theorem such a sum is approximately normal when <i>n</i> is large, whatever the shape of the population.</div></details></li>
+<li>Who first proposed the confidence interval, and in what year?
+  <details><summary>Answer</summary><div>Jerzy Neyman, in 1937: less than ninety years ago.</div></details></li>
+<li>In the lady tasting tea experiment, why did Fisher insist that the eight cups be presented in a random order?
+  <details><summary>Answer</summary><div>So that no pattern in the order could help her, and so that the probability of succeeding by pure guessing (1 in 70) could be calculated. This is the purpose of random assignment.</div></details></li>
+</ol>
+
+<div class="foot">
+<p><span class="sc">Further reading.</span> Stephen M. Stigler, <i>The History of Statistics</i> (Harvard, 1986); David Salsburg, <i>The Lady Tasting Tea</i> (Freeman, 2001).</p>
+</div>
+
+<div class="folio">— i —</div>
+</article>
 
 <footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Statistics turns noise into knowledge: ask a good question, collect good data, and let the evidence speak.</footer>
-<button id="toTop" type="button" aria-label="Back to top">↑ Top</button>
-<script>{const b=document.getElementById('toTop');const f=()=>b.classList.toggle('show',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}</script>
 </body></html>
