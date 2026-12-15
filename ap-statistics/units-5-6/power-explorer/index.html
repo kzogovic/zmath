@@ -66,6 +66,28 @@ footer{text-align:center;font-style:italic;padding:16px 16px 40px;border-top:3px
 @media(max-width:560px){body{font-size:18px}p{text-align:left}.runhead span:first-child{display:none}.page{padding-top:30px}.now .v{font-size:21px}table{font-size:16px}}
 math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;math-style:normal}
 .gk{font-variant:normal;font-style:italic;letter-spacing:0;font-size:1.15em}
+
+.prose{max-width:760px;margin:0 auto}
+h3{font-size:20px;font-weight:600;font-style:italic;margin:24px 0 6px}h3+p{text-indent:0}
+.la{color:var(--a);font-weight:600}.lb{color:var(--b);font-weight:600}.lp{color:var(--pw);font-weight:600}
+table.k{width:100%;border-collapse:collapse;font-size:18px;margin:8px 0 4px;font-variant-numeric:normal}
+.k th{text-align:left;font-weight:600;vertical-align:top;padding:7px 12px 7px 0;width:8.5em;border:0;border-bottom:1px solid #e4ddcf;color:#111;font-variant:normal;letter-spacing:0}
+.k td{text-align:left;padding:7px 0;border-bottom:1px solid #e4ddcf}
+.k tr:first-child th,.k tr:first-child td{border-top:2px solid #111}
+.k tr:last-child th,.k tr:last-child td{border-bottom:2px solid #111}
+table.grid4{font-size:18px;margin:10px 0 4px}
+.grid4 th{font-weight:600;color:#111;font-variant:normal;letter-spacing:0;padding:8px;border-top:0;border-bottom:1px solid #111}
+.grid4 tr:first-child th{border-top:2px solid #111}.grid4 tr th:first-child{text-align:left}
+.grid4 td{padding:10px 8px;line-height:1.35}
+.grid4 td.e1{color:var(--a)}.grid4 td.e2{color:var(--b)}.grid4 td.ok{color:var(--pw)}
+.grid4 tr:last-child th{border-bottom:2px solid #111}
+table.sum{font-size:17px;margin:18px 0 4px}
+.prose figure{margin:22px 0}.prose figure svg{max-width:640px;margin:0 auto;touch-action:auto}
+ul.m{padding-left:22px;margin:6px 0 12px}ul.m li{margin:5px 0}
+ol.exr{padding:0;margin:8px 0 0;list-style:none;counter-reset:exr}
+.exr>li{counter-increment:exr;position:relative;padding-left:30px;margin:0 0 14px}
+.exr>li:before{content:counter(exr) ".";position:absolute;left:0;font-weight:600}
+@media print{.top,footer{display:none}details>div{display:block}}
 </style></head>
 <body>
 <div class="top"><a href="../#t3">← Units 5 + 6 · Topic 3</a><a href="../../study/#errors">Study guide: errors &amp; power</a><a href="../../">Z-AP Statistics</a></div>
@@ -81,6 +103,7 @@ math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;math-st
 <div class="intro">
 <p class="drop">A phone company claims that 20% of its phones crack within a year. A consumer group suspects the true proportion is higher, and will test H<sub>0</sub>: <i>p</i> = 0.20 against H<sub>a</sub>: <i>p</i> &gt; 0.20 using a random sample of phones. Suppose that, in fact, <i>p</i> = 0.26. Will the test find convincing evidence? That depends on luck, on the sample size, and on the significance level α that the group chooses.</p>
 <p>The figure below shows two sampling distributions of <i>p̂</i>. The upper curve is what <i>p̂</i> would look like if H<sub>0</sub> were true; the lower curve is what it looks like when the true proportion is the alternative value. The dashed line is the <b>critical value</b>: the test rejects H<sub>0</sub> whenever <i>p̂</i> falls to its right. <b>Drag the dashed line</b>, or the α slider, and watch the three areas change.</p>
+<p>After the explorer, §§3–8 tell three stories (a jury trial, these cracking phones, and the approval of a new medicine) with graphs at different values and what each graph shows.</p>
 </div>
 
 <div class="box"><p><b class="h">The three areas.</b> <span style="color:var(--a)">α</span> = P(Type I error) = area under the H<sub>0</sub> curve beyond the critical value. <span style="color:var(--b)">β</span> = P(Type II error) = area under the H<sub>a</sub> curve <i>before</i> the critical value. <span style="color:var(--pw)">Power</span> = 1 − β = area under the H<sub>a</sub> curve beyond the critical value.</p></div>
@@ -140,6 +163,109 @@ math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;math-st
 <li>A Type I error here would mean wrongly accusing the company. A Type II error would mean missing a real problem with the phones. Which α would you choose if a false accusation were very costly? What is the price?
 <details><summary>Answer</summary><div>A smaller α, such as 0.01, makes a false accusation (Type I error) less likely. The price is lower power: β grows, so a real problem is more likely to be missed, unless the sample size is increased.</div></details></li>
 </ol>
+
+<div class="prose">
+<h2><span class="s">§3</span>Two truths, two decisions</h2>
+<p>There are only two possible truths and two possible decisions, so there are four outcomes. Two are correct and two are errors.</p>
+<table class="grid4">
+<tr><th></th><th>H<sub>0</sub> is true</th><th>H<sub>a</sub> is true</th></tr>
+<tr><th>Reject H<sub>0</sub></th><td class="e1"><b>Type I error</b><br>probability <span class="gk">α</span></td><td class="ok"><b>Correct</b><br>probability = power = 1 − <span class="gk">β</span></td></tr>
+<tr><th>Fail to reject H<sub>0</sub></th><td class="ok"><b>Correct</b><br>probability 1 − <span class="gk">α</span></td><td class="e2"><b>Type II error</b><br>probability <span class="gk">β</span></td></tr>
+</table>
+<p class="tcap"><b>Table 2.</b> The truth (columns) against our decision (rows).</p>
+
+<p>On every graph in this lesson the same two curves appear on one axis. The <b>H<sub>0</sub> curve</b> shows how the statistic varies if H<sub>0</sub> is true; the <b>H<sub>a</sub> curve</b> shows how it varies at a particular alternative value. The dashed <b>critical value</b> <i>c</i> separates “reject H<sub>0</sub>” (to its right) from “fail to reject” (to its left).</p>
+<div class="box"><p><b class="h">How to read every graph.</b> <span class="la">α</span> is the area under the H<sub>0</sub> curve in the rejection region. <span class="lb">β</span> is the area under the H<sub>a</sub> curve in the fail-to-reject region. <span class="lp">Power</span> is the rest of the H<sub>a</sub> curve: 1 − β. Moving <i>c</i> to the right makes α smaller but β larger; that is the trade-off.</p></div>
+
+<h2><span class="s">§4</span>Story one: the jury</h2>
+<p>A person accused of a crime is presumed innocent. The jury hears the evidence and decides whether it is strong enough to convict “beyond a reasonable doubt.” A trial is a significance test:</p>
+<table class="k">
+<tr><th>H<sub>0</sub></th><td>The defendant is innocent.</td></tr>
+<tr><th>H<sub>a</sub></th><td>The defendant is guilty.</td></tr>
+<tr><th>Reject H<sub>0</sub></th><td>Convict: the defendant goes to jail.</td></tr>
+<tr><th>Type I error</th><td>An <b>innocent person goes to jail</b>.</td></tr>
+<tr><th>Type II error</th><td>A <b>guilty person goes free</b>.</td></tr>
+<tr><th>Power</th><td>The probability that a guilty person is convicted.</td></tr>
+<tr><th>α</th><td>How much doubt the jury tolerates: “beyond a reasonable doubt” means a small α.</td></tr>
+</table>
+<p class="tcap"><b>Table 3.</b> A trial in the language of a significance test.</p>
+<p>Imagine measuring the strength of the evidence on a scale. For innocent defendants it is usually weak but sometimes looks strong by bad luck (a misleading witness, a coincidence); for guilty defendants it is usually strong but not always. Figures 2 and 3 show the same two kinds of defendant judged by two different juries.</p>
+
+<figure><svg id="f1" viewBox="0 0 640 250"></svg>
+<figcaption><b>Figure 2.</b> A strict jury: convict only when the evidence is very strong (α = 0.01).</figcaption></figure>
+<figure><svg id="f2" viewBox="0 0 640 250"></svg>
+<figcaption><b>Figure 3.</b> A lenient jury: convict on weaker evidence (α = 0.10).</figcaption></figure>
+
+<h3>What the graphs show</h3>
+<p>In Figure 2 the critical line is far to the right. Only 1% of innocent defendants would be convicted, so very few innocent people go to jail. But about 43% of guilty defendants (β ≈ 0.43) fall short of the line and go free; the power is only about 0.57. In Figure 3 the jury convicts on weaker evidence. Now about 89% of guilty defendants are convicted (power ≈ 0.89) and only about 11% go free, but 10% of innocent defendants go to jail, ten times as many as before.</p>
+<p>Our legal system chooses the strict jury on purpose: sending an innocent person to jail (a Type I error) is judged far worse than letting a guilty person go free (a Type II error). When a Type I error is the more serious mistake, choose a small α. The only way to convict more of the guilty <i>without</i> jailing more of the innocent is better evidence, which in statistics means a larger sample: it pulls the two curves apart.</p>
+
+<h2><span class="s">§5</span>Story two: the cracking phones</h2>
+<p>A phone company claims that 20% of its phones crack within a year. A consumer group suspects the true proportion is higher and will test H<sub>0</sub>: <i>p</i> = 0.20 against H<sub>a</sub>: <i>p</i> &gt; 0.20, where <i>p</i> is the proportion of all the company’s phones that crack within a year. Suppose that in fact <i>p</i> = 0.26.</p>
+<div class="box"><p><b class="h">The errors in context.</b> A <i>Type I error</i> would be concluding that more than 20% of the phones crack when really only 20% do: the company is wrongly accused. A <i>Type II error</i> would be failing to find convincing evidence that more than 20% crack when really more do: a real problem is missed.</p>
+<p><b class="h">Conditions</b> (for every graph below). <i>Random:</i> a random sample of the company’s phones. <i>10%:</i> 150 (or 600) is less than 10% of all the phones the company makes. <i>Large counts:</i> using <i>p</i><sub>0</sub> = 0.20, 150(0.20) = 30 and 150(0.80) = 120, or 600(0.20) = 120 and 600(0.80) = 480, all at least 10. So both sampling distributions of <i>p̂</i> are approximately normal.</p></div>
+
+<figure><svg id="f3" viewBox="0 0 640 250"></svg>
+<figcaption><b>Figure 4.</b> The starting test: <i>n</i> = 150, α = 0.05, true <i>p</i> = 0.26.</figcaption></figure>
+<p><b>Reading Figure 4.</b> The critical value is <i>p̂</i> = 0.254: the group rejects H<sub>0</sub> if more than about 25.4% of the sample cracks. The H<sub>a</sub> curve straddles that line, so β ≈ 0.43 and power ≈ 0.57. <i>In context:</i> if 26% of the phones really crack, a sample of 150 gives only about a 57% chance of finding convincing evidence that more than 20% crack. The test misses the problem almost half the time.</p>
+
+<figure><svg id="f4" viewBox="0 0 640 250"></svg>
+<figcaption><b>Figure 5.</b> A smaller significance level: <i>n</i> = 150, α = 0.01, true <i>p</i> = 0.26.</figcaption></figure>
+<p><b>Reading Figure 5.</b> Demanding stronger evidence moves the critical value right, to 0.276. The red area shrinks to 0.01, so a false accusation is less likely, but the blue area grows: β ≈ 0.67 and power falls to about 0.33. <i>Lowering α protects the company but makes it more likely that a real problem goes undetected.</i></p>
+
+<figure><svg id="f5" viewBox="0 0 640 250"></svg>
+<figcaption><b>Figure 6.</b> A larger sample: <i>n</i> = 600, α = 0.05, true <i>p</i> = 0.26.</figcaption></figure>
+<p><b>Reading Figure 6.</b> Both curves are now half as wide, because their standard deviations have <math><msqrt><mi>n</mi></msqrt></math> in the denominator and <i>n</i> is four times as large. α is still 0.05 (the group chose it), but the curves barely overlap: β ≈ 0.03 and power ≈ 0.97. <i>A larger sample lowers the chance of a Type II error without raising the chance of a Type I error.</i></p>
+
+<figure><svg id="f6" viewBox="0 0 640 250"></svg>
+<figcaption><b>Figure 7.</b> A bigger true effect: <i>n</i> = 150, α = 0.05, true <i>p</i> = 0.32.</figcaption></figure>
+<p><b>Reading Figure 7.</b> Nothing about the test has changed: the critical value is 0.254, as in Figure 4. But the truth is farther from 0.20, so the H<sub>a</sub> curve sits farther right and almost all of it is past the line: power ≈ 0.96. <i>Big problems are easy to detect; small ones need large samples.</i></p>
+
+<table class="sum">
+<tr><th>Figure</th><th><i>n</i></th><th><span class="gk">α</span></th><th>true <i>p</i></th><th>critical <i>p̂</i></th><th><span class="gk">β</span></th><th>power</th></tr>
+<tr><td>4</td><td>150</td><td>0.05</td><td>0.26</td><td>0.254</td><td>0.43</td><td>0.57</td></tr>
+<tr><td>5</td><td>150</td><td>0.01</td><td>0.26</td><td>0.276</td><td>0.67</td><td>0.33</td></tr>
+<tr><td>6</td><td>600</td><td>0.05</td><td>0.26</td><td>0.227</td><td>0.03</td><td>0.97</td></tr>
+<tr><td>7</td><td>150</td><td>0.05</td><td>0.32</td><td>0.254</td><td>0.04</td><td>0.96</td></tr>
+</table>
+<p class="tcap"><b>Table 4.</b> The four phone tests side by side. Compare each row with the first: only one thing changes at a time.</p>
+
+<h2><span class="s">§6</span>Story three: approving a new medicine</h2>
+<p>The standard treatment for a disease cures 60% of patients. A company says its new drug cures more. Doctors will give the new drug to a random sample of 200 patients and test H<sub>0</sub>: <i>p</i> = 0.60 against H<sub>a</sub>: <i>p</i> &gt; 0.60, where <i>p</i> is the proportion of all such patients the new drug would cure. Suppose the new drug really cures 68%.</p>
+<div class="box"><p><b class="h">The errors in context.</b> A <i>Type I error</i>: approving the new drug when it is really no better than the old one. Patients switch to a drug that does not help them more, may face new side effects, and pay more. A <i>Type II error</i>: rejecting a drug that really is better, so patients miss out on a better cure.</p>
+<p><b class="h">Conditions.</b> <i>Random:</i> a random sample of patients. <i>10%:</i> 200 is less than 10% of all patients with the disease. <i>Large counts:</i> 200(0.60) = 120 and 200(0.40) = 80 are both at least 10.</p></div>
+
+<figure><svg id="f7" viewBox="0 0 640 250"></svg>
+<figcaption><b>Figure 8.</b> A cautious regulator: α = 0.01 (<i>n</i> = 200, true <i>p</i> = 0.68).</figcaption></figure>
+<figure><svg id="f8" viewBox="0 0 640 250"></svg>
+<figcaption><b>Figure 9.</b> A less cautious regulator: α = 0.10 (<i>n</i> = 200, true <i>p</i> = 0.68).</figcaption></figure>
+<p><b>Reading Figures 8 and 9.</b> With α = 0.01 the drug is approved only if more than about 68% of the sample is cured. A useless drug would almost never be approved, but this good drug has only about a 49% chance of approval (β ≈ 0.51). With α = 0.10 the bar drops to about 64%: a useless drug now gets approved 10% of the time, but the good drug is approved with probability about 0.86 (β ≈ 0.14).</p>
+<p>Which is better depends on which error is worse. If the new drug has serious side effects, approving a useless one is dangerous, and a small α is the right choice. If the disease is deadly and there is no other cure, missing a better drug is the worse mistake, and a larger α (or, better, a larger study) is easier to defend. In every case the cleanest fix is the same as in the other stories: <b>more patients</b>.</p>
+
+<h2><span class="s">§7</span>What the three stories have in common</h2>
+<ul class="m">
+<li>α is chosen by us before we collect data; it is the probability of a Type I error when H<sub>0</sub> is true.</li>
+<li>For a fixed sample size, lowering α raises β (Figures 2 and 3, 4 and 5, 8 and 9).</li>
+<li>A larger sample lowers β and raises power without changing α (Figure 6).</li>
+<li>The farther the truth is from the null value, the higher the power (Figure 7).</li>
+<li>Choose α by asking which error is worse <i>in context</i>.</li>
+</ul>
+
+<h2><span class="s">§8</span>Exercises</h2>
+<ol class="exr">
+<li>In the jury story, describe in context the consequence of a Type II error.
+<details><summary>Answer</summary><div>A guilty person is found not guilty and goes free, and may commit more crimes.</div></details></li>
+<li>Using Table 4, explain why the consumer group might prefer to collect 600 phones instead of 150.
+<details><summary>Answer</summary><div>With 600 phones the power is about 0.97 instead of about 0.57 (still with α = 0.05), so if 26% of phones really crack, the test is almost certain to find convincing evidence. The chance of wrongly accusing the company stays at 0.05.</div></details></li>
+<li>A smoke detector “tests” H<sub>0</sub>: there is no fire. Describe a Type I and a Type II error, and say which is worse and what that means for how sensitive the detector should be.
+<details><summary>Answer</summary><div>Type I: the alarm sounds when there is no fire (a false alarm). Type II: there is a fire and the alarm stays silent. The Type II error is far worse, so the detector should be very sensitive: a large α, accepting more false alarms in exchange for high power.</div></details></li>
+<li>In the medicine story with α = 0.05, the power is about 0.76. Interpret this value in context.
+<details><summary>Answer</summary><div>If the new drug really cures 68% of patients, there is about a 76% chance that a test based on a random sample of 200 patients, at α = 0.05, finds convincing evidence that the new drug cures more than 60%.</div></details></li>
+<li>True or false: “Using a larger sample makes a Type I error less likely.” Explain.
+<details><summary>Answer</summary><div>False. The probability of a Type I error is α, which the researcher chooses. A larger sample lowers the probability of a Type II error and raises power.</div></details></li>
+</ol>
+
+</div>
 
 <div class="folio">— Units 5 + 6 · Topic 3 —</div>
 </article>
@@ -216,6 +342,45 @@ svg.addEventListener('pointerdown',ev=>{const x=toSvgX(ev);if(Math.abs(x-X(crit(
 svg.addEventListener('pointermove',ev=>{if(!drag)return;const v=XV(toSvgX(ev));setAlpha(1-Phi((v-p0)/s0()));});
 svg.addEventListener('pointerup',()=>{drag=false;});svg.addEventListener('pointercancel',()=>{drag=false;});
 draw();
+})();
+</script>
+<script>
+(function(){
+function Phi(z){const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),p=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-p:p;}
+function invPhi(p){let lo=-8,hi=8;for(let i=0;i<80;i++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m;}return (lo+hi)/2;}
+const W=640,H=250,L=20,R=20,B=200,HT=150;
+function fig(id,o){
+  const c=o.m0+invPhi(1-o.alpha)*o.s0, beta=Phi((c-o.ma)/o.sa), pw=1-beta;
+  const X=v=>L+(v-o.x0)/(o.x1-o.x0)*(W-L-R), pdf=(v,m,s)=>Math.exp(-0.5*((v-m)/s)**2)*(o.s0/s);
+  const Y=(v,m,s)=>B-HT*pdf(v,m,s);
+  const path=(m,s,a,b)=>{a=Math.max(a,o.x0);b=Math.min(b,o.x1);let d='M'+X(a).toFixed(1)+' '+B;for(let i=0;i<=160;i++){const v=a+(b-a)*i/160;d+='L'+X(v).toFixed(1)+' '+Y(v,m,s).toFixed(1);}return d+'L'+X(b).toFixed(1)+' '+B+'Z';};
+  const line=(m,s)=>{let d='';for(let i=0;i<=240;i++){const v=o.x0+(o.x1-o.x0)*i/240;d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(v,m,s).toFixed(1);}return d;};
+  let g='<defs><pattern id="h'+id+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1d4e89" stroke-width="2" stroke-opacity=".55"/></pattern></defs>';
+  g+=`<path d="${path(o.ma,o.sa,c,o.x1)}" fill="#2f6b3a" fill-opacity=".30"/>`;
+  g+=`<path d="${path(o.ma,o.sa,o.x0,c)}" fill="url(#h${id})"/>`;
+  g+=`<path d="${path(o.m0,o.s0,c,o.x1)}" fill="#9b2226" fill-opacity=".55"/>`;
+  g+=`<path d="${line(o.m0,o.s0)}" fill="none" stroke="#111" stroke-width="1.7"/>`;
+  g+=`<path d="${line(o.ma,o.sa)}" fill="none" stroke="#6b6252" stroke-width="1.7" stroke-dasharray="7 3"/>`;
+  g+=`<line x1="${L}" y1="${B}" x2="${W-R}" y2="${B}" stroke="#111"/>`;
+  o.ticks.forEach(v=>{g+=`<line x1="${X(v)}" y1="${B}" x2="${X(v)}" y2="${B+5}" stroke="#111"/><text x="${X(v)}" y="${B+20}" font-size="14" text-anchor="middle" fill="#6b6252">${o.fmt(v)}</text>`;});
+  if(o.xlab)g+=`<text x="${W-R}" y="${B+20+22}" font-size="13" text-anchor="end" fill="#6b6252" font-style="italic">${o.xlab}</text>`;
+  const cx=X(c);
+  g+=`<line x1="${cx}" y1="22" x2="${cx}" y2="${B+4}" stroke="#111" stroke-width="1.8" stroke-dasharray="6 4"/><text x="${cx}" y="16" font-size="15" text-anchor="middle">c = ${o.fmt(c,1)}</text>`;
+      const bx=W-R-150;
+  g+=`<g font-size="15"><rect x="${bx-8}" y="34" width="158" height="68" fill="#fffdf8" stroke="#cfc6b4"/>`+
+     `<text x="${bx}" y="54" fill="#9b2226" font-weight="600">α = ${o.alpha.toFixed(2)}</text>`+
+     `<text x="${bx}" y="74" fill="#1d4e89" font-weight="600">β ≈ ${beta.toFixed(2)}</text>`+
+     `<text x="${bx}" y="94" fill="#2f6b3a" font-weight="600">power ≈ ${pw.toFixed(2)}</text></g>`;
+  g+=`<text x="${L}" y="${B+40}" font-size="14" fill="#111">— solid: ${o.lab0}   - - dashed: ${o.labA}</text>`;
+  const el=document.getElementById(id);el.setAttribute('font-family','EB Garamond, Georgia, serif');el.setAttribute('role','img');
+  el.setAttribute('aria-label',`alpha ${o.alpha}, beta about ${beta.toFixed(2)}, power about ${pw.toFixed(2)}`);el.innerHTML=g;
+}
+const J={m0:0,s0:1,ma:2.5,sa:1,x0:-3.2,x1:6,ticks:[-3,-2,-1,0,1,2,3,4,5,6],fmt:(v,c)=>c?v.toFixed(2):String(v).replace('-','−'),lab0:'innocent defendants',labA:'guilty defendants',xlab:'strength of the evidence of guilt →'};
+fig('f1',{...J,alpha:0.01}); fig('f2',{...J,alpha:0.10});
+const P=(n,pa,alpha)=>({m0:0.2,s0:Math.sqrt(0.16/n),ma:pa,sa:Math.sqrt(pa*(1-pa)/n),alpha,x0:0.08,x1:0.46,ticks:[0.10,0.15,0.20,0.25,0.30,0.35,0.40,0.45],fmt:(v,c)=>v.toFixed(c?3:2),lab0:'if H₀: p = 0.20',labA:'actually p = '+pa.toFixed(2),xlab:'sample proportion p̂ that crack'});
+fig('f3',P(150,0.26,0.05)); fig('f4',P(150,0.26,0.01)); fig('f5',P(600,0.26,0.05)); fig('f6',P(150,0.32,0.05));
+const D=a=>({m0:0.6,s0:Math.sqrt(0.24/200),ma:0.68,sa:Math.sqrt(0.68*0.32/200),alpha:a,x0:0.47,x1:0.80,ticks:[0.50,0.55,0.60,0.65,0.70,0.75,0.80],fmt:(v,c)=>v.toFixed(c?3:2),lab0:'if H₀: p = 0.60',labA:'actually p = 0.68',xlab:'sample proportion p̂ cured'});
+fig('f7',D(0.01)); fig('f8',D(0.10));
 })();
 </script>
 </body></html>
