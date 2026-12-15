@@ -359,7 +359,7 @@ const SECS=[["lab","Interactive graphs","drag · sliders · live values","#0f7a6
 function unitHTML(u){ const zt=(window.ZT||{})[u.id]; const secs=SECS.filter(s=>s[0]!=="lab"||(window.ZLAB&&ZLAB.has(u.id))).filter(s=>s[0]!=="thm"||(zt&&zt.defs)).filter(s=>s[0]!=="use"||(zt&&(zt.apps||zt.study))).filter(s=>s[0]!=="flow"||u.flow).filter(s=>s[0]!=="chal"||(u.chal&&u.chal.length)).filter(s=>s[0]!=="frq"||(u.frq&&u.frq.length)).filter(s=>s[0]!=="rel"||relList(u).length).filter(s=>!["ex","prac","sets"].includes(s[0])||(u.gen&&u.gen.length)).filter(s=>s[0]!=="sheet"||(u.sheet&&u.sheet.length));
   const N=secs.length, pos=secs.map((_,i)=>{ const a=-Math.PI/2+2*Math.PI*i/N; return [50+38*Math.cos(a),50+35*Math.sin(a)]; });
   const body=k=>k==="lab"?ZLAB.html(u.id):k==="thm"?thmHTML(u,zt):k==="use"?useHTML(u,zt):k==="flow"?flowHTML("f-"+u.id,u.flow):k==="ex"?exBox(u.id):k==="prac"?boxHTML(u.id,"sat"):k==="frq"?frqBox(u.id):k==="rel"?relHTML(u):k==="sets"?setsBox(u):k==="sheet"?posterHTML(u):boxHTML(u.id,"chal");
-  return `<section class="zu" id="sec-${u.id}" style="--c:${u.c}"><div class="zu-ch">${esc2(u.label||("Unit "+u.num))}</div><h2>${esc2(u.name)}</h2><p class="zu-sub">${esc2(u.sub)}</p>
+  return `<section class="zu" id="sec-${u.id}" style="--c:${u.c}"><div class="zu-ch">${esc2(u.label||("Unit "+u.num))}</div><h2>${esc2(u.name)}</h2><p class="zu-sub">${esc2(u.sub)}</p>${u.book?`<p class="zu-book"><a href="${u.book.u}">${u.book.t}</a> <span>${u.book.d||""}</span></p>`:""}
    <div class="amap"><div class="am-stage"><svg class="am-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${pos.map(([x,y])=>`<line x1="50" y1="50" x2="${x}" y2="${y}"/>`).join("")}${pos.slice(0,-1).map(([x,y],i)=>`<line class="pth" x1="${x}" y1="${y}" x2="${pos[i+1][0]}" y2="${pos[i+1][1]}"/>`).join("")}</svg>
     <div class="am-hub"><b>${esc2(u.short)}</b><span>Tap a node</span></div>
     ${secs.map((s,i)=>`<button type="button" class="am-node" data-ak="${s[0]}" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--k:${s[3]}"><span class="am-n">${i+1}</span><span class="am-t">${s[1]}</span><span class="am-d">${s[2]}</span></button>`).join("")}</div></div>
@@ -400,6 +400,7 @@ input,select,textarea{background-color:#fff}
 main{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
 .zu-ch{text-transform:uppercase;letter-spacing:.28em;font-size:12.5px;color:var(--c)}.zu h2{margin:2px 0 4px;font-size:clamp(25px,3.6vw,34px);color:var(--c);line-height:1.15}
 .zu-sub{color:#555;font-style:italic;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #111}
+.zu-book{margin:-6px 0 16px;padding:8px 0 10px;border-bottom:1px solid #111;font-size:17px}.zu-book a{font-weight:700;color:#111;text-decoration:none;border-bottom:2px solid #111}.zu-book span{font-style:italic;color:#555}
 .zp{margin-top:16px}.zp-h{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 10px;padding-bottom:6px;border-bottom:3px double var(--c);color:var(--c)}
 .zp-h span{width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
 .zu-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:14px;border-top:3px double #111}

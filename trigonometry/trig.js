@@ -210,6 +210,7 @@ const U6M={
  dend:{grp:"Last step",c:GRN,name:"Verify Carefully",hint:"work one side",when:"Proving identities.",rule:"Work on the more complicated side only; never move terms across the equals sign. Check with a test value.",ex:[T("Test x = π/4",["Both sides equal?"]),T("Common denominators",["Combine fractions first"])]}
 };
 const U6={id:"u6",num:6,short:"Identities",name:"Unit 6: Trigonometric Identities",sub:"Fundamental identities, verifying identities, sum and difference, double and half angle, product-to-sum",c:BLU,
+ book:{u:"rigor/unit-6/",t:"Proofs and Rigor: the companion chapter →",d:"every identity proved from the unit circle, harder problems, 22 identities to verify, exam-style free response"},
  flow:{M:U6M,label:"Identities flowchart",lead:"Look at the angles: they tell you which identity to use.",start:"Identity problem",top:["d0"],q:"What do the angles look like?",cols:[["Same angle","",ORG,["dpy"]],["a ± b","",RED,["dsum"]],["2θ or θ/2","",PURP,["ddbl"]],["Products","",TEAL,["dprod"]]],end:"dend"},
  sheet:[[ORG,"Pythagorean",["sin"+sq+"x + cos"+sq+"x = 1","1 + tan"+sq+"x = sec"+sq+"x","1 + cot"+sq+"x = csc"+sq+"x"],""],[RED,"Sum & difference",["sin(a ± b) = sin a cos b ± cos a sin b","cos(a ± b) = cos a cos b ∓ sin a sin b","tan(a ± b) = (tan a ± tan b)/(1 ∓ tan a tan b)"],""],[PURP,"Double angle",["sin 2θ = 2sin θ cos θ","cos 2θ = cos"+sq+"θ − sin"+sq+"θ","tan 2θ = 2tan θ/(1 − tan"+sq+"θ)"],""],[TEAL,"Half angle",["sin(θ/2) = ±√((1 − cos θ)/2)","cos(θ/2) = ±√((1 + cos θ)/2)","tan(θ/2) = (1 − cos θ)/sin θ"],""]],
  gen:[
