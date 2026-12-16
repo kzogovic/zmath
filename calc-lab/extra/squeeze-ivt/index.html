@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Squeeze Theorem and the IVT · Calculus Simulations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../book.css"><script src="../book.js"></script>
+</head><body>
+<div class="top"><a href="../../../ap-calculus-ab/#u1">← AP Calculus AB · Unit 1</a><a href="../../../ap-calculus-bc/#u1">← AP Calculus BC · Unit 1</a></div>
+<article class="page">
+<div class="runhead"><span>Calculus Simulations · Unit 1</span><span>Squeeze Theorem and IVT</span></div>
+<div class="chap"><div class="num">Unit 1 · A Simulation</div><h1>The Squeeze Theorem and the Intermediate Value Theorem</h1><div class="rule"></div></div>
+<div class="intro"><p class="drop">Two theorems of Unit 1 promise something without computing it. The <b>Squeeze Theorem</b> finds a limit we cannot compute directly by trapping the function between two that we can. The <b>Intermediate Value Theorem</b> guarantees that a continuous function takes every value between f(a) and f(b), without telling us where. Choose a theorem, change the settings, and watch when the promise holds and when it fails.</p></div>
+
+<div class="seg" id="mode" style="max-width:520px;margin:10px auto 18px"><button class="on" data-m="sq">Squeeze Theorem</button><button data-m="ivt">Intermediate Value Theorem</button></div>
+
+<div class="lab">
+<div><figure><svg id="g"></svg><figcaption id="cap"></figcaption></figure></div>
+<div>
+ <div class="ctl" id="c-sq">
+  <div class="h">Function</div>
+  <div class="seg" id="sqf"><button class="on" data-f="0">x² sin(1/x)</button><button data-f="1">x sin(1/x)</button><button data-f="2">sin x / x</button></div>
+  <div class="h">Zoom in toward the limit point</div>
+  <div class="row"><span>window half-width</span><b id="wv">1.00</b></div>
+  <input id="w" type="range" min="0" max="100" value="0" aria-label="zoom">
+ </div>
+ <div class="ctl" id="c-ivt" hidden>
+  <div class="h">Function</div>
+  <div class="seg" id="ivf"><button class="on" data-f="0">continuous cubic</button><button data-f="1">has a jump at x = 1</button></div>
+  <div class="h">Interval [a, b]</div>
+  <div class="row"><span><i>a</i></span><b id="av">−2.00</b></div><input id="a" type="range" min="-2.5" max="2.5" step="0.05" value="-2">
+  <div class="row"><span><i>b</i></span><b id="bv">2.00</b></div><input id="b" type="range" min="-2.5" max="2.5" step="0.05" value="2">
+  <div class="h">Target value N (drag the dashed line too)</div>
+  <div class="row"><span><i>N</i></span><b id="nv">0.00</b></div><input id="n" type="range" min="-4" max="5" step="0.05" value="0">
+ </div>
+ <div class="out" id="out"></div>
+</div>
+</div>
+
+<h2><span class="s">§1</span>Questions for discussion</h2>
+<ol class="ex">
+<li>For x² sin(1/x), zoom in until the window is very small. Why can’t you find the limit at 0 by plugging in, and why does the squeeze still work?
+<details><summary>Answer</summary><div>The function is undefined at 0, and sin(1/x) oscillates infinitely often near 0. But −x² ≤ x² sin(1/x) ≤ x² for all x ≠ 0, and both bounds approach 0, so the limit is 0.</div></details></li>
+<li>Why do we need the bounds −|x| and |x| for x sin(1/x), rather than −x and x?
+<details><summary>Answer</summary><div>For x &lt; 0, −x is positive and x is negative, so −x ≤ x sin(1/x) ≤ x would be backwards. The inequality |x sin(1/x)| ≤ |x| holds for every x ≠ 0.</div></details></li>
+<li>For the continuous cubic, set a = −2, b = 2 and slowly move N from −4 to 5. When does the IVT guarantee a solution, and when do you see more solutions than it promises?
+<details><summary>Answer</summary><div>It guarantees at least one c whenever N is between f(−2) = −1 and f(2) = 3. For N between −1 and 3 there can be up to three solutions; the IVT promises only one. For N outside that range there may still be solutions, but the theorem says nothing.</div></details></li>
+<li>Switch to the function with a jump. Find a value of N between f(a) and f(b) with no solution. Which hypothesis of the IVT fails?
+<details><summary>Answer</summary><div>Continuity on [a, b] fails at x = 1, so the theorem does not apply. Values of N inside the jump are skipped.</div></details></li>
+<li>Write a justification, in AP style, that x³ − 3x + 1 = 0 has a solution between 0 and 1.
+<details><summary>Answer</summary><div>f(x) = x³ − 3x + 1 is a polynomial, so it is continuous on [0, 1]. f(0) = 1 &gt; 0 and f(1) = −1 &lt; 0, so 0 is between f(0) and f(1). By the Intermediate Value Theorem there is a c in (0, 1) with f(c) = 0.</div></details></li>
+</ol>
+<div class="folio">— Unit 1 —</div>
+</article>
+<footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Calculus is the mathematics of change: tiny steps, added up, explain big things.</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id), fmt=ZB.fmt;
+let mode='sq', sqf=0, ivf=0, a=-2, b=2, N=0;
+const SQ=[
+ {f:x=>x*x*Math.sin(1/x), lo:x=>-x*x, hi:x=>x*x, c:0, L:0, nm:'x² sin(1/x)', lon:'−x²', hin:'x²', why:'−1 ≤ sin(1/x) ≤ 1, so multiplying by x² ≥ 0 gives −x² ≤ x² sin(1/x) ≤ x².'},
+ {f:x=>x*Math.sin(1/x), lo:x=>-Math.abs(x), hi:x=>Math.abs(x), c:0, L:0, nm:'x sin(1/x)', lon:'−|x|', hin:'|x|', why:'|sin(1/x)| ≤ 1, so |x sin(1/x)| ≤ |x|, that is −|x| ≤ x sin(1/x) ≤ |x|.'},
+ {f:x=>Math.sin(x)/x, lo:x=>Math.cos(x), hi:x=>1, c:0, L:1, nm:'sin x / x', lon:'cos x', hin:'1', why:'Comparing areas in the unit circle gives cos x ≤ (sin x)/x ≤ 1 for 0 &lt; |x| &lt; π/2.'}];
+const IV=[{f:x=>x*x*x-3*x+1, nm:'f(x) = x³ − 3x + 1', cont:true},{f:x=>x<1?x+1.5:x-1.5, nm:'f(x) = x + 1.5 for x &lt; 1, x − 1.5 for x ≥ 1', cont:false}];
+function draw(){
+  const svg=$('g');
+  if(mode==='sq'){
+    const s=SQ[sqf], w=Math.pow(10,-2*(+$('w').value)/100); $('wv').textContent=w.toFixed(w<0.1?3:2);
+    const ylo=s.L-1.2*(sqf===2?Math.max(w*w/2,0.002):w*(sqf===0?w:1)), yhi=s.L+1.2*(sqf===2?Math.max(w*w/2,0.002):w*(sqf===0?w:1));
+    const P=ZB.plot(svg,{x0:-w,x1:w,y0:ylo,y1:yhi,xlab:'x',W:640,H:400});
+    P.curve(s.lo,'#1d4e89',2.2,'6 4'); P.curve(s.hi,'#9b2226',2.2,'6 4'); P.curve(x=>Math.abs(x)<1e-9?NaN:s.f(x),'#111',1.8);
+    P.dot(0,s.L,'#c2571a',5,true);
+    P.add(`<text x="${P.L+6}" y="${P.T+18}" font-size="15" fill="#9b2226">upper bound: ${s.hin}</text><text x="${P.L+6}" y="${P.T+36}" font-size="15" fill="#1d4e89">lower bound: ${s.lon}</text><text x="${P.L+6}" y="${P.T+54}" font-size="15" fill="#111">f(x) = ${s.nm}</text>`);
+    P.done();
+    const gap=Math.max(Math.abs(s.hi(w)-s.lo(w)),Math.abs(s.hi(-w)-s.lo(-w)));
+    $('cap').innerHTML=`<b>Figure 1.</b> ${s.nm} trapped between ${s.lon} and ${s.hin} near x = 0. The open circle is the limit the squeeze forces.`;
+    $('out').innerHTML=`<div class="h">The squeeze</div><div class="ln">${s.why}</div><div class="ln">At the edge of this window the bounds are ${fmt(gap,4)} apart.</div><div class="ln">Both bounds → ${s.L} as x → 0, so <b>lim<sub>x→0</sub> ${s.nm} = ${s.L}</b>.</div>`;
+  } else {
+    const s=IV[ivf]; if(a>b-0.1){const t=a;a=Math.min(a,b-0.1);} $('av').textContent=fmt(a,2);$('bv').textContent=fmt(b,2);$('nv').textContent=fmt(N,2);
+    const P=ZB.plot(svg,{x0:-2.6,x1:2.6,y0:-4.5,y1:5.5,xlab:'x',W:640,H:400});
+    P.add(`<rect x="${P.X(a)}" y="${P.T}" width="${P.X(b)-P.X(a)}" height="${P.H-P.T-P.B}" fill="#1d4e89" fill-opacity=".05"/>`);
+    if(s.cont) P.curve(s.f,'#111',2.4); else { P.curve(s.f,'#111',2.4,null,-2.6,0.999); P.curve(s.f,'#111',2.4,null,1,2.6); P.dot(1,2.5,'#111',4.5,true); P.dot(1,-0.5,'#111',4.5); }
+    const fa=s.f(a), fb=s.f(b);
+    P.seg(a,0,a,fa,'#1d4e89',1.4,'3 3'); P.seg(b,0,b,fb,'#1d4e89',1.4,'3 3'); P.dot(a,fa,'#1d4e89',5); P.dot(b,fb,'#1d4e89',5);
+    P.text(a,fa+0.45,'f(a)','#1d4e89','middle'); P.text(b,fb+0.45,'f(b)','#1d4e89','middle');
+    P.add(`<g id="nh" style="cursor:ns-resize"><line x1="${P.L}" y1="${P.Y(N)}" x2="${P.W-P.R}" y2="${P.Y(N)}" stroke="transparent" stroke-width="22"/><line x1="${P.L}" y1="${P.Y(N)}" x2="${P.W-P.R}" y2="${P.Y(N)}" stroke="#c2571a" stroke-width="2" stroke-dasharray="7 5"/></g>`);
+    P.text(2.55,N+0.3,'y = N','#c2571a','end');
+    // solutions in (a,b)
+    const cs=[]; const n=2000; let px=a, pv=s.f(a)-N;
+    for(let i=1;i<=n;i++){const x=a+(b-a)*i/n, v=s.f(x)-N; if(pv===0) cs.push(px); else if(pv*v<0 && !( !s.cont && px<1 && x>=1)){let lo=px,hi=x;for(let k=0;k<50;k++){const m=(lo+hi)/2;((s.f(lo)-N)*(s.f(m)-N)<=0)?hi=m:lo=m;}cs.push((lo+hi)/2);} px=x; pv=v;}
+    cs.forEach(c=>{P.dot(c,N,'#2f6b3a',5.5); P.seg(c,N,c,0,'#2f6b3a',1.4,'3 3'); P.text(c,-0.55,'c','#2f6b3a','middle');});
+    P.done();
+    const between=(N-fa)*(N-fb)<=0, contAB=s.cont||!(a<1&&b>=1);
+    $('cap').innerHTML=`<b>Figure 1.</b> ${s.nm} on [a, b] (shaded). Drag the dashed line y = N. Green points are the solutions of f(c) = N in (a, b).`;
+    let concl;
+    if(!contAB) concl=`f is <b>not continuous</b> on [a, b] (jump at x = 1), so the IVT does not apply${between&&!cs.length?': N is between f(a) and f(b), yet no c exists.':'.'}`;
+    else if(between) concl=`f is continuous on [a, b] and N is between f(a) and f(b), so the IVT <b>guarantees</b> at least one c in (a, b) with f(c) = N. Here there ${cs.length===1?'is 1':'are '+cs.length}.`;
+    else concl=`N is not between f(a) and f(b), so the IVT promises nothing${cs.length?`, although ${cs.length} solution${cs.length>1?'s':''} happen${cs.length>1?'':'s'} to exist`:''}.`;
+    $('out').innerHTML=`<div class="h">The theorem</div><div class="ln">f(a) = ${fmt(fa,3)}, f(b) = ${fmt(fb,3)}, N = ${fmt(N,2)}</div><div class="ln">${concl}</div>${cs.length?`<div class="ln">c ≈ ${cs.map(c=>fmt(c,3)).join(', ')}</div>`:''}`;
+  }
+}
+document.querySelectorAll('#mode button').forEach(bt=>bt.onclick=()=>{mode=bt.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===bt));$('c-sq').hidden=mode!=='sq';$('c-ivt').hidden=mode!=='ivt';draw();});
+document.querySelectorAll('#sqf button').forEach(bt=>bt.onclick=()=>{sqf=+bt.dataset.f;document.querySelectorAll('#sqf button').forEach(x=>x.classList.toggle('on',x===bt));draw();});
+document.querySelectorAll('#ivf button').forEach(bt=>bt.onclick=()=>{ivf=+bt.dataset.f;document.querySelectorAll('#ivf button').forEach(x=>x.classList.toggle('on',x===bt));draw();});
+$('w').oninput=draw; $('a').oninput=e=>{a=Math.min(+e.target.value,b-0.1);e.target.value=a;draw();}; $('b').oninput=e=>{b=Math.max(+e.target.value,a+0.1);e.target.value=b;draw();}; $('n').oninput=e=>{N=+e.target.value;draw();};
+const svg=$('g'); let drag=false;
+svg.addEventListener('pointerdown',e=>{if(mode!=='ivt')return; if(e.target.closest('#nh')){drag=true;svg.setPointerCapture(e.pointerId);}});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,py=(e.clientY-r.top)/r.height*vb.height;const T=14,B=30,H=400;N=Math.round((5.5-(py-T)/(H-T-B)*10)*20)/20;N=Math.max(-4,Math.min(5,N));$('n').value=N;draw();});
+svg.addEventListener('pointerup',()=>drag=false);svg.addEventListener('pointercancel',()=>drag=false);
+draw();
+})();
+</script>
+</body></html>

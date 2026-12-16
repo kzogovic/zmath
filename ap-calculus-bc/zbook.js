@@ -363,20 +363,26 @@ const ZSIM={labs:{u1:["limits"],u2:["derivative"],u3:["implicit","inverse","deri
 function simList(u){ return (ZSIM.labs[u.id]||[]).length; }
 if(!ZSIM.nm.calculator) ZSIM.nm.calculator=["Graphing calculator","Graph any function, find zeros, intersections, derivatives and integrals"];
 { ZSIM.nm.improper=ZSIM.nm.improper||["Improper integrals","Push the bound to infinity and watch the area converge or diverge"]; ZSIM.nm.arclen=ZSIM.nm.arclen||["Arc length","Chop the curve into segments and watch their total approach the arc length"]; }
+ZSIM.ext={squeeze:"../calc-lab/extra/squeeze-ivt/",diffable:"../calc-lab/extra/differentiability/",growth:"../calc-lab/extra/growth/"};
+Object.assign(ZSIM.nm,{squeeze:["Squeeze Theorem and IVT","Trap a limit between two bounds; drag y = N to find the c the IVT promises"],diffable:["Differentiability","Corners, cusps, vertical tangents and jumps; one-sided quotients and the graph of f′"],growth:["Exponential and logistic growth","Slope field, solution curve and the rate graph; doubling time, half-life, L/2"]});
+ZSIM.labs.u1=["limits","squeeze"]; ZSIM.labs.u2=["derivative","diffable"]; ZSIM.labs.u7=["slope","growth"];
+const simSrc=(k,base)=>ZSIM.ext[k]?ZSIM.ext[k]+"?embed=1":base+"#"+k;
+const simFull=(k,cid,u)=>ZSIM.ext[k]?ZSIM.ext[k]:`../calc-lab/?from=${cid}&u=${u}#${k}`;
 function simTools(u){ const cid=window.ZCID==="bc"?"bc":"ab", t=(ZSIM.labs[u.id]||[]).slice();
   if(cid==="bc"&&u.id==="u6"&&!t.includes("improper")) t.push("improper"); if(cid==="bc"&&u.id==="u8"&&!t.includes("arclen")) t.push("arclen"); t.push("calculator"); return t; }
 function simHTML(u){ const cid=window.ZCID==="bc"?"bc":"ab", fq=ZSIM.frq[cid].filter(q=>q[2].includes(u.id)), t=simTools(u), base=`../calc-lab/?embed=1&from=${cid}&u=${u.id}`;
   return `<p class="lead2">The simulations for this unit run right here. Pick one, drag its sliders or tap − and +, type your own function, and watch the math move. Each one ends with three questions to answer.</p>
   <div class="zsim-tabs" role="tablist">${t.map((k,i)=>`<button type="button" class="zsimtab${i?"":" on"}" data-k="${k}" title="${esc2((ZSIM.nm[k]||["",""])[1])}">${esc2((ZSIM.nm[k]||[k])[0])}</button>`).join("")}</div>
   <p class="zsim-desc">${esc2((ZSIM.nm[t[0]]||["",""])[1])}</p>
-  <div class="zsim-frame"><iframe class="zsim-if" loading="lazy" title="Calculus simulation" src="${base}#${t[0]}" data-base="${base}"></iframe></div>
-  <p class="zsim-all"><a class="zsim-full" href="../calc-lab/?from=${cid}&u=${u.id}#${t[0]}">Open this simulation full screen ↗</a> · <a href="../calc-lab/?from=${cid}&u=${u.id}">All simulations</a> · <a href="exam-prep/frqs/">All 15 FRQs with simulations</a></p>
+  <div class="zsim-frame"><iframe class="zsim-if" loading="lazy" title="Calculus simulation" src="${simSrc(t[0],base)}" data-base="${base}" data-cid="${cid}" data-u="${u.id}"></iframe></div>
+  <p class="zsim-all"><a class="zsim-full" href="${simFull(t[0],cid,u.id)}">Open this simulation full screen ↗</a> · <a href="../calc-lab/?from=${cid}&u=${u.id}">All simulations</a> · <a href="exam-prep/frqs/">All 15 FRQs with simulations</a></p>
   ${fq.length?`<h4 class="zsim-h">FRQs that use this unit, each with a simulation for every part</h4><ul class="zsim-f">${fq.map(q=>`<li><a href="exam-prep/frqs/sims/#frq-${q[0]}">FRQ ${q[0]}: ${esc2(q[1])}</a> · <a href="exam-prep/frqs/#frq-${q[0]}">question and solution</a></li>`).join("")}</ul>`:""}`; }
 if(!window.__zsimBound){ window.__zsimBound=true;
   document.addEventListener("click",e=>{ const b=e.target.closest(".zsimtab"); if(!b) return; const box=b.closest(".zsim-tabs").parentElement, k=b.dataset.k, f=box.querySelector(".zsim-if");
     box.querySelectorAll(".zsimtab").forEach(x=>x.classList.toggle("on",x===b)); box.querySelector(".zsim-desc").textContent=(ZSIM.nm[k]||["",""])[1];
-    const full=box.querySelector(".zsim-full"); full.href=full.href.replace(/#.*$/,"")+"#"+k;
-    try{ f.contentWindow.location.hash=k; }catch(_){ f.src=f.dataset.base+"#"+k; } });
+    box.querySelector(".zsim-full").href=simFull(k,f.dataset.cid,f.dataset.u);
+    const inLab=/calc-lab\/\?embed/.test(f.getAttribute("src"));
+    if(!ZSIM.ext[k]&&inLab){ try{ f.contentWindow.location.hash=k; }catch(_){ f.src=simSrc(k,f.dataset.base); } } else { f.style.height="900px"; f.src=simSrc(k,f.dataset.base); } });
   addEventListener("message",e=>{ const d=e.data; if(!d||!d.zlabH) return; document.querySelectorAll(".zsim-if").forEach(f=>{ if(f.contentWindow===e.source) f.style.height=(d.zlabH+8)+"px"; }); }); }
 { const s=document.createElement("style"); s.textContent=`.zsim{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:12px 0}
 .zsim a{display:flex;flex-direction:column;gap:4px;border:1.5px solid #dbe2ec;border-top:5px solid #c2571a;border-radius:14px;padding:12px 14px;text-decoration:none;color:#111;background:#fff;min-height:44px}

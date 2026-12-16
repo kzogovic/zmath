@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exponential and Logistic Growth · Calculus Simulations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../book.css"><script src="../book.js"></script>
+</head><body>
+<div class="top"><a href="../../../ap-calculus-ab/#u7">← AP Calculus AB · Unit 7</a><a href="../../../ap-calculus-bc/#u7">← AP Calculus BC · Unit 7</a></div>
+<article class="page">
+<div class="runhead"><span>Calculus Simulations · Unit 7</span><span>Exponential and Logistic Growth</span></div>
+<div class="chap"><div class="num">Unit 7 · A Simulation</div><h1>Exponential and Logistic Growth</h1><div class="rule"></div></div>
+<div class="intro"><p class="drop">A differential equation tells us how fast a quantity changes in terms of the quantity itself. When the rate is proportional to the amount, dy/dt = ky, the solution is exponential. When growth slows as the population nears a carrying capacity L, dP/dt = kP(1 − P/L), the solution is logistic (BC). Change k, the starting value and L, and read the slope field, the solution, and the graph of the rate itself.</p></div>
+
+<div class="seg" id="mode" style="max-width:520px;margin:10px auto 18px"><button class="on" data-m="exp">Exponential: dy/dt = ky</button><button data-m="log">Logistic (BC): dP/dt = kP(1 − P/L)</button></div>
+
+<div class="lab">
+<div>
+ <figure><svg id="g"></svg></figure>
+ <figure><svg id="gr"></svg><figcaption id="cap"></figcaption></figure>
+</div>
+<div>
+ <div class="ctl">
+  <div class="h">Growth constant</div>
+  <div class="row"><span><i>k</i></span><b id="kv">0.30</b></div><input id="k" type="range" min="-0.8" max="1.2" step="0.01" value="0.3">
+  <div class="h">Starting value (or tap the vertical axis)</div>
+  <div class="row"><span id="y0n"><i>y</i>(0)</span><b id="y0v">2.0</b></div><input id="y0" type="range" min="0.2" max="14" step="0.1" value="2">
+  <div id="Lbox" hidden><div class="h">Carrying capacity</div>
+  <div class="row"><span><i>L</i></span><b id="Lv">10</b></div><input id="L" type="range" min="3" max="14" step="0.5" value="10"></div>
+  <div class="h">Time t (drag the point)</div>
+  <div class="row"><span><i>t</i></span><b id="tv">4.0</b></div><input id="t" type="range" min="0" max="12" step="0.1" value="4">
+ </div>
+ <div class="out" id="out"></div>
+</div>
+</div>
+
+<h2><span class="s">§1</span>Questions for discussion</h2>
+<ol class="ex">
+<li>Solve dy/dt = ky with y(0) = y₀ by separating variables.
+<details><summary>Answer</summary><div>dy/y = k dt, so ln|y| = kt + C and |y| = e^C e^{kt}. With y(0) = y₀, y = y₀ e^{kt}.</div></details></li>
+<li>With k = 0.30, find the doubling time. Check it on the graph.
+<details><summary>Answer</summary><div>y₀e^{0.3t} = 2y₀ gives t = ln 2 / 0.3 ≈ 2.31.</div></details></li>
+<li>Make k negative. What changes in the slope field and the solution? What does the half-life depend on?
+<details><summary>Answer</summary><div>The slopes point down and the solution decays toward 0. The half-life is ln 2 / |k|; it does not depend on y₀.</div></details></li>
+<li>(BC) In logistic mode, where on the solution curve is the population growing fastest? Use the lower graph to explain.
+<details><summary>Answer</summary><div>The rate dP/dt = kP(1 − P/L) is a downward parabola in P with its maximum at P = L/2. So the population grows fastest when it is half the carrying capacity, which is the inflection point of the solution curve.</div></details></li>
+<li>(BC) Start with P(0) above L. What happens, and why?
+<details><summary>Answer</summary><div>Then 1 − P/L &lt; 0, so dP/dt &lt; 0 and P decreases toward L. In every case with P(0) &gt; 0, lim P(t) = L as t → ∞.</div></details></li>
+</ol>
+<div class="folio">— Unit 7 —</div>
+</article>
+<footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Calculus is the mathematics of change: tiny steps, added up, explain big things.</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id), fmt=ZB.fmt;
+let mode='exp',k=0.3,y0=2,L=10,t=4;
+const T1=12, Y1=16;
+const sol=tt=>mode==='exp'?y0*Math.exp(k*tt):L/(1+((L-y0)/y0)*Math.exp(-k*tt));
+const rate=y=>mode==='exp'?k*y:k*y*(1-y/L);
+function draw(){
+  $('kv').textContent=fmt(k,2);$('y0v').textContent=y0.toFixed(1);$('Lv').textContent=L;$('tv').textContent=t.toFixed(1);
+  const P=ZB.plot($('g'),{x0:0,x1:T1,y0:0,y1:Y1,xlab:'t',W:640,H:360,title:mode==='exp'?'dy/dt = ky':'dP/dt = kP(1 − P/L)',dx:2,dy:2});
+  // slope field
+  for(let i=0;i<=24;i++)for(let j=1;j<=16;j++){const tx=i*T1/24, yy=j*Y1/16-0.5, m=rate(yy), sx=(P.X(1)-P.X(0)), sy=(P.Y(0)-P.Y(1)); const dx=1, dy=m; const len=Math.hypot(dx*sx,dy*sy), u=9/len;
+    P.add(`<line x1="${P.X(tx)-dx*sx*u}" y1="${P.Y(yy)+dy*sy*u}" x2="${P.X(tx)+dx*sx*u}" y2="${P.Y(yy)-dy*sy*u}" stroke="#b7ad99" stroke-width="1.2"/>`);}
+  if(mode==='log'){P.seg(0,L,T1,L,'#9b2226',1.6,'7 5');P.text(T1-0.1,L+0.35,'P = L','#9b2226','end');P.seg(0,L/2,T1,L/2,'#1d4e89',1.2,'3 4');P.text(T1-0.1,L/2+0.35,'P = L/2','#1d4e89','end');}
+  P.curve(sol,'#111',2.6);
+  const yt=sol(t), m=rate(yt);
+  P.seg(t-1.2,yt-1.2*m,t+1.2,yt+1.2*m,'#c2571a',2);
+  P.dot(0,y0,'#2f6b3a',5);
+  P.add(`<g id="pt" style="cursor:ew-resize"><circle cx="${P.X(t)}" cy="${P.Y(Math.min(yt,Y1))}" r="16" fill="transparent"/><circle cx="${P.X(t)}" cy="${P.Y(Math.min(yt,Y1))}" r="6" fill="#c2571a" stroke="#111"/></g>`);
+  if(mode==='log'&&y0<L/2&&k>0){const ti=Math.log((L-y0)/y0)/k; if(ti<T1){P.dot(ti,L/2,'#1d4e89',5);P.text(ti+0.2,L/2-0.8,'inflection','#1d4e89');}}
+  P.done();
+  // rate graph
+  const ymax=mode==='exp'?Y1:Math.max(L*1.4,y0*1.1), rmax=Math.max(0.5,...[0,ymax/4,ymax/2,ymax*3/4,ymax,L/2].map(v=>Math.abs(rate(v))))*1.15;
+  const R=ZB.plot($('gr'),{x0:0,x1:ymax,y0:-rmax,y1:rmax,xlab:mode==='exp'?'y':'P',W:640,H:220,title:mode==='exp'?'the rate dy/dt as a function of y':'the rate dP/dt as a function of P'});
+  R.curve(rate,'#2f6b3a',2.4); if(mode==='log'){R.seg(L/2,-rmax,L/2,rmax,'#1d4e89',1.2,'3 4');R.text(L/2,rmax*0.85,'P = L/2: fastest growth','#1d4e89','middle',14);}
+  if(yt<=ymax) R.dot(yt,m,'#c2571a',5);
+  R.done();
+  $('cap').innerHTML=`<b>Figure 1.</b> Top: the slope field, the solution through (0, ${y0.toFixed(1)}) and its tangent at t = ${t.toFixed(1)}. Bottom: the rate as a function of the amount; the orange point is the current state.`;
+  let lines;
+  if(mode==='exp'){ const d=k!==0?Math.log(2)/Math.abs(k):Infinity;
+    lines=`<div class="ln">Solution: y = ${y0.toFixed(1)} e<sup>${fmt(k,2)}t</sup></div><div class="ln">y(${t.toFixed(1)}) = ${fmt(yt,3)}, dy/dt = ${fmt(k,2)} · ${fmt(yt,3)} = ${fmt(m,3)}</div><div class="ln">${k>0?'Doubling time':k<0?'Half-life':'No growth'}${k!==0?` = ln 2 / ${fmt(Math.abs(k),2)} ≈ <b>${fmt(d,3)}</b>`:''}</div>`;
+  } else { const A=(L-y0)/y0;
+    lines=`<div class="ln">Solution: P = ${L} / (1 + ${fmt(A,3)} e<sup>−${fmt(k,2)}t</sup>)</div><div class="ln">P(${t.toFixed(1)}) = ${fmt(yt,3)}, dP/dt = ${fmt(m,3)}</div><div class="ln">lim P(t) = <b>${k>0?L:k<0?0:y0}</b> as t → ∞; fastest growth at P = L/2 = ${L/2}${k>0&&y0<L/2?`, reached at t = ln(${fmt(A,3)})/${fmt(k,2)} ≈ ${fmt(Math.log(A)/k,3)}`:''}</div>`; }
+  $('out').innerHTML=`<div class="h">${mode==='exp'?'Exponential model':'Logistic model'}</div>${lines}`;
+}
+document.querySelectorAll('#mode button').forEach(bt=>bt.onclick=()=>{mode=bt.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===bt));$('Lbox').hidden=mode!=='log';$('y0n').innerHTML=mode==='exp'?'<i>y</i>(0)':'<i>P</i>(0)';if(mode==='log'&&k<0){k=0.6;$('k').value=k;}draw();});
+$('k').oninput=e=>{k=+e.target.value;draw();};$('y0').oninput=e=>{y0=+e.target.value;draw();};$('L').oninput=e=>{L=+e.target.value;draw();};$('t').oninput=e=>{t=+e.target.value;draw();};
+const svg=$('g');let drag=false;
+svg.addEventListener('pointerdown',e=>{if(e.target.closest('#pt')){drag=true;svg.setPointerCapture(e.pointerId);return;}
+  const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,px=(e.clientX-r.left)/r.width*vb.width,py=(e.clientY-r.top)/r.height*vb.height; if(px<60){const v=Y1-(py-14)/(360-14-30)*Y1;y0=Math.max(0.2,Math.min(14,Math.round(v*10)/10));$('y0').value=y0;draw();}});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const px=ZB.svgX(svg,e);t=Math.max(0,Math.min(T1,Math.round((px-44)/(640-58)*T1*10)/10));$('t').value=t;draw();});
+svg.addEventListener('pointerup',()=>drag=false);svg.addEventListener('pointercancel',()=>drag=false);
+draw();
+})();
+</script>
+</body></html>

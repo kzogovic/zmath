@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Differentiability and the Graph of f′ · Calculus Simulations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../book.css"><script src="../book.js"></script>
+</head><body>
+<div class="top"><a href="../../../ap-calculus-ab/#u2">← AP Calculus AB · Unit 2</a><a href="../../../ap-calculus-bc/#u2">← AP Calculus BC · Unit 2</a></div>
+<article class="page">
+<div class="runhead"><span>Calculus Simulations · Unit 2</span><span>Differentiability</span></div>
+<div class="chap"><div class="num">Unit 2 · A Simulation</div><h1>Differentiability and the Graph of f′</h1><div class="rule"></div></div>
+<div class="intro"><p class="drop">A function is differentiable at a point when its graph, seen under a strong enough microscope, looks like a straight line, that is, when the difference quotient [f(a + h) − f(a)]/h has the same limit from the left (h → 0⁻) and from the right (h → 0⁺). Drag the point along the curve. The panel computes both one-sided quotients, the lower graph traces f′, and the verdict tells you whether f′(a) exists and why not when it fails.</p></div>
+
+<div class="lab">
+<div>
+ <figure><svg id="g"></svg></figure>
+ <figure><svg id="gd"></svg><figcaption><b>Figure 1.</b> Top: f with the point (a, f(a)), the left secant (blue) and the right secant (red) for the current h. Bottom: the graph of f′, drawn where it exists.</figcaption></figure>
+</div>
+<div>
+ <div class="ctl">
+  <div class="h">Function</div>
+  <div class="seg" id="fs"><button class="on" data-f="0">smooth</button><button data-f="1">corner |x|</button><button data-f="2">cusp x<sup>2/3</sup></button><button data-f="3">vertical x<sup>1/3</sup></button><button data-f="4">jump</button><button data-f="5">x² sin(1/x)</button></div>
+  <div class="h">The point a (drag it on the graph)</div>
+  <div class="row"><span><i>a</i></span><b id="av">0.00</b></div><input id="a" type="range" min="-2" max="2" step="0.01" value="0">
+  <div class="h">Step size h</div>
+  <div class="row"><span><i>h</i></span><b id="hv">0.500</b></div><input id="h" type="range" min="0" max="100" value="0" aria-label="h">
+ </div>
+ <div class="out" id="out"></div>
+ <table class="t" id="tbl"></table>
+</div>
+</div>
+
+<h2><span class="s">§1</span>Questions for discussion</h2>
+<ol class="ex">
+<li>For |x| at a = 0, shrink h. What do the left and right quotients approach? Why does that mean f′(0) does not exist?
+<details><summary>Answer</summary><div>The left quotient is −1 and the right quotient is +1 for every h. The two one-sided limits are different, so the two-sided limit, which is f′(0), does not exist: the graph has a corner.</div></details></li>
+<li>Compare the cusp x<sup>2/3</sup> with the vertical tangent x<sup>1/3</sup> at 0. How do the one-sided quotients behave in each case?
+<details><summary>Answer</summary><div>For the cusp the left quotient → −∞ and the right → +∞. For x<sup>1/3</sup> both → +∞, so the tangent line is vertical. In both cases f′(0) does not exist, because the limit is not a finite number.</div></details></li>
+<li>For the jump function, explain why f is not differentiable at the jump, using a theorem rather than the quotients.
+<details><summary>Answer</summary><div>Differentiability implies continuity. f is not continuous at the jump, so it cannot be differentiable there. (The quotient from the jump side blows up.)</div></details></li>
+<li>Look at x² sin(1/x) (with f(0) = 0) at a = 0. Is it differentiable at 0? Is f′ continuous at 0?
+<details><summary>Answer</summary><div>Yes: [f(h) − f(0)]/h = h sin(1/h) → 0 by the Squeeze Theorem, so f′(0) = 0. But for x ≠ 0, f′(x) = 2x sin(1/x) − cos(1/x), which oscillates between about −1 and 1 near 0, so f′ is not continuous at 0. A function can be differentiable with a discontinuous derivative.</div></details></li>
+<li>For the smooth function, drag a across a maximum of f. What does the graph of f′ do there?
+<details><summary>Answer</summary><div>f′ changes from positive to negative and crosses zero exactly where f has its horizontal tangent.</div></details></li>
+</ol>
+<div class="folio">— Unit 2 —</div>
+</article>
+<footer><b style="font-style:normal">Created and maintained by Zogovic.</b><br>Calculus is the mathematics of change: tiny steps, added up, explain big things.</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id), fmt=ZB.fmt;
+const cbrt=Math.cbrt;
+const F=[
+ {nm:'f(x) = x³/3 − x', f:x=>x*x*x/3-x, d:x=>x*x-1, bad:[] },
+ {nm:'f(x) = |x|', f:x=>Math.abs(x), d:x=>x>0?1:x<0?-1:NaN, bad:[0], why:'corner: the one-sided slopes are −1 and 1' },
+ {nm:'f(x) = x^(2/3)', f:x=>Math.pow(cbrt(x),2), d:x=>x===0?NaN:2/(3*cbrt(x)), bad:[0], why:'cusp: the one-sided slopes go to −∞ and +∞' },
+ {nm:'f(x) = x^(1/3)', f:x=>cbrt(x), d:x=>x===0?NaN:1/(3*Math.pow(cbrt(x),2)), bad:[0], why:'vertical tangent: both one-sided slopes go to +∞' },
+ {nm:'f(x) = x² for x < 1, x² − 1.5 for x ≥ 1', f:x=>x<1?x*x:x*x-1.5, d:x=>x===1?NaN:2*x, bad:[1], jump:1, why:'f is not continuous at x = 1, so it is not differentiable there' },
+ {nm:'f(x) = x² sin(1/x), f(0) = 0', f:x=>x===0?0:x*x*Math.sin(1/x), d:x=>x===0?0:2*x*Math.sin(1/x)-Math.cos(1/x), bad:[] }];
+let fi=0,a=0.6;
+function hval(){return 0.5*Math.pow(10,-3*(+$('h').value)/100);}
+function draw(){
+  const s=F[fi], h=hval(); $('av').textContent=fmt(a,2); $('hv').textContent=h<0.01?h.toExponential(1):h.toFixed(3);
+  const yr=fi===5?[-1.2,1.6]:fi===3?[-1.6,1.6]:fi===4?[-2,4.4]:[-1.4,2.4];
+  const P=ZB.plot($('g'),{x0:-2.2,x1:2.2,y0:yr[0],y1:yr[1],xlab:'x',W:640,H:330,title:s.nm});
+  if(s.jump){P.curve(s.f,'#111',2.4,null,-2.2,0.9999);P.curve(s.f,'#111',2.4,null,1,2.2);P.dot(1,1,'#111',4.5,true);P.dot(1,-0.5,'#111',4.5);} else P.curve(s.f,'#111',2.4);
+  const fa=s.f(a), qL=(s.f(a-h)-fa)/(-h), qR=(s.f(a+h)-fa)/h;
+  const ext=(q,x)=>[a-x,fa-q*x,a+x,fa+q*x];
+  let e=ext(qL,1.2); P.seg(e[0],e[1],a,fa,'#1d4e89',1.8); P.dot(a-h,s.f(a-h),'#1d4e89',3.5);
+  e=ext(qR,1.2); P.seg(a,fa,e[2],e[3],'#9b2226',1.8); P.dot(a+h,s.f(a+h),'#9b2226',3.5);
+  P.add(`<g id="pt" style="cursor:ew-resize"><circle cx="${P.X(a)}" cy="${P.Y(fa)}" r="16" fill="transparent"/><circle cx="${P.X(a)}" cy="${P.Y(fa)}" r="6" fill="#c2571a" stroke="#111"/></g>`);
+  P.done();
+  const D=ZB.plot($('gd'),{x0:-2.2,x1:2.2,y0:-3,y1:3,xlab:'x',W:640,H:220,title:"f ′(x)"});
+  D.curve(x=>{for(const b of s.bad) if(Math.abs(x-b)<0.004) return NaN; return s.d(x);},'#2f6b3a',2.2);
+  s.bad.forEach(b=>D.add(`<line x1="${D.X(b)}" y1="${D.T}" x2="${D.X(b)}" y2="${D.H-D.B}" stroke="#9b2226" stroke-dasharray="4 4"/>`));
+  const da=s.d(a); if(isFinite(da)&&Math.abs(da)<3) D.dot(a,da,'#c2571a',5);
+  D.done();
+  const atBad=s.bad.some(b=>Math.abs(a-b)<0.005);
+  let verdict;
+  if(atBad) verdict=`<b>f′(${fmt(a,2)}) does not exist</b>: ${s.why}.`;
+  else if(fi===5&&Math.abs(a)<0.005) verdict=`<b>f′(0) = 0</b>: [f(h) − f(0)]/h = h sin(1/h) → 0 by the Squeeze Theorem. But f′ itself is not continuous at 0.`;
+  else verdict=`<b>f′(${fmt(a,2)}) = ${fmt(da,4)}</b>: both one-sided quotients approach this value as h → 0.`;
+  $('out').innerHTML=`<div class="h">At x = ${fmt(a,2)}, h = ${h<0.01?h.toExponential(1):fmt(h,3)}</div><div class="ln">left: [f(a − h) − f(a)] / (−h) = <b style="color:#1d4e89">${fmt(qL,4)}</b></div><div class="ln">right: [f(a + h) − f(a)] / h = <b style="color:#9b2226">${fmt(qR,4)}</b></div><div class="ln">${verdict}</div>`;
+  const hs=[0.1,0.01,0.001,0.0001];
+  $('tbl').innerHTML='<tr><th>h</th><th>left quotient</th><th>right quotient</th></tr>'+hs.map(k=>`<tr><td>${k}</td><td>${fmt((s.f(a-k)-fa)/(-k),4)}</td><td>${fmt((s.f(a+k)-fa)/k,4)}</td></tr>`).join('');
+}
+document.querySelectorAll('#fs button').forEach(bt=>bt.onclick=()=>{fi=+bt.dataset.f;document.querySelectorAll('#fs button').forEach(x=>x.classList.toggle('on',x===bt));a=fi===0?0.6:fi===4?1:0;$('a').value=a;draw();});
+$('a').oninput=e=>{a=+e.target.value;draw();}; $('h').oninput=draw;
+const svg=$('g'); let drag=false;
+svg.addEventListener('pointerdown',e=>{if(e.target.closest('#pt')){drag=true;svg.setPointerCapture(e.pointerId);}});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const px=ZB.svgX(svg,e),L=44,R=14,W=640;let v=-2.2+(px-L)/(W-L-R)*4.4;v=Math.round(v*100)/100;for(const b of F[fi].bad) if(Math.abs(v-b)<0.06) v=b; a=Math.max(-2,Math.min(2,v));$('a').value=a;draw();});
+svg.addEventListener('pointerup',()=>drag=false);svg.addEventListener('pointercancel',()=>drag=false);
+draw();
+})();
+</script>
+</body></html>
